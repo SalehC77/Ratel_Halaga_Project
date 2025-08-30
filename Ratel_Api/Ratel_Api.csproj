@@ -23,17 +23,17 @@
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     <PackageReference Include="Serilog.Settings.Configuration" Version="9.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.4" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Controllers\V1\" />
     <Folder Include="Middlewars\" />
     <Folder Include="Interfaces\" />
-    <Folder Include="Helpers\" />
     <Folder Include="Attribute\" />
     <Folder Include="ApiResponse\" />
     <Folder Include="Dto\" />
-    <Folder Include="Entities\" />
     <Folder Include="Configuration\" />
     <Folder Include="Services\" />
   </ItemGroup>
