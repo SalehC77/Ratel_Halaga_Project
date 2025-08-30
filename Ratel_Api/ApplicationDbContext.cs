@@ -1,6 +1,8 @@
-﻿namespace Ratel_Api
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace Ratel_Api
 {
-    public class ApplicationDbContext
+    public class ApplicationDbContext:DbContext
     {
     }
 }
