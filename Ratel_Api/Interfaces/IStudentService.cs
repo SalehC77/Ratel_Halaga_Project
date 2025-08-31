@@ -1,5 +1,5 @@
-﻿using Ratel_Api.Dto.Student;
-using Ratel_Api.Helpers;
+﻿using Ratel_Api.ApiResponse;
+using Ratel_Api.Dto.Student;
 
 namespace Ratel_Api.Interfaces
 {

@@ -1,6 +1,7 @@
-﻿using System.Net;
+﻿using Ratel_Api.Helpers;
+using System.Net;
 
-namespace Ratel_Api.Helpers
+namespace Ratel_Api.ApiResponse
 {
     public class ApiResponse<T>
     {
