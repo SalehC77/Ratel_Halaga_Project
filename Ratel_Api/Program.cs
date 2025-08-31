@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Ratel_Api;
+using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Middlewars;
