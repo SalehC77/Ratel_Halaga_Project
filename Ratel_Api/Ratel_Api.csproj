@@ -30,7 +30,6 @@
   <ItemGroup>
     <Folder Include="Controllers\V1\" />
     <Folder Include="Interfaces\" />
-    <Folder Include="Attribute\" />
     <Folder Include="ApiResponse\" />
     <Folder Include="Dto\" />
     <Folder Include="Configuration\" />
