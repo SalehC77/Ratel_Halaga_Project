@@ -2,6 +2,7 @@
 using Asp.Versioning.ApiExplorer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -21,13 +22,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddLocalization(options =>
+{
+    options.ResourcesPath = "Resources";
+});
 
 #region AddControllers
 builder.Services.AddControllers()
 .AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-})); 
+}); 
 #endregion
 #region AddCors
 builder.Services.AddCors(options =>
@@ -154,9 +158,13 @@ loggerConfig.ReadFrom.Configuration(context.Configuration));
 #endregion
 
 #region DI Services
-builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt")); 
+builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 #endregion
 
+#region Email Settings
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+builder.Services.AddTransient<IEmailSender, EmailSender>(); 
+#endregion
 
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
