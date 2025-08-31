@@ -9,6 +9,7 @@ using Microsoft.OpenApi.Models;
 using Ratel_Api;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Middlewars;
 using Serilog;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using Swashbuckle.AspNetCore.SwaggerUI;
@@ -26,7 +27,7 @@ builder.Services.AddControllers()
 .AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-}); 
+})); 
 #endregion
 #region AddCors
 builder.Services.AddCors(options =>
@@ -162,6 +163,10 @@ builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+//app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.UseRateLimiter();
+app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 
 

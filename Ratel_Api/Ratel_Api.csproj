@@ -29,7 +29,6 @@
 
   <ItemGroup>
     <Folder Include="Controllers\V1\" />
-    <Folder Include="Middlewars\" />
     <Folder Include="Interfaces\" />
     <Folder Include="Attribute\" />
     <Folder Include="ApiResponse\" />
