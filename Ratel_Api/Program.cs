@@ -179,7 +179,7 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 //app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-app.UseRateLimiter();
+//app.UseRateLimiter();
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 

@@ -28,6 +28,17 @@ namespace Ratel_Api.AppMetaData
             public const string Details = Prefix + "/details/{id:int}";
             public const string Exists = Prefix + "/exists/{id:int}";
         }
+        public static class Manhajs
+        {
+            public const string Prefix = Rule+"manhajs";
+            public const string Add = Prefix + "/add";
+            public const string GetAll = Prefix + "/get-all";
+            public const string GetById = Prefix + "/get-by-id/{id:int}";
+            public const string Update = Prefix + "/update/{id:int}";
+            public const string Delete = Prefix + "/delete/{id:int}";
+            public const string Details = Prefix + "/details/{id:int}";
+            public const string Exists = Prefix + "/exists/{id:int}";
+        }
 
     }
 }
