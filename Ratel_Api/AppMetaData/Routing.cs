@@ -50,6 +50,16 @@ namespace Ratel_Api.AppMetaData
             public const string Details = "details/{id:int}";
             public const string Exists = "exists/{id:int}";
         }
+        public static class Roles
+        {
+            public const string Prefix = Rule + "roles";
+
+            public const string Add = "add";
+            public const string GetAll = "get-all";
+            public const string GetById = "get-by-id/{id}";
+            public const string Update = "update/{id}";
+            public const string Delete = "delete/{id}";
+        }
 
     }
 }
