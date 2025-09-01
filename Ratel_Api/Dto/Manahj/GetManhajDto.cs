@@ -1,0 +1,11 @@
+﻿namespace Ratel_Api.Dto.Manahj
+{
+    public class GetManhajDto
+    {
+        public int ManhajId { get; set; }
+        public string Name { get; set; }
+        public string AuthorName { get; set; }
+        public string? ImagePath { get; set; }
+        public string? PdfFilePath { get; set; }
+    }
+}
