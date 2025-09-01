@@ -39,6 +39,17 @@ namespace Ratel_Api.AppMetaData
             public const string Details = Prefix + "/details/{id:int}";
             public const string Exists = Prefix + "/exists/{id:int}";
         }
+        public static class MemorizationPaths
+        {
+            public const string Prefix = Rule+"memorization-paths";
+            public const string Add = "add";
+            public const string GetAll = "get-all";
+            public const string GetById = "get-by-id/{id:int}";
+            public const string Update = "update/{id:int}";
+            public const string Delete = "delete/{id:int}";
+            public const string Details = "details/{id:int}";
+            public const string Exists = "exists/{id:int}";
+        }
 
     }
 }
