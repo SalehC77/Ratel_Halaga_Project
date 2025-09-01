@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Ratel_Api.Helpers;
+using Ratel_Api.ApiResponse;
 using Ratel_Api.Helpers.Attribute;
 using System.Net;
 

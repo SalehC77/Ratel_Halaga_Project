@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Ratel_Api.ApiResponse;
 using System.Net;
 
 namespace Ratel_Api.Helpers.Attribute

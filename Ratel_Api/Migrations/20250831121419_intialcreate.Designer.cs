@@ -12,8 +12,8 @@ using Ratel_Api.Data;
 namespace Ratel_Api.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250831092412_intialCreatedd")]
-    partial class intialCreatedd
+    [Migration("20250831121419_intialcreate")]
+    partial class intialcreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -451,7 +451,7 @@ namespace Ratel_Api.Migrations
                             AccessFailedCount = 0,
                             Address = "اليمن - صنعاء",
                             BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ConcurrencyStamp = "7d807142-297a-445a-9dd7-1f8f2dd9ada5",
+                            ConcurrencyStamp = "fdd20cc4-4773-4f6e-a7ba-007da62a17fd",
                             Courses = "دورة إدارة النظام",
                             Education = "بكالوريوس",
                             Email = "admin@example.com",
@@ -466,7 +466,7 @@ namespace Ratel_Api.Migrations
                             NormalizedEmail = "ADMIN@EXAMPLE.COM",
                             NormalizedUserName = "ADMIN",
                             PassportNumber = "P1234567",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBfWy6cr+UW2q+hEC+zYqAOOkrvDd75fRpeQcWwd8Pndqle1qaAcCmOyYCvyDk+/3Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDe+S2uT703Nk4y+Od8K1Ho2s0EzNYQ7FXiDW2HrUV7+mnEaF3mcAhZqcfUSM2Nwkw==",
                             PhoneNumber = "777777777",
                             PhoneNumberConfirmed = true,
                             SecurityStamp = "00000000-0000-0000-0000-000000000000",
