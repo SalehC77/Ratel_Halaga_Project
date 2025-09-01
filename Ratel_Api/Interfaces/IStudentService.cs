@@ -1,0 +1,14 @@
+﻿using Ratel_Api.Dto.Student;
+using Ratel_Api.Helpers;
+
+namespace Ratel_Api.Interfaces
+{
+    public interface IStudentService
+    {
+        Task<ApiResponse<ReturnStudentDto>> AddAsync(AddStudentDto dto, CancellationToken ct = default);
+        Task<ApiResponse<string>> UpdateAsync(int id, UpdateStudentDto dto, CancellationToken ct = default);
+        Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
+        Task<ApiResponse<IEnumerable<GetStudentDto>>> GetAllAsync(CancellationToken ct = default);
+        Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default);
+    }
+}
