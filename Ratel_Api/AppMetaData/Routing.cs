@@ -60,6 +60,19 @@ namespace Ratel_Api.AppMetaData
             public const string Update = "update/{id}";
             public const string Delete = "delete/{id}";
         }
+        public static class Attendance
+        {
+            public const string Prefix = Rule + "attendance";
+
+            public const string AddStudentEval = Prefix + "/student/add";
+            public const string UpdateStudentEval = Prefix + "/student/update/{id:int}";
+            public const string GetStudentEval = Prefix + "/student/get/{id:int}";
+            public const string GetStudentsDaily = Prefix + "/student/daily/{halaqaId:int}/{date:datetime?}";
+
+            public const string AddTeacherAttendance = Prefix + "/teacher/add";
+            public const string UpdateTeacherAttendance = Prefix + "/teacher/update/{id:int}";
+            public const string GetTeacherDaily = Prefix + "/teacher/daily/{date:datetime?}";
+        }
 
     }
 }
