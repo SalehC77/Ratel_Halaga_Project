@@ -81,6 +81,24 @@ namespace Ratel_Api.AppMetaData
             public const string Prepare = Prefix + "/prepare";
             public const string Save = Prefix + "/save";
         }
+        public static class Auth
+        {
+            public const string Prefix = Rule + "auth";
+
+            public const string Login = Prefix + "/login";
+            public const string Register = Prefix + "/register";
+
+            public static class PasswordReset
+            {
+                public const string Prefix = Auth.Prefix + "/password-reset";
+
+                public const string SendCode = Prefix + "/send-code";
+                public const string VerifyCode = Prefix + "/verify-code";
+                public const string Confirm = Prefix + "/confirm";
+            }
+
+            public const string ConfirmEmailOtp = Prefix + "/confirm-email-otp";
+        }
 
     }
 }

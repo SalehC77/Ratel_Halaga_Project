@@ -17,7 +17,9 @@ namespace Ratel_Api.Entities
         public string MemorizationLevel { get; set; } = null!;
         public string? PassportNumber { get; set; }
         public string? JobTitle { get; set; }
-        public bool? IsIjazah { get; set; }            
+        public bool? IsIjazah { get; set; }
+        public string EmailConfirmationCode { get; internal set; }
+        public DateTime? EmailConfirmationCodeExpiresAt { get; internal set; }
     }
 
 }
