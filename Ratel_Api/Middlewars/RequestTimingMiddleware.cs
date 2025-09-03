@@ -12,7 +12,7 @@ namespace Ratel_Api.Middlewars
         {
             _next = next;
             _logger = logger;
-            _thresholdMs = config.GetValue<int>("Performance:SlowRequestThresholdMs", 1000);
+            _thresholdMs = config.GetValue("Performance:SlowRequestThresholdMs", 1000);
         }
 
         public async Task InvokeAsync(HttpContext context)
