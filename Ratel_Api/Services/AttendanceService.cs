@@ -43,7 +43,6 @@ namespace Ratel_Api.Services
                 {
                     DailyEvaluationId = e.DailyEvaluationId,
                     StudentId = e.StudentId,
-                    StudentName = e.Student.Name,
                     Date = e.Date,
                     AttendanceStatus = e.AttendanceStatus,
                     MemorizeScore = e.MemorizeScore,
@@ -77,7 +76,7 @@ namespace Ratel_Api.Services
                 return ApiResponse<GetStudentEvaluationDto>.Error(HttpStatusCode.NotFound, "التقييم غير موجود");
 
             var dto = _mapper.Map<GetStudentEvaluationDto>(evaluation);
-            dto.StudentName = evaluation.Student.Name;
+          
 
             return ApiResponse<GetStudentEvaluationDto>.Success(dto);
         }
@@ -91,7 +90,6 @@ namespace Ratel_Api.Services
                 .Select(s => new GetStudentEvaluationDto
                 {
                     StudentId = s.StudentId,
-                    StudentName = s.Name,
                     Date = selectedDate,
                     AttendanceStatus = _context.DailyEvaluations
                         .Where(e => e.StudentId == s.StudentId && e.Date == selectedDate)
@@ -138,7 +136,6 @@ namespace Ratel_Api.Services
                 {
                     TeacherAttendanceId = a.TeacherAttendanceId,
                     TeacherId = a.TeacherId ?? 0,
-                    TeacherName = a.Teacher.Name,
                     Date = a.Date,
                     Status = a.Status,
                     RecorderName = a.RecordedByNavigation.FullName
@@ -173,10 +170,7 @@ namespace Ratel_Api.Services
                         .Where(a => a.TeacherId == t.TeacherId && a.Date == selectedDate)
                         .Select(a => a.Status)
                         .FirstOrDefault() ?? "غير مسجل",
-                    RecorderName = (from a in _context.TeacherAttendances
-                                    
-                                    where a.TeacherId == t.TeacherId && a.Date == selectedDate
-                                    select acc.FullName).FirstOrDefault()
+                   
                 }).ToListAsync(ct);
 
             return teachers.Any()

@@ -74,5 +74,13 @@ namespace Ratel_Api.AppMetaData
             public const string GetTeacherDaily = Prefix + "/teacher/daily/{date:datetime?}";
         }
 
+        public static class Exams
+        {
+            public const string Prefix = Rule + "exams";
+
+            public const string Prepare = Prefix + "/prepare";
+            public const string Save = Prefix + "/save";
+        }
+
     }
 }
