@@ -7,5 +7,7 @@
         public string TargetAudionce { get; set; }
         public int? NumberOfLessons { get; set; }
         public string Goals { get; set; }
+        public IFormFile PdfFile { get; set; }
+        public IFormFile ImageFile { get; set; }
     }
 }

@@ -4,10 +4,9 @@ using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
     [SwaggerTag("Manage Roles")]
-    [Route(Routing.Roles.Prefix)]
     public class RolesController : AppControllerBase
     {
         private readonly IRoleService _roleService;

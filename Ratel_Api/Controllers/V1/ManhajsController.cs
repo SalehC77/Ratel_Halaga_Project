@@ -4,10 +4,9 @@ using Ratel_Api.Helpers;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
     [SwaggerTag("Manhajs management endpoints")]
-    [Route(Routing.Manhajs.Prefix)]
     public class ManhajsController : AppControllerBase
     {
         private readonly ManhajService _manhajService;
@@ -40,12 +39,11 @@ namespace Ratel_Api.Controllers
         [SwaggerOperation(Summary = "Add a new Manhaj", Description = "Adds a new Manhaj including optional PDF and image.")]
         [ProducesResponseType(typeof(GetManhajDto), 201)]
         [ProducesResponseType(typeof(ProblemDetails), 400)]
+
         public async Task<IActionResult> AddAsync(
-            [FromForm, SwaggerParameter("Manhaj data", Required = true)] AddManhajDto dto,
-            [FromForm, SwaggerParameter("PDF file")] IFormFile pdfFile,
-            [FromForm, SwaggerParameter("Image file")] IFormFile imageFile)
+            [FromForm, SwaggerParameter("Manhaj data", Required = true)] AddManhajDto dto)
         {
-            return Response(await _manhajService.AddAsync(dto, pdfFile, imageFile));
+            return Response(await _manhajService.AddAsync(dto));
         }
 
         [HttpPut(Routing.Manhajs.Update)]
@@ -55,11 +53,9 @@ namespace Ratel_Api.Controllers
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> UpdateAsync(
             [FromRoute, SwaggerParameter("Manhaj ID to update", Required = true)] int id,
-            [FromForm, SwaggerParameter("Updated Manhaj data", Required = true)] UpdateManhajDto dto,
-            [FromForm, SwaggerParameter("PDF file")] IFormFile pdfFile,
-            [FromForm, SwaggerParameter("Image file")] IFormFile imageFile)
+            [FromForm, SwaggerParameter("Updated Manhaj data", Required = true)] UpdateManhajDto dto)
         {
-            return Response(await _manhajService.UpdateAsync(id, dto, pdfFile, imageFile));
+            return Response(await _manhajService.UpdateAsync(id, dto));
         }
 
         [HttpDelete(Routing.Manhajs.Delete)]

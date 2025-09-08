@@ -6,12 +6,11 @@ using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
     [AllowAnonymous]
 
     [SwaggerTag("Authentication endpoints for login, password reset, and email confirmation")]
-    [Route(Routing.Auth.Prefix)]
 
     public class AuthController : AppControllerBase
     {
@@ -28,6 +27,8 @@ namespace Ratel_Api.Controllers
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [MapToApiVersion("1.0")]
+
         public async Task<IActionResult> Login([FromBody, SwaggerParameter("User login credentials", Required = true)] LoginDto loginDto)
         {
             return Response(await _authService.LoginAsync(loginDto));
@@ -37,6 +38,8 @@ namespace Ratel_Api.Controllers
         [SwaggerOperation(Summary = "Send password reset code", Description = "Sends a password reset verification code to the user's email.")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [MapToApiVersion("1.0")]
+
         public async Task<IActionResult> ForgotPassword([FromBody, SwaggerParameter("Email for which to send reset code", Required = true)] ForgotPasswordDto dto)
         {
             return Response(await _authService.SendResetCodeAsync(dto));
@@ -47,6 +50,8 @@ namespace Ratel_Api.Controllers
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [MapToApiVersion("1.0")]
+
         public async Task<IActionResult> VerifyResetCode([FromBody, SwaggerParameter("Reset code verification data", Required = true)] VerifyResetCodeDto dto)
         {
             return Response(await _authService.VerifyResetCodeAsync(dto));
@@ -57,6 +62,8 @@ namespace Ratel_Api.Controllers
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [MapToApiVersion("1.0")]
+
         public async Task<IActionResult> ResetPassword([FromBody, SwaggerParameter("Password reset data", Required = true)] ResetPasswordDto dto)
         {
             return Response(await _authService.ResetPasswordAsync(dto));
@@ -66,6 +73,8 @@ namespace Ratel_Api.Controllers
         [SwaggerOperation(Summary = "Register new user", Description = "Registers a new user account.")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [MapToApiVersion("1.0")]
+
         public async Task<IActionResult> Register([FromBody, SwaggerParameter("User registration data", Required = true)] RegisterDto dto)
         {
             return Response(await _authService.RegisterAsync(dto));

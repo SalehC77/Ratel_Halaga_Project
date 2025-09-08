@@ -4,7 +4,7 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Helpers.Attribute;
 using System.Net;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
 
     [Authorize]
