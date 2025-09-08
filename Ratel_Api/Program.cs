@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
@@ -51,19 +52,17 @@ policy => policy.AllowAnyOrigin()
 #region AddApiVersioning
 builder.Services.AddApiVersioning(options =>
 {
-options.DefaultApiVersion = new ApiVersion(1, 0);
-options.AssumeDefaultVersionWhenUnspecified = true;
-options.ReportApiVersions = true;
-options.ApiVersionReader = new UrlSegmentApiVersionReader();
-});
-
-
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddVersionedApiExplorer(options =>
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+    options.ApiVersionReader = new MediaTypeApiVersionReader("v");
+})
+.AddApiExplorer(options =>
 {
-    options.GroupNameFormat = "'v'VVV"; // v1, v1.1, etc.
-    options.SubstituteApiVersionInUrl = true;
+    options.GroupNameFormat = "'v'VVV"; // e.g., v1, v1.1
+    options.SubstituteApiVersionInUrl = false;
 });
+
 #endregion
 
 #region JWT
@@ -108,21 +107,33 @@ builder.Services.AddAuthentication(options =>
 #endregion
 
 #region AddSwagger
-builder.Services.AddSwaggerGen(c =>
+builder.Services.AddSwaggerGen(options =>
 {
-    // Add JWT Authentication to Swagger
-c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-{
-Name = "Authorization",
-Type = SecuritySchemeType.ApiKey,
-Scheme = "Bearer",
-BearerFormat = "JWT",
-In = ParameterLocation.Header,
-Description = "Enter 'Bearer' [space] and then your valid token.\n\nExample: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...\"",
-});
+    // resolve versioned API explorer
+    var provider = builder.Services.BuildServiceProvider()
+                                   .GetRequiredService<IApiVersionDescriptionProvider>();
 
-c.AddSecurityRequirement(new OpenApiSecurityRequirement
-{
+    foreach (var description in provider.ApiVersionDescriptions)
+    {
+        options.SwaggerDoc(description.GroupName, new OpenApiInfo
+        {
+            Title = "Ratel API",
+            Version = description.ApiVersion.ToString()
+        });
+    }
+
+    // JWT auth
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Enter 'Bearer {your token}'"
+    });
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
         {
             new OpenApiSecurityScheme
             {
@@ -132,10 +143,13 @@ c.AddSecurityRequirement(new OpenApiSecurityRequirement
                     Id = "Bearer"
                 }
             },
-            new string[] {}
+            Array.Empty<string>()
         }
+    });
+    options.OperationFilter<SwaggerVersionHeaderFilter>();
+
 });
-});
+
 #endregion
 
 #region Localization
@@ -195,6 +209,7 @@ if (app.Environment.IsDevelopment())
             options.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json",
                 description.GroupName.ToUpperInvariant());
         }
+        options.RoutePrefix = string.Empty; 
     });
 }
 app.UseRouting();

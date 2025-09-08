@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
@@ -28,7 +29,7 @@ namespace Ratel_Api.Services
             _imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
         }
 
-        public async Task<ApiResponse<GetManhajDto>> AddAsync(AddManhajDto dto, IFormFile pdfFile, IFormFile imageFile, CancellationToken ct = default)
+        public async Task<ApiResponse<GetManhajDto>> AddAsync(AddManhajDto dto, CancellationToken ct = default)
         {
             _logger.LogInformation("Adding new Manhaj {Name}", dto.Name);
 
@@ -41,14 +42,14 @@ namespace Ratel_Api.Services
                 Goals = dto.Goals
             };
 
-            if (pdfFile != null)
+            if (dto.PdfFile != null)
             {
-                manhaj.PdfFilePath = await FileHelper.SaveFileAsync(pdfFile, _pdfPath);
+                manhaj.PdfFilePath = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
             }
 
-            if (imageFile != null)
+            if (dto.ImageFile != null)
             {
-                manhaj.ImagePath = await FileHelper.SaveImageAsync(imageFile, _imagePath);
+                manhaj.ImagePath = await FileHelper.SaveImageAsync(dto.ImageFile, _imagePath);
             }
 
             _context.Manhajs.Add(manhaj);
@@ -74,7 +75,7 @@ namespace Ratel_Api.Services
             return ApiResponse<GetManhajDto>.Success(_mapper.Map<GetManhajDto>(manhaj));
         }
 
-        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateManhajDto dto, IFormFile pdfFile, IFormFile imageFile, CancellationToken ct = default)
+        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateManhajDto dto,  CancellationToken ct = default)
         {
             _logger.LogInformation("Updating Manhaj {Id}", id);
             var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManhajId == id, ct);
@@ -87,22 +88,22 @@ namespace Ratel_Api.Services
             manhaj.Goals = dto.Goals;
             manhaj.TargetAudionce = dto.TargetAudionce;
 
-            if (pdfFile != null)
+            if (dto.PdfFile != null)
             {
                 if (!string.IsNullOrEmpty(manhaj.PdfFilePath))
                 {
                     FileHelper.DeleteFile(Path.GetFileName(manhaj.PdfFilePath), _pdfPath);
                 }
-                manhaj.PdfFilePath = await FileHelper.SaveFileAsync(pdfFile, _pdfPath);
+                manhaj.PdfFilePath = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
             }
 
-            if (imageFile != null)
+            if (dto.ImageFile != null)
             {
                 if (!string.IsNullOrEmpty(manhaj.ImagePath))
                 {
                     FileHelper.DeleteFile(Path.GetFileName(manhaj.ImagePath), _imagePath);
                 }
-                manhaj.ImagePath = await FileHelper.SaveImageAsync(imageFile, _imagePath);
+                manhaj.ImagePath = await FileHelper.SaveImageAsync(dto.ImageFile, _imagePath);
             }
 
             _context.Manhajs.Update(manhaj);

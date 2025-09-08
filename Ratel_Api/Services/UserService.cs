@@ -5,6 +5,7 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.Users;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Entities;
+using AutoMapper;
 
 namespace Ratel_Api.Services
 {
@@ -13,7 +14,7 @@ namespace Ratel_Api.Services
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly ILogger<UserService> _logger;
-
+        private readonly IMapper _mapper;
         public UserService(
             UserManager<AppUser> userManager,
             RoleManager<IdentityRole> roleManager,
@@ -231,7 +232,6 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
             var dto = _mapper.Map<GetUserDto>(user);
-            dto.Role = roles.FirstOrDefault() ?? string.Empty;
 
             return ApiResponse<GetUserDto>.Success(dto);
         }

@@ -5,10 +5,9 @@ using Ratel_Api.Helpers;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
     [SwaggerTag("Manage Halaqat")]
-    [Route(Routing.Halaqas.Prefix)]
     public class HalaqaController : AppControllerBase
     {
         private readonly HalaqaService _halaqaService;

@@ -15,7 +15,7 @@ namespace Ratel_Api.Helpers
             public const string GetById = Prefix +"/{id:int}";
             public const string Update = Prefix +"/{id:int}";
             public const string Delete = Prefix +"/{id:int}";
-            public const string Details = Prefix;
+            public const string Details = Prefix+ "/details";
 
         }
         public static class Students
@@ -76,14 +76,14 @@ namespace Ratel_Api.Helpers
         {
             public const string Prefix = Rule + "attendance";
 
-            public const string AddStudentEval = Prefix;
+            public const string AddStudentEval = Prefix+"/student";
             public const string UpdateStudentEval = Prefix + "/{id:int}"+"student";
             public const string GetStudentEval = Prefix + "/{id:int}"+"student";
-            public const string GetStudentsDaily = Prefix + "/{halaqaId:int}/{date:datetime?}"+"student";
+            public const string GetStudentsDaily = Prefix + "/{halaqaId:int}"+"student";
 
-            public const string AddTeacherAttendance = Prefix ;
+            public const string AddTeacherAttendance = Prefix+"/teacher" ;
             public const string UpdateTeacherAttendance = Prefix +"{id:int}"+"teacher";
-            public const string GetTeacherDaily = Prefix + "{date:datetime?}"+"teacher";
+            public const string GetTeacherDaily = Prefix +"teacher";
         }
 
         public static class Exams

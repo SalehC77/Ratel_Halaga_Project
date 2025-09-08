@@ -5,11 +5,10 @@ using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace Ratel_Api.Controllers
+namespace Ratel_Api.Controllers.V1
 {
     [Authorize(Roles = "أداري")]
     [SwaggerTag("Manage Users")]
-    [Route(Routing.Users.Prefix)]
     public class UsersController : AppControllerBase
     {
         private readonly IUserService _userService;

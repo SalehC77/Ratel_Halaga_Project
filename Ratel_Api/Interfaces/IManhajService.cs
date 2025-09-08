@@ -7,8 +7,7 @@ namespace Ratel_Api.Interfaces
     {
         Task<ApiResponse<GetManhajDto>> AddAsync(
                    AddManhajDto dto,
-                   IFormFile pdfFile,
-                   IFormFile imageFile,
+
                    CancellationToken ct = default);
 
         Task<ApiResponse<IEnumerable<GetManhajDto>>> GetAllAsync(CancellationToken ct = default);
@@ -18,8 +17,6 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<string>> UpdateAsync(
             int id,
             UpdateManhajDto dto,
-            IFormFile pdfFile,
-            IFormFile imageFile,
             CancellationToken ct = default);
 
         Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
