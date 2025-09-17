@@ -20,6 +20,7 @@ namespace Ratel_Api.Data.Configurations
                 NormalizedEmail = "ADMIN@EXAMPLE.COM",
                 EmailConfirmed = true,
                 PhoneNumber = "777777777",
+                EmailConfirmationCode = "DEFAULT-CODE",
                 PhoneNumberConfirmed = true,
                 PasswordHash = new PasswordHasher<AppUser>().HashPassword(null, "Admin@123"),
                 SecurityStamp = "00000000-0000-0000-0000-000000000000",

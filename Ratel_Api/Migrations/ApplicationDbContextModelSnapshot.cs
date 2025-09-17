@@ -365,6 +365,13 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<string>("EmailConfirmationCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EmailConfirmationCodeExpiresAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
@@ -448,10 +455,11 @@ namespace Ratel_Api.Migrations
                             AccessFailedCount = 0,
                             Address = "اليمن - صنعاء",
                             BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ConcurrencyStamp = "fdd20cc4-4773-4f6e-a7ba-007da62a17fd",
+                            ConcurrencyStamp = "bada20e9-b187-4188-b70f-ff5add5d5b60",
                             Courses = "دورة إدارة النظام",
                             Education = "بكالوريوس",
                             Email = "admin@example.com",
+                            EmailConfirmationCode = "DEFAULT-CODE",
                             EmailConfirmed = true,
                             Experience = "5 سنوات",
                             FullName = "مشرف النظام",
@@ -463,7 +471,7 @@ namespace Ratel_Api.Migrations
                             NormalizedEmail = "ADMIN@EXAMPLE.COM",
                             NormalizedUserName = "ADMIN",
                             PassportNumber = "P1234567",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDe+S2uT703Nk4y+Od8K1Ho2s0EzNYQ7FXiDW2HrUV7+mnEaF3mcAhZqcfUSM2Nwkw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMYtdAujzEGS5A091DKMJjyFeixFuJb7kd28OCMhxZWh6Qt3V0aVWblfRtDGr7GZ4A==",
                             PhoneNumber = "777777777",
                             PhoneNumberConfirmed = true,
                             SecurityStamp = "00000000-0000-0000-0000-000000000000",

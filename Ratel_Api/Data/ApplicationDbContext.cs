@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using Ratel_Api.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
+using Ratel_Api.Data.Configurations;
 
 namespace Ratel_Api.Data
 {
@@ -55,11 +56,6 @@ namespace Ratel_Api.Data
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
             base.OnModelCreating(modelBuilder);
-           
-
-
-
-
         }
     }
 
