@@ -39,16 +39,16 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpGet(Routing.Users.GetById)]
-        [SwaggerOperation(Summary = "Get user by ID", Description = "Retrieves details of a specific user.")]
-        [ProducesResponseType(typeof(GetUserDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetByIdAsync(
-            [FromRoute, SwaggerParameter("ID of the user", Required = true)] string id)
-        {
-            var result = await _userService.GetByIdAsync(id);
-            return Response(result);
-        }
+        //[HttpGet(Routing.Users.GetById)]
+        //[SwaggerOperation(Summary = "Get user by ID", Description = "Retrieves details of a specific user.")]
+        //[ProducesResponseType(typeof(GetUserDto), StatusCodes.Status200OK)]
+        //[ProducesResponseType(StatusCodes.Status404NotFound)]
+        //public async Task<IActionResult> GetByIdAsync(
+        //    [FromRoute, SwaggerParameter("ID of the user", Required = true)] string id)
+        //{
+        //    var result = await _userService.GetByIdAsync(id);
+        //    return Response(result);
+        //}
 
         [HttpPut(Routing.Users.Update)]
         [SwaggerOperation(Summary = "Update user", Description = "Updates an existing user's details and role.")]
