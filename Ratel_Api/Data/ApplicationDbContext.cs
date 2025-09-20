@@ -85,6 +85,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<AcademicYear>(entity =>
         {
             entity.ToTable("AcademicYear");
@@ -95,7 +97,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
                 .HasColumnName("AcademicYear");
         });
 
-        modelBuilder.Entity<ActivitiesImage>(entity =>
+
+            modelBuilder.Entity<ActivitiesImage>(entity =>
         {
             entity.HasKey(e => e.ActivityImageId);
 
@@ -409,9 +412,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
                 .HasForeignKey(d => d.PersonId)
                 .HasConstraintName("FK_Teacher_Person");
 
-            entity.HasOne(d => d.User).WithMany(p => p.Teachers)
-                .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK_Teacher_AspNetUsers");
         });
 
         modelBuilder.Entity<TeacherAttendance>(entity =>
@@ -426,7 +426,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.Status).HasMaxLength(20);
             entity.Property(e => e.TeacherId).HasColumnName("TeacherID");
 
-            entity.HasOne(d => d.RecordedByNavigation).WithMany(p => p.TeacherAttendances).HasForeignKey(d => d.RecordedByNavigationId);
 
             entity.HasOne(d => d.Teacher).WithMany(p => p.TeacherAttendances).HasForeignKey(d => d.TeacherId);
         });

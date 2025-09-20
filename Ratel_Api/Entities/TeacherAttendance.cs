@@ -17,7 +17,6 @@ public partial class TeacherAttendance
 
     public string? RecordedByNavigationId { get; set; }
 
-    public virtual AspNetUser? RecordedByNavigation { get; set; }
 
     public virtual Teacher? Teacher { get; set; }
 }

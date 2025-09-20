@@ -17,7 +17,6 @@ public partial class Employee
 
     public string? Courses { get; set; }
 
-    public virtual ICollection<AspNetUser> AspNetUsers { get; set; } = new List<AspNetUser>();
 
     public virtual ICollection<Teacher> Teachers { get; set; } = new List<Teacher>();
 }

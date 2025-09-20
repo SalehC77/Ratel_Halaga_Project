@@ -15,7 +15,6 @@ public partial class Person
 
     public DateOnly? BirthDate { get; set; }
 
-    public virtual ICollection<AspNetUser> AspNetUsers { get; set; } = new List<AspNetUser>();
 
     public virtual ICollection<Student> Students { get; set; } = new List<Student>();
 

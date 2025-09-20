@@ -1,0 +1,914 @@
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace Ratel_Api.Migrations
+{
+    /// <inheritdoc />
+    public partial class intialcreate : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.CreateTable(
+                name: "AcademicYear",
+                columns: table => new
+                {
+                    AcademicYearID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AcademicYear = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    DateOfBeginYear = table.Column<DateOnly>(type: "date", nullable: true),
+                    DateOfEndYear = table.Column<DateOnly>(type: "date", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: true),
+                    StudentRegistrationSuspensionDate = table.Column<DateOnly>(type: "date", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AcademicYear", x => x.AcademicYearID);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ActivitiesImages",
+                columns: table => new
+                {
+                    ActivityImageID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ExpenseID = table.Column<int>(type: "int", nullable: false),
+                    ImageURL = table.Column<string>(type: "varchar(255)", unicode: false, maxLength: 255, nullable: false),
+                    Caption = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    UploadedAt = table.Column<DateOnly>(type: "date", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ActivitiesImages", x => x.ActivityImageID);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetRoles",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetRoles", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CenterRequests",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CenterName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LogoUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    BrandColors = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Overview = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Status = table.Column<byte>(type: "tinyint", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CenterRequests", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "DailyMemorization",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Surah = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FromPage = table.Column<int>(type: "int", nullable: true),
+                    ToPage = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DailyMemorizePlans", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "DailyReview",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    Date = table.Column<DateOnly>(type: "date", nullable: false),
+                    Surah = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    FromNumber = table.Column<int>(type: "int", nullable: false),
+                    ToNumber = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__DailyRev__3214EC07D9BD83CA", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Employee",
+                columns: table => new
+                {
+                    EmployeeId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Job = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Password = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
+                    Education = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Experience = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Courses = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Employee__7AD04F112E0C1FC9", x => x.EmployeeId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Exam",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    StartDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    EndDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Notes = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "(sysutcdatetime())"),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Exam__3214EC078DE95576", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ExamType",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__ExamType__3214EC07DA73FC26", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "LeaderboardCriteria",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    RoleType = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    Metric = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Weight = table.Column<decimal>(type: "decimal(5,2)", nullable: false, defaultValue: 1.0m)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Leaderbo__3214EC07D3FE0728", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Manhaj",
+                columns: table => new
+                {
+                    ManhajID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Picture = table.Column<string>(type: "varchar(255)", unicode: false, maxLength: 255, nullable: true),
+                    AuthorName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    NumberOfLessons = table.Column<int>(type: "int", nullable: true),
+                    PdfFilePath = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    TargetAudionce = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Goals = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Manhaj", x => x.ManhajID);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MemorizationPath",
+                columns: table => new
+                {
+                    PathID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    MemorizeFrom = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    MemorizeTo = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MemorizationPath", x => x.PathID);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MistakeType",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__MistakeT__3214EC07AFBE361D", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "NotificationLog",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    ParentId = table.Column<int>(type: "int", nullable: false),
+                    StudentId = table.Column<int>(type: "int", nullable: false),
+                    ProgressSummaryId = table.Column<int>(type: "int", nullable: true),
+                    Channel = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false, defaultValue: "WhatsApp"),
+                    MessageBody = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SentAt = table.Column<DateTime>(type: "datetime", nullable: true),
+                    DeliveryStatus = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    ErrorMessage = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime", nullable: false, defaultValueSql: "(sysutcdatetime())")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Notifica__3214EC07CCCFBA11", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "NotificationSchedule",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    DayOfWeek = table.Column<byte>(type: "tinyint", nullable: false),
+                    TimeOfDay = table.Column<TimeOnly>(type: "time", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Notifica__3214EC07B4B02B7A", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Parents",
+                columns: table => new
+                {
+                    ParentId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    WhatsUpNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Parents", x => x.ParentId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Person",
+                columns: table => new
+                {
+                    PersonId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    Address = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
+                    BirthDate = table.Column<DateOnly>(type: "date", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Person__AA2FFBE53193C89D", x => x.PersonId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetRoleClaims",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetRoleClaims", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetRoleClaims_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "EvaluationMistake",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    EvaluationId = table.Column<int>(type: "int", nullable: false),
+                    MistakeTypeId = table.Column<int>(type: "int", nullable: false),
+                    Count = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__Evaluati__3214EC072DC68AC4", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_EvaluationMistake",
+                        column: x => x.MistakeTypeId,
+                        principalTable: "MistakeType",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUsers",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    PersonId = table.Column<int>(type: "int", nullable: false),
+                    EmailConfirmationCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
+                    EmailConfirmationCodeExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_Person_PersonId",
+                        column: x => x.PersonId,
+                        principalTable: "Person",
+                        principalColumn: "PersonId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Teacher",
+                columns: table => new
+                {
+                    TeacherID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Idnumber = table.Column<string>(type: "nvarchar(11)", maxLength: 11, nullable: false),
+                    Courses = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    MaritalStatus = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    IsAdministrator = table.Column<bool>(type: "bit", nullable: false),
+                    IsMojaz = table.Column<bool>(type: "bit", nullable: false),
+                    AmountOfMemorization = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    PersonId = table.Column<int>(type: "int", nullable: true),
+                    EmployeeId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Teacher", x => x.TeacherID);
+                    table.ForeignKey(
+                        name: "FK_Teacher_Employee",
+                        column: x => x.EmployeeId,
+                        principalTable: "Employee",
+                        principalColumn: "EmployeeId");
+                    table.ForeignKey(
+                        name: "FK_Teacher_Person",
+                        column: x => x.PersonId,
+                        principalTable: "Person",
+                        principalColumn: "PersonId");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserClaims",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserClaims", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserClaims_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserLogins",
+                columns: table => new
+                {
+                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ProviderKey = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ProviderDisplayName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserLogins", x => new { x.LoginProvider, x.ProviderKey });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserLogins_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserRoles",
+                columns: table => new
+                {
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserRoles", x => new { x.UserId, x.RoleId });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserTokens",
+                columns: table => new
+                {
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Value = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserTokens", x => new { x.UserId, x.LoginProvider, x.Name });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserTokens_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Halaqa",
+                columns: table => new
+                {
+                    HalaqaID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Period = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    TeacherID = table.Column<int>(type: "int", nullable: true),
+                    AcademicYearID = table.Column<int>(type: "int", nullable: true),
+                    Capacity = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Halaqa", x => x.HalaqaID);
+                    table.ForeignKey(
+                        name: "FK_Halaqa_AcademicYear_AcademicYearID",
+                        column: x => x.AcademicYearID,
+                        principalTable: "AcademicYear",
+                        principalColumn: "AcademicYearID");
+                    table.ForeignKey(
+                        name: "FK_Halaqa_Teacher_TeacherID",
+                        column: x => x.TeacherID,
+                        principalTable: "Teacher",
+                        principalColumn: "TeacherID");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TeacherAttendance",
+                columns: table => new
+                {
+                    TeacherAttendanceID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TeacherID = table.Column<int>(type: "int", nullable: true),
+                    Date = table.Column<DateOnly>(type: "date", nullable: false),
+                    Status = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    RecordedBy = table.Column<int>(type: "int", nullable: true),
+                    RecordedByNavigationId = table.Column<string>(type: "nvarchar(450)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TeacherAttendance", x => x.TeacherAttendanceID);
+                    table.ForeignKey(
+                        name: "FK_TeacherAttendance_Teacher_TeacherID",
+                        column: x => x.TeacherID,
+                        principalTable: "Teacher",
+                        principalColumn: "TeacherID");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "HalaqaManhaj",
+                columns: table => new
+                {
+                    HalaqaManhajID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    HalaqaID = table.Column<int>(type: "int", nullable: true),
+                    ManhajID = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_HalaqaManhaj", x => x.HalaqaManhajID);
+                    table.ForeignKey(
+                        name: "FK_HalaqaManhaj_Halaqa_HalaqaID",
+                        column: x => x.HalaqaID,
+                        principalTable: "Halaqa",
+                        principalColumn: "HalaqaID");
+                    table.ForeignKey(
+                        name: "FK_HalaqaManhaj_Manhaj_ManhajID",
+                        column: x => x.ManhajID,
+                        principalTable: "Manhaj",
+                        principalColumn: "ManhajID");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Path_Halaqa_Relationship",
+                columns: table => new
+                {
+                    PathHalaqaID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PathID = table.Column<int>(type: "int", nullable: false),
+                    HalaqaID = table.Column<int>(type: "int", nullable: false),
+                    MemorizationPathPathId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Path_Halaqa_Relationship", x => x.PathHalaqaID);
+                    table.ForeignKey(
+                        name: "FK_Path_Halaqa_Relationship_Halaqa_HalaqaID",
+                        column: x => x.HalaqaID,
+                        principalTable: "Halaqa",
+                        principalColumn: "HalaqaID",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Path_Halaqa_Relationship_MemorizationPath_MemorizationPathPathId",
+                        column: x => x.MemorizationPathPathId,
+                        principalTable: "MemorizationPath",
+                        principalColumn: "PathID",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Student",
+                columns: table => new
+                {
+                    StudentID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CurrentEducationalLevel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    EducationalQualification = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    HalaqaID = table.Column<int>(type: "int", nullable: false),
+                    ParentID = table.Column<int>(type: "int", nullable: true),
+                    BeginOfMemorize = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    MemorizationQuorum = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    CurrentMemorizedJuz = table.Column<int>(type: "int", nullable: false),
+                    PersonId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Student", x => x.StudentID);
+                    table.ForeignKey(
+                        name: "FK_Student_Person",
+                        column: x => x.PersonId,
+                        principalTable: "Person",
+                        principalColumn: "PersonId");
+                    table.ForeignKey(
+                        name: "FK__Student__HalaqaI__73BA3083",
+                        column: x => x.HalaqaID,
+                        principalTable: "Halaqa",
+                        principalColumn: "HalaqaID",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK__Student__ParentI__74AE54BC",
+                        column: x => x.ParentID,
+                        principalTable: "Parents",
+                        principalColumn: "ParentId",
+                        onDelete: ReferentialAction.SetNull);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "DailyEvaluation",
+                columns: table => new
+                {
+                    DailyEvaluationID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    StudentID = table.Column<int>(type: "int", nullable: false),
+                    Date = table.Column<DateOnly>(type: "date", nullable: false),
+                    AttendanceStatus = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    MemorizeScore = table.Column<double>(type: "float", nullable: true),
+                    ReviewScore = table.Column<double>(type: "float", nullable: true),
+                    TotalScore = table.Column<double>(type: "float", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DailyEvaluation", x => x.DailyEvaluationID);
+                    table.ForeignKey(
+                        name: "FK_DailyEvaluation_Student_StudentID",
+                        column: x => x.StudentID,
+                        principalTable: "Student",
+                        principalColumn: "StudentID",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "StudentEvaluation",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false),
+                    StudentId = table.Column<int>(type: "int", nullable: false),
+                    TeacherId = table.Column<int>(type: "int", nullable: false),
+                    EvalDate = table.Column<DateOnly>(type: "date", nullable: false),
+                    EvalType = table.Column<byte>(type: "tinyint", nullable: false),
+                    Notes = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "(sysutcdatetime())")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK__StudentE__3214EC07A58A2D27", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Student_Evalution",
+                        column: x => x.StudentId,
+                        principalTable: "Student",
+                        principalColumn: "StudentID");
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ActivitiesImages_ExpenseID",
+                table: "ActivitiesImages",
+                column: "ExpenseID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetRoleClaims_RoleId",
+                table: "AspNetRoleClaims",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "RoleNameIndex",
+                table: "AspNetRoles",
+                column: "NormalizedName",
+                unique: true,
+                filter: "[NormalizedName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserClaims_UserId",
+                table: "AspNetUserClaims",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserLogins_UserId",
+                table: "AspNetUserLogins",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserRoles_RoleId",
+                table: "AspNetUserRoles",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "EmailIndex",
+                table: "AspNetUsers",
+                column: "NormalizedEmail");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_PersonId",
+                table: "AspNetUsers",
+                column: "PersonId");
+
+            migrationBuilder.CreateIndex(
+                name: "UserNameIndex",
+                table: "AspNetUsers",
+                column: "NormalizedUserName",
+                unique: true,
+                filter: "[NormalizedUserName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_DailyEvaluation_StudentID",
+                table: "DailyEvaluation",
+                column: "StudentID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EvaluationMistake_MistakeTypeId",
+                table: "EvaluationMistake",
+                column: "MistakeTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "UQ_EvalMistake",
+                table: "EvaluationMistake",
+                columns: new[] { "EvaluationId", "MistakeTypeId" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Halaqa_AcademicYearID",
+                table: "Halaqa",
+                column: "AcademicYearID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Halaqa_TeacherID",
+                table: "Halaqa",
+                column: "TeacherID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_HalaqaManhaj_HalaqaID",
+                table: "HalaqaManhaj",
+                column: "HalaqaID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_HalaqaManhaj_ManhajID",
+                table: "HalaqaManhaj",
+                column: "ManhajID");
+
+            migrationBuilder.CreateIndex(
+                name: "UQ_Center_Role_Metric",
+                table: "LeaderboardCriteria",
+                columns: new[] { "RoleType", "Metric" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UQ__MistakeT__737584F657A52FEA",
+                table: "MistakeType",
+                column: "Name",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Path_Halaqa_Relationship_HalaqaID",
+                table: "Path_Halaqa_Relationship",
+                column: "HalaqaID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Path_Halaqa_Relationship_MemorizationPathPathId",
+                table: "Path_Halaqa_Relationship",
+                column: "MemorizationPathPathId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Student_HalaqaID",
+                table: "Student",
+                column: "HalaqaID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Student_ParentID",
+                table: "Student",
+                column: "ParentID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Student_PersonId",
+                table: "Student",
+                column: "PersonId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentEvaluation_StudentId",
+                table: "StudentEvaluation",
+                column: "StudentId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Teacher_EmployeeId",
+                table: "Teacher",
+                column: "EmployeeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Teacher_PersonId",
+                table: "Teacher",
+                column: "PersonId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Teacher_UserId",
+                table: "Teacher",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TeacherAttendance_RecordedByNavigationId",
+                table: "TeacherAttendance",
+                column: "RecordedByNavigationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TeacherAttendance_TeacherID",
+                table: "TeacherAttendance",
+                column: "TeacherID");
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropTable(
+                name: "ActivitiesImages");
+
+            migrationBuilder.DropTable(
+                name: "AspNetRoleClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserLogins");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "CenterRequests");
+
+            migrationBuilder.DropTable(
+                name: "DailyEvaluation");
+
+            migrationBuilder.DropTable(
+                name: "DailyMemorization");
+
+            migrationBuilder.DropTable(
+                name: "DailyReview");
+
+            migrationBuilder.DropTable(
+                name: "EvaluationMistake");
+
+            migrationBuilder.DropTable(
+                name: "Exam");
+
+            migrationBuilder.DropTable(
+                name: "ExamType");
+
+            migrationBuilder.DropTable(
+                name: "HalaqaManhaj");
+
+            migrationBuilder.DropTable(
+                name: "LeaderboardCriteria");
+
+            migrationBuilder.DropTable(
+                name: "NotificationLog");
+
+            migrationBuilder.DropTable(
+                name: "NotificationSchedule");
+
+            migrationBuilder.DropTable(
+                name: "Path_Halaqa_Relationship");
+
+            migrationBuilder.DropTable(
+                name: "StudentEvaluation");
+
+            migrationBuilder.DropTable(
+                name: "TeacherAttendance");
+
+            migrationBuilder.DropTable(
+                name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUsers");
+
+            migrationBuilder.DropTable(
+                name: "MistakeType");
+
+            migrationBuilder.DropTable(
+                name: "Manhaj");
+
+            migrationBuilder.DropTable(
+                name: "MemorizationPath");
+
+            migrationBuilder.DropTable(
+                name: "Student");
+
+            migrationBuilder.DropTable(
+                name: "Halaqa");
+
+            migrationBuilder.DropTable(
+                name: "Parents");
+
+            migrationBuilder.DropTable(
+                name: "AcademicYear");
+
+            migrationBuilder.DropTable(
+                name: "Teacher");
+
+            migrationBuilder.DropTable(
+                name: "Employee");
+
+            migrationBuilder.DropTable(
+                name: "Person");
+        }
+    }
+}
