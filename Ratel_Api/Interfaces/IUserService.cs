@@ -9,7 +9,7 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<string>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default);
         Task<ApiResponse<string>> DeleteAsync(string id, CancellationToken ct = default);
         Task<ApiResponse<IEnumerable<GetUserDto>>> GetAllAsync(CancellationToken ct = default);
-        Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default);
+        //Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default);
         Task<ApiResponse<GetUserDto>> DetailsAsync(string id, CancellationToken ct = default);
 
     }
