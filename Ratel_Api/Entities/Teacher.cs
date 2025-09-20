@@ -33,5 +33,4 @@ public partial class Teacher
 
     public virtual ICollection<TeacherAttendance> TeacherAttendances { get; set; } = new List<TeacherAttendance>();
 
-    public virtual AspNetUser? User { get; set; }
 }
