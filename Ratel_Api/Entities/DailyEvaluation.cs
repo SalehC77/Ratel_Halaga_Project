@@ -1,18 +1,24 @@
-﻿using System;
+﻿using Ratel_Api.Entities;
+using System;
 using System.Collections.Generic;
 
-namespace Ratel_Api.Entities
-{
-    public partial class DailyEvaluation
-    {
-        public int DailyEvaluationId { get; set; }
-        public int StudentId { get; set; }
-        public DateTime Date { get; set; }
-        public string AttendanceStatus { get; set; } = null!;
-        public double? MemorizeScore { get; set; }
-        public double? ReviewScore { get; set; }
-        public double? TotalScore { get; set; }
+namespace Ratel_Api.Models;
 
-        public virtual Student Student { get; set; } = null!;
-    }
+public partial class DailyEvaluation
+{
+    public int DailyEvaluationId { get; set; }
+
+    public int StudentId { get; set; }
+
+    public DateOnly Date { get; set; }
+
+    public string AttendanceStatus { get; set; } = null!;
+
+    public double? MemorizeScore { get; set; }
+
+    public double? ReviewScore { get; set; }
+
+    public double? TotalScore { get; set; }
+
+    public virtual Student Student { get; set; } = null!;
 }

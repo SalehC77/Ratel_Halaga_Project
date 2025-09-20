@@ -2,6 +2,7 @@ using Ratel_Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
+using Ratel_Api.Models;
 
 namespace Ratel_Api.Data.Configurations
 {
@@ -20,9 +21,7 @@ namespace Ratel_Api.Data.Configurations
             builder.Property(e => e.ReviewScore);
             builder.Property(e => e.TotalScore);
 
-            builder.HasOne(e => e.Student)
-                .WithMany(s => s.DailyEvaluations)
-                .HasForeignKey(e => e.StudentId);
+            builder.HasOne(e => e.Student);
 
          
         }
