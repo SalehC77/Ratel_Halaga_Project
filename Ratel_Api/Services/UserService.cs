@@ -38,21 +38,21 @@ namespace Ratel_Api.Services
 
                 var user = new AppUser
                 {
-                    FullName = dto.FullName,
-                    NationalId = dto.NationalId,
-                    BirthDate = (DateTime)dto.BirthDate,
-                    Education = dto.Education,
-                    PhoneNumber = dto.PhoneNumber,
-                    Experience = dto.Experience,
-                    Address = dto.Address,
-                    Courses = dto.Courses,
-                    UserName = dto.Email,
-                    Email = dto.Email,
-                    MaritalStatus = dto.MaritalStatus,
-                    MemorizationLevel = dto.MemorizationLevel,
-                    PassportNumber = dto.PassportNumber,
-                    JobTitle = dto.JobTitle,
-                    IsIjazah = dto.IsIjazah
+                    //FullName = dto.FullName,
+                    //NationalId = dto.NationalId,
+                    //BirthDate = (DateTime)dto.BirthDate,
+                    //Education = dto.Education,
+                    //PhoneNumber = dto.PhoneNumber,
+                    //Experience = dto.Experience,
+                    //Address = dto.Address,
+                    //Courses = dto.Courses,
+                    //UserName = dto.Email,
+                    //Email = dto.Email,
+                    //MaritalStatus = dto.MaritalStatus,
+                    //MemorizationLevel = dto.MemorizationLevel,
+                    //PassportNumber = dto.PassportNumber,
+                    //JobTitle = dto.JobTitle,
+                    //IsIjazah = dto.IsIjazah
                 };
 
                 var result = await _userManager.CreateAsync(user, dto.Password);
@@ -69,12 +69,12 @@ namespace Ratel_Api.Services
 
                 var returnDto = new ReturnUserDto
                 {
-                    Id = user.Id,
-                    FullName = user.FullName,
-                    PhoneNumber = user.PhoneNumber,
-                    Address = user.Address,
-                    IsIjazah = (bool)user.IsIjazah,
-                    SelectedRole = dto.SelectedRole
+                    //Id = user.Id,
+                    //FullName = user.FullName,
+                    //PhoneNumber = user.PhoneNumber,
+                    //Address = user.Address,
+                    //IsIjazah = (bool)user.IsIjazah,
+                    //SelectedRole = dto.SelectedRole
                 };
 
                 return ApiResponse<ReturnUserDto>.Success(returnDto, "User created successfully.");
@@ -94,21 +94,21 @@ namespace Ratel_Api.Services
                 if (user == null)
                     return ApiResponse<string>.Error(HttpStatusCode.NotFound, "User not found.");
 
-                user.FullName = dto.FullName;
-                user.NationalId = dto.NationalId;
-                user.BirthDate = (DateTime)dto.BirthDate;
-                user.Education = dto.Education;
-                user.PhoneNumber = dto.PhoneNumber;
-                user.Experience = dto.Experience;
-                user.Address = dto.Address;
-                user.Courses = dto.Courses;
-                user.Email = dto.Email;
-                user.UserName = dto.Email;
-                user.MaritalStatus = dto.MaritalStatus;
-                user.MemorizationLevel = dto.MemorizationLevel;
-                user.PassportNumber = dto.PassportNumber;
-                user.JobTitle = dto.JobTitle;
-                user.IsIjazah = dto.IsIjazah;
+                //user.FullName = dto.FullName;
+                //user.NationalId = dto.NationalId;
+                //user.BirthDate = (DateTime)dto.BirthDate;
+                //user.Education = dto.Education;
+                //user.PhoneNumber = dto.PhoneNumber;
+                //user.Experience = dto.Experience;
+                //user.Address = dto.Address;
+                //user.Courses = dto.Courses;
+                //user.Email = dto.Email;
+                //user.UserName = dto.Email;
+                //user.MaritalStatus = dto.MaritalStatus;
+                //user.MemorizationLevel = dto.MemorizationLevel;
+                //user.PassportNumber = dto.PassportNumber;
+                //user.JobTitle = dto.JobTitle;
+                //user.IsIjazah = dto.IsIjazah;
 
                 var updateResult = await _userManager.UpdateAsync(user);
                 if (!updateResult.Succeeded)
@@ -174,15 +174,15 @@ namespace Ratel_Api.Services
                 foreach (var user in users)
                 {
                     var roles = await _userManager.GetRolesAsync(user);
-                    dtos.Add(new GetUserDto
-                    {
-                        Id = user.Id,
-                        FullName = user.FullName,
-                        PhoneNumber = user.PhoneNumber,
-                        Address = user.Address,
-                        IsIjazah = (bool)user.IsIjazah,
-                        SelectedRole = roles.FirstOrDefault() ?? string.Empty
-                    });
+                    //dtos.Add(new GetUserDto
+                    //{
+                    //    Id = user.Id,
+                    //    FullName = user.FullName,
+                    //    PhoneNumber = user.PhoneNumber,
+                    //    Address = user.Address,
+                    //    IsIjazah = (bool)user.IsIjazah,
+                    //    SelectedRole = roles.FirstOrDefault() ?? string.Empty
+                    //});
                 }
 
                 return ApiResponse<IEnumerable<GetUserDto>>.Success(dtos, "Users retrieved successfully.");
@@ -194,34 +194,34 @@ namespace Ratel_Api.Services
             }
         }
 
-        public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
-        {
-            try
-            {
-                var user = await _userManager.FindByIdAsync(id);
-                if (user == null)
-                    return ApiResponse<GetUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
+        //public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
+        //{
+        //    try
+        //    {
+        //        var user = await _userManager.FindByIdAsync(id);
+        //        if (user == null)
+        //            return ApiResponse<GetUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
 
-                var roles = await _userManager.GetRolesAsync(user);
+        //        var roles = await _userManager.GetRolesAsync(user);
 
-                var dto = new GetUserDto
-                {
-                    Id = user.Id,
-                    FullName = user.FullName,
-                    PhoneNumber = user.PhoneNumber,
-                    Address = user.Address,
-                    IsIjazah = (bool)user.IsIjazah,
-                    SelectedRole = roles.FirstOrDefault() ?? string.Empty
-                };
+        //        var dto = new GetUserDto
+        //        //{
+        //        //    Id = user.Id,
+        //        //    FullName = user.FullName,
+        //        //    PhoneNumber = user.PhoneNumber,
+        //        //    Address = user.Address,
+        //        //    IsIjazah = (bool)user.IsIjazah,
+        //        //    SelectedRole = roles.FirstOrDefault() ?? string.Empty
+        //        //};
 
-                return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error occurred while retrieving user {UserId}.", id);
-                return ApiResponse<GetUserDto>.Error(HttpStatusCode.InternalServerError, "An error occurred while retrieving the user.");
-            }
-        }
+        //        return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
+        ////    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError(ex, "Error occurred while retrieving user {UserId}.", id);
+        //        return ApiResponse<GetUserDto>.Error(HttpStatusCode.InternalServerError, "An error occurred while retrieving the user.");
+        //    }
+        //}
         public async Task<ApiResponse<GetUserDto>> DetailsAsync(string id, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching user details {Id}", id);

@@ -18,10 +18,7 @@ namespace Ratel_Api.Data.Configurations
                 .HasColumnName("ImageURL");
             builder.Property(e => e.UploadedAt).HasColumnType("date");
 
-            builder.HasOne(d => d.Expense)
-                .WithMany(p => p.ActivitiesImages)
-                .HasForeignKey(d => d.ExpenseId)
-                .HasConstraintName("FK_ActivitiesImages_Expense");
+
 
             //// Seed Arabic data
             //builder.HasData(

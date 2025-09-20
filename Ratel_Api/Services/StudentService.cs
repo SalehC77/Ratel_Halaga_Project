@@ -40,7 +40,7 @@ namespace Ratel_Api.Services
                 var newParent = new Parent
                 {
                     Name = dto.NewParent.Name,
-                    MobileNumber = dto.NewParent.MobileNumber,
+                    //MobileNumber = dto.NewParent.MobileNumber,
                     PhoneNumber = dto.NewParent.PhoneNumber
                 };
 
@@ -57,10 +57,10 @@ namespace Ratel_Api.Services
 
             var student = new Student
             {
-                Name = dto.Name,
-                BirthDate = dto.BirthDate,
-                PhoneNumber = dto.PhoneNumber,
-                Address = dto.Address,
+                //Name = dto.Name,
+                //BirthDate = dto.BirthDate,
+                //PhoneNumber = dto.PhoneNumber,
+                //Address = dto.Address,
                 CurrentEducationalLevel = dto.CurrentEducationalLevel,
                 EducationalQualification = dto.EducationalQualification,
                 HalaqaId = dto.HalaqaId,
@@ -96,7 +96,7 @@ namespace Ratel_Api.Services
                 var newParent = new Parent
                 {
                     Name = dto.NewParent.Name,
-                    MobileNumber = dto.NewParent.MobileNumber,
+                    //MobileNumber = dto.NewParent.MobileNumber,
                     PhoneNumber = dto.NewParent.PhoneNumber
                 };
 
