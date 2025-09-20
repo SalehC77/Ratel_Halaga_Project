@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Entities;
 
@@ -7,16 +8,30 @@ public partial class Employee
 {
     public int EmployeeId { get; set; }
 
-    public string? Job { get; set; }
+    [MaxLength(100)]
+    public string JobTitle { get; set; }
 
-    public string? Password { get; set; }
+    public string Education { get; set; }
 
-    public string? Education { get; set; }
+    public string Experience { get; set; }
 
-    public string? Experience { get; set; }
+    public string Courses { get; set; }
 
-    public string? Courses { get; set; }
+    [MaxLength(10)]
+    public string NationalId { get; set; }
 
+    [MaxLength(50)]
+    public string MaritalStatus { get; set; }
 
-    public virtual ICollection<Teacher> Teachers { get; set; } = new List<Teacher>();
+    [MaxLength(50)]
+    public string MemorizationLevel { get; set; }
+
+    [MaxLength(20)]
+    public string PassportNumber { get; set; }
+
+    public bool IsIjazah { get; set; } = false;
+
+    public int PersonId { get; set; }
+    public Person Person { get; set; }
+    public List<Teacher> Teachers { get; set; } = new List<Teacher>();
 }

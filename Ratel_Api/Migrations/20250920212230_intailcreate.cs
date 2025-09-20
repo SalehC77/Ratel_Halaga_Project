@@ -3,10 +3,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace Ratel_Api.Migrations
 {
     /// <inheritdoc />
-    public partial class intialcreate : Migration
+    public partial class intailcreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -108,23 +110,6 @@ namespace Ratel_Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK__DailyRev__3214EC07D9BD83CA", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Employee",
-                columns: table => new
-                {
-                    EmployeeId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Job = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Password = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    Education = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Experience = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Courses = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK__Employee__7AD04F112E0C1FC9", x => x.EmployeeId);
                 });
 
             migrationBuilder.CreateTable(
@@ -257,31 +242,31 @@ namespace Ratel_Api.Migrations
                 name: "Parents",
                 columns: table => new
                 {
-                    ParentId = table.Column<int>(type: "int", nullable: false)
+                    ParentID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     WhatsUpNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    PhoneNumber = table.Column<string>(type: "varchar(20)", unicode: false, maxLength: 20, nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Parents", x => x.ParentId);
+                    table.PrimaryKey("PK_Parents", x => x.ParentID);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Person",
+                name: "People",
                 columns: table => new
                 {
                     PersonId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    Address = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
+                    FullName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     BirthDate = table.Column<DateOnly>(type: "date", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK__Person__AA2FFBE53193C89D", x => x.PersonId);
+                    table.PrimaryKey("PK_People", x => x.PersonId);
                 });
 
             migrationBuilder.CreateTable(
@@ -352,42 +337,39 @@ namespace Ratel_Api.Migrations
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AspNetUsers_Person_PersonId",
+                        name: "FK_AspNetUsers_People_PersonId",
                         column: x => x.PersonId,
-                        principalTable: "Person",
+                        principalTable: "People",
                         principalColumn: "PersonId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Teacher",
+                name: "Employee",
                 columns: table => new
                 {
-                    TeacherID = table.Column<int>(type: "int", nullable: false)
+                    EmployeeId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Idnumber = table.Column<string>(type: "nvarchar(11)", maxLength: 11, nullable: false),
-                    Courses = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    MaritalStatus = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
-                    IsAdministrator = table.Column<bool>(type: "bit", nullable: false),
-                    IsMojaz = table.Column<bool>(type: "bit", nullable: false),
-                    AmountOfMemorization = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    PersonId = table.Column<int>(type: "int", nullable: true),
-                    EmployeeId = table.Column<int>(type: "int", nullable: true)
+                    JobTitle = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Education = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Experience = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Courses = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalId = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
+                    MaritalStatus = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    MemorizationLevel = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    PassportNumber = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    IsIjazah = table.Column<bool>(type: "bit", nullable: false),
+                    PersonId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Teacher", x => x.TeacherID);
+                    table.PrimaryKey("PK__Employee__7AD04F112E0C1FC9", x => x.EmployeeId);
                     table.ForeignKey(
-                        name: "FK_Teacher_Employee",
-                        column: x => x.EmployeeId,
-                        principalTable: "Employee",
-                        principalColumn: "EmployeeId");
-                    table.ForeignKey(
-                        name: "FK_Teacher_Person",
+                        name: "FK_Employee_People_PersonId",
                         column: x => x.PersonId,
-                        principalTable: "Person",
-                        principalColumn: "PersonId");
+                        principalTable: "People",
+                        principalColumn: "PersonId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -447,12 +429,7 @@ namespace Ratel_Api.Migrations
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_AspNetUserRoles_AspNetUsers_UserId",
-                        column: x => x.UserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                
                 });
 
             migrationBuilder.CreateTable(
@@ -476,6 +453,37 @@ namespace Ratel_Api.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Teacher",
+                columns: table => new
+                {
+                    TeacherID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Idnumber = table.Column<string>(type: "nvarchar(11)", maxLength: 11, nullable: false),
+                    Courses = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    MaritalStatus = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    IsAdministrator = table.Column<bool>(type: "bit", nullable: false),
+                    IsMojaz = table.Column<bool>(type: "bit", nullable: false),
+                    AmountOfMemorization = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    PersonID = table.Column<int>(type: "int", nullable: true),
+                    EmployeeID = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Teacher", x => x.TeacherID);
+                    table.ForeignKey(
+                        name: "FK_Teacher_Employee",
+                        column: x => x.EmployeeID,
+                        principalTable: "Employee",
+                        principalColumn: "EmployeeId");
+                    table.ForeignKey(
+                        name: "FK_Teacher_Person",
+                        column: x => x.PersonID,
+                        principalTable: "People",
+                        principalColumn: "PersonId");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Halaqa",
                 columns: table => new
                 {
@@ -490,16 +498,8 @@ namespace Ratel_Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Halaqa", x => x.HalaqaID);
-                    table.ForeignKey(
-                        name: "FK_Halaqa_AcademicYear_AcademicYearID",
-                        column: x => x.AcademicYearID,
-                        principalTable: "AcademicYear",
-                        principalColumn: "AcademicYearID");
-                    table.ForeignKey(
-                        name: "FK_Halaqa_Teacher_TeacherID",
-                        column: x => x.TeacherID,
-                        principalTable: "Teacher",
-                        principalColumn: "TeacherID");
+           
+               
                 });
 
             migrationBuilder.CreateTable(
@@ -596,7 +596,7 @@ namespace Ratel_Api.Migrations
                     table.ForeignKey(
                         name: "FK_Student_Person",
                         column: x => x.PersonId,
-                        principalTable: "Person",
+                        principalTable: "People",
                         principalColumn: "PersonId");
                     table.ForeignKey(
                         name: "FK__Student__HalaqaI__73BA3083",
@@ -608,7 +608,7 @@ namespace Ratel_Api.Migrations
                         name: "FK__Student__ParentI__74AE54BC",
                         column: x => x.ParentID,
                         principalTable: "Parents",
-                        principalColumn: "ParentId",
+                        principalColumn: "ParentID",
                         onDelete: ReferentialAction.SetNull);
                 });
 
@@ -657,6 +657,71 @@ namespace Ratel_Api.Migrations
                         principalTable: "Student",
                         principalColumn: "StudentID");
                 });
+
+            migrationBuilder.InsertData(
+                table: "AspNetRoles",
+                columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
+                values: new object[,]
+                {
+                    { "11111111-1111-1111-1111-111111111111", null, "أداري", "أداري" },
+                    { "22222222-2222-2222-2222-222222222222", null, "معلم", "معلم" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Halaqa",
+                columns: new[] { "HalaqaID", "AcademicYearID", "Capacity", "Name", "Period", "TeacherID" },
+                values: new object[,]
+                {
+                    { 1, 1, null, "حلقة النور", "صباحي", 1 },
+                    { 2, 1, null, "حلقة الفرقان", "مسائي", 2 },
+                    { 3, 1, null, "حلقة الإيمان", "صباحي", 3 },
+                    { 4, 1, null, "حلقة الهدى", "مسائي", 2 },
+                    { 5, 1, null, "حلقة الفلاح", "صباحي", 1 },
+                    { 6, 1, null, "حلقة التقوى", "مسائي", 2 },
+                    { 7, 1, null, "حلقة البر", "صباحي", 1 },
+                    { 8, 1, null, "حلقة الإحسان", "مسائي", 2 },
+                    { 9, 1, null, "حلقة الصديق", "صباحي", 2 },
+                    { 10, 1, null, "حلقة الفاروق", "مسائي", 3 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Manhaj",
+                columns: new[] { "ManhajID", "AuthorName", "Goals", "ImagePath", "Name", "NumberOfLessons", "PdfFilePath", "Picture", "TargetAudionce" },
+                values: new object[,]
+                {
+                    { 1, null, "����� ����� �������", null, "���� �������", null, null, "C:\\Users\\User\\Pictures\\tajweed.jpg", null },
+                    { 2, null, "����� ������� ����� �������", null, "���� �������", null, null, "C:\\Users\\User\\Pictures\\tohfat-alatfal.jpg", null },
+                    { 3, null, "��� ����� ������� ������ ������", null, "�������", null, null, "C:\\Users\\User\\Pictures\\jazariya.jpg", null },
+                    { 4, null, "��� ���� �������� �������", null, "�������� �������", null, null, "C:\\Users\\User\\Pictures\\arbaoon-nawawi.jpg", null },
+                    { 5, null, "���� ������� ������� ���������", null, "���� ��������", null, null, "C:\\Users\\User\\Pictures\\riyad-al-salihin.jpg", null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "MemorizationPath",
+                columns: new[] { "PathID", "MemorizeFrom", "MemorizeTo", "Name" },
+                values: new object[,]
+                {
+                    { 1, "الناس", "الذاريات", "المستوى الأول" },
+                    { 2, "ق", "الشعراء", "المستوى الثاني" },
+                    { 3, "الفرقان", "الرعد", "المستوى الثالث" },
+                    { 4, "يوسف", "الأنعام", "المستوى الرابع" },
+                    { 5, "المائدة", "الفاتحة", "المستوى الخامس" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "People",
+                columns: new[] { "PersonId", "Address", "BirthDate", "FullName", "PhoneNumber" },
+                values: new object[] { 1, "اليمن - صنعاء", new DateOnly(1990, 1, 1), "مشرف النظام", "777777777" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUserRoles",
+                columns: new[] { "RoleId", "UserId" },
+                values: new object[] { "11111111-1111-1111-1111-111111111111", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" });
+
+            migrationBuilder.InsertData(
+                table: "Employee",
+                columns: new[] { "EmployeeId", "Courses", "Education", "Experience", "IsIjazah", "JobTitle", "MaritalStatus", "MemorizationLevel", "NationalId", "PassportNumber", "PersonId" },
+                values: new object[] { 1, "دورة إدارة النظام", "بكالوريوس", "5 سنوات", false, "مدير النظام", "أعزب", "10 أجزاء", "1234567890", "P1234567", 1 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_ActivitiesImages_ExpenseID",
@@ -711,6 +776,12 @@ namespace Ratel_Api.Migrations
                 name: "IX_DailyEvaluation_StudentID",
                 table: "DailyEvaluation",
                 column: "StudentID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Employee_PersonId",
+                table: "Employee",
+                column: "PersonId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_EvaluationMistake_MistakeTypeId",
@@ -786,14 +857,14 @@ namespace Ratel_Api.Migrations
                 column: "StudentId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Teacher_EmployeeId",
+                name: "IX_Teacher_EmployeeID",
                 table: "Teacher",
-                column: "EmployeeId");
+                column: "EmployeeID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Teacher_PersonId",
+                name: "IX_Teacher_PersonID",
                 table: "Teacher",
-                column: "PersonId");
+                column: "PersonID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Teacher_UserId",
@@ -908,7 +979,7 @@ namespace Ratel_Api.Migrations
                 name: "Employee");
 
             migrationBuilder.DropTable(
-                name: "Person");
+                name: "People");
         }
     }
 }
