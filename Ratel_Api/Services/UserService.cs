@@ -242,6 +242,7 @@ namespace Ratel_Api.Services
                 var users = await _userManager.Users
                     .Include(u => u.Person)
                     .ThenInclude(p => p.Employee)
+                    .AsNoTracking()
                     .ToListAsync(ct);
 
                 if (!users.Any())
@@ -280,6 +281,7 @@ namespace Ratel_Api.Services
                 var user = await _userManager.Users
                     .Include(u => u.Person)
                     .ThenInclude(p => p.Employee)
+                    .AsNoTracking()
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
@@ -313,6 +315,7 @@ namespace Ratel_Api.Services
                 var user = await _userManager.Users
                     .Include(u => u.Person)
                     .ThenInclude(p => p.Employee)
+                    .AsNoTracking()
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
