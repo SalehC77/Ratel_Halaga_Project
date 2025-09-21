@@ -4,6 +4,7 @@ using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Helpers;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
+using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Controllers.V1
 {
@@ -77,6 +78,64 @@ namespace Ratel_Api.Controllers.V1
             var result = await _halaqaService.DetailsAsync(id);
             return Response(result);
         }
-        
+        [HttpPut(Halaqas.ChangeManhaj)]
+        [SwaggerOperation(Summary = "Change the Manhaj of a Halaqa", Description = "Assigns a new Manhaj to a specific Halaqa.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ChangeManhajAsync(
+    [FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id,
+    [FromBody, SwaggerParameter("New Manhaj ID to assign", Required = true)] int manhajId)
+        {
+            var result = await _halaqaService.ChangeManhajAsync(id, manhajId);
+            return Response(result);
+        }
+
+        [HttpPut(Halaqas.AssignTeacher)]
+        [SwaggerOperation(Summary = "Assign or change the Teacher of a Halaqa", Description = "Assigns or replaces the teacher for a specific Halaqa.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AssignTeacherAsync(
+            [FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id,
+            [FromBody, SwaggerParameter("Teacher ID to assign", Required = true)] int teacherId)
+        {
+            var result = await _halaqaService.AssignTeacherAsync(id, teacherId);
+            return Response(result);
+        }
+
+        [HttpDelete(Halaqas.RemoveTeacher)]
+        [SwaggerOperation(Summary = "Remove the Teacher from a Halaqa", Description = "Unassigns the teacher from a specific Halaqa.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> RemoveTeacherAsync(
+            [FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id)
+        {
+            var result = await _halaqaService.RemoveTeacherAsync(id);
+            return Response(result);
+        }
+
+        [HttpPost(Halaqas.AssignStudents)]
+        [SwaggerOperation(Summary = "Assign students to a Halaqa", Description = "Assigns one or more students to a specific Halaqa.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AssignStudentsAsync(
+            [FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id,
+            [FromBody, SwaggerParameter("List of Student IDs to assign", Required = true)] List<int> studentIds)
+        {
+            var result = await _halaqaService.AssignStudentsAsync(id, studentIds);
+            return Response(result);
+        }
+
+        [HttpDelete(Halaqas.RemoveStudent)]
+        [SwaggerOperation(Summary = "Remove a student from a Halaqa", Description = "Removes a student from a specific Halaqa.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> RemoveStudentAsync(
+            [FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id,
+            [FromRoute, SwaggerParameter("ID of the student to remove", Required = true)] int studentId)
+        {
+            var result = await _halaqaService.RemoveStudentAsync(id, studentId);
+            return Response(result);
+        }
+
     }
 }

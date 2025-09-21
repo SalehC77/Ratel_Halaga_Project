@@ -213,6 +213,30 @@ namespace Ratel_Api.Services
             return ApiResponse<DetailsHalaqaDto>.Success(result);
         }
 
+        public Task<ApiResponse<string>> ChangeManhajAsync(int id, int manhajId, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<string>> AssignTeacherAsync(int id, int teacherId, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<string>> RemoveTeacherAsync(int id, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<string>> AssignStudentsAsync(int id, List<int> studentIds, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<string>> RemoveStudentAsync(int id, int studentId, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 
