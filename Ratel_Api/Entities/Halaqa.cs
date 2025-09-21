@@ -1,5 +1,4 @@
-﻿using Ratel_Api.Entities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;

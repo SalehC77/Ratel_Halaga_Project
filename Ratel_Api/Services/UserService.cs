@@ -17,18 +17,19 @@ namespace Ratel_Api.Services
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly ILogger<UserService> _logger;
         private readonly IMapper _mapper;
-        private readonly ApplicationDbContext _dbContext = new ApplicationDbContext();
+        private readonly ApplicationDbContext _dbContext;
 
         public UserService(
             UserManager<AppUser> userManager,
             RoleManager<IdentityRole> roleManager,
             ILogger<UserService> logger,
-            IMapper mapper)
+            IMapper mapper,ApplicationDbContext dbContext)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _logger = logger;
             _mapper = mapper;
+            _dbContext = dbContext;
         }
 
         public async Task<ApiResponse<ReturnUserDto>> AddAsync(AddUserDto dto, CancellationToken ct = default)
@@ -51,31 +52,67 @@ namespace Ratel_Api.Services
                 {
                     return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "National ID already in use.");
                 }
-                
-               var user = _mapper.Map<AppUser>(dto);
-                var person = _mapper.Map<Person>(dto);
-                var employee = _mapper.Map<Employee>(dto);
+
+                var person = new Person
+                {
+                    FullName = dto.FullName,
+                    PhoneNumber = dto.PhoneNumber,
+                    Address = dto.Address
+                };
+
+                var employee = new Employee
+                {
+                    JobTitle = dto.JobTitle,
+                    Education = dto.Education,
+                    Experience = dto.Experience,
+                    Courses = dto.Courses,
+                    NationalId = dto.NationalId,
+                    MaritalStatus = dto.MaritalStatus,
+                    MemorizationLevel = dto.MemorizationLevel,
+                    PassportNumber = dto.PassportNumber,
+                    IsIjazah = dto.IsIjazah,
+                    Person = person
+                };
+
+                // AppUser mapping
+                var user = new AppUser
+                {
+                    Email = dto.Email,
+                    Person = person,
+                };
 
                 user.Person = person;
                 person.Employee = employee;
+                user.UserName = dto.Email;
 
                 var result = await _userManager.CreateAsync(user, dto.Password);
                 if (!result.Succeeded)
                     return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, string.Join("; ", result.Errors.Select(e => e.Description)));
 
-                if (!string.IsNullOrWhiteSpace(dto.SelectedRole))
+                if (dto.Roles?.Any() == true)
                 {
-                    if (!await _roleManager.RoleExistsAsync(dto.SelectedRole))
-                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Invalid role.");
+                    foreach (var role in dto.Roles)
+                    {
+                        if (!await _roleManager.RoleExistsAsync(role))
+                            return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
+                    }
 
-                    await _userManager.AddToRoleAsync(user, dto.SelectedRole);
+                    await _userManager.AddToRolesAsync(user, dto.Roles);
                 }
 
-                var returnDto = _mapper.Map<ReturnUserDto>(user);
                 var roles = await _userManager.GetRolesAsync(user);
-                returnDto.Role = roles.FirstOrDefault();
+
+                var returnDto = new ReturnUserDto
+                {
+                    Id = user.Id,
+                    FullName = user.Person?.FullName ?? string.Empty,
+                    Email = user.Email,
+                    PhoneNumber = user.PhoneNumber,
+                    Roles = roles.ToList()
+                };
 
                 return ApiResponse<ReturnUserDto>.Success(returnDto, "User created successfully.");
+
             }
             catch (Exception ex)
             {
@@ -119,15 +156,17 @@ namespace Ratel_Api.Services
                 if (!updateResult.Succeeded)
                     return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, string.Join("; ", updateResult.Errors.Select(e => e.Description)));
 
-                // The rest of your role and password update logic is correct.
-                if (!string.IsNullOrWhiteSpace(dto.SelectedRole))
+                if (dto.Roles?.Any() == true)
                 {
-                    if (!await _roleManager.RoleExistsAsync(dto.SelectedRole))
-                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Invalid role.");
+                    foreach (var role in dto.Roles)
+                    {
+                        if (!await _roleManager.RoleExistsAsync(role))
+                            return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
+                    }
 
-                    var roles = await _userManager.GetRolesAsync(user);
-                    await _userManager.RemoveFromRolesAsync(user, roles);
-                    await _userManager.AddToRoleAsync(user, dto.SelectedRole);
+                    var existingRoles = await _userManager.GetRolesAsync(user);
+                    await _userManager.RemoveFromRolesAsync(user, existingRoles);
+                    await _userManager.AddToRolesAsync(user, dto.Roles);
                 }
 
                 if (!string.IsNullOrEmpty(dto.NewPassword))
@@ -138,9 +177,16 @@ namespace Ratel_Api.Services
                         return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, string.Join("; ", passwordResult.Errors.Select(e => e.Description)));
                 }
 
-                var returnDto = _mapper.Map<ReturnUserDto>(user);
                 var updatedRoles = await _userManager.GetRolesAsync(user);
-                returnDto.Role = updatedRoles.FirstOrDefault();
+
+                var returnDto = new ReturnUserDto
+                {
+                    Id = user.Id,
+                    FullName = user.Person?.FullName ?? string.Empty,
+                    Email = user.Email,
+                    PhoneNumber = user.PhoneNumber,
+                    Roles = updatedRoles.ToList()
+                };
 
                 return ApiResponse<ReturnUserDto>.Success(returnDto, "User updated successfully.");
             }
@@ -204,17 +250,18 @@ namespace Ratel_Api.Services
                 var dtos = new List<GetUserDto>();
                 foreach (var user in users)
                 {
+                    var roles = await _userManager.GetRolesAsync(user);
+
                     var dto = new GetUserDto
                     {
                         Id = user.Id,
                         FullName = user.Person?.FullName,
-                        PhoneNumber = user.PhoneNumber, 
+                        PhoneNumber = user.PhoneNumber,
                         Address = user.Person?.Address,
                         IsIjazah = user.Person?.Employee?.IsIjazah ?? false,
+                        Roles = roles.ToList()
                     };
 
-                    var roles = await _userManager.GetRolesAsync(user);
-                    dto.SelectedRole = roles.FirstOrDefault() ?? string.Empty;
                     dtos.Add(dto);
                 }
 
@@ -238,17 +285,18 @@ namespace Ratel_Api.Services
                 if (user == null)
                     return ApiResponse<GetUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
 
+                var roles = await _userManager.GetRolesAsync(user);
+
                 var dto = new GetUserDto
                 {
                     Id = user.Id,
                     FullName = user.Person?.FullName,
                     PhoneNumber = user.PhoneNumber,
                     Address = user.Person?.Address,
-                    IsIjazah = user.Person?.Employee?.IsIjazah ?? false
+                    IsIjazah = user.Person?.Employee?.IsIjazah ?? false,
+                    Roles = roles.ToList()
                 };
 
-                var roles = await _userManager.GetRolesAsync(user);
-                dto.SelectedRole = roles.FirstOrDefault() ?? string.Empty;
 
                 return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
             }
@@ -270,13 +318,14 @@ namespace Ratel_Api.Services
                 if (user == null)
                     return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.NotFound, "User not found.");
 
+                var roles = await _userManager.GetRolesAsync(user);
+
                 var dto = new UserDetailsDto
                 {
                     Id = user.Id,
                     FullName = user.Person?.FullName,
                     Email = user.Email,
                     PhoneNumber = user.PhoneNumber,
-
                     Address = user.Person?.Address,
                     IsIjazah = user.Person?.Employee?.IsIjazah ?? false,
                     NationalId = user.Person?.Employee?.NationalId,
@@ -285,10 +334,8 @@ namespace Ratel_Api.Services
                     JobTitle = user.Person?.Employee?.JobTitle,
                     MemorizationLevel = user.Person?.Employee?.MemorizationLevel,
                     PassportNumber = user.Person?.Employee?.PassportNumber,
+                    Roles = roles.ToList()
                 };
-
-                var roles = await _userManager.GetRolesAsync(user);
-                dto.Role = roles.FirstOrDefault() ?? string.Empty;
 
                 return ApiResponse<UserDetailsDto>.Success(dto, "User details retrieved successfully.");
             }

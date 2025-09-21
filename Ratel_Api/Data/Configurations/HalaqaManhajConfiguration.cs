@@ -1,6 +1,6 @@
-using Ratel_Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ratel_Api.Entities;
 
 namespace AlqudsProject.Data.Configurations
 {
