@@ -15,6 +15,5 @@ namespace Ratel_Api.Interfaces
 
         Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
         Task<ApiResponse<DetailsHalaqaDto>> DetailsAsync(int id, CancellationToken ct = default);
-        Task<ApiResponse<bool>> HalaqaExistsAsync(int id, CancellationToken ct = default);
     }
 }

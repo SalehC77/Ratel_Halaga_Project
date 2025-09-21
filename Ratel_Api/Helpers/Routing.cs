@@ -38,7 +38,11 @@ namespace Ratel_Api.Helpers
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
             public const string Details = Prefix + "/details";
-            public const string Exists = Prefix + "/exists";
+            public const string ChangeManhaj = Prefix + "/{id:int}/manhaj";
+            public const string AssignTeacher = Prefix + "/{id:int}/teacher";
+            public const string RemoveTeacher = Prefix + "/{id:int}/teacher";
+            public const string AssignStudents = Prefix + "/{id:int}/students";
+            public const string RemoveStudent = Prefix + "/{id:int}/students/{studentId:int}";
         }
         public static class Manhajs
         {

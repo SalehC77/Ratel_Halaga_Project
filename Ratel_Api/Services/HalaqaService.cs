@@ -213,13 +213,6 @@ namespace Ratel_Api.Services
             return ApiResponse<DetailsHalaqaDto>.Success(result);
         }
 
-        public async Task<ApiResponse<bool>> HalaqaExistsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Checking existence for Halaqa {Id}", id);
-
-            var exists = await _context.Halaqas.AnyAsync(h => h.HalaqaId == id, ct);
-            return ApiResponse<bool>.Success(exists);
-        }
     }
 
 
