@@ -86,6 +86,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
 
         modelBuilder.Entity<AcademicYear>(entity =>
         {
@@ -98,23 +100,23 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         });
 
 
-            modelBuilder.Entity<ActivitiesImage>(entity =>
-        {
-            entity.HasKey(e => e.ActivityImageId);
+        modelBuilder.Entity<ActivitiesImage>(entity =>
+    {
+        entity.HasKey(e => e.ActivityImageId);
 
-            entity.HasIndex(e => e.ExpenseId, "IX_ActivitiesImages_ExpenseID");
+        entity.HasIndex(e => e.ExpenseId, "IX_ActivitiesImages_ExpenseID");
 
-            entity.Property(e => e.ActivityImageId).HasColumnName("ActivityImageID");
-            entity.Property(e => e.Caption).HasMaxLength(100);
-            entity.Property(e => e.ExpenseId).HasColumnName("ExpenseID");
-            entity.Property(e => e.ImageUrl)
-                .HasMaxLength(255)
-                .IsUnicode(false)
-                .HasColumnName("ImageURL");
+        entity.Property(e => e.ActivityImageId).HasColumnName("ActivityImageID");
+        entity.Property(e => e.Caption).HasMaxLength(100);
+        entity.Property(e => e.ExpenseId).HasColumnName("ExpenseID");
+        entity.Property(e => e.ImageUrl)
+            .HasMaxLength(255)
+            .IsUnicode(false)
+            .HasColumnName("ImageURL");
 
-        });
+    });
 
-     
+
         modelBuilder.Entity<DailyEvaluation>(entity =>
         {
             entity.ToTable("DailyEvaluation");
@@ -152,8 +154,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.Property(e => e.Education).HasMaxLength(100);
             entity.Property(e => e.Experience).HasMaxLength(100);
-            entity.Property(e => e.Job).HasMaxLength(100);
-            entity.Property(e => e.Password).HasMaxLength(255);
+            entity.Property(e => e.JobTitle).HasMaxLength(100);
+            entity.Property(e => e.PassportNumber).HasMaxLength(255);
         });
 
         modelBuilder.Entity<EvaluationMistake>(entity =>
@@ -243,7 +245,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
                 .HasColumnType("decimal(5, 2)");
         });
 
- 
+
 
         modelBuilder.Entity<Manhaj>(entity =>
         {
@@ -309,7 +311,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.IsActive).HasDefaultValue(true);
         });
 
-   
+
 
         modelBuilder.Entity<PathHalaqaRelationship>(entity =>
         {
@@ -328,17 +330,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.HasOne(d => d.Halaqa).WithMany(p => p.PathHalaqaRelationships).HasForeignKey(d => d.HalaqaId);
 
             entity.HasOne(d => d.MemorizationPath).WithMany(p => p.PathHalaqaRelationships).HasForeignKey(d => d.MemorizationPathPathId);
-        });
-
-        modelBuilder.Entity<Person>(entity =>
-        {
-            entity.HasKey(e => e.PersonId).HasName("PK__Person__AA2FFBE53193C89D");
-
-            entity.ToTable("Person");
-
-            entity.Property(e => e.Address).HasMaxLength(255);
-            entity.Property(e => e.Name).HasMaxLength(255);
-            entity.Property(e => e.PhoneNumber).HasMaxLength(50);
         });
 
 
@@ -429,7 +420,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.HasOne(d => d.Teacher).WithMany(p => p.TeacherAttendances).HasForeignKey(d => d.TeacherId);
         });
-
+        
     }
 
 }

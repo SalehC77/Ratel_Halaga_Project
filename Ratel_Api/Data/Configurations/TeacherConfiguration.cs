@@ -1,73 +1,32 @@
-using Ratel_Api.Entities;
+// Corrected TeacherConfiguration.cs
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
+using Ratel_Api.Entities;
 
-namespace Ratel_Api.Data.Configurations
+public class TeacherConfiguration : IEntityTypeConfiguration<Teacher>
 {
-    public class TeacherConfiguration : IEntityTypeConfiguration<Teacher>
+    public void Configure(EntityTypeBuilder<Teacher> builder)
     {
-        public void Configure(EntityTypeBuilder<Teacher> builder)
-        {
-            builder.ToTable("Teacher");
+        builder.ToTable("Teacher");
 
-            builder.HasKey(e => e.TeacherId);
-            builder.Property(e => e.TeacherId).HasColumnName("TeacherID");
+        builder.HasKey(e => e.TeacherId);
+        builder.Property(e => e.TeacherId).HasColumnName("TeacherID");
 
-            builder.Property(e => e.Person.Name)
-                .HasMaxLength(100)
-                .IsUnicode(true);
+        builder.Property(e => e.AmountOfMemorization).HasMaxLength(20);
+        builder.Property(e => e.Courses).HasMaxLength(100);
+        builder.Property(e => e.MaritalStatus).HasMaxLength(20);
+        builder.Property(e => e.Idnumber).HasMaxLength(11);
+        builder.Property(e => e.IsAdministrator);
+        builder.Property(e => e.IsMojaz);
+        builder.Property(e => e.EmployeeId).HasColumnName("EmployeeID");
+        builder.Property(e => e.PersonId).HasColumnName("PersonID");
 
-            builder.Property(e => e.Person.BirthDate)
-                .HasColumnType("date");
+        builder.HasOne(d => d.Employee)
+               .WithMany(p => p.Teachers)
+               .HasForeignKey(d => d.EmployeeId);
 
-            builder.Property(e => e.Person.PhoneNumber)
-                .HasMaxLength(15)
-                .IsUnicode(false);
-
-            builder.Property(e => e.Person.Address)
-                .HasMaxLength(100)
-                .IsUnicode(true);
-
-            builder.Property(e => e.Employee.Job)
-                .HasMaxLength(50)
-                .IsUnicode(true);
-
-            builder.Property(e => e.Employee.Password)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-
-
-            builder.Property(e => e.Employee.Education)
-                .HasMaxLength(100)
-                .IsUnicode(true);
-
-            builder.Property(e => e.Employee.Experience)
-                .HasMaxLength(50)
-                .IsUnicode(true);
-
-            builder.Property(e => e.Courses)
-                .HasMaxLength(100)
-                .IsUnicode(true);
-
-            builder.Property(e => e.MaritalStatus)
-                .HasMaxLength(20)
-                .IsUnicode(true);
-
-            builder.Property(e => e.IsAdministrator);
-
-            builder.Property(e => e.IsMojaz);
-
-            builder.Property(e => e.AmountOfMemorization)
-                .HasMaxLength(20)
-                .IsUnicode(true);
-
-            //// Seed data
-            //builder.HasData(
-            //    new Teacher { TeacherId = 1, Name = "ÝÇØãÉ Úáí ãÍãÏ", BirthDate = new DateTime(1980, 5, 15), PhoneNumber = "772345678", Address = "ÇáãßáÇ", Job = "ãÚáãÉ ÞÑÂä", PassportNumber = "P123456", Idnumber = "43545645",EducationalQualification = "ÈßÇáæÑíæÓ ÏÑÇÓÇÊ ÅÓáÇãíÉ", Experience = "10 ÓäæÇÊ", Courses = "ÏæÑÇÊ ÊÌæíÏ", MaritalStatus = "ãÊÒæÌÉ", IsAdministrator = false, IsMojaz = true, AmountOfMemorization = "30 ÌÒÁ" },
-            //    new Teacher { TeacherId = 2, Name = "ÎÏíÌÉ ÚãÑ ÚÈÏÇááå", BirthDate = new DateTime(1985, 8, 20), PhoneNumber = "773456789", Address = "ÇáãßáÇ", Job = "ãÚáãÉ ÞÑÂä", PassportNumber = "P654321", Idnumber = "43545645", EducationalQualification = "ÏÈáæã ÏÑÇÓÇÊ ÅÓáÇãíÉ", Experience = "5 ÓäæÇÊ", Courses = "ÏæÑÇÊ ÊÌæíÏ", MaritalStatus = "ÚÒÈÇÁ", IsAdministrator = false, IsMojaz = false, AmountOfMemorization = "15 ÌÒÁ" },
-            //    new Teacher { TeacherId = 3, Name = "ÚÇÆÔÉ ÎÇáÏ íæÓÝ", BirthDate = new DateTime(1990, 3, 10), PhoneNumber = "775678901", Address = "ÇáãßáÇ", Job = "ãÚáãÉ ÞÑÂä", PassportNumber = "P789012", Idnumber = "43545645", EducationalQualification = "ÈßÇáæÑíæÓ áÛÉ ÚÑÈíÉ", Experience = "3 ÓäæÇÊ", Courses = "ÏæÑÇÊ ÊÌæíÏ", MaritalStatus = "ãÊÒæÌÉ", IsAdministrator = false, IsMojaz = true, AmountOfMemorization = "20 ÌÒÁ" }
-            //);
-        }
+        builder.HasOne(d => d.Person)
+               .WithMany(p => p.Teachers)
+               .HasForeignKey(d => d.PersonId);
     }
 }

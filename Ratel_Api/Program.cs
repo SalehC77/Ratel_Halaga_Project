@@ -5,13 +5,15 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
+using Ratel_Api.Services;
 using Serilog;
 
 using System;
@@ -34,10 +36,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 errorNumbersToAdd: null
             );
         }));
-builder.Services.AddLocalization(options =>
-{
-    options.ResourcesPath = "Resources";
-});
+
 
 
 #region AddControllers
@@ -45,15 +44,15 @@ builder.Services.AddControllers()
 .AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-}); 
+});
 #endregion
 #region AddCors
 builder.Services.AddCors(options =>
 {
-options.AddPolicy("AllowAll",
-policy => policy.AllowAnyOrigin()
-                .AllowAnyMethod()
-                .AllowAnyHeader());
+    options.AddPolicy("AllowAll",
+    policy => policy.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader());
 });
 #endregion
 
@@ -73,7 +72,8 @@ builder.Services.AddApiVersioning(options =>
 
 #endregion
 
-#region JWT
+#region JWT Authentication
+//you need to change in the production and also the JWT settings in appsettings.json
 builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
@@ -161,10 +161,7 @@ builder.Services.AddSwaggerGen(options =>
 #endregion
 
 #region Localization
-builder.Services.AddLocalization(options =>
-{
-options.ResourcesPath = "Resources";
-});
+
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     var supportedCultures = new[]
@@ -186,8 +183,12 @@ loggerConfig.ReadFrom.Configuration(context.Configuration));
 
 #region DI Services
 builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
-#endregion
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
+builder.Services.AddScoped<DbInitializer>();
 
+#endregion
 #region Email Settings
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddTransient<IEmailSender, EmailSender>(); 
@@ -231,5 +232,20 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var dbInitializer = services.GetRequiredService<DbInitializer>();
+        await dbInitializer.SeedAdminUser();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while seeding the database.");
+    }
+}
+
 
 app.Run();
