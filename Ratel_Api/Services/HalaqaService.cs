@@ -65,138 +65,175 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<ReturnHalaqaDto>> AddAsync(AddHalaqaDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("Adding new Halaqa");
+            using var transaction = await _context.Database.BeginTransactionAsync(ct);
 
-            var activeAcademicYear = await _context.AcademicYears.FirstOrDefaultAsync(y => (bool)y.IsActive, ct);
-            if (activeAcademicYear == null)
-                return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
-
-            var halaqa = new Halaqa
+            try
             {
-                Name = dto.Name,
-                Period = dto.Period,
-                TeacherId = dto.TeacherID,
-                AcademicYearId = activeAcademicYear.AcademicYearId
-            };
+                _logger.LogInformation("Adding new Halaqa");
 
-            _context.Halaqas.Add(halaqa);
-            await _context.SaveChangesAsync(ct);
+                var activeAcademicYear = await _context.AcademicYears.FirstOrDefaultAsync(y => (bool)y.IsActive, ct);
+                if (activeAcademicYear == null)
+                    return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
 
-
-            if (dto.SelectedManhajIds != null)
-            {
-                foreach (var manhajId in dto.SelectedManhajIds)
+                var halaqa = new Halaqa
                 {
-                    _context.HalaqaManhajs.Add(new HalaqaManhaj
-                    {
-                        HalaqaId = halaqa.HalaqaId,
-                        ManhajId = manhajId
-                    });
-                }
-            }
+                    Name = dto.Name,
+                    Period = dto.Period,
+                    TeacherId = dto.TeacherID,
+                    AcademicYearId = activeAcademicYear.AcademicYearId
+                };
 
-            if (dto.SelectedPathIds != null)
-            {
-                foreach (var pathId in dto.SelectedPathIds)
+                _context.Halaqas.Add(halaqa);
+                await _context.SaveChangesAsync(ct);
+
+                if (dto.SelectedManhajIds?.Any() == true)
                 {
-                    _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
+                    foreach (var manhajId in dto.SelectedManhajIds)
                     {
-                        HalaqaId = halaqa.HalaqaId,
-                        PathId = pathId
-                    });
+                        _context.HalaqaManhajs.Add(new HalaqaManhaj
+                        {
+                            HalaqaId = halaqa.HalaqaId,
+                            ManhajId = manhajId
+                        });
+                    }
                 }
+
+                if (dto.SelectedPathIds?.Any() == true)
+                {
+                    foreach (var pathId in dto.SelectedPathIds)
+                    {
+                        _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
+                        {
+                            HalaqaId = halaqa.HalaqaId,
+                            PathId = pathId
+                        });
+                    }
+                }
+
+                await _context.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
+
+                var result = _mapper.Map<ReturnHalaqaDto>(halaqa);
+                return ApiResponse<ReturnHalaqaDto>.Success(result);
             }
-
-            await _context.SaveChangesAsync(ct);
-
-            var result = _mapper.Map<ReturnHalaqaDto>(halaqa);
-            return ApiResponse<ReturnHalaqaDto>.Success(result);
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(ct);
+                _logger.LogError(ex, "Error while adding Halaqa");
+                return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.InternalServerError, "حدث خطأ أثناء إضافة الحلقة");
+            }
         }
-
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateHalaqaDto dto, CancellationToken ct = default)
         {
             _logger.LogInformation("Updating Halaqa {Id}", id);
-
-            var halaqa = await _context.Halaqas
-                .Include(h => h.HalaqaManhajs)
-                .Include(h => h.PathHalaqaRelationships)
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
-
-            if (halaqa == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-            var activeAcademicYear = await _context.AcademicYears.FirstOrDefaultAsync(y => (bool)y.IsActive, ct);
-            if (activeAcademicYear == null)
-                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
-
-            halaqa.Name = dto.Name;
-            halaqa.Period = dto.Period;
-            halaqa.TeacherId = dto.TeacherID;
-            halaqa.AcademicYearId = activeAcademicYear.AcademicYearId;
-
-            // Update Manhajs
-            if (halaqa.HalaqaManhajs.Any())
-                _context.HalaqaManhajs.RemoveRange(halaqa.HalaqaManhajs);
-
-            if (dto.SelectedManhajIds != null)
+            using var transaction = await _context.Database.BeginTransactionAsync(ct);
+            try
             {
-                foreach (var manhajId in dto.SelectedManhajIds)
+
+                var halaqa = await _context.Halaqas
+                    .Include(h => h.HalaqaManhajs)
+                    .Include(h => h.PathHalaqaRelationships)
+                    .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+
+                if (halaqa == null)
+                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+                var activeAcademicYear = await _context.AcademicYears.FirstOrDefaultAsync(y => (bool)y.IsActive, ct);
+                if (activeAcademicYear == null)
+                    return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
+
+                halaqa.Name = dto.Name;
+                halaqa.Period = dto.Period;
+                halaqa.TeacherId = dto.TeacherID;
+                halaqa.AcademicYearId = activeAcademicYear.AcademicYearId;
+
+                // Update Manhajs
+                if (halaqa.HalaqaManhajs.Any())
+                    _context.HalaqaManhajs.RemoveRange(halaqa.HalaqaManhajs);
+
+                if (dto.SelectedManhajIds != null)
                 {
-                    _context.HalaqaManhajs.Add(new HalaqaManhaj
+                    foreach (var manhajId in dto.SelectedManhajIds)
                     {
-                        HalaqaId = halaqa.HalaqaId,
-                        ManhajId = manhajId
-                    });
+                        _context.HalaqaManhajs.Add(new HalaqaManhaj
+                        {
+                            HalaqaId = halaqa.HalaqaId,
+                            ManhajId = manhajId
+                        });
+                    }
                 }
+
+                // Update Paths
+                if (halaqa.PathHalaqaRelationships.Any())
+                    _context.PathHalaqaRelationships.RemoveRange(halaqa.PathHalaqaRelationships);
+
+                if (dto.SelectedPathIds != null)
+                {
+                    foreach (var pathId in dto.SelectedPathIds)
+                    {
+                        _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
+                        {
+                            HalaqaId = halaqa.HalaqaId,
+                            PathId = pathId
+                        });
+                    }
+                }
+
+                await _context.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
+
+
+                return ApiResponse<string>.Success("تم تحديث بيانات الحلقة بنجاح");
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(ct);
+                _logger.LogError(ex, "Error while adding Halaqa");
+                return ApiResponse<string>.Error(HttpStatusCode.InternalServerError, "حدث خطأ أثناء إضافة الحلقة");
             }
 
-            // Update Paths
-            if (halaqa.PathHalaqaRelationships.Any())
-                _context.PathHalaqaRelationships.RemoveRange(halaqa.PathHalaqaRelationships);
-
-            if (dto.SelectedPathIds != null)
-            {
-                foreach (var pathId in dto.SelectedPathIds)
-                {
-                    _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
-                    {
-                        HalaqaId = halaqa.HalaqaId,
-                        PathId = pathId
-                    });
-                }
-            }
-
-            await _context.SaveChangesAsync(ct);
-
-            return ApiResponse<string>.Success("تم تحديث بيانات الحلقة بنجاح");
         }
 
 
+        
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("Deleting halaqa {Id}", id);
+            using var transaction = await _context.Database.BeginTransactionAsync(ct);
+            try
+            {
 
-            var halaqa = await _context.Halaqas
-                .Include(h => h.HalaqaManhajs)
-                .Include(h => h.PathHalaqaRelationships)
-                .Include(h => h.Students)
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+                var halaqa = await _context.Halaqas
+                    .Include(h => h.HalaqaManhajs)
+                    .Include(h => h.PathHalaqaRelationships)
+                    .Include(h => h.Students)
+                    .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
 
-            if (halaqa == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+                if (halaqa == null)
+                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
-            if (halaqa.HalaqaManhajs.Any())
-                _context.HalaqaManhajs.RemoveRange(halaqa.HalaqaManhajs);
+                if (halaqa.HalaqaManhajs.Any())
+                    _context.HalaqaManhajs.RemoveRange(halaqa.HalaqaManhajs);
 
-            if (halaqa.PathHalaqaRelationships.Any())
-                _context.PathHalaqaRelationships.RemoveRange(halaqa.PathHalaqaRelationships);
+                if (halaqa.PathHalaqaRelationships.Any())
+                    _context.PathHalaqaRelationships.RemoveRange(halaqa.PathHalaqaRelationships);
 
-            _context.Halaqas.Remove(halaqa);
-            await _context.SaveChangesAsync(ct);
+                _context.Halaqas.Remove(halaqa);
+                await _context.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
 
-            _logger.LogInformation("Halaqa {Id} deleted successfully", id);
-            return ApiResponse<string>.Success("تم حذف الحلقة بنجاح");
+
+                _logger.LogInformation("Halaqa {Id} deleted successfully", id);
+                return ApiResponse<string>.Success("تم حذف الحلقة بنجاح");
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(ct);
+                _logger.LogError(ex, "Error while adding Halaqa");
+                return ApiResponse<string>.Error(HttpStatusCode.InternalServerError, "حدث خطأ أثناء إضافة الحلقة");
+            }
         }
+
 
         public async Task<ApiResponse<IEnumerable<GetHalaqaDto>>> GetAllAsync(CancellationToken ct = default)
         {

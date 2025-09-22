@@ -30,14 +30,20 @@ namespace Ratel_Api.Controllers.V1
         }
 
         [HttpGet(Routing.Halaqas.GetAll)]
-        [SwaggerOperation(Summary = "Get all Halaqat", Description = "Retrieves all Halaqat in the system.")]
-        [ProducesResponseType(typeof(IEnumerable<GetHalaqaDto>), StatusCodes.Status200OK)]
+        [SwaggerOperation(Summary = "Get all Halaqat", Description = "Retrieves all Halaqat in the system with optional filters and pagination.")]
+        [ProducesResponseType(typeof(PaginatedResult<GetHalaqaDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetAllAsync()
+        public async Task<IActionResult> GetAllAsync(
+            [FromQuery] string? name,
+            [FromQuery] int? academicYearId,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10,
+            CancellationToken ct = default)
         {
-            var result = await _halaqaService.GetAllAsync();
+            var result = await _halaqaService.GetAllAsync(name, academicYearId, page, pageSize, ct);
             return Response(result);
         }
+
 
         [HttpGet(Routing.Halaqas.GetById)]
         [SwaggerOperation(Summary = "Get Halaqa by ID", Description = "Retrieves a specific Halaqa by its ID.")]
