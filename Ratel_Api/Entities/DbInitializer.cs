@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using Ratel_Api.Entities;
 
 using Microsoft.AspNetCore.Identity;
+using Ratel_Api.Entities;
 
 
 public class DbInitializer

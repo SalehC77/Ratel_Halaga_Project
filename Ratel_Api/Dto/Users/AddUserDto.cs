@@ -83,7 +83,7 @@ namespace Ratel_Api.Dto.Users
 
         [Required(ErrorMessage = "اختيار الدور مطلوب")]
         [Display(Name = "الدور")]
-        public string SelectedRole { get; set; }
+        public List<string> Roles { get; set; } = new List<string>();
     }
 
 }

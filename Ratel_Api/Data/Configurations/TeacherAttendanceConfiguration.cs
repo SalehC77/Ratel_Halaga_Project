@@ -1,8 +1,7 @@
-using Ratel_Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
-using Ratel_Api.Models;
+using Ratel_Api.Entities;
 
 namespace Ratel_Api.Data.Configurations
 {

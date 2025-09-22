@@ -12,10 +12,10 @@ namespace Ratel_Api.Helpers
 
             public const string Add = Prefix;
             public const string GetAll = Prefix ;
-            public const string GetById = Prefix +"/{id:int}";
-            public const string Update = Prefix +"/{id:int}";
-            public const string Delete = Prefix +"/{id:int}";
-            public const string Details = Prefix+ "/details";
+            public const string GetById = Prefix +"/{id:guid}";
+            public const string Update = Prefix +"/{id:guid}";
+            public const string Delete = Prefix +"/{id:guid}";
+            public const string Details = Prefix+ "/details/{id:guid}";
 
         }
         public static class Students

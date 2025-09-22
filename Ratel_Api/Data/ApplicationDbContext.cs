@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Ratel_Api.Entities;
-using Ratel_Api.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Ratel_Api.Entities;
 
 namespace Ratel_Api.Data;
 
