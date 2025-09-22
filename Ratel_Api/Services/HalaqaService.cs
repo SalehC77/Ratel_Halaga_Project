@@ -4,6 +4,7 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Entities;
+using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using System.Net;
 
@@ -21,6 +22,45 @@ namespace Ratel_Api.Services
             _context = context;
             _mapper = mapper;
             _logger = logger;
+        }
+        public async Task<ApiResponse<PaginatedResult<GetHalaqaDto>>> GetAllAsync(
+    string? name = null,
+    int? academicYearId = null,
+    int page = 1,
+    int pageSize = 10,
+    CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching all Halaqat with filters and pagination");
+
+            var query = _context.Halaqas
+                .Include(h => h.Teacher)
+                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
+                .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(name))
+                query = query.Where(h => h.Name.Contains(name));
+
+            if (academicYearId.HasValue)
+                query = query.Where(h => h.AcademicYearId == academicYearId);
+
+            var totalCount = await query.CountAsync(ct);
+
+            if (totalCount == 0)
+                return ApiResponse<PaginatedResult<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
+
+            var halaqat = await query
+                .OrderBy(h => h.Name) 
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(ct);
+
+            var result = _mapper.Map<List<GetHalaqaDto>>(halaqat);
+
+            var paginated = PaginatedResult<GetHalaqaDto>.Success(result, totalCount, page, pageSize);
+
+            return ApiResponse<PaginatedResult<GetHalaqaDto>>.Success(paginated);
         }
 
         public async Task<ApiResponse<ReturnHalaqaDto>> AddAsync(AddHalaqaDto dto, CancellationToken ct = default)
