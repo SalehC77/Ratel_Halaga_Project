@@ -11,6 +11,7 @@ using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
 using Ratel_Api.Services;
@@ -187,6 +188,9 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
+builder.Services.AddScoped<IHalaqaService, HalaqaService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
+
 
 #endregion
 #region Email Settings

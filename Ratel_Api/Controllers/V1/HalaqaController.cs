@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Helpers;
+using Ratel_Api.Interfaces;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 using static Ratel_Api.Helpers.Routing;
@@ -11,9 +12,9 @@ namespace Ratel_Api.Controllers.V1
     [SwaggerTag("Manage Halaqat")]
     public class HalaqaController : AppControllerBase
     {
-        private readonly HalaqaService _halaqaService;
+        private readonly IHalaqaService _halaqaService;
 
-        public HalaqaController(HalaqaService halaqaService)
+        public HalaqaController(IHalaqaService halaqaService)
         {
             _halaqaService = halaqaService;
         }
