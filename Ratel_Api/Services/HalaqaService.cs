@@ -35,7 +35,7 @@ namespace Ratel_Api.Services
             {
                 Name = dto.Name,
                 Period = dto.Period,
-                TeacherId = dto.TeacherId,
+                TeacherId = dto.TeacherID,
                 AcademicYearId = activeAcademicYear.AcademicYearId
             };
 
@@ -91,7 +91,7 @@ namespace Ratel_Api.Services
 
             halaqa.Name = dto.Name;
             halaqa.Period = dto.Period;
-            halaqa.TeacherId = dto.TeacherId;
+            halaqa.TeacherId = dto.TeacherID;
             halaqa.AcademicYearId = activeAcademicYear.AcademicYearId;
 
             // Update Manhajs
