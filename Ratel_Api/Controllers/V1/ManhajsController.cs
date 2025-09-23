@@ -1,17 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.Manahj;
+using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Interfaces;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
+using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Controllers.V1
 {
     [SwaggerTag("Manhajs management endpoints")]
     public class ManhajsController : AppControllerBase
     {
-        private readonly ManhajService _manhajService;
+        private readonly IManhajService _manhajService;
 
-        public ManhajsController(ManhajService manhajService)
+        public ManhajsController(IManhajService manhajService)
         {
             _manhajService = manhajService;
         }

@@ -191,7 +191,6 @@ builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
 builder.Services.AddScoped<IManhajService, ManhajService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ManhajProfile>());
 
 #endregion
 #region Email Settings

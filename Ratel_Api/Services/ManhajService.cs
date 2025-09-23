@@ -98,8 +98,15 @@ namespace Ratel_Api.Services
 
             _context.Manhajs.Add(manhaj);
             await _context.SaveChangesAsync(ct);
+            var manhajDto = new GetManhajDto
+            {
+                Name = dto.Name,
+                AuthorName = dto.AuthorName,
+                ImagePath = dto.ImageFile.ToString(),
+                PdfFilePath = dto.PdfFile.ToString(),
+            };
 
-            return ApiResponse<GetManhajDto>.Success(_mapper.Map<GetManhajDto>(manhaj));
+            return ApiResponse<GetManhajDto>.Success(manhajDto);
         }
 
 
