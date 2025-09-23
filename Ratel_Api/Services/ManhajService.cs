@@ -8,6 +8,7 @@ using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using System.Net;
+using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Services
 {
@@ -126,9 +127,10 @@ namespace Ratel_Api.Services
             return ApiResponse<GetManhajDto>.Success(manhaj);
         }
 
-        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateManhajDto dto,  CancellationToken ct = default)
+        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateManhajDto dto, CancellationToken ct = default)
         {
             _logger.LogInformation("Updating Manhaj {Id}", id);
+
             var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManhajId == id, ct);
             if (manhaj == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Manhaj not found");
@@ -142,18 +144,16 @@ namespace Ratel_Api.Services
             if (dto.PdfFile != null)
             {
                 if (!string.IsNullOrEmpty(manhaj.PdfFilePath))
-                {
                     FileHelper.DeleteFile(Path.GetFileName(manhaj.PdfFilePath), _pdfPath);
-                }
+
                 manhaj.PdfFilePath = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
             }
 
             if (dto.ImageFile != null)
             {
                 if (!string.IsNullOrEmpty(manhaj.ImagePath))
-                {
                     FileHelper.DeleteFile(Path.GetFileName(manhaj.ImagePath), _imagePath);
-                }
+
                 manhaj.ImagePath = await FileHelper.SaveImageAsync(dto.ImageFile, _imagePath);
             }
 
@@ -162,13 +162,13 @@ namespace Ratel_Api.Services
 
             return ApiResponse<string>.Success("Manhaj updated successfully");
         }
-
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("Deleting Manhaj {Id}", id);
+
             var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManhajId == id, ct);
             if (manhaj == null)
-                return ApiResponse<string>.Error(System.Net.HttpStatusCode.NotFound, "Manhaj not found");
+                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             if (!string.IsNullOrEmpty(manhaj.PdfFilePath))
                 FileHelper.DeleteFile(Path.GetFileName(manhaj.PdfFilePath), _pdfPath);
@@ -185,19 +185,32 @@ namespace Ratel_Api.Services
         public async Task<ApiResponse<DetailsManhajDto>> DetailsAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching details for Manhaj {Id}", id);
+
             var manhaj = await _context.Manhajs
-                .Include(m => m.HalaqaManhajs)
-                .ThenInclude(hm => hm.Halaqa)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(m => m.ManhajId == id, ct);
+                .Where(m => m.ManhajId == id)
+                .Select(m => new DetailsManhajDto
+                {
+                    
+                    ManhajId = m.ManhajId,
+                    Name = m.Name!,
+                    AuthorName = m.AuthorName!,
+                    ImagePath = m.ImagePath,
+                    PdfFilePath = m.PdfFilePath,
+                    HalaqaIds  = m.HalaqaManhajs
+                        .Select(hm => hm.HalaqaId)
+                        .Where(id => id.HasValue)
+                        .Select(id => id.Value)
+                        .ToList()
+                }).FirstOrDefaultAsync(ct);
 
             if (manhaj == null)
                 return ApiResponse<DetailsManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
-            return ApiResponse<DetailsManhajDto>.Success(_mapper.Map<DetailsManhajDto>(manhaj));
+            return ApiResponse<DetailsManhajDto>.Success(manhaj);
         }
 
-    
+
     }
 }
 
