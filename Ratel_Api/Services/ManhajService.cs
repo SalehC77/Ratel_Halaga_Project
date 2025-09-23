@@ -70,7 +70,7 @@ namespace Ratel_Api.Services
             _logger.LogInformation("Fetching Manhaj by ID {Id}", id);
             var manhaj = await _context.Manhajs.AsNoTracking().FirstOrDefaultAsync(m => m.ManhajId == id, ct);
             if (manhaj == null)
-                return ApiResponse<GetManhajDto>.Error(System.Net.HttpStatusCode.NotFound, "Manhaj not found");
+                return ApiResponse<GetManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             return ApiResponse<GetManhajDto>.Success(_mapper.Map<GetManhajDto>(manhaj));
         }
@@ -141,17 +141,12 @@ namespace Ratel_Api.Services
                 .FirstOrDefaultAsync(m => m.ManhajId == id, ct);
 
             if (manhaj == null)
-                return ApiResponse<DetailsManhajDto>.Error(System.Net.HttpStatusCode.NotFound, "Manhaj not found");
+                return ApiResponse<DetailsManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             return ApiResponse<DetailsManhajDto>.Success(_mapper.Map<DetailsManhajDto>(manhaj));
         }
 
-        public async Task<ApiResponse<bool>> ExistsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Checking existence of Manhaj {Id}", id);
-            var exists = await _context.Manhajs.AnyAsync(m => m.ManhajId == id, ct);
-            return ApiResponse<bool>.Success(exists);
-        }
+    
     }
 }
 

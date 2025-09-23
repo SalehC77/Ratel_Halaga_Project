@@ -23,6 +23,5 @@ namespace Ratel_Api.Interfaces
 
         Task<ApiResponse<DetailsManhajDto>> DetailsAsync(int id, CancellationToken ct = default);
 
-        Task<ApiResponse<bool>> ExistsAsync(int id, CancellationToken ct = default);
     }
 }
