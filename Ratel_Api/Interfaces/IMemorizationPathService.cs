@@ -11,7 +11,7 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<string>> UpdateAsync(UpdateMemorizationPathDto dto, CancellationToken ct = default);
         Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
         Task<ApiResponse<DetailsMemorizationPathDto>> DetailsAsync(int id, CancellationToken ct = default);
-        Task<ApiResponse<bool>> ExistsAsync(int id, CancellationToken ct = default);
+
     }
 
 }
