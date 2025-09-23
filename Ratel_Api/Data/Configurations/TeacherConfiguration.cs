@@ -13,11 +13,7 @@ public class TeacherConfiguration : IEntityTypeConfiguration<Teacher>
         builder.Property(e => e.TeacherId).HasColumnName("TeacherID");
 
         builder.Property(e => e.AmountOfMemorization).HasMaxLength(20);
-        builder.Property(e => e.Courses).HasMaxLength(100);
-        builder.Property(e => e.MaritalStatus).HasMaxLength(20);
-        builder.Property(e => e.Idnumber).HasMaxLength(11);
-        builder.Property(e => e.IsAdministrator);
-        builder.Property(e => e.IsMojaz);
+
         builder.Property(e => e.EmployeeId).HasColumnName("EmployeeID");
         builder.Property(e => e.PersonId).HasColumnName("PersonID");
 

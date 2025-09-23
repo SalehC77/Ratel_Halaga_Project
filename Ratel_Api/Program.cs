@@ -27,7 +27,8 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
+    
+options.UseSqlServer(
         builder.Configuration.GetConnectionString("RemoteConnection"),
         sqlOptions =>
         {
