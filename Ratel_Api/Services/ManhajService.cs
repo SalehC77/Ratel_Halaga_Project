@@ -28,6 +28,49 @@ namespace Ratel_Api.Services
             _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
             _imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
         }
+        public async Task<ApiResponse<PaginatedResult<GetManhajDto>>> GetAllAsync(
+        string? name = null,
+        string? authorName = null,
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching Manhajs with filters and pagination");
+
+            var query = _context.Manhajs
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(m => m.Name!.Contains(name));
+
+            if (!string.IsNullOrWhiteSpace(authorName))
+                query = query.Where(m => m.AuthorName!.Contains(authorName));
+
+            var totalCount = await query.CountAsync(ct);
+
+            if (totalCount == 0)
+                return ApiResponse<PaginatedResult<GetManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
+
+            var manahjs = await query
+                .OrderBy(m => m.Name)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(m => new GetManhajDto
+                {
+                    ManhajId = m.ManhajId,
+                    Name = m.Name!,
+                    AuthorName = m.AuthorName!,
+                    ImagePath = m.ImagePath,
+                    PdfFilePath = m.PdfFilePath
+                })
+                .ToListAsync(ct);
+
+            var paginated = PaginatedResult<GetManhajDto>.Success(manahjs, totalCount, page, pageSize);
+
+            return ApiResponse<PaginatedResult<GetManhajDto>>.Success(paginated);
+        }
+
 
         public async Task<ApiResponse<GetManhajDto>> AddAsync(AddManhajDto dto, CancellationToken ct = default)
         {
@@ -58,12 +101,7 @@ namespace Ratel_Api.Services
             return ApiResponse<GetManhajDto>.Success(_mapper.Map<GetManhajDto>(manhaj));
         }
 
-        public async Task<ApiResponse<IEnumerable<GetManhajDto>>> GetAllAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching all Manhajs");
-            var list = await _context.Manhajs.AsNoTracking().ToListAsync(ct);
-            return ApiResponse<IEnumerable<GetManhajDto>>.Success(_mapper.Map<IEnumerable<GetManhajDto>>(list));
-        }
+  
 
         public async Task<ApiResponse<GetManhajDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {

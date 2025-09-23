@@ -17,14 +17,19 @@ namespace Ratel_Api.Controllers.V1
         }
 
         [HttpGet(Routing.Manhajs.GetAll)]
-        [SwaggerOperation(Summary = "Retrieve all Manhajs", Description = "Retrieves all Manhajs in the system.")]
-        [ProducesResponseType(typeof(IEnumerable<GetManhajDto>), 200)]
+        [SwaggerOperation(Summary = "Retrieve all Manhajs", Description = "Retrieves all Manhajs with filters and pagination.")]
+        [ProducesResponseType(typeof(PaginatedResult<GetManhajDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetAllAsync()
+        public async Task<IActionResult> GetAllAsync(
+         [FromQuery] string? name,
+         [FromQuery] string? authorName,
+         [FromQuery] int page = 1,
+         [FromQuery] int pageSize = 10,
+         CancellationToken ct = default)
         {
-            return Response(await _manhajService.GetAllAsync());
+            var result = await _manhajService.GetAllAsync(name, authorName, page, pageSize, ct);
+            return Response(result);
         }
-
         [HttpGet(Routing.Manhajs.GetById)]
         [SwaggerOperation(Summary = "Get Manhaj by ID", Description = "Retrieve a Manhaj by its ID.")]
         [ProducesResponseType(typeof(GetManhajDto), 200)]
@@ -75,14 +80,7 @@ namespace Ratel_Api.Controllers.V1
         {
             return Response(await _manhajService.DetailsAsync(id));
         }
-        [HttpGet(Routing.Manhajs.Exists)]
-        [SwaggerOperation(Summary = "Check if a Manhaj exists", Description = "Checks if a Manhaj exists by ID.")]
-        [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
-        public async Task<IActionResult> ExistsAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
-        {
-            var result = await _manhajService.ExistsAsync(id);
-            return Response(result);
-        }
+
     }
 
 
