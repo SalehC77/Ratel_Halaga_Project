@@ -1,5 +1,6 @@
 ﻿using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.Manahj;
+using Ratel_Api.Helpers;
 
 namespace Ratel_Api.Interfaces
 {
@@ -10,7 +11,12 @@ namespace Ratel_Api.Interfaces
 
                    CancellationToken ct = default);
 
-        Task<ApiResponse<IEnumerable<GetManhajDto>>> GetAllAsync(CancellationToken ct = default);
+        Task<ApiResponse<PaginatedResult<GetManhajDto>>> GetAllAsync(
+         string? name = null,
+         string? authorName = null,
+         int page = 1,
+         int pageSize = 10,
+         CancellationToken ct = default);
 
         Task<ApiResponse<GetManhajDto>> GetByIdAsync(int id, CancellationToken ct = default);
 
@@ -23,6 +29,5 @@ namespace Ratel_Api.Interfaces
 
         Task<ApiResponse<DetailsManhajDto>> DetailsAsync(int id, CancellationToken ct = default);
 
-        Task<ApiResponse<bool>> ExistsAsync(int id, CancellationToken ct = default);
     }
 }

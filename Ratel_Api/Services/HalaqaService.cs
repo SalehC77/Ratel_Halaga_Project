@@ -24,11 +24,11 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
         public async Task<ApiResponse<PaginatedResult<GetHalaqaDto>>> GetAllAsync(
-    string? name = null,
-    int? academicYearId = null,
-    int page = 1,
-    int pageSize = 10,
-    CancellationToken ct = default)
+                string? name = null,
+                int? academicYearId = null,
+                int page = 1,
+                int pageSize = 10,
+                CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Halaqat with filters and pagination");
 
@@ -235,23 +235,7 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<IEnumerable<GetHalaqaDto>>> GetAllAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching all halaqat");
 
-            var halaqat = await _context.Halaqas
-                .Include(h => h.Teacher)
-                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
-                .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
-                .AsNoTracking()
-                .ToListAsync(ct);
-
-            if (!halaqat.Any())
-                return ApiResponse<IEnumerable<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
-
-            var result = _mapper.Map<IEnumerable<GetHalaqaDto>>(halaqat);
-            return ApiResponse<IEnumerable<GetHalaqaDto>>.Success(result);
-        }
 
         public async Task<ApiResponse<GetHalaqaDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
