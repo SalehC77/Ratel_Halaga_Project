@@ -4,6 +4,7 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.ManahjPath;
 using Ratel_Api.Entities;
+using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using System.Net;
 
@@ -42,20 +43,38 @@ namespace Ratel_Api.Services
             }
         }
 
-        public async Task<ApiResponse<IEnumerable<GetMemorizationPathDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PaginatedResult<GetMemorizationPathDto>>> GetAllAsync(string? nameFilter, int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching all Memorization Paths");
+            _logger.LogInformation("Fetching all Memorization Paths with filter {Filter}, page {Page}, size {PageSize}",
+                nameFilter, page, pageSize);
 
-            var list = await _context.MemorizationPath.AsNoTracking().ToListAsync(ct);
+            var query = _context.MemorizationPath.AsNoTracking().AsQueryable();
 
-            if (!list.Any())
+            if (!string.IsNullOrWhiteSpace(nameFilter))
             {
-                _logger.LogWarning("No Memorization Paths found");
-                return ApiResponse<IEnumerable<GetMemorizationPathDto>>.Error(HttpStatusCode.NotFound, "No Memorization Paths found");
+                query = query.Where(m => m.Name.Contains(nameFilter));
             }
 
-            var result = _mapper.Map<IEnumerable<GetMemorizationPathDto>>(list);
-            return ApiResponse<IEnumerable<GetMemorizationPathDto>>.Success(result);
+            var count = await query.CountAsync(ct);
+
+            if (count == 0)
+            {
+                _logger.LogWarning("No Memorization Paths found");
+                return ApiResponse<PaginatedResult<GetMemorizationPathDto>>
+                    .Error(HttpStatusCode.NotFound, "No Memorization Paths found");
+            }
+
+            var list = await query
+                .OrderBy(m => m.PathId)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(ct);
+
+            var result = _mapper.Map<List<GetMemorizationPathDto>>(list);
+
+            var paginated = PaginatedResult<GetMemorizationPathDto>.Success(result, count, page, pageSize);
+
+            return ApiResponse<PaginatedResult<GetMemorizationPathDto>>.Success(paginated);
         }
 
         public async Task<ApiResponse<GetMemorizationPathDto>> GetByIdAsync(int id, CancellationToken ct = default)
