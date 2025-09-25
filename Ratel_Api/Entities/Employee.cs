@@ -29,7 +29,7 @@ public partial class Employee
     [MaxLength(20)]
     public string PassportNumber { get; set; }
 
-    public bool IsIjazah { get; set; } = false;
+    public bool IsMojaz { get; set; } = false;
 
     public int PersonId { get; set; }
     public Person Person { get; set; }

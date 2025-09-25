@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;
 
-public partial class MemorizationPath
+public  class MemorizationPath
 {
     public int PathId { get; set; }
 

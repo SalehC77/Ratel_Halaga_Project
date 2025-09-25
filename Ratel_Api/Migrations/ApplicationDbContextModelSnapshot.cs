@@ -362,6 +362,43 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
+                {
+                    b.Property<int>("DailyEvaluationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("DailyEvaluationID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
+
+                    b.Property<string>("AttendanceStatus")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<double?>("MemorizeScore")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("ReviewScore")
+                        .HasColumnType("float");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int")
+                        .HasColumnName("StudentID");
+
+                    b.Property<double?>("TotalScore")
+                        .HasColumnType("float");
+
+                    b.HasKey("DailyEvaluationId");
+
+                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
+
+                    b.ToTable("DailyEvaluation", (string)null);
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
@@ -435,7 +472,7 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<bool>("IsIjazah")
+                    b.Property<bool>("IsMojaz")
                         .HasColumnType("bit");
 
                     b.Property<string>("JobTitle")
@@ -481,7 +518,7 @@ namespace Ratel_Api.Migrations
                             Courses = "دورة إدارة النظام",
                             Education = "بكالوريوس",
                             Experience = "5 سنوات",
-                            IsIjazah = false,
+                            IsMojaz = false,
                             JobTitle = "مدير النظام",
                             MaritalStatus = "أعزب",
                             MemorizationLevel = "10 أجزاء",
@@ -633,7 +670,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة الهدى",
                             Period = "مسائي",
-                            TeacherId = 2
+                            TeacherId = 4
                         },
                         new
                         {
@@ -641,7 +678,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة الفلاح",
                             Period = "صباحي",
-                            TeacherId = 1
+                            TeacherId = 5
                         },
                         new
                         {
@@ -649,7 +686,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة التقوى",
                             Period = "مسائي",
-                            TeacherId = 2
+                            TeacherId = 6
                         },
                         new
                         {
@@ -657,7 +694,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة البر",
                             Period = "صباحي",
-                            TeacherId = 1
+                            TeacherId = 7
                         },
                         new
                         {
@@ -665,7 +702,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة الإحسان",
                             Period = "مسائي",
-                            TeacherId = 2
+                            TeacherId = 8
                         },
                         new
                         {
@@ -673,7 +710,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة الصديق",
                             Period = "صباحي",
-                            TeacherId = 2
+                            TeacherId = 9
                         },
                         new
                         {
@@ -681,7 +718,7 @@ namespace Ratel_Api.Migrations
                             AcademicYearId = 1,
                             Name = "حلقة الفاروق",
                             Period = "مسائي",
-                            TeacherId = 3
+                            TeacherId = 10
                         });
                 });
 
@@ -1171,29 +1208,9 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<string>("Courses")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<int?>("EmployeeId")
                         .HasColumnType("int")
                         .HasColumnName("EmployeeID");
-
-                    b.Property<string>("Idnumber")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("nvarchar(11)");
-
-                    b.Property<bool>("IsAdministrator")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsMojaz")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("MaritalStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
 
                     b.Property<int?>("PersonId")
                         .HasColumnType("int")
@@ -1249,43 +1266,6 @@ namespace Ratel_Api.Migrations
                     b.HasIndex(new[] { "TeacherId" }, "IX_TeacherAttendance_TeacherID");
 
                     b.ToTable("TeacherAttendance", (string)null);
-                });
-
-            modelBuilder.Entity("Ratel_Api.Models.DailyEvaluation", b =>
-                {
-                    b.Property<int>("DailyEvaluationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("DailyEvaluationID");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
-
-                    b.Property<string>("AttendanceStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<double?>("MemorizeScore")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("ReviewScore")
-                        .HasColumnType("float");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int")
-                        .HasColumnName("StudentID");
-
-                    b.Property<double?>("TotalScore")
-                        .HasColumnType("float");
-
-                    b.HasKey("DailyEvaluationId");
-
-                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
-
-                    b.ToTable("DailyEvaluation", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1348,6 +1328,17 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Person");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
@@ -1483,17 +1474,6 @@ namespace Ratel_Api.Migrations
                         .HasForeignKey("TeacherId");
 
                     b.Navigation("Teacher");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Models.DailyEvaluation", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.AcademicYear", b =>

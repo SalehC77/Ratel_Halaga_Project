@@ -66,16 +66,7 @@ namespace Ratel_Api.Helpers
             public const string Details = Prefix+"details";
             public const string Exists = Prefix + "/exists";
         }
-        public static class Roles
-        {
-            public const string Prefix = Rule + "roles";
 
-            public const string Add = Prefix;
-            public const string GetAll =Prefix;
-            public const string GetById = Prefix+ "/{id:int}";
-            public const string Update = Prefix+ "/{id:int}";
-            public const string Delete = Prefix+ "/{id:int}";
-        }
         public static class Attendance
         {
             public const string Prefix = Rule + "attendance";
