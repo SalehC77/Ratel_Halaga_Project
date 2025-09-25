@@ -19,7 +19,7 @@ namespace Ratel_Api.Controllers.V1
             _halaqaService = halaqaService;
         }
 
-        [HttpPost(Routing.Halaqas.Add)]
+        [HttpPost(Halaqas.Add)]
         [SwaggerOperation(Summary = "Add a new Halaqa", Description = "Creates a new Halaqa with optional Manhajs and Paths.")]
         [ProducesResponseType(typeof(ReturnHalaqaDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -29,7 +29,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpGet(Routing.Halaqas.GetAll)]
+        [HttpGet(Halaqas.GetAll)]
         [SwaggerOperation(Summary = "Get all Halaqat", Description = "Retrieves all Halaqat in the system with optional filters and pagination.")]
         [ProducesResponseType(typeof(PaginatedResult<GetHalaqaDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -45,7 +45,7 @@ namespace Ratel_Api.Controllers.V1
         }
 
 
-        [HttpGet(Routing.Halaqas.GetById)]
+        [HttpGet(Halaqas.GetById)]
         [SwaggerOperation(Summary = "Get Halaqa by ID", Description = "Retrieves a specific Halaqa by its ID.")]
         [ProducesResponseType(typeof(GetHalaqaDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -55,7 +55,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpPut(Routing.Halaqas.Update)]
+        [HttpPut(Halaqas.Update)]
         [SwaggerOperation(Summary = "Update a Halaqa", Description = "Updates an existing Halaqa, including Manhajs and Paths.")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -67,7 +67,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpDelete(Routing.Halaqas.Delete)]
+        [HttpDelete(Halaqas.Delete)]
         [SwaggerOperation(Summary = "Delete a Halaqa", Description = "Deletes a specific Halaqa by its ID.")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -76,7 +76,7 @@ namespace Ratel_Api.Controllers.V1
             var result = await _halaqaService.DeleteAsync(id);
             return Response(result);
         }
-        [HttpGet(Routing.Halaqas.Details)]
+        [HttpGet(Halaqas.Details)]
         [SwaggerOperation(Summary = "Get Halaqa details by ID", Description = "Retrieves full details of a Halaqa including Manhajs, Paths, Students, Teacher, and Academic Year.")]
         [ProducesResponseType(typeof(DetailsHalaqaDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

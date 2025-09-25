@@ -19,7 +19,7 @@ namespace Ratel_Api.Controllers.V1
             _manhajService = manhajService;
         }
 
-        [HttpGet(Routing.Manhajs.GetAll)]
+        [HttpGet(Manhajs.GetAll)]
         [SwaggerOperation(Summary = "Retrieve all Manhajs", Description = "Retrieves all Manhajs with filters and pagination.")]
         [ProducesResponseType(typeof(PaginatedResult<GetManhajDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -33,7 +33,7 @@ namespace Ratel_Api.Controllers.V1
             var result = await _manhajService.GetAllAsync(name, authorName, page, pageSize, ct);
             return Response(result);
         }
-        [HttpGet(Routing.Manhajs.GetById)]
+        [HttpGet(Manhajs.GetById)]
         [SwaggerOperation(Summary = "Get Manhaj by ID", Description = "Retrieve a Manhaj by its ID.")]
         [ProducesResponseType(typeof(GetManhajDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -42,7 +42,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.GetByIdAsync(id));
         }
 
-        [HttpPost(Routing.Manhajs.Add)]
+        [HttpPost(Manhajs.Add)]
         [Consumes("multipart/form-data")]
         [SwaggerOperation(Summary = "Add a new Manhaj", Description = "Adds a new Manhaj including optional PDF and image.")]
         [ProducesResponseType(typeof(GetManhajDto), 201)]
@@ -54,7 +54,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.AddAsync(dto));
         }
 
-        [HttpPut(Routing.Manhajs.Update)]
+        [HttpPut(Manhajs.Update)]
         [Consumes("multipart/form-data")]
         [SwaggerOperation(Summary = "Update Manhaj", Description = "Updates an existing Manhaj including optional PDF and image.")]
         [ProducesResponseType(204)]
@@ -66,7 +66,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.UpdateAsync(id, dto));
         }
 
-        [HttpDelete(Routing.Manhajs.Delete)]
+        [HttpDelete(Manhajs.Delete)]
         [SwaggerOperation(Summary = "Delete Manhaj", Description = "Deletes a specific Manhaj by ID.")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -75,7 +75,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.DeleteAsync(id));
         }
 
-        [HttpGet(Routing.Manhajs.Details)]
+        [HttpGet(Manhajs.Details)]
         [SwaggerOperation(Summary = "Get Manhaj details", Description = "Retrieve Manhaj details including associated Halaqas.")]
         [ProducesResponseType(typeof(GetManhajDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
