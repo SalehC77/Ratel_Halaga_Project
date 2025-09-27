@@ -19,12 +19,20 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
 
-        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(int managerUserId, AddNotificationScheduleDto dto, CancellationToken ct = default)
+        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(string managerUserId, AddNotificationScheduleDto dto, CancellationToken ct = default)
         {
+            var manager = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == managerUserId, ct);
+
+            if (manager == null)
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "Manager not found.");
+
             var existingSchedule = await _context.NotificationSchedules.FirstOrDefaultAsync(ct);
             if (existingSchedule != null)
                 return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "A schedule already exists. Delete it before adding a new one.");
 
+     
             var schedule = new NotificationSchedule
             {
                 UserId = managerUserId,
