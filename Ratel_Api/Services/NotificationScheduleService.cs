@@ -2,7 +2,6 @@
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.NotificationSchedule;
-using Ratel_Api.Dto.NotificationSchedules;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using System.Net;
@@ -20,11 +19,15 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
 
-        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(AddNotificationScheduleDto dto, CancellationToken ct = default)
+        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(int managerUserId, AddNotificationScheduleDto dto, CancellationToken ct = default)
         {
+            var existingSchedule = await _context.NotificationSchedules.FirstOrDefaultAsync(ct);
+            if (existingSchedule != null)
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "A schedule already exists. Delete it before adding a new one.");
+
             var schedule = new NotificationSchedule
             {
-                UserId = dto.UserId,
+                UserId = managerUserId,
                 DayOfWeek = dto.DayOfWeek,
                 TimeOfDay = dto.TimeOfDay,
                 IsActive = dto.IsActive,
@@ -47,54 +50,30 @@ namespace Ratel_Api.Services
             return ApiResponse<GetNotificationScheduleDto>.Success(result);
         }
 
-        public async Task<ApiResponse<List<GetNotificationScheduleDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<GetNotificationScheduleDto>> GetCurrentAsync(CancellationToken ct = default)
         {
-            var schedules = await _context.NotificationSchedules
-                .AsNoTracking()
-                .Select(s => new GetNotificationScheduleDto
-                {
-                    Id = s.Id,
-                    UserId = s.UserId,
-                    DayOfWeek = s.DayOfWeek,
-                    TimeOfDay = s.TimeOfDay,
-                    IsActive = s.IsActive,
-                    CreatedAt = s.CreatedAt
-                })
-                .ToListAsync(ct);
-
-            if (!schedules.Any())
-                return ApiResponse<List<GetNotificationScheduleDto>>.Error(HttpStatusCode.NotFound, "No notification schedules found");
-
-            return ApiResponse<List<GetNotificationScheduleDto>>.Success(schedules);
-        }
-
-        public async Task<ApiResponse<GetNotificationScheduleDto>> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            var schedule = await _context.NotificationSchedules
-                .AsNoTracking()
-                .Where(s => s.Id == id)
-                .Select(s => new GetNotificationScheduleDto
-                {
-                    Id = s.Id,
-                    UserId = s.UserId,
-                    DayOfWeek = s.DayOfWeek,
-                    TimeOfDay = s.TimeOfDay,
-                    IsActive = s.IsActive,
-                    CreatedAt = s.CreatedAt
-                })
-                .FirstOrDefaultAsync(ct);
-
+            var schedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
             if (schedule == null)
-                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.NotFound, "Notification schedule not found");
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.NotFound, "No schedule found");
 
-            return ApiResponse<GetNotificationScheduleDto>.Success(schedule);
+            var result = new GetNotificationScheduleDto
+            {
+                Id = schedule.Id,
+                UserId = schedule.UserId,
+                DayOfWeek = schedule.DayOfWeek,
+                TimeOfDay = schedule.TimeOfDay,
+                IsActive = schedule.IsActive,
+                CreatedAt = schedule.CreatedAt
+            };
+
+            return ApiResponse<GetNotificationScheduleDto>.Success(result);
         }
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateNotificationScheduleDto dto, CancellationToken ct = default)
         {
             var schedule = await _context.NotificationSchedules.FindAsync(new object[] { id }, ct);
             if (schedule == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Notification schedule not found");
+                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Schedule not found");
 
             schedule.DayOfWeek = dto.DayOfWeek;
             schedule.TimeOfDay = dto.TimeOfDay;
@@ -103,20 +82,19 @@ namespace Ratel_Api.Services
             _context.NotificationSchedules.Update(schedule);
             await _context.SaveChangesAsync(ct);
 
-            return ApiResponse<string>.Success("Notification schedule updated successfully");
+            return ApiResponse<string>.Success("Schedule updated successfully");
         }
 
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
             var schedule = await _context.NotificationSchedules.FindAsync(new object[] { id }, ct);
             if (schedule == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Notification schedule not found");
+                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Schedule not found");
 
             _context.NotificationSchedules.Remove(schedule);
             await _context.SaveChangesAsync(ct);
 
-            return ApiResponse<string>.Success("Notification schedule deleted successfully");
+            return ApiResponse<string>.Success("Schedule deleted successfully");
         }
     }
 }
-
