@@ -29,7 +29,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     
 options.UseSqlServer(
-        builder.Configuration.GetConnectionString("RemoteConnection"),
+        builder.Configuration.GetConnectionString("DefaultConnection"),
         sqlOptions =>
         {
             sqlOptions.EnableRetryOnFailure(

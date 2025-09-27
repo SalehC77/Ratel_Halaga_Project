@@ -27,7 +27,16 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetMistakeTypeDto>> AddAsync(AddMistakeTypeDto dto, CancellationToken ct = default)
         {
-            var mistakeType = new MistakeType { Name = dto.Name };
+            var nextId = await _context.MistakeTypes
+               .OrderByDescending(m => m.Id)
+               .Select(m => m.Id)
+               .FirstOrDefaultAsync(ct) + 1;
+
+            var mistakeType = new MistakeType
+            {
+                Id = nextId, 
+                Name = dto.Name
+            };
             if (await _context.MistakeTypes.AnyAsync(m => m.Name == dto.Name, ct))
             {
                 return ApiResponse<GetMistakeTypeDto>.Error(HttpStatusCode.BadRequest, "Mistake type with the same name already exists");
@@ -71,7 +80,10 @@ namespace Ratel_Api.Services
             var mistakeType = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == id, ct);
             if (mistakeType == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Mistake type not found");
-
+            if (await _context.MistakeTypes.AnyAsync(m => m.Name == dto.Name, ct))
+            {
+                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "Mistake type with the same name already exists");
+            }
             mistakeType.Name = dto.Name;
             _context.MistakeTypes.Update(mistakeType);
             await _context.SaveChangesAsync(ct);
