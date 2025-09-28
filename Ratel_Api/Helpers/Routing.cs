@@ -104,7 +104,17 @@ namespace Ratel_Api.Helpers
                 public const string Confirm = Prefix + "/confirm";
             }
 
+
             public const string ConfirmEmailOtp = Prefix + "/confirm-email-otp";
+        }
+        public static class MistakeTypes
+        {
+            public const string Prefix = Rule + "mistake-types";
+            public const string Add = Prefix;
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
         }
 
     }

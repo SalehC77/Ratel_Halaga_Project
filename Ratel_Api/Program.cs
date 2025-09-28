@@ -29,7 +29,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     
 options.UseSqlServer(
-        builder.Configuration.GetConnectionString("RemoteConnection"),
+        builder.Configuration.GetConnectionString("DefaultConnection"),
         sqlOptions =>
         {
             sqlOptions.EnableRetryOnFailure(
@@ -194,6 +194,7 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
 builder.Services.AddScoped<IManhajService, ManhajService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>());
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
+builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();  
 
 #endregion
 #region Email Settings
