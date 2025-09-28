@@ -5,6 +5,7 @@ using Ratel_Api.Dto.NotificationSchedule;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using System.Net;
+using System.Security.Claims;
 
 namespace Ratel_Api.Services
 {
@@ -19,23 +20,26 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
 
-        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(string managerUserId, AddNotificationScheduleDto dto, CancellationToken ct = default)
+        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(AddNotificationScheduleDto dto, ClaimsPrincipal user, CancellationToken ct = default)
         {
-            var manager = await _context.Users
-                .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Id == managerUserId, ct);
+            if (user == null || !user.Identity!.IsAuthenticated)
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "User is not authenticated.");
 
-            if (manager == null)
+            var userIdClaim = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim))
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "Invalid user.");
+
+            var managerExists = await _context.Users.AsNoTracking().AnyAsync(u => u.Id == userIdClaim, ct);
+            if (!managerExists)
                 return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "Manager not found.");
 
             var existingSchedule = await _context.NotificationSchedules.FirstOrDefaultAsync(ct);
             if (existingSchedule != null)
                 return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "A schedule already exists. Delete it before adding a new one.");
 
-     
             var schedule = new NotificationSchedule
             {
-                UserId = managerUserId,
+                UserId = userIdClaim,
                 DayOfWeek = dto.DayOfWeek,
                 TimeOfDay = dto.TimeOfDay,
                 IsActive = dto.IsActive,

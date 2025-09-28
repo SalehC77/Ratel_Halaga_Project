@@ -17,15 +17,15 @@ namespace Ratel_Api.Controllers.V1
             _service = service;
         }
 
-        //[HttpPost(NotificationSchedules.Add)]
-        //[SwaggerOperation(Summary = "Add a new NotificationSchedule", Description = "Adds a new NotificationSchedule. Only one schedule is allowed per week.")]
-        //[ProducesResponseType(typeof(GetNotificationScheduleDto), 201)]
-        //[ProducesResponseType(typeof(ProblemDetails), 400)]
-        //public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("NotificationSchedule data", Required = true)] AddNotificationScheduleDto dto)
-        //{
-        //    var managerUserId = GetCurrentUserId(); 
-        //    return Response(await _service.AddAsync(managerUserId, dto));
-        //}
+        [HttpPost(NotificationSchedules.Add)]
+        [SwaggerOperation(Summary = "Add a new NotificationSchedule", Description = "Adds a new NotificationSchedule. Only one schedule is allowed per week.")]
+        [ProducesResponseType(typeof(GetNotificationScheduleDto), 201)]
+        [ProducesResponseType(typeof(ProblemDetails), 400)]
+        public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("NotificationSchedule data", Required = true)] AddNotificationScheduleDto dto)
+        {
+            return Response(await _service.AddAsync(dto, User));
+        }
+
 
         [HttpPut(NotificationSchedules.Update)]
         [SwaggerOperation(Summary = "Update NotificationSchedule", Description = "Updates the existing NotificationSchedule.")]
