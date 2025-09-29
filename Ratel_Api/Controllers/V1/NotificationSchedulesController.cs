@@ -23,7 +23,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("NotificationSchedule data", Required = true)] AddNotificationScheduleDto dto)
         {
-            return Response(await _service.AddAsync(dto, User));
+            return Response(await _service.AddAsync(dto));
         }
 
 
@@ -46,7 +46,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _service.DeleteAsync(id));
         }
 
-        [HttpGet(NotificationSchedules.GetAll)]
+        [HttpGet(NotificationSchedules.GetCurrent)]
         [SwaggerOperation(Summary = "Get the current NotificationSchedule", Description = "Retrieves the single NotificationSchedule if it exists.")]
         [ProducesResponseType(typeof(GetNotificationScheduleDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]

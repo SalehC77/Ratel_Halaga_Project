@@ -6,6 +6,7 @@ using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using System.Net;
 using System.Security.Claims;
+using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Services
 {
@@ -20,32 +21,27 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
 
-        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(AddNotificationScheduleDto dto, ClaimsPrincipal user, CancellationToken ct = default)
+        public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(AddNotificationScheduleDto dto, CancellationToken ct = default)
         {
-            if (user == null || !user.Identity!.IsAuthenticated)
-                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "User is not authenticated.");
+            
+            var manager = await _context.Users.AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Email == dto.Email, ct);
 
-            var userIdClaim = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (string.IsNullOrEmpty(userIdClaim))
-                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "Invalid user.");
-
-            var managerExists = await _context.Users.AsNoTracking().AnyAsync(u => u.Id == userIdClaim, ct);
-            if (!managerExists)
+            if (manager == null)
                 return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "Manager not found.");
 
-            var existingSchedule = await _context.NotificationSchedules.FirstOrDefaultAsync(ct);
+            var existingSchedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
             if (existingSchedule != null)
-                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.BadRequest, "A schedule already exists. Delete it before adding a new one.");
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.Conflict, "A schedule already exists. Only one schedule is allowed.");
 
             var schedule = new NotificationSchedule
             {
-                UserId = userIdClaim,
+                UserId = manager.Id, 
                 DayOfWeek = dto.DayOfWeek,
                 TimeOfDay = dto.TimeOfDay,
                 IsActive = dto.IsActive,
                 CreatedAt = DateTime.UtcNow
             };
-
             _context.NotificationSchedules.Add(schedule);
             await _context.SaveChangesAsync(ct);
 
@@ -83,7 +79,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateNotificationScheduleDto dto, CancellationToken ct = default)
         {
-            var schedule = await _context.NotificationSchedules.FindAsync(new object[] { id }, ct);
+            var schedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
             if (schedule == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Schedule not found");
 
@@ -99,7 +95,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
-            var schedule = await _context.NotificationSchedules.FindAsync(new object[] { id }, ct);
+            var schedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
             if (schedule == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Schedule not found");
 

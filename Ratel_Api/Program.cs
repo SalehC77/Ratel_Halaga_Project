@@ -19,6 +19,7 @@ using Serilog;
 
 using System;
 using System.Globalization;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -29,7 +30,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     
 options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
+        builder.Configuration.GetConnectionString("RemoteConnection"),
         sqlOptions =>
         {
             sqlOptions.EnableRetryOnFailure(
@@ -110,7 +111,9 @@ builder.Services.AddAuthentication(options =>
         ValidateIssuerSigningKey = true,
         ValidIssuer = jwt.Issuer,
         ValidAudience = jwt.Audience,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.signingKey))
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.signingKey)),
+        NameClaimType = ClaimTypes.Name,        
+        RoleClaimType = ClaimTypes.Role
     };
 });
 
@@ -180,7 +183,6 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 #region Serillog
 builder.Host.UseSerilog((context, loggerConfig) =>
 loggerConfig.ReadFrom.Configuration(context.Configuration));
-// ✅ Configure Sentry for Production 
 #endregion
 
 #region DI Services
@@ -194,7 +196,9 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
 builder.Services.AddScoped<IManhajService, ManhajService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>());
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
-builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();  
+builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
+builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
+
 
 #endregion
 #region Email Settings
