@@ -12,6 +12,7 @@ using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Helpers.Job_Scheduler;
 using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
@@ -217,6 +218,11 @@ var app = builder.Build();
 //app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //app.UseRateLimiter();
+
+
+app.UseHangfireDashboard("/hangfire");
+HangfireJobScheduler.ScheduleNotificationJob(app.Services);
+// Schedule jobs dynamically from DB
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 
