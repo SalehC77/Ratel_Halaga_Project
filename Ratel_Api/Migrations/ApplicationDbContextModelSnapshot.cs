@@ -1007,8 +1007,9 @@ namespace Ratel_Api.Migrations
                     b.Property<TimeOnly>("TimeOfDay")
                         .HasColumnType("time");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id")
                         .HasName("PK__Notifica__3214EC07B4B02B7A");
@@ -1084,8 +1085,8 @@ namespace Ratel_Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateOnly?>("BirthDate")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -1105,7 +1106,7 @@ namespace Ratel_Api.Migrations
                         {
                             PersonId = 1,
                             Address = "اليمن - صنعاء",
-                            BirthDate = new DateOnly(1990, 1, 1),
+                            BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "مشرف النظام",
                             PhoneNumber = "777777777"
                         });
