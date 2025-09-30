@@ -202,6 +202,7 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>())
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
+builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 
 
 #endregion
