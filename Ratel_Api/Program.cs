@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -40,7 +41,9 @@ options.UseSqlServer(
             );
         }));
 
-
+builder.Services.AddHangfire(config=>
+  config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
+builder.Services.AddHangfireServer();
 
 #region AddControllers
 builder.Services.AddControllers()
