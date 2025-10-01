@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -11,6 +12,7 @@ using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Helpers.Job_Scheduler;
 using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
@@ -40,7 +42,9 @@ options.UseSqlServer(
             );
         }));
 
-
+builder.Services.AddHangfire(config=>
+  config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
+builder.Services.AddHangfireServer();
 
 #region AddControllers
 builder.Services.AddControllers()
@@ -198,6 +202,7 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>())
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
+builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 
 
 #endregion
@@ -214,6 +219,11 @@ var app = builder.Build();
 //app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //app.UseRateLimiter();
+
+
+app.UseHangfireDashboard("/hangfire");
+HangfireJobScheduler.ScheduleNotificationJob(app.Services);
+// Schedule jobs dynamically from DB
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 
