@@ -26,17 +26,18 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
   
     public virtual DbSet<CenterRequest> CenterRequests { get; set; }
 
-
-
-    public virtual DbSet<DailyEvaluation> DailyEvaluations { get; set; }
-
+    public virtual DbSet<DailyMemorizationMistakes> DailyMemorizationMistakes { get; set; }
+    public virtual DbSet<DailyReviewMistakes> DailyReviewMistakes { get; set; }
+    public virtual DbSet<Appreciation> Appreciations { get; set; }
+    public virtual DbSet<AppreciationAndGrades> AppreciationAndGrades { get; set; }
+    public virtual DbSet<ExamMistakes> ExamMistakes { get; set; }
+    public virtual DbSet<GradesType> GradesType { get; set; }   
+    public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
     public virtual DbSet<DailyMemorization> DailyMemorizations { get; set; }
 
     public virtual DbSet<DailyReview> DailyReviews { get; set; }
 
     public virtual DbSet<Employee> Employees { get; set; }
-
-    public virtual DbSet<EvaluationMistake> EvaluationMistakes { get; set; }
 
     public virtual DbSet<Exam> Exams { get; set; }
 
@@ -116,17 +117,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     });
 
 
-        modelBuilder.Entity<DailyEvaluation>(entity =>
-        {
-            entity.ToTable("DailyEvaluation");
-
-            entity.HasIndex(e => e.StudentId, "IX_DailyEvaluation_StudentID");
-
-            entity.Property(e => e.DailyEvaluationId).HasColumnName("DailyEvaluationID");
-            entity.Property(e => e.AttendanceStatus).HasMaxLength(20);
-            entity.Property(e => e.StudentId).HasColumnName("StudentID");
-
-        });
 
         modelBuilder.Entity<DailyMemorization>(entity =>
         {
@@ -157,21 +147,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.PassportNumber).HasMaxLength(255);
         });
 
-        modelBuilder.Entity<EvaluationMistake>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__Evaluati__3214EC072DC68AC4");
-
-            entity.ToTable("EvaluationMistake");
-
-            entity.HasIndex(e => new { e.EvaluationId, e.MistakeTypeId }, "UQ_EvalMistake").IsUnique();
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-
-            entity.HasOne(d => d.MistakeType).WithMany(p => p.EvaluationMistakes)
-                .HasForeignKey(d => d.MistakeTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_EvaluationMistake");
-        });
 
         modelBuilder.Entity<Exam>(entity =>
         {
@@ -373,10 +348,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
 
-            entity.HasOne(d => d.Student).WithMany(p => p.StudentEvaluations)
-                .HasForeignKey(d => d.StudentId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Student_Evalution");
         });
 
 
