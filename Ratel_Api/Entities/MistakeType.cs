@@ -9,5 +9,8 @@ public partial class MistakeType
 
     public string Name { get; set; } = null!;
 
-    public virtual ICollection<EvaluationMistake> EvaluationMistakes { get; set; } = new List<EvaluationMistake>();
+    public ICollection<DailyMemorizationMistakes>? DailyMemorizationMistakes { get; set; }
+    public ICollection<DailyReviewMistakes>? DailyReviewMistakes { get; set; }
+    public ICollection<ExamMistakes>? ExamMistakes { get; set; }
+
 }

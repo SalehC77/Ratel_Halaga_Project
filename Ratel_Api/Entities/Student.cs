@@ -31,7 +31,10 @@ public partial class Student
     public virtual Parent? Parent { get; set; }
 
     public virtual Person? Person { get; set; }
+    public ICollection<DailyMemorization>? dailyMemorizations { get; set; }
+    public ICollection<DailyReview>? dailyReviews { get; set; }
+    public ICollection<Exam> exams { get; set; }
 
-    public virtual ICollection<StudentEvaluation> StudentEvaluations { get; set; } = new List<StudentEvaluation>();
+   // public virtual ICollection<StudentEvaluation> StudentEvaluations { get; set; } = new List<StudentEvaluation>();
 
 }

@@ -24,4 +24,5 @@ public partial class Manhaj
     public string? ImagePath { get; set; }
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();
+    public ICollection<Exam>? exams { get; set; }
 }
