@@ -14,7 +14,7 @@ namespace Ratel_Api.Data.Configurations
                 FullName = "مشرف النظام",
                 PhoneNumber = "777777777",
                 Address = "اليمن - صنعاء",
-                BirthDate = new DateOnly(1990, 1, 1)
+                BirthDate = new DateTime(1990, 1, 1)
             });
         }
     }

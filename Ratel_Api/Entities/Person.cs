@@ -16,7 +16,7 @@ public partial class Person
 
     public string Address { get; set; }
 
-    public DateOnly? BirthDate { get; set; }
+    public DateTime? BirthDate { get; set; }
 
     public  Employee? Employee { get; set; }
     public  List<Student> Students { get; set; }=new List<Student>();

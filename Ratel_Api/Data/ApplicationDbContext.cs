@@ -361,9 +361,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.Property(e => e.TeacherId).HasColumnName("TeacherID");
             entity.Property(e => e.AmountOfMemorization).HasMaxLength(20);
-            entity.Property(e => e.Courses).HasMaxLength(100);
-            entity.Property(e => e.Idnumber).HasMaxLength(11);
-            entity.Property(e => e.MaritalStatus).HasMaxLength(20);
+
 
             entity.HasOne(d => d.Employee).WithMany(p => p.Teachers)
                 .HasForeignKey(d => d.EmployeeId)

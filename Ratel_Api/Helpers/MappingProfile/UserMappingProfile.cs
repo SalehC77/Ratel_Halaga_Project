@@ -14,9 +14,8 @@ public class UserMappingProfile : Profile
         CreateMap<AddUserDto, Person>()
             .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FullName))
             .ForMember(dest => dest.PhoneNumber, opt => opt.MapFrom(src => src.PhoneNumber))
-            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address))
-            .ForMember(dest => dest.BirthDate, opt => opt.MapFrom(src =>
-                src.BirthDate.HasValue ? DateOnly.FromDateTime(src.BirthDate.Value) : (DateOnly?)null));
+            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address));
+            
 
         CreateMap<AddUserDto, Employee>()
             .ForMember(dest => dest.JobTitle, opt => opt.MapFrom(src => src.JobTitle))
@@ -27,7 +26,7 @@ public class UserMappingProfile : Profile
             .ForMember(dest => dest.MaritalStatus, opt => opt.MapFrom(src => src.MaritalStatus))
             .ForMember(dest => dest.MemorizationLevel, opt => opt.MapFrom(src => src.MemorizationLevel))
             .ForMember(dest => dest.PassportNumber, opt => opt.MapFrom(src => src.PassportNumber))
-            .ForMember(dest => dest.IsIjazah, opt => opt.MapFrom(src => src.IsIjazah));
+            .ForMember(dest => dest.IsMojaz, opt => opt.MapFrom(src => src.IsMojaz));
 
 
         CreateMap<UpdateUserDto, AppUser>()
@@ -38,9 +37,8 @@ public class UserMappingProfile : Profile
         CreateMap<UpdateUserDto, Person>()
             .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FullName))
             .ForMember(dest => dest.PhoneNumber, opt => opt.MapFrom(src => src.PhoneNumber))
-            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address))
-            .ForMember(dest => dest.BirthDate, opt => opt.MapFrom(src =>
-                src.BirthDate.HasValue ? DateOnly.FromDateTime(src.BirthDate.Value) : (DateOnly?)null));
+            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address));
+
 
         CreateMap<UpdateUserDto, Employee>()
             .ForMember(dest => dest.JobTitle, opt => opt.MapFrom(src => src.JobTitle))
@@ -51,6 +49,6 @@ public class UserMappingProfile : Profile
             .ForMember(dest => dest.MaritalStatus, opt => opt.MapFrom(src => src.MaritalStatus))
             .ForMember(dest => dest.MemorizationLevel, opt => opt.MapFrom(src => src.MemorizationLevel))
             .ForMember(dest => dest.PassportNumber, opt => opt.MapFrom(src => src.PassportNumber))
-            .ForMember(dest => dest.IsIjazah, opt => opt.MapFrom(src => src.IsIjazah));
+            .ForMember(dest => dest.IsMojaz, opt => opt.MapFrom(src => src.IsMojaz));
     }
 }

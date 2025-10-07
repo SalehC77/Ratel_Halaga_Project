@@ -69,7 +69,7 @@ namespace Ratel_Api.Dto.Users
         public string ConfirmPassword { get; set; }
 
         [Display(Name = "مجاز")]
-        public bool IsIjazah { get; set; } = false;
+        public bool IsMojaz { get; set; } = false;
 
         [Required(ErrorMessage = "مقدار الحفظ مطلوب")]
         [Display(Name = "مقدار الحفظ")]

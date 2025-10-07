@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -11,6 +12,8 @@ using Microsoft.OpenApi.Models;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using Ratel_Api.Helpers.Job_Scheduler;
+using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
 using Ratel_Api.Services;
@@ -18,6 +21,7 @@ using Serilog;
 
 using System;
 using System.Globalization;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -26,7 +30,8 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
+    
+options.UseSqlServer(
         builder.Configuration.GetConnectionString("RemoteConnection"),
         sqlOptions =>
         {
@@ -37,7 +42,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             );
         }));
 
-
+builder.Services.AddHangfire(config=>
+  config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
+builder.Services.AddHangfireServer();
 
 #region AddControllers
 builder.Services.AddControllers()
@@ -108,7 +115,9 @@ builder.Services.AddAuthentication(options =>
         ValidateIssuerSigningKey = true,
         ValidIssuer = jwt.Issuer,
         ValidAudience = jwt.Audience,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.signingKey))
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.signingKey)),
+        NameClaimType = ClaimTypes.Name,        
+        RoleClaimType = ClaimTypes.Role
     };
 });
 
@@ -178,7 +187,6 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 #region Serillog
 builder.Host.UseSerilog((context, loggerConfig) =>
 loggerConfig.ReadFrom.Configuration(context.Configuration));
-// ✅ Configure Sentry for Production 
 #endregion
 
 #region DI Services
@@ -187,6 +195,15 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
+builder.Services.AddScoped<IHalaqaService, HalaqaService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
+builder.Services.AddScoped<IManhajService, ManhajService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>());
+builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
+builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
+builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
+builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
+
 
 #endregion
 #region Email Settings
@@ -202,6 +219,11 @@ var app = builder.Build();
 //app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //app.UseRateLimiter();
+
+
+app.UseHangfireDashboard("/hangfire");
+HangfireJobScheduler.ScheduleNotificationJob(app.Services);
+// Schedule jobs dynamically from DB
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 
