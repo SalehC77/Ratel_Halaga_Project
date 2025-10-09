@@ -67,27 +67,7 @@ namespace Ratel_Api.Helpers
             public const string Exists = Prefix + "/exists";
         }
 
-        public static class Attendance
-        {
-            public const string Prefix = Rule + "attendance";
 
-            public const string AddStudentEval = Prefix+"/student";
-            public const string UpdateStudentEval = Prefix + "/{id:int}"+"student";
-            public const string GetStudentEval = Prefix + "/{id:int}"+"student";
-            public const string GetStudentsDaily = Prefix + "/{halaqaId:int}"+"student";
-
-            public const string AddTeacherAttendance = Prefix+"/teacher" ;
-            public const string UpdateTeacherAttendance = Prefix +"{id:int}"+"teacher";
-            public const string GetTeacherDaily = Prefix +"teacher";
-        }
-
-        public static class Exams
-        {
-            public const string Prefix = Rule + "exams";
-
-            public const string Prepare = Prefix ;
-            public const string Save = Prefix;
-        }
         public static class Center
         {
             public const string Prefix = Rule + "center";
