@@ -21,7 +21,7 @@ namespace Ratel_Api.Helpers
         public static class Home
         {
             public const string Prefix = Rule + "home";
-            public const string summary = Prefix + "summary";
+            public const string summary = Prefix;
 
 
         }
