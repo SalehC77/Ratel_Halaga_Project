@@ -28,21 +28,10 @@ using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    
-options.UseSqlServer(
-        builder.Configuration.GetConnectionString("RemoteConnection"),
-        sqlOptions =>
-        {
-            sqlOptions.EnableRetryOnFailure(
-                maxRetryCount: 5,
-                maxRetryDelay: TimeSpan.FromSeconds(10),
-                errorNumbersToAdd: null
-            );
-        }));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("RemoteConnection")));
 
-builder.Services.AddHangfire(config=>
+builder.Services.AddHangfire(config =>
   config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
 builder.Services.AddHangfireServer();
 
@@ -202,7 +191,8 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>())
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
-builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
+//builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
+builder.Services.AddScoped<ICenterService, CenterService>();
 
 
 #endregion

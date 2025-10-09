@@ -88,6 +88,11 @@ namespace Ratel_Api.Helpers
             public const string Prepare = Prefix ;
             public const string Save = Prefix;
         }
+        public static class Center
+        {
+            public const string Prefix = Rule + "center";
+            public const string Add = Prefix;
+        }
         public static class Auth
         {
             public const string Prefix = Rule + "auth";

@@ -12,15 +12,15 @@ namespace Ratel_Api.Helpers.Job_Scheduler
             var db= scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             var schedules = db.NotificationSchedules.Where(a=>a.IsActive).ToList();
-            foreach (var schedule in schedules)
-            {
-                var cron = BuilderCronExpresion(schedule);
-                RecurringJob.AddOrUpdate<NotificationJob>(
-             $"notification-job-{schedule.Id}",
-             job => job.SendWeeklySummaries(CancellationToken.None),
-             cron
-         );
-            }
+         //   foreach (var schedule in schedules)
+         //   {
+         //       var cron = BuilderCronExpresion(schedule);
+         //       RecurringJob.AddOrUpdate<NotificationJob>(
+         //    $"notification-job-{schedule.Id}",
+         //    job => job.SendWeeklySummaries(CancellationToken.None),
+         //    cron
+         //);
+         //   }
         }
 
         private static string BuilderCronExpresion(NotificationSchedule schedule)

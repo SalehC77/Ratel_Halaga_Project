@@ -9,9 +9,7 @@ namespace Ratel_Api.Data;
 
 public  class ApplicationDbContext : IdentityDbContext<AppUser>
 {
-    public ApplicationDbContext()
-    {
-    }
+ 
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
              : base(options)

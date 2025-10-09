@@ -376,26 +376,31 @@ namespace Ratel_Api.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("BrandColors")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("CenterName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("LogoUrl")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("Overview")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<byte>("Status")
                         .HasColumnType("tinyint");
@@ -406,43 +411,6 @@ namespace Ratel_Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CenterRequests");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
-                {
-                    b.Property<int>("DailyEvaluationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("DailyEvaluationID");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
-
-                    b.Property<string>("AttendanceStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<double?>("MemorizeScore")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("ReviewScore")
-                        .HasColumnType("float");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int")
-                        .HasColumnName("StudentID");
-
-                    b.Property<double?>("TotalScore")
-                        .HasColumnType("float");
-
-                    b.HasKey("DailyEvaluationId");
-
-                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
-
-                    b.ToTable("DailyEvaluation", (string)null);
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
