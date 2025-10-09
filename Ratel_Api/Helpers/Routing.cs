@@ -18,6 +18,14 @@ namespace Ratel_Api.Helpers
             public const string Details = Prefix+ "/details/{id:guid}";
 
         }
+        public static class Home
+        {
+            public const string Prefix = Rule + "home";
+            public const string summary = Prefix + "summary";
+
+
+        }
+
         public static class Students
         {
             public const string Prefix = Rule + "students";
