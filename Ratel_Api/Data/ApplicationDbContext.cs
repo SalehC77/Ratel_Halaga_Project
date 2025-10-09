@@ -73,7 +73,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
 
     public virtual DbSet<StudentEvaluation> StudentEvaluations { get; set; }
-
+    public virtual DbSet<Activity> Activities { get; set; }
 
 
 

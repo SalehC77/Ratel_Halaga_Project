@@ -7,6 +7,8 @@
         public int CompletedQuranStudents { get; set; }
         public int TotalTeachers { get; set; }
         public int TotalHalaqat { get; set; }
-  
+        public int TotalActivities { get; set; }
+
+
     }
 }

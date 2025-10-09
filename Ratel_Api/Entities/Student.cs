@@ -24,7 +24,7 @@ public partial class Student
     public int? PersonId { get; set; }
 
 
-
+    public DateTime CreatedAt { get; set; }
     public virtual Halaqa Halaqa { get; set; } = null!;
 
 
