@@ -34,13 +34,12 @@ namespace Ratel_Api.Services
             var user = await _userManager.FindByEmailAsync(loginDto.Email);
 
             if (user == null)
-                return ApiResponse<UserResponse>.Error(HttpStatusCode.NotFound, "User not found.");
+                return ApiResponse<UserResponse>.Error(HttpStatusCode.BadRequest, "بيانات تسجيل الدخول غير صحيحة.");
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, loginDto.Password, false);
 
             if (!result.Succeeded)
-                return ApiResponse<UserResponse>.Error(HttpStatusCode.BadRequest, "Invalid password.");
-
+                return ApiResponse<UserResponse>.Error(HttpStatusCode.BadRequest, "بيانات تسجيل الدخول غير صحيحة.");
 
             var jwtSecurityToken = await CreateJwtToken(user);
 
@@ -48,11 +47,13 @@ namespace Ratel_Api.Services
             {
                 Id = user.Id,
                 Email = loginDto.Email,
+                Role = (await _userManager.GetRolesAsync(user)).FirstOrDefault() ?? string.Empty,
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
             };
 
-            return ApiResponse<UserResponse>.Success(userResponse, "User login successful.");
+            return ApiResponse<UserResponse>.Success(userResponse, "تم تسجيل الدخول بنجاح.");
         }
+
 
 
         private async Task<JwtSecurityToken> CreateJwtToken(AppUser user)
