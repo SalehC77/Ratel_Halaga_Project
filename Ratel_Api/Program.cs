@@ -229,21 +229,18 @@ app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();
 
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+
+app.UseSwagger();
+var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
+app.UseSwaggerUI(options =>
 {
-    app.UseSwagger();
-    var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
-    app.UseSwaggerUI(options =>
-    {
-        foreach (var description in provider.ApiVersionDescriptions)
-        {
-            options.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json",
-                description.GroupName.ToUpperInvariant());
-        }
-        options.RoutePrefix = string.Empty; 
-    });
-}
+     foreach (var description in provider.ApiVersionDescriptions)
+     {
+         options.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json",
+             description.GroupName.ToUpperInvariant());
+     }
+     options.RoutePrefix = string.Empty; 
+});
 app.UseRouting();
 
 
