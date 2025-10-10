@@ -1,11 +1,13 @@
 ﻿using Ratel_Api.Helpers;
 using System.Net;
+using System.Text.Json.Serialization;
 
 namespace Ratel_Api.ApiResponse
 {
     public class ApiResponse<T>
     {
         public bool IsSuccess { get; set; }
+        [JsonConverter(typeof(JsonNumberEnumConverter))]
         public HttpStatusCode StatusCode { get; set; }
         public string Message { get; set; }
         public T? Data { get; set; }
