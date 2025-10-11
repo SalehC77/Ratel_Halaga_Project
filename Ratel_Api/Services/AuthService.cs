@@ -47,7 +47,7 @@ namespace Ratel_Api.Services
             {
                 Id = user.Id,
                 Email = loginDto.Email,
-                Role = (await _userManager.GetRolesAsync(user)).FirstOrDefault() ?? string.Empty,
+                Role = await _userManager.GetRolesAsync(user),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
             };
 
