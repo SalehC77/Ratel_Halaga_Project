@@ -238,7 +238,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex(new[] { "ExpenseId" }, "IX_ActivitiesImages_ExpenseID");
 
-                    b.ToTable("ActivitiesImages");
+                    b.ToTable("ActivitiesImages", (string)null);
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Activity", b =>
@@ -462,7 +462,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CenterRequests");
+                    b.ToTable("CenterRequests", (string)null);
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
@@ -954,7 +954,7 @@ namespace Ratel_Api.Migrations
                     b.HasIndex(new[] { "RoleType", "Metric" }, "UQ_Center_Role_Metric")
                         .IsUnique();
 
-                    b.ToTable("LeaderboardCriteria");
+                    b.ToTable("LeaderboardCriteria", (string)null);
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
@@ -1279,7 +1279,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasKey("PersonId");
 
-                    b.ToTable("People");
+                    b.ToTable("People", (string)null);
 
                     b.HasData(
                         new
