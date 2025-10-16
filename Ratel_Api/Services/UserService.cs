@@ -34,270 +34,279 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<ReturnUserDto>> AddAsync(AddUserDto dto, CancellationToken ct = default)
         {
-            try
+            if (dto.Password != dto.ConfirmPassword)
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Passwords do not match.");
+
+            if (await _userManager.FindByEmailAsync(dto.Email) != null)
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Email already in use.");
+
+            if (_userManager.Users.Any(u => u.PhoneNumber == dto.PhoneNumber))
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Phone number already in use.");
+
+            if (await _userManager.Users
+                .Include(u => u.Person)
+                .ThenInclude(p => p.Employee)
+                .AnyAsync(u => u.Person.Employee.NationalId == dto.NationalId, ct))
             {
-                if (dto.Password != dto.ConfirmPassword)
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Passwords do not match.");
-
-                if (await _userManager.FindByEmailAsync(dto.Email) != null)
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Email already in use.");
-
-                if (_userManager.Users.Any(u => u.PhoneNumber == dto.PhoneNumber))
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "Phone number already in use.");
-
-                if (await _userManager.Users
-                    .Include(u => u.Person)
-                    .ThenInclude(p => p.Employee)
-                    .AnyAsync(u => u.Person.Employee.NationalId == dto.NationalId, ct))
-                {
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "National ID already in use.");
-                }
-
-                var person = new Person
-                {
-                    FullName = dto.FullName,
-                    PhoneNumber = dto.PhoneNumber,
-                    Address = dto.Address,
-                    BirthDate = dto.BirthDate
-                };
-
-                var employee = new Employee
-                {
-                    JobTitle = dto.JobTitle,
-                    Education = dto.Education,
-                    Experience = dto.Experience,
-                    Courses = dto.Courses,
-                    NationalId = dto.NationalId,
-                    MaritalStatus = dto.MaritalStatus,
-                    MemorizationLevel = dto.MemorizationLevel,
-                    PassportNumber = dto.PassportNumber,
-                    IsMojaz = dto.IsMojaz,
-                    Person = person
-                };
-
-                var user = new AppUser
-                {
-                    Email = dto.Email,
-                    UserName = dto.Email,
-                    Person = person
-                };
-
-                var result = await _userManager.CreateAsync(user, dto.Password);
-                if (!result.Succeeded)
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
-                        string.Join("; ", result.Errors.Select(e => e.Description)));
-
-                if (dto.Roles?.Any() == true)
-                {
-                    foreach (var role in dto.Roles)
-                    {
-                        if (!await _roleManager.RoleExistsAsync(role))
-                            return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
-                    }
-
-                    await _userManager.AddToRolesAsync(user, dto.Roles);
-
-                    if (dto.Roles.Contains("معلم") || dto.Roles.Contains("معلمة"))
-                    {
-                        var teacher = new Teacher
-                        {
-                            AmountOfMemorization = dto.MemorizationLevel ?? "غير محدد",
-                            UserId = user.Id,
-                            Employee = employee,
-                            Person = person,
-                        };
-
-                        _dbContext.Teachers.Add(teacher);
-                        await _dbContext.SaveChangesAsync(ct);
-                    }
-                }
-
-                var roles = await _userManager.GetRolesAsync(user);
-
-                var returnDto = new ReturnUserDto
-                {
-                    Id = user.Id,
-                    FullName = person.FullName,
-                    Email = user.Email,
-                    PhoneNumber = person.PhoneNumber,
-                    Roles = roles.ToList()
-                };
-
-                if (roles.Contains("معلم") || roles.Contains("معلمة"))
-                {
-                    var teacher = await _dbContext.Teachers
-                        .FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
-
-                    if (teacher != null)
-                    {
-                        returnDto.TeacherId = teacher.TeacherId;
-                        returnDto.AmountOfMemorization = teacher.AmountOfMemorization;
-                    }
-                }
-
-                return ApiResponse<ReturnUserDto>.Success(returnDto, "User created successfully.");
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "National ID already in use.");
             }
-            catch (Exception ex)
+
+            await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
+
+            var person = new Person
             {
-                _logger.LogError(ex, "Error creating user.");
-                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.InternalServerError, "Error creating user.");
+                FullName = dto.FullName,
+                PhoneNumber = dto.PhoneNumber,
+                Address = dto.Address,
+                BirthDate = dto.BirthDate
+            };
+
+            var employee = new Employee
+            {
+                JobTitle = dto.JobTitle,
+                Education = dto.Education,
+                Experience = dto.Experience,
+                Courses = dto.Courses,
+                NationalId = dto.NationalId,
+                MaritalStatus = dto.MaritalStatus,
+                MemorizationLevel = dto.MemorizationLevel,
+                PassportNumber = dto.PassportNumber,
+                IsMojaz = dto.IsMojaz,
+                Person = person
+            };
+
+            var user = new AppUser
+            {
+                Email = dto.Email,
+                UserName = dto.UserName, 
+                Person = person
+            };
+
+            var result = await _userManager.CreateAsync(user, dto.Password);
+            if (!result.Succeeded)
+            {
+                await transaction.RollbackAsync(ct);
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
             }
-        }
 
-
-        public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default)
-        {
-            try
+            if (dto.Roles?.Any() == true)
             {
-                var user = await _userManager.Users
-                    .Include(u => u.Person)
-                    .ThenInclude(p => p.Employee)
-                    .FirstOrDefaultAsync(u => u.Id == id, ct);
-
-                if (user == null)
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
-
-                _mapper.Map(dto, user);
-                user.UserName = dto.Email;
-
-                if (user.Person != null)
+                foreach (var role in dto.Roles)
                 {
-                    _mapper.Map(dto, user.Person);
-
-                    if (user.Person.Employee != null)
+                    if (!await _roleManager.RoleExistsAsync(role))
                     {
-                        _mapper.Map(dto, user.Person.Employee);
+                        await transaction.RollbackAsync(ct);
+                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
                     }
                 }
 
-                var updateResult = await _userManager.UpdateAsync(user);
-                if (!updateResult.Succeeded)
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
-                        string.Join("; ", updateResult.Errors.Select(e => e.Description)));
+                await _userManager.AddToRolesAsync(user, dto.Roles);
 
-                if (dto.Roles?.Any() == true)
+                if (dto.Roles.Contains("معلم") || dto.Roles.Contains("معلمة"))
                 {
-                    foreach (var role in dto.Roles)
+                    var teacher = new Teacher
                     {
-                        if (!await _roleManager.RoleExistsAsync(role))
-                            return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
-                    }
+                        AmountOfMemorization = dto.MemorizationLevel ?? "غير محدد",
+                        UserId = user.Id,
+                        Employee = employee,
+                        Person = person
+                    };
 
-                    var existingRoles = await _userManager.GetRolesAsync(user);
-                    await _userManager.RemoveFromRolesAsync(user, existingRoles);
-                    await _userManager.AddToRolesAsync(user, dto.Roles);
-                }
-
-                if (!string.IsNullOrEmpty(dto.NewPassword))
-                {
-                    var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                    var passwordResult = await _userManager.ResetPasswordAsync(user, token, dto.NewPassword);
-                    if (!passwordResult.Succeeded)
-                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
-                            string.Join("; ", passwordResult.Errors.Select(e => e.Description)));
-                }
-
-                var updatedRoles = await _userManager.GetRolesAsync(user);
-                var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
-
-                if (updatedRoles.Contains("معلم") || updatedRoles.Contains("معلمة"))
-                {
-                    if (teacher == null)
-                    {
-                        teacher = new Teacher
-                        {
-                            AmountOfMemorization = dto.MemorizationLevel ?? user.Person?.Employee?.MemorizationLevel ?? "غير محدد",
-                            UserId = user.Id,
-                            PersonId = user.Person?.PersonId,
-                            EmployeeId = user.Person?.Employee?.EmployeeId
-                        };
-                        _dbContext.Teachers.Add(teacher);
-                    }
-                    else
-                    {
-                        teacher.AmountOfMemorization = dto.MemorizationLevel ?? teacher.AmountOfMemorization;
-                        teacher.PersonId = user.Person?.PersonId;
-                        teacher.EmployeeId = user.Person?.Employee?.EmployeeId;
-                    }
-
+                    _dbContext.Teachers.Add(teacher);
                     await _dbContext.SaveChangesAsync(ct);
                 }
-                else
-                {
-                    if (teacher != null)
-                    {
-                       _dbContext.Teachers.Remove(teacher);
-                        await _dbContext.SaveChangesAsync(ct);
-                    }
-                }
+            }
 
-                var returnDto = new ReturnUserDto
-                {
-                    Id = user.Id,
-                    FullName = user.Person?.FullName ?? string.Empty,
-                    Email = user.Email,
-                    PhoneNumber = user.PhoneNumber,
-                    Roles = updatedRoles.ToList()
-                };
+            await _dbContext.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
 
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var returnDto = new ReturnUserDto
+            {
+                Id = user.Id,
+                FullName = person.FullName,
+                Email = user.Email,
+                UserName = user.UserName, // ✅ added field for frontend
+                PhoneNumber = person.PhoneNumber,
+                Roles = roles.ToList()
+            };
+
+            if (roles.Contains("معلم") || roles.Contains("معلمة"))
+            {
+                var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
                 if (teacher != null)
                 {
                     returnDto.TeacherId = teacher.TeacherId;
                     returnDto.AmountOfMemorization = teacher.AmountOfMemorization;
                 }
+            }
 
-                return ApiResponse<ReturnUserDto>.Success(returnDto, "User updated successfully.");
-            }
-            catch (Exception ex)
+            return ApiResponse<ReturnUserDto>.Success(returnDto, "User created successfully.");
+        }
+
+        public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default)
+        {
+            var user = await _userManager.Users
+                .Include(u => u.Person)
+                .ThenInclude(p => p.Employee)
+                .FirstOrDefaultAsync(u => u.Id == id, ct);
+
+            if (user == null)
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
+
+            await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
+
+            user.Email = dto.Email;
+            user.UserName = dto.UserName ?? user.UserName; 
+            user.PhoneNumber = dto.PhoneNumber;
+
+            if (user.Person != null)
             {
-                _logger.LogError(ex, "Error updating user {UserId}", id);
-                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.InternalServerError, "Error updating user.");
+                user.Person.FullName = dto.FullName ?? user.Person.FullName;
+                user.Person.Address = dto.Address ?? user.Person.Address;
+                user.Person.BirthDate = dto.BirthDate ?? user.Person.BirthDate;
+
+                if (user.Person.Employee != null)
+                {
+                    user.Person.Employee.JobTitle = dto.JobTitle ?? user.Person.Employee.JobTitle;
+                    user.Person.Employee.Education = dto.Education ?? user.Person.Employee.Education;
+                    user.Person.Employee.Experience = dto.Experience ?? user.Person.Employee.Experience;
+                    user.Person.Employee.Courses = dto.Courses ?? user.Person.Employee.Courses;
+                    user.Person.Employee.MaritalStatus = dto.MaritalStatus ?? user.Person.Employee.MaritalStatus;
+                    user.Person.Employee.MemorizationLevel = dto.MemorizationLevel ?? user.Person.Employee.MemorizationLevel;
+                    user.Person.Employee.PassportNumber = dto.PassportNumber ?? user.Person.Employee.PassportNumber;
+                    user.Person.Employee.IsMojaz = dto.IsMojaz;
+                }
             }
+
+            var updateResult = await _userManager.UpdateAsync(user);
+            if (!updateResult.Succeeded)
+            {
+                await transaction.RollbackAsync(ct);
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
+                    string.Join("; ", updateResult.Errors.Select(e => e.Description)));
+            }
+
+            if (dto.Roles?.Any() == true)
+            {
+                foreach (var role in dto.Roles)
+                {
+                    if (!await _roleManager.RoleExistsAsync(role))
+                    {
+                        await transaction.RollbackAsync(ct);
+                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, $"Invalid role: {role}");
+                    }
+                }
+
+                var existingRoles = await _userManager.GetRolesAsync(user);
+                await _userManager.RemoveFromRolesAsync(user, existingRoles);
+                await _userManager.AddToRolesAsync(user, dto.Roles);
+            }
+
+            if (!string.IsNullOrEmpty(dto.NewPassword))
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var passwordResult = await _userManager.ResetPasswordAsync(user, token, dto.NewPassword);
+                if (!passwordResult.Succeeded)
+                {
+                    await transaction.RollbackAsync(ct);
+                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
+                        string.Join("; ", passwordResult.Errors.Select(e => e.Description)));
+                }
+            }
+
+            var updatedRoles = await _userManager.GetRolesAsync(user);
+            var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
+
+            if (updatedRoles.Contains("معلم") || updatedRoles.Contains("معلمة"))
+            {
+                if (teacher == null)
+                {
+                    teacher = new Teacher
+                    {
+                        AmountOfMemorization = dto.MemorizationLevel ?? user.Person?.Employee?.MemorizationLevel ?? "غير محدد",
+                        UserId = user.Id,
+                        PersonId = user.Person?.PersonId,
+                        EmployeeId = user.Person?.Employee?.EmployeeId
+                    };
+                    _dbContext.Teachers.Add(teacher);
+                }
+                else
+                {
+                    teacher.AmountOfMemorization = dto.MemorizationLevel ?? teacher.AmountOfMemorization;
+                    teacher.PersonId = user.Person?.PersonId;
+                    teacher.EmployeeId = user.Person?.Employee?.EmployeeId;
+                }
+
+                await _dbContext.SaveChangesAsync(ct);
+            }
+            else
+            {
+                if (teacher != null)
+                {
+                    _dbContext.Teachers.Remove(teacher);
+                    await _dbContext.SaveChangesAsync(ct);
+                }
+            }
+
+            await transaction.CommitAsync(ct);
+
+            var returnDto = new ReturnUserDto
+            {
+                Id = user.Id,
+                FullName = user.Person?.FullName ?? string.Empty,
+                Email = user.Email,
+                UserName = user.UserName, 
+                PhoneNumber = user.PhoneNumber,
+                Roles = updatedRoles.ToList()
+            };
+
+            if (teacher != null)
+            {
+                returnDto.TeacherId = teacher.TeacherId;
+                returnDto.AmountOfMemorization = teacher.AmountOfMemorization;
+            }
+
+            return ApiResponse<ReturnUserDto>.Success(returnDto, "User updated successfully.");
         }
 
 
         public async Task<ApiResponse<bool>> DeleteAsync(string id, CancellationToken ct = default)
         {
-            try
+            var user = await _userManager.Users
+                .Include(u => u.Person)
+                .ThenInclude(p => p.Employee)
+                .FirstOrDefaultAsync(u => u.Id == id, ct);
+
+            if (user == null)
+                return ApiResponse<bool>.Error(HttpStatusCode.NotFound, "User not found.");
+
+            await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
+
+            var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
+            if (teacher != null)
+                _dbContext.Teachers.Remove(teacher);
+
+            if (user.Person?.Employee != null)
+                _dbContext.Employees.Remove(user.Person.Employee);
+
+            if (user.Person != null)
+                _dbContext.People.Remove(user.Person);
+
+            var result = await _userManager.DeleteAsync(user);
+            if (!result.Succeeded)
             {
-                var user = await _userManager.Users
-                    .Include(u => u.Person)
-                    .ThenInclude(p => p.Employee)
-                    .FirstOrDefaultAsync(u => u.Id == id, ct);
-
-                if (user == null)
-                    return ApiResponse<bool>.Error(HttpStatusCode.NotFound, "User not found.");
-
-                var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
-                if (teacher != null)
-                {
-                    _dbContext.Teachers.Remove(teacher);
-                }
-
-                if (user.Person?.Employee != null)
-                {
-                    _dbContext.Employees.Remove(user.Person.Employee);
-                }
-
-                if (user.Person != null)
-                {
-                    _dbContext.People.Remove(user.Person);
-                }
-
-                var result = await _userManager.DeleteAsync(user);
-                if (!result.Succeeded)
-                    return ApiResponse<bool>.Error(HttpStatusCode.BadRequest,
-                        string.Join("; ", result.Errors.Select(e => e.Description)));
-
-                await _dbContext.SaveChangesAsync(ct);
-
-                return ApiResponse<bool>.Success(true, "User deleted successfully.");
+                await transaction.RollbackAsync(ct);
+                return ApiResponse<bool>.Error(HttpStatusCode.BadRequest,
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
             }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error deleting user {UserId}", id);
-                return ApiResponse<bool>.Error(HttpStatusCode.InternalServerError, "Error deleting user.");
-            }
+
+            await _dbContext.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+
+            return ApiResponse<bool>.Success(true, "User deleted successfully.");
         }
 
 
@@ -384,8 +393,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
         {
-            try
-            {
+          
                 if (string.IsNullOrWhiteSpace(id))
                     return ApiResponse<GetUserDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
@@ -420,31 +428,26 @@ namespace Ratel_Api.Services
                     if (roles.Contains("معلم") || roles.Contains("معلمة"))
                         _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
                 }
-
-                var dto = new GetUserDto
-                {
-                    Id = user.Id,
-                    FullName = user.Person?.FullName ?? "N/A",
-                    PhoneNumber = user.PhoneNumber,
-                    Address = user.Person?.Address,
-                    IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
-                    Roles = roles.ToList(),
-                    Teacher = teacherDto
-                };
-
-                return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
-            }
-            catch (Exception ex)
+            var dto = new GetUserDto
             {
-                _logger.LogError(ex, "Error retrieving user {UserId}", id);
-                return ApiResponse<GetUserDto>.Error(HttpStatusCode.InternalServerError, "Error retrieving user.");
-            }
+                Id = user.Id,
+                FullName = user.Person?.FullName,
+                UserName = user.UserName, 
+                PhoneNumber = user.PhoneNumber,
+                Address = user.Person?.Address,
+                IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
+                Roles = roles.ToList(),
+                Teacher = teacherDto
+            };
+
+            return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
+          
         }
 
         public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(string id, CancellationToken ct = default)
         {
-            try
-            {
+           
+           
                 if (string.IsNullOrWhiteSpace(id))
                     return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
@@ -499,12 +502,7 @@ namespace Ratel_Api.Services
                 };
 
                 return ApiResponse<UserDetailsDto>.Success(dto, "User details retrieved successfully.");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving user details {UserId}", id);
-                return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.InternalServerError, "Error retrieving user details.");
-            }
+         
         }
 
     }

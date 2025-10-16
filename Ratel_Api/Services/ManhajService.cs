@@ -14,7 +14,6 @@ namespace Ratel_Api.Services
         private readonly ApplicationDbContext _context;
         private readonly ILogger<ManhajService> _logger;
         private readonly string _pdfPath;
-        private readonly string _imagePath;
 
         public ManhajService(ApplicationDbContext context, ILogger<ManhajService> logger)
         {
@@ -22,7 +21,6 @@ namespace Ratel_Api.Services
             _logger = logger;
 
             _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
-            _imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
         }
 
         public async Task<ApiResponse<PaginatedResult<GetManhajDto>>> GetAllAsync(
@@ -65,7 +63,6 @@ namespace Ratel_Api.Services
                     PdfFilePath = m.PdfFilePath,
                     TargetAudionce = m.TargetAudionce,
                     Goals = m.Goals,
-                    ImagePath = m.ImagePath,
 
                 })
                 .ToListAsync(ct);
@@ -92,8 +89,6 @@ namespace Ratel_Api.Services
             if (dto.PdfFile != null)
                 manhaj.PdfFilePath = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
 
-            if (dto.ImageFile != null)
-                manhaj.ImagePath = await FileHelper.SaveImageAsync(dto.ImageFile, _imagePath);
 
             _context.Manhajs.Add(manhaj);
             await _context.SaveChangesAsync(ct);
@@ -108,7 +103,6 @@ namespace Ratel_Api.Services
                 PdfFilePath = manhaj.PdfFilePath,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals,
-                ImagePath = manhaj.ImagePath
             };
 
             return ApiResponse<GetManhajDto>.Success(result);
@@ -137,7 +131,7 @@ namespace Ratel_Api.Services
                 PdfFilePath = manhaj.PdfFilePath,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals,
-                ImagePath = manhaj.ImagePath,
+
 
             };
 
@@ -167,13 +161,6 @@ namespace Ratel_Api.Services
                 manhaj.PdfFilePath = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
             }
 
-            if (dto.ImageFile != null)
-            {
-                if (!string.IsNullOrEmpty(manhaj.ImagePath))
-                    FileHelper.DeleteFile(Path.GetFileName(manhaj.ImagePath), _imagePath);
-
-                manhaj.ImagePath = await FileHelper.SaveImageAsync(dto.ImageFile, _imagePath);
-            }
 
             _context.Manhajs.Update(manhaj);
             await _context.SaveChangesAsync(ct);
@@ -181,7 +168,6 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("Manhaj updated successfully");
         }
 
-        // ✅ Delete Manhaj
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("Deleting Manhaj {Id}", id);
@@ -193,8 +179,6 @@ namespace Ratel_Api.Services
             if (!string.IsNullOrEmpty(manhaj.PdfFilePath))
                 FileHelper.DeleteFile(Path.GetFileName(manhaj.PdfFilePath), _pdfPath);
 
-            if (!string.IsNullOrEmpty(manhaj.ImagePath))
-                FileHelper.DeleteFile(Path.GetFileName(manhaj.ImagePath), _imagePath);
 
             _context.Manhajs.Remove(manhaj);
             await _context.SaveChangesAsync(ct);
@@ -225,7 +209,7 @@ namespace Ratel_Api.Services
                 PdfFilePath = manhaj.PdfFilePath,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals,
-                ImagePath = manhaj.ImagePath,
+                ImagePath = manhaj.Picture,
 
             };
 

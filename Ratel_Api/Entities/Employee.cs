@@ -33,5 +33,6 @@ public partial class Employee
 
     public int PersonId { get; set; }
     public Person Person { get; set; }
+    public string UserName { get; set; }
     public List<Teacher> Teachers { get; set; } = new List<Teacher>();
 }

@@ -21,7 +21,6 @@ public  class Manhaj
 
     public string? Goals { get; set; }
 
-    public string? ImagePath { get; set; }
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();
     public ICollection<Exam>? exams { get; set; }

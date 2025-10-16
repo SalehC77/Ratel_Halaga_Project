@@ -10,6 +10,9 @@ namespace Ratel_Api.Dto.Users
         [Required(ErrorMessage = "الاسم الرباعي مطلوب")]
         [Display(Name = "الاسم الرباعي")]
         public string FullName { get; set; }
+        [Required(ErrorMessage = "الاسم المستخدم مطلوب")]
+        [Display(Name = "اسم المستخد")]
+        public string UserName { get; set; }
 
         [Required(ErrorMessage = "رقم الهوية مطلوب")]
         [Display(Name = "رقم الهوية")]
@@ -23,6 +26,7 @@ namespace Ratel_Api.Dto.Users
         [CustomValidation(typeof(UserValidators), nameof(UserValidators.ValidateBirthDate))]
 
         public DateTime? BirthDate { get; set; }
+
 
         [Required(ErrorMessage = "يرجى اختيار المؤهل العملي")]
         [Display(Name = "المؤهل العلمي")]
