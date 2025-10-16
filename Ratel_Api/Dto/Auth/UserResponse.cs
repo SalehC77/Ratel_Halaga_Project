@@ -11,5 +11,6 @@ namespace Ratel_Api.Dto.Auth
         public string Token { get; set; }
         [JsonIgnore]
         public DateTime ExpireOn { get; set; }
+        public string SelectedRole { get; set; }
     }
 }

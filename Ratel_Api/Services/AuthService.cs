@@ -41,13 +41,19 @@ namespace Ratel_Api.Services
             if (!result.Succeeded)
                 return ApiResponse<UserResponse>.Error(HttpStatusCode.BadRequest, "بيانات تسجيل الدخول غير صحيحة.");
 
+            var roles = await _userManager.GetRolesAsync(user);
+
+           if (!string.IsNullOrEmpty(loginDto.RoleType) && !roles.Contains(loginDto.RoleType))
+                return ApiResponse<UserResponse>.Error(HttpStatusCode.Forbidden, "هذا المستخدم لا يملك الصلاحية المطلوبة.");
+
             var jwtSecurityToken = await CreateJwtToken(user);
 
             UserResponse userResponse = new UserResponse
             {
                 Id = user.Id,
                 Email = loginDto.Email,
-                Role = await _userManager.GetRolesAsync(user),
+                Role = roles,
+                SelectedRole = loginDto.RoleType, 
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
             };
 
