@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;
 
-public partial class Manhaj
+public  class Manhaj
 {
     public int ManhajId { get; set; }
 
