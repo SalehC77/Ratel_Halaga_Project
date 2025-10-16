@@ -11,6 +11,7 @@ namespace Ratel_Api.Entities
         public int AppreciationID { get; set; }
         [ForeignKey("GradesType")]
         public int GradeTypeID { get; set; }
+
         public int MinimumScore { get; set; }
         public int MaximumScore { get; set; }
 
