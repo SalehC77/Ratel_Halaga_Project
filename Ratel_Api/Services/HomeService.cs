@@ -20,37 +20,30 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<HomeSummaryDto>> GetSummaryAsync(CancellationToken ct = default)
         {
-            try
+            var totalStudents = await _context.Students.CountAsync(ct);
+
+            var oneYearAgo = DateTime.UtcNow.AddYears(-1);
+            var newStudents = await _context.Students
+                .CountAsync(s => s.CreatedAt >= oneYearAgo, ct);
+
+            var completedQuran = await _context.Students
+                .CountAsync(s => s.CurrentMemorizedJuz >= 30, ct);
+
+            var totalTeachers = await _context.Teachers.CountAsync(ct);
+            var totalHalaqat = await _context.Halaqas.CountAsync(ct);
+            var totalActivities = await _context.Activities.CountAsync(ct);
+
+            var summary = new HomeSummaryDto
             {
-                var totalStudents = await _context.Students.CountAsync(ct);
+                TotalStudents = totalStudents,
+                NewStudents = newStudents,
+                CompletedQuranStudents = completedQuran,
+                TotalTeachers = totalTeachers,
+                TotalHalaqat = totalHalaqat,
+                TotalActivities = totalActivities
+            };
 
-                var newStudents = await _context.Students
-                  .CountAsync(s => s.CreatedAt >= DateTime.UtcNow.AddMonths(-1), ct);
-
-                var completedQuran = await _context.Students
-                    .CountAsync(s => s.CurrentMemorizedJuz >= 30, ct);
-
-                var totalTeachers = await _context.Teachers.CountAsync(ct);
-                var totalHalaqat = await _context.Halaqas.CountAsync(ct);
-                var totalActivities = await _context.Activities.CountAsync(ct);
-
-                var summary = new HomeSummaryDto
-                {
-                    TotalStudents = totalStudents,
-                    NewStudents = newStudents,
-                    CompletedQuranStudents = completedQuran,
-                    TotalTeachers = totalTeachers,
-                    TotalHalaqat = totalHalaqat,
-                    TotalActivities = totalActivities
-                };
-
-                return ApiResponse<HomeSummaryDto>.Success(summary);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error fetching home summary");
-                return ApiResponse<HomeSummaryDto>.Error(HttpStatusCode.InternalServerError, "حدث خطأ أثناء جلب البيانات.");
-            }
+            return ApiResponse<HomeSummaryDto>.Success(summary);
         }
     }
 }
