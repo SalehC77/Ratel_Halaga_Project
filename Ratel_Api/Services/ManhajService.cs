@@ -55,7 +55,7 @@ namespace Ratel_Api.Services
                 .Take(pageSize)
                 .Select(m => new GetManhajDto
                 {
-                    ManhajId = m.ManhajId,
+                    ManhajId = m.ManahjID,
                     Name = m.Name,
                     Picture = m.Picture,
                     AuthorName = m.AuthorName,
@@ -95,7 +95,7 @@ namespace Ratel_Api.Services
 
             var result = new GetManhajDto
             {
-                ManhajId = manhaj.ManhajId,
+                ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
                 Picture = manhaj.Picture,
                 AuthorName = manhaj.AuthorName,
@@ -114,16 +114,14 @@ namespace Ratel_Api.Services
 
             var manhaj = await _context.Manhajs
                 .AsNoTracking()
-                .Include(m => m.HalaqaManhajs)
-                .Include(m => m.exams)
-                .FirstOrDefaultAsync(m => m.ManhajId == id, ct);
+                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
 
             if (manhaj == null)
                 return ApiResponse<GetManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             var dto = new GetManhajDto
             {
-                ManhajId = manhaj.ManhajId,
+                ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
                 Picture = manhaj.Picture,
                 AuthorName = manhaj.AuthorName,
@@ -142,7 +140,7 @@ namespace Ratel_Api.Services
         {
             _logger.LogInformation("Updating Manhaj {Id}", id);
 
-            var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManhajId == id, ct);
+            var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManahjID == id, ct);
             if (manhaj == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
@@ -172,7 +170,7 @@ namespace Ratel_Api.Services
         {
             _logger.LogInformation("Deleting Manhaj {Id}", id);
 
-            var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManhajId == id, ct);
+            var manhaj = await _context.Manhajs.FirstOrDefaultAsync(m => m.ManahjID == id, ct);
             if (manhaj == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
@@ -192,16 +190,14 @@ namespace Ratel_Api.Services
 
             var manhaj = await _context.Manhajs
                 .AsNoTracking()
-                .Include(m => m.HalaqaManhajs)
-                .Include(m => m.exams)
-                .FirstOrDefaultAsync(m => m.ManhajId == id, ct);
+                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
 
             if (manhaj == null)
                 return ApiResponse<DetailsManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             var dto = new DetailsManhajDto
             {
-                ManhajId = manhaj.ManhajId,
+                ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
                 Picture = manhaj.Picture,
                 AuthorName = manhaj.AuthorName,
@@ -209,7 +205,6 @@ namespace Ratel_Api.Services
                 PdfFilePath = manhaj.PdfFilePath,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals,
-                ImagePath = manhaj.Picture,
 
             };
 

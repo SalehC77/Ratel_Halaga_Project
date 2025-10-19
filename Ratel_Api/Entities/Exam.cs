@@ -9,7 +9,6 @@ public partial class Exam
     public int Id { get; set; }
     [ForeignKey("Student")]
     public int StudentID { get; set; }
-    [ForeignKey("Manhaj")]
     public int ManahjID { get; set; }
     public DateTime StartDateTime { get; set; }
 

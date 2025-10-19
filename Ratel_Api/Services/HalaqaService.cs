@@ -98,7 +98,7 @@ namespace Ratel_Api.Services
                             .ToList();
 
                         var validManhajIds = await _context.Manhajs
-                            .Select(m => m.ManhajId)
+                            .Select(m => m.ManahjID)
                             .ToListAsync(ct);
 
                         var invalidManhajIds = cleanedManhajIds.Except(validManhajIds).ToList();
@@ -115,7 +115,7 @@ namespace Ratel_Api.Services
                             _context.HalaqaManhajs.Add(new HalaqaManhaj
                             {
                                 HalaqaId = halaqa.HalaqaId,
-                                ManhajId = manhajId
+                                ManahjID = manhajId
                             });
                         }
                     }
@@ -202,8 +202,8 @@ namespace Ratel_Api.Services
                     var cleanedManhajIds = dto.SelectedManhajIds.Where(id => id > 0).Distinct().ToList();
 
                     var validManhajIds = await _context.Manhajs
-                        .Where(m => cleanedManhajIds.Contains(m.ManhajId))
-                        .Select(m => m.ManhajId)
+                        .Where(m => cleanedManhajIds.Contains(m.ManahjID))
+                        .Select(m => m.ManahjID)
                         .ToListAsync(ct);
 
                     var invalidManhajIds = cleanedManhajIds.Except(validManhajIds).ToList();
@@ -220,7 +220,7 @@ namespace Ratel_Api.Services
                         _context.HalaqaManhajs.Add(new HalaqaManhaj
                         {
                             HalaqaId = halaqa.HalaqaId,
-                            ManhajId = manhajId
+                            ManahjID = manhajId
                         });
                     }
                 }

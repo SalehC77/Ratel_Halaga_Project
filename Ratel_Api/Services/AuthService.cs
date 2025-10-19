@@ -52,7 +52,6 @@ namespace Ratel_Api.Services
             {
                 Id = user.Id,
                 Email = loginDto.Email,
-                Role = roles,
                 SelectedRole = loginDto.RoleType, 
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
             };

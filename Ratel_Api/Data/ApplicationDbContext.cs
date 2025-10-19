@@ -192,15 +192,15 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.HasIndex(e => e.HalaqaId, "IX_HalaqaManhaj_HalaqaID");
 
-            entity.HasIndex(e => e.ManhajId, "IX_HalaqaManhaj_ManhajID");
+            entity.HasIndex(e => e.ManahjID, "IX_HalaqaManhaj_ManhajID");
 
             entity.Property(e => e.HalaqaManhajId).HasColumnName("HalaqaManhajID");
             entity.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            entity.Property(e => e.ManhajId).HasColumnName("ManhajID");
+            entity.Property(e => e.ManahjID).HasColumnName("ManhajID");
 
             entity.HasOne(d => d.Halaqa).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.HalaqaId);
 
-            entity.HasOne(d => d.Manhaj).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.ManhajId);
+            entity.HasOne(d => d.Manhaj).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.ManahjID);
         });
 
         modelBuilder.Entity<LeaderboardCriterion>(entity =>
@@ -223,7 +223,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         {
             entity.ToTable("Manhaj");
 
-            entity.Property(e => e.ManhajId).HasColumnName("ManhajID");
+            entity.Property(e => e.ManahjID).HasColumnName("ManhajID");
             entity.Property(e => e.Name).HasMaxLength(100);
             entity.Property(e => e.Picture)
                 .HasMaxLength(255)

@@ -22,7 +22,8 @@ namespace Ratel_Api.Data.Configurations
                 MaritalStatus = "أعزب",
                 MemorizationLevel = "10 أجزاء",
                 PassportNumber = "P1234567",
-                IsMojaz = false
+                IsMojaz = false,
+                UserName="Ammar"
             });
         }
     }

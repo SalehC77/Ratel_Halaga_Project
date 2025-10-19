@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Ratel_Api.Entities;
 
 public  class Manhaj
 {
-    public int ManhajId { get; set; }
+    public int ManahjID { get; set; }
 
     public string? Name { get; set; }
 

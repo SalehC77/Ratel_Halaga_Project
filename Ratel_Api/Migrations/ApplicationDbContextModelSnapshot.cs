@@ -238,7 +238,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex(new[] { "ExpenseId" }, "IX_ActivitiesImages_ExpenseID");
 
-                    b.ToTable("ActivitiesImages", (string)null);
+                    b.ToTable("ActivitiesImages");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Activity", b =>
@@ -462,7 +462,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CenterRequests", (string)null);
+                    b.ToTable("CenterRequests");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
@@ -645,6 +645,10 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
 
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("EmployeeId")
                         .HasName("PK__Employee__7AD04F112E0C1FC9");
 
@@ -666,7 +670,8 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "10 أجزاء",
                             NationalId = "1234567890",
                             PassportNumber = "P1234567",
-                            PersonId = 1
+                            PersonId = 1,
+                            UserName = "Ammar"
                         });
                 });
 
@@ -687,6 +692,9 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("ManahjID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ManhajManahjID")
                         .HasColumnType("int");
 
                     b.Property<string>("Notes")
@@ -716,7 +724,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex("ExamTypeId");
 
-                    b.HasIndex("ManahjID");
+                    b.HasIndex("ManhajManahjID");
 
                     b.HasIndex("StudentID");
 
@@ -915,7 +923,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int")
                         .HasColumnName("HalaqaID");
 
-                    b.Property<int?>("ManhajId")
+                    b.Property<int?>("ManahjID")
                         .HasColumnType("int")
                         .HasColumnName("ManhajID");
 
@@ -923,7 +931,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex(new[] { "HalaqaId" }, "IX_HalaqaManhaj_HalaqaID");
 
-                    b.HasIndex(new[] { "ManhajId" }, "IX_HalaqaManhaj_ManhajID");
+                    b.HasIndex(new[] { "ManahjID" }, "IX_HalaqaManhaj_ManhajID");
 
                     b.ToTable("HalaqaManhaj", (string)null);
                 });
@@ -954,25 +962,22 @@ namespace Ratel_Api.Migrations
                     b.HasIndex(new[] { "RoleType", "Metric" }, "UQ_Center_Role_Metric")
                         .IsUnique();
 
-                    b.ToTable("LeaderboardCriteria", (string)null);
+                    b.ToTable("LeaderboardCriteria");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
                 {
-                    b.Property<int>("ManhajId")
+                    b.Property<int>("ManahjID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("ManhajID");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ManhajId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ManahjID"));
 
                     b.Property<string>("AuthorName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Goals")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImagePath")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -994,42 +999,42 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("TargetAudionce")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ManhajId");
+                    b.HasKey("ManahjID");
 
                     b.ToTable("Manhaj", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ManhajId = 1,
+                            ManahjID = 1,
                             Goals = "����� ����� �������",
                             Name = "���� �������",
                             Picture = "C:\\Users\\User\\Pictures\\tajweed.jpg"
                         },
                         new
                         {
-                            ManhajId = 2,
+                            ManahjID = 2,
                             Goals = "����� ������� ����� �������",
                             Name = "���� �������",
                             Picture = "C:\\Users\\User\\Pictures\\tohfat-alatfal.jpg"
                         },
                         new
                         {
-                            ManhajId = 3,
+                            ManahjID = 3,
                             Goals = "��� ����� ������� ������ ������",
                             Name = "�������",
                             Picture = "C:\\Users\\User\\Pictures\\jazariya.jpg"
                         },
                         new
                         {
-                            ManhajId = 4,
+                            ManahjID = 4,
                             Goals = "��� ���� �������� �������",
                             Name = "�������� �������",
                             Picture = "C:\\Users\\User\\Pictures\\arbaoon-nawawi.jpg"
                         },
                         new
                         {
-                            ManhajId = 5,
+                            ManahjID = 5,
                             Goals = "���� ������� ������� ���������",
                             Name = "���� ��������",
                             Picture = "C:\\Users\\User\\Pictures\\riyad-al-salihin.jpg"
@@ -1279,7 +1284,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasKey("PersonId");
 
-                    b.ToTable("People", (string)null);
+                    b.ToTable("People");
 
                     b.HasData(
                         new
@@ -1654,9 +1659,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("exams")
-                        .HasForeignKey("ManahjID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ManhajManahjID");
 
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
                         .WithMany("exams")
@@ -1713,7 +1716,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("HalaqaManhajs")
-                        .HasForeignKey("ManhajId");
+                        .HasForeignKey("ManahjID");
 
                     b.Navigation("Halaqa");
 

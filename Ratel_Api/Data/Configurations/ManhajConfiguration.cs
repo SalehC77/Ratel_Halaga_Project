@@ -10,8 +10,8 @@ namespace Ratel_Api.Data.Configurations
         {
             builder.ToTable("Manhaj");
 
-            builder.HasKey(e => e.ManhajId);
-            builder.Property(e => e.ManhajId).HasColumnName("ManhajID");
+            builder.HasKey(e => e.ManahjID);
+            builder.Property(e => e.ManahjID).HasColumnName("ManhajID");
 
             builder.Property(e => e.Name)
                 .HasMaxLength(100)
@@ -26,35 +26,35 @@ namespace Ratel_Api.Data.Configurations
             builder.HasData(
                  new Manhaj
                  {
-                     ManhajId = 1,
+                     ManahjID = 1,
                      Name = "���� �������",
                      Picture = @"C:\Users\User\Pictures\tajweed.jpg",
                      Goals = "����� ����� �������"
                  },
                  new Manhaj
                  {
-                     ManhajId = 2,
+                     ManahjID = 2,
                      Name = "���� �������",
                      Picture = @"C:\Users\User\Pictures\tohfat-alatfal.jpg",
                      Goals = "����� ������� ����� �������"
                  },
                  new Manhaj
                  {
-                     ManhajId = 3,
+                     ManahjID = 3,
                      Name = "�������",
                      Picture = @"C:\Users\User\Pictures\jazariya.jpg",
                      Goals = "��� ����� ������� ������ ������"
                  },
                  new Manhaj
                  {
-                     ManhajId = 4,
+                     ManahjID = 4,
                      Name = "�������� �������",
                      Picture = @"C:\Users\User\Pictures\arbaoon-nawawi.jpg",
                      Goals = "��� ���� �������� �������"
                  },
                  new Manhaj
                  {
-                     ManhajId = 5,
+                     ManahjID = 5,
                      Name = "���� ��������",
                      Picture = @"C:\Users\User\Pictures\riyad-al-salihin.jpg",
                      Goals = "���� ������� ������� ���������"

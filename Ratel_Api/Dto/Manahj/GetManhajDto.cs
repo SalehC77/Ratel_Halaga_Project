@@ -10,7 +10,7 @@
         public string? PdfFilePath { get; set; }
         public string? TargetAudionce { get; set; }
         public string? Goals { get; set; }
-        public string? ImagePath { get; set; }
+
 
     }
 }

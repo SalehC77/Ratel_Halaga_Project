@@ -13,7 +13,7 @@ namespace AlqudsProject.Data.Configurations
             builder.HasKey(e => e.HalaqaManhajId);
             builder.Property(e => e.HalaqaManhajId).HasColumnName("HalaqaManhajID");
             builder.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            builder.Property(e => e.ManhajId).HasColumnName("ManhajID");
+            builder.Property(e => e.ManahjID).HasColumnName("ManhajID");
 
         }
     }

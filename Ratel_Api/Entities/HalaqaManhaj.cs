@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Ratel_Api.Entities;
 
@@ -9,7 +10,7 @@ public partial class HalaqaManhaj
 
     public int? HalaqaId { get; set; }
 
-    public int? ManhajId { get; set; }
+    public int? ManahjID { get; set; }
 
     public virtual Halaqa? Halaqa { get; set; }
 

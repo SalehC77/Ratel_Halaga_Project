@@ -46,9 +46,9 @@ namespace Ratel_Api.Services
             if (await _userManager.Users
                 .Include(u => u.Person)
                 .ThenInclude(p => p.Employee)
-                .AnyAsync(u => u.Person.Employee.NationalId == dto.NationalId, ct))
+                .AnyAsync(u => u.Person.Employee.UserName == dto.UserName, ct))
             {
-                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "National ID already in use.");
+                return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "User Name already in use.");
             }
 
             await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
@@ -78,7 +78,7 @@ namespace Ratel_Api.Services
             var user = new AppUser
             {
                 Email = dto.Email,
-                UserName = dto.UserName, 
+                UserName = dto.UserName,
                 Person = person
             };
 
@@ -128,7 +128,7 @@ namespace Ratel_Api.Services
                 Id = user.Id,
                 FullName = person.FullName,
                 Email = user.Email,
-                UserName = user.UserName, // ✅ added field for frontend
+                UserName = user.UserName,
                 PhoneNumber = person.PhoneNumber,
                 Roles = roles.ToList()
             };
@@ -146,6 +146,7 @@ namespace Ratel_Api.Services
             return ApiResponse<ReturnUserDto>.Success(returnDto, "User created successfully.");
         }
 
+
         public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default)
         {
             var user = await _userManager.Users
@@ -159,7 +160,7 @@ namespace Ratel_Api.Services
             await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
 
             user.Email = dto.Email;
-            user.UserName = dto.UserName ?? user.UserName; 
+            user.UserName = dto.UserName ?? user.UserName;
             user.PhoneNumber = dto.PhoneNumber;
 
             if (user.Person != null)
@@ -242,13 +243,10 @@ namespace Ratel_Api.Services
 
                 await _dbContext.SaveChangesAsync(ct);
             }
-            else
+            else if (teacher != null)
             {
-                if (teacher != null)
-                {
-                    _dbContext.Teachers.Remove(teacher);
-                    await _dbContext.SaveChangesAsync(ct);
-                }
+                _dbContext.Teachers.Remove(teacher);
+                await _dbContext.SaveChangesAsync(ct);
             }
 
             await transaction.CommitAsync(ct);
@@ -258,7 +256,7 @@ namespace Ratel_Api.Services
                 Id = user.Id,
                 FullName = user.Person?.FullName ?? string.Empty,
                 Email = user.Email,
-                UserName = user.UserName, 
+                UserName = user.UserName,
                 PhoneNumber = user.PhoneNumber,
                 Roles = updatedRoles.ToList()
             };
@@ -310,14 +308,15 @@ namespace Ratel_Api.Services
         }
 
 
+
+
         public async Task<ApiResponse<PaginatedResult<GetUserDto>>> GetAllAsync(
         string? name = null,
         int page = 1,
         int pageSize = 10,
         CancellationToken ct = default)
         {
-            try
-            {
+         
                 _logger.LogInformation("Fetching users with filters and pagination");
 
                 var query = _userManager.Users
@@ -383,12 +382,8 @@ namespace Ratel_Api.Services
                 var paginated = PaginatedResult<GetUserDto>.Success(dtos, totalCount, page, pageSize);
 
                 return ApiResponse<PaginatedResult<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving users.");
-                return ApiResponse<PaginatedResult<GetUserDto>>.Error(HttpStatusCode.InternalServerError, "Error retrieving users.");
-            }
+            
+
         }
 
         public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
