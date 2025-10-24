@@ -30,6 +30,9 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+
     
 options.UseSqlServer(
         builder.Configuration.GetConnectionString("RemoteConnection"),
@@ -193,6 +196,8 @@ loggerConfig.ReadFrom.Configuration(context.Configuration));
 builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
+builder.Services.AddScoped<ITeacherAttendanceService, TeacherAttendanceService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();

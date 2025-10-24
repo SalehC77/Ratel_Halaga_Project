@@ -465,6 +465,43 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
+                {
+                    b.Property<int>("DailyEvaluationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("DailyEvaluationID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
+
+                    b.Property<string>("AttendanceStatus")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<double?>("MemorizeScore")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("ReviewScore")
+                        .HasColumnType("float");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int")
+                        .HasColumnName("StudentID");
+
+                    b.Property<double?>("TotalScore")
+                        .HasColumnType("float");
+
+                    b.HasKey("DailyEvaluationId");
+
+                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
+
+                    b.ToTable("DailyEvaluation", (string)null);
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
@@ -832,70 +869,103 @@ namespace Ratel_Api.Migrations
                         {
                             HalaqaId = 1,
                             AcademicYearId = 1,
-                            Name = "حلقة النور",
-                            Period = "صباحي",
+                            Name = "ÍáÞÉ ÇáäæÑ",
+                            Period = "ÕÈÇÍí",
                             TeacherId = 1
                         },
                         new
                         {
                             HalaqaId = 2,
                             AcademicYearId = 1,
-                            Name = "حلقة الفرقان",
-                            Period = "مسائي",
+                            Name = "ÍáÞÉ ÇáÝÑÞÇä",
+                            Period = "ãÓÇÆí",
                             TeacherId = 2
                         },
                         new
                         {
                             HalaqaId = 3,
                             AcademicYearId = 1,
-                            Name = "حلقة الإيمان",
-                            Period = "صباحي",
+                            Name = "ÍáÞÉ ÇáÅíãÇä",
+                            Period = "ÕÈÇÍí",
                             TeacherId = 3
                         },
                         new
                         {
                             HalaqaId = 4,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáåÏì",
+                            Period = "ãÓÇÆí",
+                            TeacherId = 2
+
                             Name = "حلقة الهدى",
                             Period = "مسائي",
-                            TeacherId = 4
+
                         },
                         new
                         {
                             HalaqaId = 5,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáÝáÇÍ",
+                            Period = "ÕÈÇÍí",
+                            TeacherId = 1
+
                             Name = "حلقة الفلاح",
                             Period = "صباحي",
                             TeacherId = 5
+
                         },
                         new
                         {
                             HalaqaId = 6,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáÊÞæì",
+                            Period = "ãÓÇÆí",
+                            TeacherId = 2
+
                             Name = "حلقة التقوى",
                             Period = "مسائي",
                             TeacherId = 6
+
                         },
                         new
                         {
                             HalaqaId = 7,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáÈÑ",
+                            Period = "ÕÈÇÍí",
+                            TeacherId = 1
+
                             Name = "حلقة البر",
                             Period = "صباحي",
                             TeacherId = 7
+
                         },
                         new
                         {
                             HalaqaId = 8,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáÅÍÓÇä",
+                            Period = "ãÓÇÆí",
+                            TeacherId = 2
+
                             Name = "حلقة الإحسان",
                             Period = "مسائي",
                             TeacherId = 8
+
                         },
                         new
                         {
                             HalaqaId = 9,
                             AcademicYearId = 1,
+                            Name = "ÍáÞÉ ÇáÕÏíÞ",
+                            Period = "ÕÈÇÍí",
+                            TeacherId = 2
+
                             Name = "حلقة الصديق",
                             Period = "صباحي",
                             TeacherId = 9
@@ -904,6 +974,11 @@ namespace Ratel_Api.Migrations
                         {
                             HalaqaId = 10,
                             AcademicYearId = 1,
+
+                            Name = "ÍáÞÉ ÇáÝÇÑæÞ",
+                            Period = "ãÓÇÆí",
+                            TeacherId = 3
+
                             Name = "حلقة الفاروق",
                             Period = "مسائي",
                             TeacherId = 10
@@ -1073,37 +1148,37 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             PathId = 1,
-                            MemorizeFrom = "الناس",
-                            MemorizeTo = "الذاريات",
-                            Name = "المستوى الأول"
+                            MemorizeFrom = "ÇáäÇÓ",
+                            MemorizeTo = "ÇáÐÇÑíÇÊ",
+                            Name = "ÇáãÓÊæì ÇáÃæá"
                         },
                         new
                         {
                             PathId = 2,
-                            MemorizeFrom = "ق",
-                            MemorizeTo = "الشعراء",
-                            Name = "المستوى الثاني"
+                            MemorizeFrom = "Þ",
+                            MemorizeTo = "ÇáÔÚÑÇÁ",
+                            Name = "ÇáãÓÊæì ÇáËÇäí"
                         },
                         new
                         {
                             PathId = 3,
-                            MemorizeFrom = "الفرقان",
-                            MemorizeTo = "الرعد",
-                            Name = "المستوى الثالث"
+                            MemorizeFrom = "ÇáÝÑÞÇä",
+                            MemorizeTo = "ÇáÑÚÏ",
+                            Name = "ÇáãÓÊæì ÇáËÇáË"
                         },
                         new
                         {
                             PathId = 4,
-                            MemorizeFrom = "يوسف",
-                            MemorizeTo = "الأنعام",
-                            Name = "المستوى الرابع"
+                            MemorizeFrom = "íæÓÝ",
+                            MemorizeTo = "ÇáÃäÚÇã",
+                            Name = "ÇáãÓÊæì ÇáÑÇÈÚ"
                         },
                         new
                         {
                             PathId = 5,
-                            MemorizeFrom = "المائدة",
-                            MemorizeTo = "الفاتحة",
-                            Name = "المستوى الخامس"
+                            MemorizeFrom = "ÇáãÇÆÏÉ",
+                            MemorizeTo = "ÇáÝÇÊÍÉ",
+                            Name = "ÇáãÓÊæì ÇáÎÇãÓ"
                         });
                 });
 
@@ -1358,6 +1433,26 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentAttendanceId"));
 
+
+                    b.Property<int>("AttendanceStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HalaqaId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("date")
+                        .HasColumnType("date");
+
+
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
@@ -1378,7 +1473,13 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex("StudentId");
 
+                    b.HasIndex("HalaqaId", "StudentId", "date")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_StudentAttendance_Composite");
+
+                    b.ToTable("StudentAttendance", (string)null);
                     b.ToTable("StudentAttendances");
+
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
@@ -1466,22 +1567,16 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int")
                         .HasColumnName("RecordedBy");
 
-                    b.Property<string>("RecordedByNavigationId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(20)
                         .IsUnicode(true)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
-                    b.Property<int?>("TeacherId")
+                    b.Property<int>("TeacherId")
                         .HasColumnType("int")
                         .HasColumnName("TeacherID");
 
                     b.HasKey("TeacherAttendanceId");
-
-                    b.HasIndex(new[] { "RecordedByNavigationId" }, "IX_TeacherAttendance_RecordedByNavigationId");
 
                     b.HasIndex(new[] { "TeacherId" }, "IX_TeacherAttendance_TeacherID");
 
@@ -1559,6 +1654,12 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Person");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+
             modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
@@ -1613,11 +1714,13 @@ namespace Ratel_Api.Migrations
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
                         .WithMany("dailyReviews")
                         .HasForeignKey("StudentID")
+
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Student");
                 });
+
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
                 {
@@ -1637,6 +1740,7 @@ namespace Ratel_Api.Migrations
 
                     b.Navigation("MistakeType");
                 });
+
 
             modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
                 {
@@ -1769,13 +1873,32 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Person");
                 });
 
+
+
             modelBuilder.Entity("Ratel_Api.Entities.StudentAttendance", b =>
                 {
+                    b.HasOne("Ratel_Api.Entities.Halaqa", "halaqa")
+                        .WithMany("StudentAttendances")
+                        .HasForeignKey("HalaqaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany("StudentAttendances")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+
+                    b.Navigation("halaqa");
+
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
                         .WithMany()
                         .HasForeignKey("StudentId");
 
                     b.Navigation("Student");
+
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
@@ -1810,6 +1933,13 @@ namespace Ratel_Api.Migrations
                 {
                     b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
                         .WithMany("TeacherAttendances")
+
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Teacher");
+
                         .HasForeignKey("TeacherId");
 
                     b.Navigation("Teacher");
@@ -1861,6 +1991,8 @@ namespace Ratel_Api.Migrations
 
                     b.Navigation("PathHalaqaRelationships");
 
+                    b.Navigation("StudentAttendances");
+
                     b.Navigation("Students");
                 });
 
@@ -1901,11 +2033,16 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
                 {
+                    b.Navigation("StudentAttendances");
+
+                    b.Navigation("StudentEvaluations");
+
                     b.Navigation("dailyMemorizations");
 
                     b.Navigation("dailyReviews");
 
                     b.Navigation("exams");
+
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
@@ -1914,7 +2051,6 @@ namespace Ratel_Api.Migrations
 
                     b.Navigation("TeacherAttendances");
                 });
-#pragma warning restore 612, 618
         }
     }
 }

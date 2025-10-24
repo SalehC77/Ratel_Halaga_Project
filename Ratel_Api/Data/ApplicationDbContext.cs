@@ -78,6 +78,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
 
     public virtual DbSet<Teacher> Teachers { get; set; }
+    public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
 
     public virtual DbSet<TeacherAttendance> TeacherAttendances { get; set; }
 
@@ -375,7 +376,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         {
             entity.ToTable("TeacherAttendance");
 
-            entity.HasIndex(e => e.RecordedByNavigationId, "IX_TeacherAttendance_RecordedByNavigationId");
+            //entity.HasIndex(e => e.RecordedByNavigationId, "IX_TeacherAttendance_RecordedByNavigationId");
 
             entity.HasIndex(e => e.TeacherId, "IX_TeacherAttendance_TeacherID");
 

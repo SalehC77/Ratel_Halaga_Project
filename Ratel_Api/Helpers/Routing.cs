@@ -121,5 +121,56 @@ namespace Ratel_Api.Helpers
             public const string Delete = Prefix + "/{id:int}";
         }
 
+
+        public static class StudentAttendanceRouting
+        {
+            public const string Prefix = Rule + "student-attendance";
+
+            // ✅ التحضير / إضافة السجلات
+            public const string Add = Prefix+"Add"  ;
+            public const string UpdateList = Prefix +"Update";
+
+            // ✅ الإحصائيات
+            public const string HalaqaStatistics = Prefix + "/halaqa/{halaqaId:int}/statistics";
+            public const string OverallStatistics = Prefix + "/overall-statistics";
+
+            // ✅ نسب الحضور
+            public const string HalaqaStudentsPercentage = Prefix + "/halaqa/{halaqaId:int}/students/attendance-percentage";
+            public const string StudentPercentage = Prefix + "/students/{studentId:int}/attendance-percentage";
+
+            // ✅ السجلات والتحضير
+            public const string HalaqaAttendanceRecord = Prefix + "/halaqa/{halaqaId:int}/attendance";
+            public const string HalaqaAttendanceEdit = Prefix + "/halaqa/{halaqaId:int}/attendance/edit-record";
+
+            // ✅ الطلاب الأعلى أو الأدنى حضوراً / غياباً
+            public const string TopStudents = Prefix + "/halaqa/{halaqaId:int}/statistics/top-students";
+        }
+
+
+
+        public static class TeacherAttendance
+        {
+            public const string Prefix = Rule + "teacher-attendance";
+
+            // POST: api/teacher-attendance
+            public const string Add = Prefix+"Add";
+
+            // PUT: api/teacher-attendance/{id:int}
+            public const string Update = Prefix + "/{id:int}/Update";
+
+            // GET: api/teacher-attendance/daily
+            public const string GetDaily = Prefix + "/daily";
+
+            // GET: api/teacher-attendance/percentage/{teacherId:int}
+            public const string GetPercentage = Prefix + "/percentage/{teacherId:int}";
+
+            // GET: api/teacher-attendance/statistics
+            public const string GetStatistics = Prefix + "/statistics";
+
+            // GET: api/teacher-attendance/logs/{teacherId:int}
+            public const string GetLogs = Prefix + "/logs/{teacherId:int}";
+        }
+
+
     }
 }
