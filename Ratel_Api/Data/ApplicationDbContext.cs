@@ -145,7 +145,10 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.JobTitle).HasMaxLength(100);
             entity.Property(e => e.PassportNumber).HasMaxLength(255);
         });
-
+        modelBuilder.Entity<Employee>()
+                    .HasOne(e => e.Person)               // Employee has one Person
+                    .WithOne(p => p.Employee)            // Person has one Employee
+                    .HasForeignKey<Employee>(e => e.PersonId);
 
         modelBuilder.Entity<Exam>(entity =>
         {

@@ -9,7 +9,8 @@ public partial class Exam
     public int Id { get; set; }
     [ForeignKey("Student")]
     public int StudentID { get; set; }
-    public int ManahjID { get; set; }
+    [ForeignKey("Manhaj")]
+    public int ManhajID { get; set; }
     public DateTime StartDateTime { get; set; }
 
     public DateTime EndDateTime { get; set; }
@@ -23,8 +24,8 @@ public partial class Exam
     public DateTime? UpdatedAt { get; set; }
     [ForeignKey("ExamType")]
     public int ExamTypeId { get; set; }
-    public int StudentGrade { get; set; }
-    public int StudentAppreciation { get; set; }
+    public decimal StudentGrade { get; set; }
+    public string StudentAppreciation { get; set; }
     public virtual ExamType? ExamType { get; set; }
     public virtual Student? Student { get; set; }
     public virtual Manhaj? Manhaj { get; set; }

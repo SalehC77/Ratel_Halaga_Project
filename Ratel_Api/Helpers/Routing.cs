@@ -79,9 +79,30 @@ namespace Ratel_Api.Helpers
 
 
         public static class Center
-        {
-            public const string Prefix = Rule + "center";
+
+
+            public const string Prefix = Rule + "exams";
+
+            public const string Prepare = Prefix ;
+            public const string Save = Prefix;
+
             public const string Add = Prefix;
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+           
+        }
+        public static class ExamsTypes
+        {
+            public const string Prefix = Rule + "examstypes";
+
+            public const string Add = Prefix;
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+           
         }
         public static class Auth
         {
@@ -111,6 +132,16 @@ namespace Ratel_Api.Helpers
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }
+        public static class ActivitiesImage
+        {
+            public const string Prefix = Rule + "activities-image";
+            public const string Add = Prefix;
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+        }
+        
         public static class NotificationSchedules
         {
             public const string Prefix = Rule + "notification-schedules";

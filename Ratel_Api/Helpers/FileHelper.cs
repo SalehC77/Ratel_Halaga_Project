@@ -6,13 +6,13 @@
         public const string AllowedExtensions = ".jpg,.jpeg,.png";
         public const int MaxFileSizeInMB = 1;
         public const int MaxFileSizeInBytes = MaxFileSizeInMB * 1024 * 1024;
-
+        private const string ImagesFolderName = "Images";
         public async static Task<string> SaveImageAsync(IFormFile file, string baseUrl)
         {
             if (file == null || file.Length == 0)
                 throw new Exception("No file uploaded");
 
-            var imageFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+            var imageFolderPath = Path.Combine(Directory.GetCurrentDirectory(), ImagesFolderName);
             if (!Directory.Exists(imageFolderPath))
                 Directory.CreateDirectory(imageFolderPath);
 
@@ -24,7 +24,7 @@
                 await file.CopyToAsync(stream);
             }
 
-            var imageUrl = $"{baseUrl}/Images/{fileName}";
+            var imageUrl = $"{baseUrl}/{ImagesFolderName}/{fileName}";
             return imageUrl;
         }
 

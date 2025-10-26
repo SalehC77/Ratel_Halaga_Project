@@ -27,6 +27,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetMistakeTypeDto>> AddAsync(AddMistakeTypeDto dto, CancellationToken ct = default)
         {
+            _logger.LogInformation("إضافة نوع خطاء ");
             var nextId = await _context.MistakeTypes
                .OrderByDescending(m => m.Id)
                .Select(m => m.Id)
@@ -35,7 +36,8 @@ namespace Ratel_Api.Services
             var mistakeType = new MistakeType
             {
                 Id = nextId, 
-                Name = dto.Name
+                Name = dto.Name,
+                Degree = dto.Degree
             };
             if (await _context.MistakeTypes.AnyAsync(m => m.Name == dto.Name, ct))
             {
@@ -44,15 +46,16 @@ namespace Ratel_Api.Services
             _context.MistakeTypes.Add(mistakeType);
             await _context.SaveChangesAsync(ct);
 
-            var result = new GetMistakeTypeDto { Id = mistakeType.Id, Name = mistakeType.Name };
+            var result = new GetMistakeTypeDto { Id = mistakeType.Id, Name = mistakeType.Name ,Degree = mistakeType.Degree };
             return ApiResponse<GetMistakeTypeDto>.Success(result);
         }
 
         public async Task<ApiResponse<List<GetMistakeTypeDto>>> GetAllAsync(CancellationToken ct = default)
         {
+            _logger.LogInformation("جلب كل أنواع الأخطاء ");
             var mistakeTypes = await _context.MistakeTypes
                 .AsNoTracking()
-                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name })
+                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name , Degree = m.Degree })
                 .ToListAsync(ct);
 
             if (!mistakeTypes.Any())
@@ -63,10 +66,11 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetMistakeTypeDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
+            _logger.LogInformation("جلب نوع خطاء ");
             var mistakeType = await _context.MistakeTypes
                 .AsNoTracking()
                 .Where(m => m.Id == id)
-                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name })
+                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name , Degree = m.Degree })
                 .FirstOrDefaultAsync(ct);
 
             if (mistakeType == null)
@@ -77,6 +81,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateMistakeTypeDto dto, CancellationToken ct = default)
         {
+            _logger.LogInformation("تحديث نوع خطاء ");
             var mistakeType = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == id, ct);
             if (mistakeType == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Mistake type not found");
@@ -93,6 +98,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
+            _logger.LogInformation("حذف نوع خطاء ");
             var mistakeType = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == id, ct);
             if (mistakeType == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Mistake type not found");

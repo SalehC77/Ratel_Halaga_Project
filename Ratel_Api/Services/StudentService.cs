@@ -58,18 +58,21 @@ namespace Ratel_Api.Services
 
             var student = new Student
             {
-                //Name = dto.Name,
-                //BirthDate = dto.BirthDate,
-                //PhoneNumber = dto.PhoneNumber,
-                //Address = dto.Address,
+                Person = new Person {
+                    FullName = dto.Name,
+                    BirthDate = dto.BirthDate,
+                    PhoneNumber = dto.PhoneNumber,
+                    Address = dto.Address,
+                },
                 CurrentEducationalLevel = dto.CurrentEducationalLevel,
                 EducationalQualification = dto.EducationalQualification,
                 HalaqaId = dto.HalaqaId,
                 ParentId = parentId,
                 Halaqa = await _context.Halaqas.FindAsync(dto.HalaqaId)
             };
-
+           
             _context.Students.Add(student);
+            _context.People.Add(student.Person);
             await _context.SaveChangesAsync(ct);
 
             var result = _mapper.Map<ReturnStudentDto>(student);
@@ -145,6 +148,8 @@ namespace Ratel_Api.Services
             _logger.LogInformation("Deleting student {Id}, and possibly parent", id);
 
             var student = await _context.Students
+                .Include(s => s.Halaqa)
+                .Include(s => s.Person)
                 .Include(s => s.Parent)
                 .FirstOrDefaultAsync(s => s.StudentId == id, ct);
 
@@ -179,6 +184,7 @@ namespace Ratel_Api.Services
             var students = await _context.Students
                 .Include(s => s.Halaqa)
                 .Include(s => s.Parent)
+                .Include(s => s.Person)
                 .AsNoTracking()
                 .ToListAsync(ct);
 
@@ -196,6 +202,7 @@ namespace Ratel_Api.Services
             var student = await _context.Students
                 .Include(s => s.Halaqa)
                 .Include(s => s.Parent)
+                .Include(s => s.Person)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(s => s.StudentId == id, ct);
 

@@ -6,7 +6,7 @@ namespace Ratel_Api.Entities
     {
         [Key]
         public int ID { get; set; }
-        public int TypeName { get; set; }
+        public string TypeName { get; set; }
         public ICollection<AppreciationAndGrades>? AppreciationAndGrades { get; set; }
     }
 }

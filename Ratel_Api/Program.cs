@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Newtonsoft.Json.Linq;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
@@ -20,7 +21,9 @@ using Ratel_Api.Services;
 using Serilog;
 
 using System;
+using System.Buffers.Text;
 using System.Globalization;
+using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -45,18 +48,11 @@ options.UseSqlServer(
             );
         }));
 
-builder.Services.AddHangfire(config=>
+builder.Services.AddHangfire(config =>
   config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
 builder.Services.AddHangfireServer();
 
-#region AddControllers
-builder.Services.AddControllers()
-.AddJsonOptions(options =>
-{
-    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-});
-#endregion
-#region AddCors
+ #region AddCors
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -209,6 +205,12 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>())
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
+builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
+builder.Services.AddScoped<IExamService, ExamService>();
+builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
+builder.Services.AddScoped<IActivitiesImageService, ActivitiesImageService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
+builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
 

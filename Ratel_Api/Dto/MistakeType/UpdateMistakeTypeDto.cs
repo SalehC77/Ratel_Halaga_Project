@@ -1,7 +1,7 @@
 ﻿namespace Ratel_Api.Dto.MistakeType
 {
-    public class UpdateMistakeTypeDto
+    public class UpdateMistakeTypeDto:AddMistakeTypeDto
     {
-        public string Name { get; set; } = null!;
+        public int Id { get; set; }
     }
 }

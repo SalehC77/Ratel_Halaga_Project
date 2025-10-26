@@ -3,8 +3,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
+using System.IO;
 using Ratel_Api.Data; // Ensure this matches the namespace of your DbContext
 
+namespace Ratel_Api.Data
+{
 // The factory must implement the IDesignTimeDbContextFactory interface
 public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
 {

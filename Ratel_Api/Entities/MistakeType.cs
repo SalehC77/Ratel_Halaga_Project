@@ -8,6 +8,7 @@ public partial class MistakeType
     public int Id { get; set; }
 
     public string Name { get; set; } = null!;
+    public decimal Degree { get; set; } 
 
     public ICollection<DailyMemorizationMistakes>? DailyMemorizationMistakes { get; set; }
     public ICollection<DailyReviewMistakes>? DailyReviewMistakes { get; set; }

@@ -55,8 +55,9 @@ namespace Ratel_Api.Helpers.Job_Scheduler
        //         //    });
        //         //}
 
-       //         //await db.SaveChangesAsync(ct);
-       //     }
+                await db.SaveChangesAsync(ct);
+            }catch(Exception ex) { }
 
-    }
+
+    }   }
 }

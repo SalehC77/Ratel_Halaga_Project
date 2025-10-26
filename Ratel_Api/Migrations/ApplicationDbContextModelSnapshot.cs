@@ -465,43 +465,6 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
-                {
-                    b.Property<int>("DailyEvaluationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("DailyEvaluationID");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
-
-                    b.Property<string>("AttendanceStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<double?>("MemorizeScore")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("ReviewScore")
-                        .HasColumnType("float");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int")
-                        .HasColumnName("StudentID");
-
-                    b.Property<double?>("TotalScore")
-                        .HasColumnType("float");
-
-                    b.HasKey("DailyEvaluationId");
-
-                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
-
-                    b.ToTable("DailyEvaluation", (string)null);
-                });
-
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
@@ -728,7 +691,7 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("ExamTypeId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ManahjID")
+                    b.Property<int>("ManhajID")
                         .HasColumnType("int");
 
                     b.Property<int?>("ManhajManahjID")
@@ -740,11 +703,12 @@ namespace Ratel_Api.Migrations
                     b.Property<DateTime>("StartDateTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("StudentAppreciation")
-                        .HasColumnType("int");
+                    b.Property<string>("StudentAppreciation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("StudentGrade")
-                        .HasColumnType("int");
+                    b.Property<decimal>("StudentGrade")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("StudentID")
                         .HasColumnType("int");
@@ -761,7 +725,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex("ExamTypeId");
 
-                    b.HasIndex("ManhajManahjID");
+                    b.HasIndex("ManhajID");
 
                     b.HasIndex("StudentID");
 
@@ -799,6 +763,9 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("Degree")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -818,8 +785,9 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int>("TypeName")
-                        .HasColumnType("int");
+                    b.Property<string>("TypeName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
 
@@ -1187,6 +1155,9 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("Degree")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -1348,6 +1319,9 @@ namespace Ratel_Api.Migrations
                     b.Property<DateTime?>("BirthDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -1367,6 +1341,7 @@ namespace Ratel_Api.Migrations
                             PersonId = 1,
                             Address = "اليمن - صنعاء",
                             BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 0,
                             FullName = "مشرف النظام",
                             PhoneNumber = "777777777"
                         });
@@ -1763,7 +1738,9 @@ namespace Ratel_Api.Migrations
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("exams")
-                        .HasForeignKey("ManhajManahjID");
+                        .HasForeignKey("ManhajID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
                         .WithMany("exams")
