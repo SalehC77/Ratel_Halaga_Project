@@ -213,6 +213,8 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
+builder.Services.AddScoped<IDailyMemorizationService, DailyMemorizationService>();
+builder.Services.AddScoped<IDailyReviewService, DailyReviewService>();
 
 
 #endregion

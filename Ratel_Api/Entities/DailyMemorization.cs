@@ -14,7 +14,7 @@ public partial class DailyMemorization
     public string? Surah { get; set; }
 
     public int? FromPage { get; set; }
-
+    
     public int? ToPage { get; set; }
     public int StudentGrade { get; set; }
     public string Appreciation { get; set; }

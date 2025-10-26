@@ -152,6 +152,26 @@ namespace Ratel_Api.Helpers
             public const string Delete = Prefix + "/{id:int}";
         }
 
+        public static class DailyMemorizationRouting
+        {
+            public const string Prefix = Rule + "memorization";
+            public const string Add = Prefix;
+            public const string Get = Prefix;
+            public const string GetLast = Prefix +"/last{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+        }
+
+        public static class DailyReviewRouting
+        {
+            public const string Prefix = Rule + "Review";
+            public const string Add = Prefix;
+            public const string Get = Prefix;
+            public const string GetLast = Prefix + "/last{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+        }
+
 
         public static class StudentAttendanceRouting
         {
