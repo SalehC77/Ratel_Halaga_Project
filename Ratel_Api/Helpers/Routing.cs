@@ -18,6 +18,18 @@ namespace Ratel_Api.Helpers
             public const string Details = Prefix+ "/details/{id:guid}";
 
         }
+        public static class Center
+        {
+            public const string Prefix = Rule + "Center";
+
+            public const string Add = Prefix;
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:guid}";
+            public const string Update = Prefix + "/{id:guid}";
+            public const string Delete = Prefix + "/{id:guid}";
+            public const string Details = Prefix + "/details/{id:guid}";
+
+        }
         public static class Home
         {
             public const string Prefix = Rule + "home";
@@ -78,7 +90,9 @@ namespace Ratel_Api.Helpers
         }
 
 
-        public static class Exam
+
+        public static class Exams
+
         { 
             public const string Prefix = Rule + "exams";
 
@@ -176,23 +190,20 @@ namespace Ratel_Api.Helpers
         {
             public const string Prefix = Rule + "student-attendance";
 
-            // ✅ التحضير / إضافة السجلات
             public const string Add = Prefix+"Add"  ;
             public const string UpdateList = Prefix +"Update";
 
-            // ✅ الإحصائيات
             public const string HalaqaStatistics = Prefix + "/halaqa/{halaqaId:int}/statistics";
             public const string OverallStatistics = Prefix + "/overall-statistics";
 
-            // ✅ نسب الحضور
+  
             public const string HalaqaStudentsPercentage = Prefix + "/halaqa/{halaqaId:int}/students/attendance-percentage";
             public const string StudentPercentage = Prefix + "/students/{studentId:int}/attendance-percentage";
 
-            // ✅ السجلات والتحضير
+ 
             public const string HalaqaAttendanceRecord = Prefix + "/halaqa/{halaqaId:int}/attendance";
             public const string HalaqaAttendanceEdit = Prefix + "/halaqa/{halaqaId:int}/attendance/edit-record";
 
-            // ✅ الطلاب الأعلى أو الأدنى حضوراً / غياباً
             public const string TopStudents = Prefix + "/halaqa/{halaqaId:int}/statistics/top-students";
         }
 

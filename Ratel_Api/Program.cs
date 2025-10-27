@@ -29,15 +29,11 @@ using System.Text;
 using System.Text.Json.Serialization;
 
 
-
 var builder = WebApplication.CreateBuilder(args);
+
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-
-    
-options.UseSqlServer(
         builder.Configuration.GetConnectionString("RemoteConnection"),
         sqlOptions =>
         {
@@ -49,10 +45,10 @@ options.UseSqlServer(
         }));
 
 builder.Services.AddHangfire(config =>
-  config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
+    config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
 builder.Services.AddHangfireServer();
 
- #region AddCors
+#region AddCors
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -119,6 +115,7 @@ builder.Services.AddAuthentication(options =>
         RoleClaimType = ClaimTypes.Role
     };
 });
+builder.Services.AddAuthorization();
 
 #endregion
 
@@ -208,7 +205,9 @@ builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleSer
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
-builder.Services.AddScoped<IActivitiesImageService, ActivitiesService>();
+
+builder.Services.AddScoped<ActivitiesService, ActivitiesService>();
+
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();

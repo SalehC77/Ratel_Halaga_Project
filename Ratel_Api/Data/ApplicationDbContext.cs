@@ -74,7 +74,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     public virtual DbSet<StudentEvaluation> StudentEvaluations { get; set; }
     public virtual DbSet<Activity> Activities { get; set; }
 
-
+    public virtual DbSet<ActivityImage> ActivitiesImages { get; set; }
 
     public virtual DbSet<Teacher> Teachers { get; set; }
 
@@ -97,15 +97,12 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         });
 
 
-        modelBuilder.Entity<ActivitiesImage>(entity =>
+        modelBuilder.Entity<ActivityImage>(entity =>
     {
-        entity.HasKey(e => e.ActivityImageId);
+        entity.HasKey(e => e.Id);
 
-        entity.HasIndex(e => e.ExpenseId, "IX_ActivitiesImages_ExpenseID");
 
-        entity.Property(e => e.ActivityImageId).HasColumnName("ActivityImageID");
-        entity.Property(e => e.Caption).HasMaxLength(100);
-        entity.Property(e => e.ExpenseId).HasColumnName("ExpenseID");
+        entity.Property(e => e.Id).HasColumnName("ActivityImageID");
         entity.Property(e => e.ImageUrl)
             .HasMaxLength(255)
             .IsUnicode(false)

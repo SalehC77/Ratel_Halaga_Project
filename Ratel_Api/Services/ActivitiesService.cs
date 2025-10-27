@@ -1,17 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
+using Ratel_Api.Dto.Activities;
 using Ratel_Api.Dto.ActivitiesImage;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-
-using System.Linq;
 using System.Net;
-using System.Threading;
-using System.Threading.Tasks;
-using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Services
 {
@@ -19,165 +14,191 @@ namespace Ratel_Api.Services
     {
         private readonly ApplicationDbContext _context;
         private readonly ILogger<ActivitiesService> _logger;
-        private readonly IWebHostEnvironment _webHostEnvironment;
-        private readonly ImageService _imageService;
-        private string _personImagePath;
-
+        private readonly string _imagePath;
+        private readonly string _baseUrl = "https://yourdomain.com"; 
 
         public ActivitiesService(ApplicationDbContext context, ILogger<ActivitiesService> logger)
         {
             _context = context;
             _logger = logger;
-            _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
-
-
+            _imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "activities");
         }
-        public async Task<ApiResponse<List<GetActivitiesDto>>> GetAllAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("جاري جلب جميع صور النشاط");
 
-
-        }
         public async Task<ApiResponse<GetActivitiesDto>> AddAsync(AddActivitiesDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("جاري إضافة صورة النشاط");
-            var result = new Activity
+            var strategy = _context.Database.CreateExecutionStrategy();
+
+            return await strategy.ExecuteAsync(async () =>
             {
-                Name=dto.Name,
-                Description=dto.Description,
-                
+                _logger.LogInformation("Adding new Activity {Name}", dto.Name);
 
-            };
-            foreach (var file in dto.ImageFiles)
-            {
-                if (file != null)
-                     = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
-            }
+                var activity = new Activity
+                {
+                    Name = dto.Name,
+                    Description = dto.Description
+                };
 
+                _context.Activities.Add(activity);
+                await _context.SaveChangesAsync(ct);
 
-            if (file.Length > FileHelper.MaxFileSizeInBytes)
-                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.BadRequest, $"حجم الملف أكبر من الحد المسموح ({FileHelper.MaxFileSizeInMB}MB)");
+                foreach (var file in dto.ImageFiles)
+                {
+                    var imageUrl = await FileHelper.SaveImageAsync(file, $"{_baseUrl}/uploads/activities");
+                    _context.ActivitiesImages.Add(new ActivityImage
+                    {
+                        ActivityId = activity.Id,
+                        ImageUrl = imageUrl
+                    });
+                }
 
-            var baseUrl = GetBaseUrl() ?? string.Empty;
-            string imageUrl;
-            try
-            {
-                imageUrl = await FileHelper.SaveImageAsync(file, baseUrl);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "فشل حفظ الصورة");
-                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.InternalServerError, "فشل في حفظ الصورة");
-            }
+                await _context.SaveChangesAsync(ct);
 
-            var entity = new ActivitiesImage
-            {
-                ImageUrl = imageUrl,
-                Caption = dto.Caption,
-                UploadedAt = DateOnly.FromDateTime(DateTime.UtcNow)
-            };
+                var result = new GetActivitiesDto
+                {
+                    Id = activity.Id,
+                    Name = activity.Name,
+                    Description = activity.Description,
+                    Images = await _context.ActivitiesImages
+                        .Where(i => i.ActivityId == activity.Id)
+                        .Select(i => i.ImageUrl)
+                        .ToListAsync(ct)
+                };
 
-            _context.ActivitiesImages.Add(entity);
-            await _context.SaveChangesAsync(ct);
-
-            var result = new GetActivitiesDto
-            {
-                ActivityImageId = entity.ActivityImageId,
-                ImageUrl = entity.ImageUrl,
-                Caption = entity.Caption,
-                UploadedAt = entity.UploadedAt
-            };
-
-            return ApiResponse<GetActivitiesDto>.Success(result, "تمت إضافة الصورة بنجاح");
+                return ApiResponse<GetActivitiesDto>.Success(result);
+            });
         }
 
-        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
+        public async Task<ApiResponse<List<GetActivitiesDto>>> GetAllAsync(CancellationToken ct = default)
         {
-            _logger.LogInformation("جاري حذف صورة النشاط بمعرف {Id}", id);
+            _logger.LogInformation("Fetching all Activities");
 
-            var entity = await _context.ActivitiesImages.FirstOrDefaultAsync(a => a.ActivityImageId == id, ct);
-            if (entity == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الصورة غير موجودة");
+            var activities = await _context.Activities
+                .AsNoTracking()
+                .Include(a => a.Images)
+                .Select(a => new GetActivitiesDto
+                {
+                    Id = a.Id,
+                    Name = a.Name,
+                    Description = a.Description,
+                    Images = a.Images.Select(i => i.ImageUrl).ToList()
+                })
+                .ToListAsync(ct);
 
-            TryDeleteLocalImage(entity.ImageUrl);
+            if (!activities.Any())
+                return ApiResponse<List<GetActivitiesDto>>.Error(HttpStatusCode.NotFound, "لا توجد أنشطة");
 
-            _context.ActivitiesImages.Remove(entity);
-            await _context.SaveChangesAsync(ct);
-
-            return ApiResponse<string>.Success("تم حذف الصورة بنجاح");
+            return ApiResponse<List<GetActivitiesDto>>.Success(activities);
         }
-
-
 
         public async Task<ApiResponse<GetActivitiesDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            _logger.LogInformation("جاري جلب صورة النشاط بمعرف {Id}", id);
+            _logger.LogInformation("Fetching Activity by ID {Id}", id);
 
-            var item = await _context.ActivitiesImages
+            var activity = await _context.Activities
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.ActivityImageId == id, ct);
+                .Include(a => a.Images)
+                .FirstOrDefaultAsync(a => a.Id == id, ct);
 
-            if (item == null)
-                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.NotFound, "الصورة غير موجودة");
+            if (activity == null)
+                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
 
             var dto = new GetActivitiesDto
             {
-                ActivityImageId = item.ActivityImageId,
-                ImageUrl = item.ImageUrl,
-                Caption = item.Caption,
-                UploadedAt = item.UploadedAt
+                Id = activity.Id,
+                Name = activity.Name,
+                Description = activity.Description,
+                Images = activity.Images.Select(i => i.ImageUrl).ToList()
             };
 
-            return ApiResponse<GetActivitiesDto>.Success(dto, "تم جلب الصورة بنجاح");
+            return ApiResponse<GetActivitiesDto>.Success(dto);
+        }
+
+        public async Task<ApiResponse<GetActivityDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
+        {
+
+            _logger.LogInformation("Fetching detailed Activity by ID {Id}", id);
+
+            var activity = await _context.Activities
+                .AsNoTracking()
+                .Include(a => a.Images)
+                .FirstOrDefaultAsync(a => a.Id == id, ct);
+
+            if (activity == null)
+                return ApiResponse<GetActivityDetailsDto>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
+
+            var dto = new GetActivityDetailsDto
+            {
+                Id = activity.Id,
+                Name = activity.Name,
+                Description = activity.Description,
+                CreatedAt = DateTime.UtcNow, 
+                Images = activity.Images
+                    .Select(i => File.ReadAllBytes(Path.Combine(_imagePath, Path.GetFileName(i.ImageUrl))))
+                    .ToList()
+            };
+
+            return ApiResponse<GetActivityDetailsDto>.Success(dto);
         }
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateActivitiesDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("جاري تحديث صورة النشاط بمعرف {Id}", id);
+            var strategy = _context.Database.CreateExecutionStrategy();
 
-            var entity = await _context.ActivitiesImages.FirstOrDefaultAsync(a => a.ActivityImageId == id, ct);
-            if (entity == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الصورة غير موجودة");
-
-            // If new file provided, validate, save and delete old local file
-            var newFile = dto.ImageFile;
-            if (newFile != null && newFile.Length > 0)
+            return await strategy.ExecuteAsync(async () =>
             {
-                var ext = Path.GetExtension(newFile.FileName)?.ToLowerInvariant() ?? string.Empty;
-                if (!FileHelper.AllowedExtensions.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(e => e.Trim().ToLower()).Contains(ext))
-                    return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "امتداد الملف غير مدعوم");
+                _logger.LogInformation("Updating Activity {Id}", id);
 
-                if (newFile.Length > FileHelper.MaxFileSizeInBytes)
-                    return ApiResponse<string>.Error(HttpStatusCode.BadRequest, $"حجم الملف أكبر من الحد المسموح ({FileHelper.MaxFileSizeInMB}MB)");
+                var activity = await _context.Activities
+                    .Include(a => a.Images)
+                    .FirstOrDefaultAsync(a => a.Id == id, ct);
 
-                var baseUrl = GetBaseUrl() ?? string.Empty;
-                string newUrl;
-                try
+                if (activity == null)
+                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
+
+                activity.Name = dto.Name;
+                activity.Description = dto.Description;
+
+                if (dto.NewImages != null && dto.NewImages.Any())
                 {
-                    newUrl = await FileHelper.SaveImageAsync(newFile, baseUrl);
+                    foreach (var file in dto.NewImages)
+                    {
+                        var imageUrl = await FileHelper.SaveImageAsync(file, $"{_baseUrl}/uploads/activities");
+                        _context.ActivitiesImages.Add(new ActivityImage
+                        {
+                            ActivityId = activity.Id,
+                            ImageUrl = imageUrl
+                        });
+                    }
                 }
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, "فشل حفظ الصورة الجديدة");
-                    return ApiResponse<string>.Error(HttpStatusCode.InternalServerError, "فشل في حفظ الصورة الجديدة");
-                }
 
-                TryDeleteLocalImage(entity.ImageUrl);
-                entity.ImageUrl = newUrl;
-            }
+                _context.Activities.Update(activity);
+                await _context.SaveChangesAsync(ct);
 
-            // Update caption
-            entity.Caption = dto.Caption;
-
-            _context.ActivitiesImages.Update(entity);
-            await _context.SaveChangesAsync(ct);
-
-            return ApiResponse<string>.Success("تم تحديث بيانات الصورة بنجاح");
+                return ApiResponse<string>.Success("تم تحديث النشاط بنجاح");
+            });
         }
 
-        public Task<ApiResponse<GetActivityDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
+        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            _logger.LogInformation("Deleting Activity {Id}", id);
+
+            var activity = await _context.Activities
+                .Include(a => a.Images)
+                .FirstOrDefaultAsync(a => a.Id == id, ct);
+
+            if (activity == null)
+                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
+
+            foreach (var img in activity.Images)
+            {
+                FileHelper.DeleteFile(Path.GetFileName(img.ImageUrl), _imagePath);
+            }
+
+            _context.ActivitiesImages.RemoveRange(activity.Images);
+            _context.Activities.Remove(activity);
+            await _context.SaveChangesAsync(ct);
+
+            return ApiResponse<string>.Success("تم حذف النشاط بنجاح");
         }
     }
 }

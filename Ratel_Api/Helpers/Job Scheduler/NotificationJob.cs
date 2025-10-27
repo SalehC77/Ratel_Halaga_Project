@@ -1,21 +1,21 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Ratel_Api.Data;
-using Ratel_Api.Entities;
-using Ratel_Api.Interfaces;
+﻿//using Microsoft.EntityFrameworkCore;
+//using Ratel_Api.Data;
+//using Ratel_Api.Entities;
+//using Ratel_Api.Interfaces;
 
-namespace Ratel_Api.Helpers.Job_Scheduler
-{
-    public class NotificationJob
-    {
-       private readonly IWhatsAppService _whatsAppService;
-       private readonly ILogger<NotificationJob> _logger;
-       private readonly IServiceScopeFactory _serviceFactory;
-       public NotificationJob(IWhatsAppService whatsAppService, ILogger<NotificationJob> logger, IServiceScopeFactory serviceFactory)
-       {
-           _whatsAppService = whatsAppService;
-           _logger = logger;
-           _serviceFactory = serviceFactory;
-       }
+//namespace Ratel_Api.Helpers.Job_Scheduler
+//{
+//    public class NotificationJob
+//    {
+//       private readonly IWhatsAppService _whatsAppService;
+//       private readonly ILogger<NotificationJob> _logger;
+//       private readonly IServiceScopeFactory _serviceFactory;
+//        public NotificationJob(IWhatsAppService whatsAppService, ILogger<NotificationJob> logger, IServiceScopeFactory serviceFactory)
+//        {
+//            _whatsAppService = whatsAppService;
+//            _logger = logger;
+//            _serviceFactory = serviceFactory;
+//        }
        //public async Task SendWeeklySummaries(CancellationToken ct)
        //{
        //    try
@@ -55,9 +55,9 @@ namespace Ratel_Api.Helpers.Job_Scheduler
        //         //    });
        //         //}
 
-                await db.SaveChangesAsync(ct);
-            }catch(Exception ex) { }
+//                await db.SaveChangesAsync(ct);
+//            }catch(Exception ex) { }
 
 
-    }   }
-}
+//    }   }
+//}

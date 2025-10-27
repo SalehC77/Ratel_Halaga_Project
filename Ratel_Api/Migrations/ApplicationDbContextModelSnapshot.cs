@@ -866,8 +866,6 @@ namespace Ratel_Api.Migrations
                             Period = "ãÓÇÆí",
                             TeacherId = 2
 
-                            Name = "حلقة الهدى",
-                            Period = "مسائي",
 
                         },
                         new
@@ -879,9 +877,6 @@ namespace Ratel_Api.Migrations
                             Period = "ÕÈÇÍí",
                             TeacherId = 1
 
-                            Name = "حلقة الفلاح",
-                            Period = "صباحي",
-                            TeacherId = 5
 
                         },
                         new
@@ -889,9 +884,7 @@ namespace Ratel_Api.Migrations
                             HalaqaId = 6,
                             AcademicYearId = 1,
 
-                            Name = "ÍáÞÉ ÇáÊÞæì",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 2
+
 
                             Name = "حلقة التقوى",
                             Period = "مسائي",
@@ -903,9 +896,7 @@ namespace Ratel_Api.Migrations
                             HalaqaId = 7,
                             AcademicYearId = 1,
 
-                            Name = "ÍáÞÉ ÇáÈÑ",
-                            Period = "ÕÈÇÍí",
-                            TeacherId = 1
+
 
                             Name = "حلقة البر",
                             Period = "صباحي",
@@ -917,9 +908,6 @@ namespace Ratel_Api.Migrations
                             HalaqaId = 8,
                             AcademicYearId = 1,
 
-                            Name = "ÍáÞÉ ÇáÅÍÓÇä",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 2
 
                             Name = "حلقة الإحسان",
                             Period = "مسائي",
@@ -929,10 +917,8 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             HalaqaId = 9,
+
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÕÏíÞ",
-                            Period = "ÕÈÇÍí",
-                            TeacherId = 2
 
                             Name = "حلقة الصديق",
                             Period = "صباحي",
@@ -943,9 +929,7 @@ namespace Ratel_Api.Migrations
                             HalaqaId = 10,
                             AcademicYearId = 1,
 
-                            Name = "ÍáÞÉ ÇáÝÇÑæÞ",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 3
+
 
                             Name = "حلقة الفاروق",
                             Period = "مسائي",
@@ -1633,7 +1617,7 @@ namespace Ratel_Api.Migrations
                 {
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
                         .WithMany()
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("StudentId");
 
             modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
                 {
@@ -1654,379 +1638,379 @@ namespace Ratel_Api.Migrations
                     b.Navigation("GradesType");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("dailyMemorizations")
-                        .HasForeignKey("StudentID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistakes", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.DailyMemorization", "DailyMemorization")
-                        .WithMany("DailyMemorizationMistakes")
-                        .HasForeignKey("DailyMemorizationID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
-                        .WithMany("DailyMemorizationMistakes")
-                        .HasForeignKey("MistakeTypeID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("DailyMemorization");
-
-                    b.Navigation("MistakeType");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("dailyReviews")
-                        .HasForeignKey("StudentID")
-
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Student");
-                });
-
-
-            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.DailyReview", "DailyReview")
-                        .WithMany("Mistakes")
-                        .HasForeignKey("DailyReviewID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
-                        .WithMany("DailyReviewMistakes")
-                        .HasForeignKey("MistakeTypeID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("DailyReview");
-
-                    b.Navigation("MistakeType");
-                });
-
-
-            modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Person", "Person")
-                        .WithOne("Employee")
-                        .HasForeignKey("Ratel_Api.Entities.Employee", "PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Person");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.ExamType", "ExamType")
-                        .WithMany("exams")
-                        .HasForeignKey("ExamTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
-                        .WithMany("exams")
-                        .HasForeignKey("ManhajID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("exams")
-                        .HasForeignKey("StudentID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ExamType");
-
-                    b.Navigation("Manhaj");
-
-                    b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Exam", "Exam")
-                        .WithMany("ExamMistakes")
-                        .HasForeignKey("ExamID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
-                        .WithMany("ExamMistakes")
-                        .HasForeignKey("MistakeTypeID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Exam");
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany("dailyMemorizations")
+                                .HasForeignKey("StudentID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("Student");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistakes", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.DailyMemorization", "DailyMemorization")
+                                .WithMany("DailyMemorizationMistakes")
+                                .HasForeignKey("DailyMemorizationID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                                .WithMany("DailyMemorizationMistakes")
+                                .HasForeignKey("MistakeTypeID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("DailyMemorization");
+
+                            b.Navigation("MistakeType");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany("dailyReviews")
+                                .HasForeignKey("StudentID")
+
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("Student");
+                        });
+
+
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.DailyReview", "DailyReview")
+                                .WithMany("Mistakes")
+                                .HasForeignKey("DailyReviewID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                                .WithMany("DailyReviewMistakes")
+                                .HasForeignKey("MistakeTypeID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("DailyReview");
+
+                            b.Navigation("MistakeType");
+                        });
+
+
+                    modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Person", "Person")
+                                .WithOne("Employee")
+                                .HasForeignKey("Ratel_Api.Entities.Employee", "PersonId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("Person");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.ExamType", "ExamType")
+                                .WithMany("exams")
+                                .HasForeignKey("ExamTypeId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
+                                .WithMany("exams")
+                                .HasForeignKey("ManhajID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany("exams")
+                                .HasForeignKey("StudentID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("ExamType");
+
+                            b.Navigation("Manhaj");
+
+                            b.Navigation("Student");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Exam", "Exam")
+                                .WithMany("ExamMistakes")
+                                .HasForeignKey("ExamID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                                .WithMany("ExamMistakes")
+                                .HasForeignKey("MistakeTypeID")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.Navigation("Exam");
 
-                    b.Navigation("MistakeType");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.AcademicYear", "AcademicYear")
-                        .WithMany("Halaqas")
-                        .HasForeignKey("AcademicYearId");
+                            b.Navigation("MistakeType");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.AcademicYear", "AcademicYear")
+                                .WithMany("Halaqas")
+                                .HasForeignKey("AcademicYearId");
 
-                    b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
-                        .WithMany("Halaqas")
-                        .HasForeignKey("TeacherId");
-
-                    b.Navigation("AcademicYear");
-
-                    b.Navigation("Teacher");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.HalaqaManhaj", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
-                        .WithMany("HalaqaManhajs")
-                        .HasForeignKey("HalaqaId");
-
-                    b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
-                        .WithMany("HalaqaManhajs")
-                        .HasForeignKey("ManahjID");
-
-                    b.Navigation("Halaqa");
-
-                    b.Navigation("Manhaj");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.PathHalaqaRelationship", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
-                        .WithMany("PathHalaqaRelationships")
-                        .HasForeignKey("HalaqaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.MemorizationPath", "MemorizationPath")
-                        .WithMany("PathHalaqaRelationships")
-                        .HasForeignKey("MemorizationPathPathId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                            b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
+                                .WithMany("Halaqas")
+                                .HasForeignKey("TeacherId");
+
+                            b.Navigation("AcademicYear");
+
+                            b.Navigation("Teacher");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.HalaqaManhaj", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
+                                .WithMany("HalaqaManhajs")
+                                .HasForeignKey("HalaqaId");
+
+                            b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
+                                .WithMany("HalaqaManhajs")
+                                .HasForeignKey("ManahjID");
+
+                            b.Navigation("Halaqa");
+
+                            b.Navigation("Manhaj");
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.PathHalaqaRelationship", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
+                                .WithMany("PathHalaqaRelationships")
+                                .HasForeignKey("HalaqaId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.MemorizationPath", "MemorizationPath")
+                                .WithMany("PathHalaqaRelationships")
+                                .HasForeignKey("MemorizationPathPathId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
 
-                    b.Navigation("Halaqa");
+                            b.Navigation("Halaqa");
 
-                    b.Navigation("MemorizationPath");
-                });
+                            b.Navigation("MemorizationPath");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
-                        .WithMany("Students")
-                        .HasForeignKey("HalaqaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK__Student__HalaqaI__73BA3083");
-
-                    b.HasOne("Ratel_Api.Entities.Parent", "Parent")
-                        .WithMany("Students")
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("FK__Student__ParentI__74AE54BC");
+                    modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
+                                .WithMany("Students")
+                                .HasForeignKey("HalaqaId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK__Student__HalaqaI__73BA3083");
 
-                    b.HasOne("Ratel_Api.Entities.Person", "Person")
-                        .WithMany("Students")
-                        .HasForeignKey("PersonId")
-                        .HasConstraintName("FK_Student_Person");
+                            b.HasOne("Ratel_Api.Entities.Parent", "Parent")
+                                .WithMany("Students")
+                                .HasForeignKey("ParentId")
+                                .OnDelete(DeleteBehavior.SetNull)
+                                .HasConstraintName("FK__Student__ParentI__74AE54BC");
 
-                    b.Navigation("Halaqa");
-
-                    b.Navigation("Parent");
-
-                    b.Navigation("Person");
-                });
-
-
-
-            modelBuilder.Entity("Ratel_Api.Entities.StudentAttendance", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Halaqa", "halaqa")
-                        .WithMany("StudentAttendances")
-                        .HasForeignKey("HalaqaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("StudentAttendances")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Student");
-
-                    b.Navigation("halaqa");
-
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId");
+                            b.HasOne("Ratel_Api.Entities.Person", "Person")
+                                .WithMany("Students")
+                                .HasForeignKey("PersonId")
+                                .HasConstraintName("FK_Student_Person");
 
-                    b.Navigation("Student");
-
-                });
+                            b.Navigation("Halaqa");
+
+                            b.Navigation("Parent");
 
-            modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                            b.Navigation("Person");
+                        });
+
+
+
+                    modelBuilder.Entity("Ratel_Api.Entities.StudentAttendance", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Halaqa", "halaqa")
+                                .WithMany("StudentAttendances")
+                                .HasForeignKey("HalaqaId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
+
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany("StudentAttendances")
+                                .HasForeignKey("StudentId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
+
+                            b.Navigation("Student");
+
+                            b.Navigation("halaqa");
 
-                    b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Employee", "Employee")
-                        .WithMany("Teachers")
-                        .HasForeignKey("EmployeeId")
-                        .HasConstraintName("FK_Teacher_Employee");
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany()
+                                .HasForeignKey("StudentId");
 
-                    b.HasOne("Ratel_Api.Entities.Person", "Person")
-                        .WithMany("Teachers")
-                        .HasForeignKey("PersonId")
-                        .HasConstraintName("FK_Teacher_Person");
+                            b.Navigation("Student");
+
+                        });
 
-                    b.Navigation("Employee");
+                    modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Student", "Student")
+                                .WithMany()
+                                .HasForeignKey("StudentId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
 
-                    b.Navigation("Person");
-                });
+                            b.Navigation("Student");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.TeacherAttendance", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
-                        .WithMany("TeacherAttendances")
+                    modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Employee", "Employee")
+                                .WithMany("Teachers")
+                                .HasForeignKey("EmployeeId")
+                                .HasConstraintName("FK_Teacher_Employee");
 
-                        .HasForeignKey("TeacherId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                            b.HasOne("Ratel_Api.Entities.Person", "Person")
+                                .WithMany("Teachers")
+                                .HasForeignKey("PersonId")
+                                .HasConstraintName("FK_Teacher_Person");
 
-                    b.Navigation("Teacher");
+                            b.Navigation("Employee");
 
-                        .HasForeignKey("TeacherId");
+                            b.Navigation("Person");
+                        });
 
-                    b.Navigation("Teacher");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.TeacherAttendance", b =>
+                        {
+                            b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
+                                .WithMany("TeacherAttendances")
 
-            modelBuilder.Entity("Ratel_Api.Entities.AcademicYear", b =>
-                {
-                    b.Navigation("Halaqas");
-                });
+                                .HasForeignKey("TeacherId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
 
-            modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
-                {
-                    b.Navigation("AppreciationAndGrades");
-                });
+                            b.Navigation("Teacher");
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
-                {
-                    b.Navigation("DailyMemorizationMistakes");
-                });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
-                {
-                    b.Navigation("Mistakes");
-                });
+                            b.Navigation("Teacher");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
-                {
-                    b.Navigation("Teachers");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.AcademicYear", b =>
+                        {
+                            b.Navigation("Halaqas");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
-                {
-                    b.Navigation("ExamMistakes");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
+                        {
+                            b.Navigation("AppreciationAndGrades");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
-                {
-                    b.Navigation("exams");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
+                        {
+                            b.Navigation("DailyMemorizationMistakes");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.GradesType", b =>
-                {
-                    b.Navigation("AppreciationAndGrades");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
+                        {
+                            b.Navigation("Mistakes");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
-                {
-                    b.Navigation("HalaqaManhajs");
+                    modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
+                        {
+                            b.Navigation("Teachers");
+                        });
 
-                    b.Navigation("PathHalaqaRelationships");
+                    modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
+                        {
+                            b.Navigation("ExamMistakes");
+                        });
 
-                    b.Navigation("StudentAttendances");
+                    modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
+                        {
+                            b.Navigation("exams");
+                        });
 
-                    b.Navigation("Students");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.GradesType", b =>
+                        {
+                            b.Navigation("AppreciationAndGrades");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
-                {
-                    b.Navigation("HalaqaManhajs");
+                    modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
+                        {
+                            b.Navigation("HalaqaManhajs");
 
-                    b.Navigation("exams");
-                });
+                            b.Navigation("PathHalaqaRelationships");
 
-            modelBuilder.Entity("Ratel_Api.Entities.MemorizationPath", b =>
-                {
-                    b.Navigation("PathHalaqaRelationships");
-                });
+                            b.Navigation("StudentAttendances");
 
-            modelBuilder.Entity("Ratel_Api.Entities.MistakeType", b =>
-                {
-                    b.Navigation("DailyMemorizationMistakes");
+                            b.Navigation("Students");
+                        });
 
-                    b.Navigation("DailyReviewMistakes");
+                    modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
+                        {
+                            b.Navigation("HalaqaManhajs");
 
-                    b.Navigation("ExamMistakes");
-                });
+                            b.Navigation("exams");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Parent", b =>
-                {
-                    b.Navigation("Students");
-                });
+                    modelBuilder.Entity("Ratel_Api.Entities.MemorizationPath", b =>
+                        {
+                            b.Navigation("PathHalaqaRelationships");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Person", b =>
-                {
-                    b.Navigation("Employee");
+                    modelBuilder.Entity("Ratel_Api.Entities.MistakeType", b =>
+                        {
+                            b.Navigation("DailyMemorizationMistakes");
 
-                    b.Navigation("Students");
+                            b.Navigation("DailyReviewMistakes");
 
-                    b.Navigation("Teachers");
-                });
+                            b.Navigation("ExamMistakes");
+                        });
 
-            modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
-                {
-                    b.Navigation("StudentAttendances");
+                    modelBuilder.Entity("Ratel_Api.Entities.Parent", b =>
+                        {
+                            b.Navigation("Students");
+                        });
 
-                    b.Navigation("StudentEvaluations");
+                    modelBuilder.Entity("Ratel_Api.Entities.Person", b =>
+                        {
+                            b.Navigation("Employee");
 
-                    b.Navigation("dailyMemorizations");
+                            b.Navigation("Students");
 
-                    b.Navigation("dailyReviews");
+                            b.Navigation("Teachers");
+                        });
 
-                    b.Navigation("exams");
+                    modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
+                        {
+                            b.Navigation("StudentAttendances");
 
-                });
+                            b.Navigation("StudentEvaluations");
 
-            modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
-                {
-                    b.Navigation("Halaqas");
+                            b.Navigation("dailyMemorizations");
 
-                    b.Navigation("TeacherAttendances");
+                            b.Navigation("dailyReviews");
+
+                            b.Navigation("exams");
+
+                        });
+
+                    modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
+                        {
+                            b.Navigation("Halaqas");
+
+                            b.Navigation("TeacherAttendances");
+                        });
                 });
         }
     }

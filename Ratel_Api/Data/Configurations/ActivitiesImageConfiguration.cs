@@ -4,19 +4,17 @@ using Ratel_Api.Entities;
 
 namespace Ratel_Api.Data.Configurations
 {
-    public class ActivitiesImageConfiguration : IEntityTypeConfiguration<ActivitiesImage>
+    public class ActivitiesImageConfiguration : IEntityTypeConfiguration<ActivityImage>
     {
-        public void Configure(EntityTypeBuilder<ActivitiesImage> builder)
+        public void Configure(EntityTypeBuilder<ActivityImage> builder)
         {
-            builder.HasKey(e => e.ActivityImageId);
-            builder.Property(e => e.ActivityImageId).HasColumnName("ActivityImageID");
+            builder.HasKey(e => e.Id);
+            builder.Property(e => e.Id).HasColumnName("ActivityImageID");
 
-            builder.Property(e => e.Caption).HasMaxLength(200);
-            builder.Property(e => e.ExpenseId).HasColumnName("ExpenseID");
             builder.Property(e => e.ImageUrl)
                 .HasMaxLength(200)
                 .HasColumnName("ImageURL");
-            builder.Property(e => e.UploadedAt).HasColumnType("date");
+
 
 
 
