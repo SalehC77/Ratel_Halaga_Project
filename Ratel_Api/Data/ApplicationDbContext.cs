@@ -18,7 +18,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
     public virtual DbSet<AcademicYear> AcademicYears { get; set; }
 
-    public virtual DbSet<ActivitiesImage> ActivitiesImages { get; set; }
 
 
   
@@ -78,7 +77,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
 
     public virtual DbSet<Teacher> Teachers { get; set; }
-    public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
 
     public virtual DbSet<TeacherAttendance> TeacherAttendances { get; set; }
 

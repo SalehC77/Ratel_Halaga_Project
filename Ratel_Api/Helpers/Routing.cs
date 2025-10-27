@@ -78,9 +78,8 @@ namespace Ratel_Api.Helpers
         }
 
 
-        public static class Center
-
-
+        public static class Exam
+        { 
             public const string Prefix = Rule + "exams";
 
             public const string Prepare = Prefix ;
@@ -132,9 +131,9 @@ namespace Ratel_Api.Helpers
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }
-        public static class ActivitiesImage
+        public static class Activities
         {
-            public const string Prefix = Rule + "activities-image";
+            public const string Prefix = Rule + "activities";
             public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";

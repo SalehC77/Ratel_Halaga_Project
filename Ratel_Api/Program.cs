@@ -208,7 +208,7 @@ builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleSer
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
-builder.Services.AddScoped<IActivitiesImageService, ActivitiesImageService>();
+builder.Services.AddScoped<IActivitiesImageService, ActivitiesService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();

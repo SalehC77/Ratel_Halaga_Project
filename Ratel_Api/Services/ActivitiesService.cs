@@ -6,44 +6,57 @@ using Ratel_Api.Dto.ActivitiesImage;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-using System;
-using System.IO;
+
 using System.Linq;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
+using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Services
 {
-    public class ActivitiesImageService : IActivitiesImageService
+    public class ActivitiesService : IActivitiesService
     {
         private readonly ApplicationDbContext _context;
-        private readonly ILogger<ActivitiesImageService> _logger;
-        private readonly IHttpContextAccessor _httpContextAccessor;
-        private const string ImagesFolderName = "Images";
+        private readonly ILogger<ActivitiesService> _logger;
+        private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly ImageService _imageService;
+        private string _personImagePath;
 
-        public ActivitiesImageService(ApplicationDbContext context, ILogger<ActivitiesImageService> logger, IHttpContextAccessor httpContextAccessor)
+
+        public ActivitiesService(ApplicationDbContext context, ILogger<ActivitiesService> logger)
         {
             _context = context;
             _logger = logger;
-            _httpContextAccessor = httpContextAccessor;
-        }
+            _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
 
-        public async Task<ApiResponse<GetActivitiesImageDto>> AddAsync(AddActivitiesImageDto dto, CancellationToken ct = default)
+
+        }
+        public async Task<ApiResponse<List<GetActivitiesDto>>> GetAllAsync(CancellationToken ct = default)
+        {
+            _logger.LogInformation("جاري جلب جميع صور النشاط");
+
+
+        }
+        public async Task<ApiResponse<GetActivitiesDto>> AddAsync(AddActivitiesDto dto, CancellationToken ct = default)
         {
             _logger.LogInformation("جاري إضافة صورة النشاط");
+            var result = new Activity
+            {
+                Name=dto.Name,
+                Description=dto.Description,
+                
 
-            var file = dto.ImageFile;
-            if (file == null || file.Length == 0)
-                return ApiResponse<GetActivitiesImageDto>.Error(HttpStatusCode.BadRequest, "يجب تحميل ملف صورة");
+            };
+            foreach (var file in dto.ImageFiles)
+            {
+                if (file != null)
+                     = await FileHelper.SaveFileAsync(dto.PdfFile, _pdfPath);
+            }
 
-            // validate extension
-            var ext = Path.GetExtension(file.FileName)?.ToLowerInvariant() ?? string.Empty;
-            if (!FileHelper.AllowedExtensions.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(e => e.Trim().ToLower()).Contains(ext))
-                return ApiResponse<GetActivitiesImageDto>.Error(HttpStatusCode.BadRequest, "امتداد الملف غير مدعوم");
 
             if (file.Length > FileHelper.MaxFileSizeInBytes)
-                return ApiResponse<GetActivitiesImageDto>.Error(HttpStatusCode.BadRequest, $"حجم الملف أكبر من الحد المسموح ({FileHelper.MaxFileSizeInMB}MB)");
+                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.BadRequest, $"حجم الملف أكبر من الحد المسموح ({FileHelper.MaxFileSizeInMB}MB)");
 
             var baseUrl = GetBaseUrl() ?? string.Empty;
             string imageUrl;
@@ -54,7 +67,7 @@ namespace Ratel_Api.Services
             catch (Exception ex)
             {
                 _logger.LogError(ex, "فشل حفظ الصورة");
-                return ApiResponse<GetActivitiesImageDto>.Error(HttpStatusCode.InternalServerError, "فشل في حفظ الصورة");
+                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.InternalServerError, "فشل في حفظ الصورة");
             }
 
             var entity = new ActivitiesImage
@@ -67,7 +80,7 @@ namespace Ratel_Api.Services
             _context.ActivitiesImages.Add(entity);
             await _context.SaveChangesAsync(ct);
 
-            var result = new GetActivitiesImageDto
+            var result = new GetActivitiesDto
             {
                 ActivityImageId = entity.ActivityImageId,
                 ImageUrl = entity.ImageUrl,
@@ -75,7 +88,7 @@ namespace Ratel_Api.Services
                 UploadedAt = entity.UploadedAt
             };
 
-            return ApiResponse<GetActivitiesImageDto>.Success(result, "تمت إضافة الصورة بنجاح");
+            return ApiResponse<GetActivitiesDto>.Success(result, "تمت إضافة الصورة بنجاح");
         }
 
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
@@ -94,29 +107,9 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم حذف الصورة بنجاح");
         }
 
-        public async Task<ApiResponse<List<GetActivitiesImageDto>>> GetAllAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("جاري جلب جميع صور النشاط");
 
-            var items = await _context.ActivitiesImages
-                .AsNoTracking()
-                .OrderByDescending(a => a.UploadedAt)
-                .Select(a => new GetActivitiesImageDto
-                {
-                    ActivityImageId = a.ActivityImageId,
-                    ImageUrl = a.ImageUrl,
-                    Caption = a.Caption,
-                    UploadedAt = a.UploadedAt
-                })
-                .ToListAsync(ct);
 
-            if (!items.Any())
-                return ApiResponse<List<GetActivitiesImageDto>>.Error(HttpStatusCode.NotFound, "لا توجد صور");
-
-            return ApiResponse<List<GetActivitiesImageDto>>.Success(items, "تم جلب الصور بنجاح");
-        }
-
-        public async Task<ApiResponse<GetActivitiesImageDto>> GetByIdAsync(int id, CancellationToken ct = default)
+        public async Task<ApiResponse<GetActivitiesDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("جاري جلب صورة النشاط بمعرف {Id}", id);
 
@@ -125,9 +118,9 @@ namespace Ratel_Api.Services
                 .FirstOrDefaultAsync(a => a.ActivityImageId == id, ct);
 
             if (item == null)
-                return ApiResponse<GetActivitiesImageDto>.Error(HttpStatusCode.NotFound, "الصورة غير موجودة");
+                return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.NotFound, "الصورة غير موجودة");
 
-            var dto = new GetActivitiesImageDto
+            var dto = new GetActivitiesDto
             {
                 ActivityImageId = item.ActivityImageId,
                 ImageUrl = item.ImageUrl,
@@ -135,10 +128,10 @@ namespace Ratel_Api.Services
                 UploadedAt = item.UploadedAt
             };
 
-            return ApiResponse<GetActivitiesImageDto>.Success(dto, "تم جلب الصورة بنجاح");
+            return ApiResponse<GetActivitiesDto>.Success(dto, "تم جلب الصورة بنجاح");
         }
 
-        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateActivitiesImageDto dto, CancellationToken ct = default)
+        public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateActivitiesDto dto, CancellationToken ct = default)
         {
             _logger.LogInformation("جاري تحديث صورة النشاط بمعرف {Id}", id);
 
@@ -182,44 +175,9 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم تحديث بيانات الصورة بنجاح");
         }
 
-        // Helpers
-
-        private string? GetBaseUrl()
+        public Task<ApiResponse<GetActivityDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
         {
-            try
-            {
-                var ctx = _httpContextAccessor.HttpContext;
-                if (ctx == null) return null;
-                var req = ctx.Request;
-                if (!req.Host.HasValue) return null;
-                return $"{req.Scheme}://{req.Host.Value}";
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
-        private void TryDeleteLocalImage(string? imageUrl)
-        {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(imageUrl)) return;
-
-                // look for /Images/ segment and remove file if found
-                var idx = imageUrl.LastIndexOf($"/{ImagesFolderName}/", StringComparison.OrdinalIgnoreCase);
-                if (idx < 0) return;
-
-                var fileName = imageUrl.Substring(idx + ImagesFolderName.Length + 2);
-                if (string.IsNullOrWhiteSpace(fileName)) return;
-
-                var imagesFolder = Path.Combine(Directory.GetCurrentDirectory(), ImagesFolderName);
-                FileHelper.DeleteFile(fileName, imagesFolder);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "فشل في حذف ملف الصورة المحلي");
-            }
+            throw new NotImplementedException();
         }
     }
 }
