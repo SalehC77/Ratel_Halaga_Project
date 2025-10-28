@@ -23,7 +23,7 @@ namespace Ratel_Api.Services
             _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
         }
 
-        public async Task<ApiResponse<PaginatedResult<GetManhajDto>>> GetAllAsync(
+        public async Task<ApiResponse<PaginatedResult<GetAllManhajDto>>> GetAllAsync(
             string? name = null,
             string? authorName = null,
             int page = 1,
@@ -47,28 +47,22 @@ namespace Ratel_Api.Services
             var totalCount = await query.CountAsync(ct);
 
             if (totalCount == 0)
-                return ApiResponse<PaginatedResult<GetManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
+                return ApiResponse<PaginatedResult<GetAllManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
 
             var manahjs = await query
                 .OrderBy(m => m.Name)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(m => new GetManhajDto
+                .Select(m => new GetAllManhajDto
                 {
-                    ManhajId = m.ManahjID,
                     Name = m.Name,
                     Picture = m.Picture,
-                    AuthorName = m.AuthorName,
-                    NumberOfLessons = m.NumberOfLessons,
-                    PdfFilePath = m.PdfFilePath,
                     TargetAudionce = m.TargetAudionce,
-                    Goals = m.Goals,
-
                 })
                 .ToListAsync(ct);
 
-            var paginated = PaginatedResult<GetManhajDto>.Success(manahjs, totalCount, page, pageSize);
-            return ApiResponse<PaginatedResult<GetManhajDto>>.Success(paginated);
+            var paginated = PaginatedResult<GetAllManhajDto>.Success(manahjs, totalCount, page, pageSize);
+            return ApiResponse<PaginatedResult<GetAllManhajDto>>.Success(paginated);
         }
 
 
@@ -79,7 +73,6 @@ namespace Ratel_Api.Services
             var manhaj = new Manhaj
             {
                 Name = dto.Name,
-                Picture =dto.ImageFile.ToString(),
               AuthorName = dto.AuthorName,
                 TargetAudionce = dto.TargetAudionce,
                 NumberOfLessons = dto.NumberOfLessons,
@@ -97,10 +90,9 @@ namespace Ratel_Api.Services
             {
                 ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
-                Picture = manhaj.Picture,
+                PdfFilePath = manhaj.PdfFilePath,
                 AuthorName = manhaj.AuthorName,
                 NumberOfLessons = manhaj.NumberOfLessons,
-                PdfFilePath = manhaj.PdfFilePath,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals,
             };
@@ -123,7 +115,6 @@ namespace Ratel_Api.Services
             {
                 ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
-                Picture = manhaj.Picture,
                 AuthorName = manhaj.AuthorName,
                 NumberOfLessons = manhaj.NumberOfLessons,
                 PdfFilePath = manhaj.PdfFilePath,
@@ -145,12 +136,11 @@ namespace Ratel_Api.Services
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Manhaj not found");
 
             manhaj.Name = dto.Name;
-            manhaj.Picture = dto.ImageFile.ToString();
             manhaj.AuthorName = dto.AuthorName;
             manhaj.NumberOfLessons = dto.NumberOfLessons;
             manhaj.Goals = dto.Goals;
             manhaj.TargetAudionce = dto.TargetAudionce;
-
+           
             if (dto.PdfFile != null)
             {
                 if (!string.IsNullOrEmpty(manhaj.PdfFilePath))
@@ -199,7 +189,6 @@ namespace Ratel_Api.Services
             {
                 ManhajId = manhaj.ManahjID,
                 Name = manhaj.Name,
-                Picture = manhaj.Picture,
                 AuthorName = manhaj.AuthorName,
                 NumberOfLessons = manhaj.NumberOfLessons,
                 PdfFilePath = manhaj.PdfFilePath,

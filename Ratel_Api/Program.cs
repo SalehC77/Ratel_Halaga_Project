@@ -13,7 +13,6 @@ using Newtonsoft.Json.Linq;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
-using Ratel_Api.Helpers.Job_Scheduler;
 using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
@@ -44,9 +43,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             );
         }));
 
-builder.Services.AddHangfire(config =>
-    config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
-builder.Services.AddHangfireServer();
+//builder.Services.AddHangfire(config =>
+//    config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
+//builder.Services.AddHangfireServer();
 
 #region AddCors
 builder.Services.AddCors(options =>
@@ -232,8 +231,8 @@ var app = builder.Build();
 //app.UseRateLimiter();
 
 
-app.UseHangfireDashboard("/hangfire");
-HangfireJobScheduler.ScheduleNotificationJob(app.Services);
+//app.UseHangfireDashboard("/hangfire");
+//HangfireJobScheduler.ScheduleNotificationJob(app.Services);
 // Schedule jobs dynamically from DB
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseRequestLocalization();

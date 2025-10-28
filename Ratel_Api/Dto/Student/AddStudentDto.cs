@@ -27,9 +27,7 @@ namespace Ratel_Api.Dto.Student
         [Required]
         public int HalaqaId { get; set; }
 
-        public int? ParentId { get; set; }
 
-        public bool AddNewParent { get; set; }
         public NewParentDto? NewParent { get; set; }
     }
 }

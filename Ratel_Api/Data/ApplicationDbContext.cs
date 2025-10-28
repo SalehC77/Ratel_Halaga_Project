@@ -324,6 +324,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.HasOne(d => d.Halaqa).WithMany(p => p.Students)
                 .HasForeignKey(d => d.HalaqaId)
                 .HasConstraintName("FK__Student__HalaqaI__73BA3083");
+            
 
             entity.HasOne(d => d.Parent).WithMany(p => p.Students)
                 .HasForeignKey(d => d.ParentId)

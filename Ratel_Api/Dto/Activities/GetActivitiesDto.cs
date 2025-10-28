@@ -8,5 +8,5 @@
 
         public List<string> Images { get; set; } = new();
     }
-    }
+    
 }
