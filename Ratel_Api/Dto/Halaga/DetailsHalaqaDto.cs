@@ -22,6 +22,8 @@ namespace Ratel_Api.Dto.Halaga
         [Required(ErrorMessage = "يجب اختيار المنهاج")]
         public List<ManhajDto> Manhajs { get; set; } = new();
         [Required(ErrorMessage = "يجب ادخال الطلاب التابعين لهده الحلقة")]
+        public decimal AverageAttendancePercentage { get; set; }  
+        public int TotalMemorizedPages { get; set; }
 
         public List<StudentDto> Students { get; set; } = new();
     }

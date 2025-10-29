@@ -59,12 +59,8 @@ namespace Ratel_Api.Helpers
             public const string GetById = Prefix + "/{id:int}";
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string Details = Prefix + "/details";
-            public const string ChangeManhaj = Prefix + "/{id:int}/manhaj";
-            public const string AssignTeacher = Prefix + "/{id:int}/teacher";
-            public const string RemoveTeacher = Prefix + "/{id:int}/teacher";
-            public const string AssignStudents = Prefix + "/{id:int}/students";
-            public const string RemoveStudent = Prefix + "/{id:int}/students/{studentId:int}";
+            public const string Details = Prefix + "/details/{id:int}";
+
         }
         public static class Manhajs
         {
@@ -74,7 +70,7 @@ namespace Ratel_Api.Helpers
             public const string GetById = Prefix + "/{id:int}";
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string Details = Prefix + "/details";
+            public const string Details = Prefix + "/details/{id:int}";
             public const string Exists = Prefix + "/exists";
         }
         public static class MemorizationPaths
@@ -85,7 +81,7 @@ namespace Ratel_Api.Helpers
             public const string GetById = Prefix + "/{id:int}";
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix+ "/{id:int}";
-            public const string Details = Prefix+"details";
+            public const string Details = Prefix+ "details/{id:int}";
             public const string Exists = Prefix + "/exists";
         }
 

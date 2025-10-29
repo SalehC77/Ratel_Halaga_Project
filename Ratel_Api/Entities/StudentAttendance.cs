@@ -12,7 +12,7 @@ namespace Ratel_Api.Entities
         public AttendanceStatus AttendanceStatus { get; set; }
         [Timestamp] 
         public byte[] RowVersion { get; set; }
-        public virtual Student Student { get; set; }
+        public Student Student { get; set; }
         public Halaqa halaqa { get; set; }
     }
 }

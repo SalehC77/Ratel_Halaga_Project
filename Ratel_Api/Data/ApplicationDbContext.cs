@@ -28,7 +28,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     public virtual DbSet<Appreciation> Appreciations { get; set; }
     public virtual DbSet<AppreciationAndGrades> AppreciationAndGrades { get; set; }
     public virtual DbSet<ExamMistakes> ExamMistakes { get; set; }
-    public virtual DbSet<GradesType> GradesType { get; set; }   
+    public virtual DbSet<GradesType> GradesType { get; set; }
+    public virtual DbSet<Student> Students { get; set; }
     public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
     public virtual DbSet<DailyMemorization> DailyMemorizations { get; set; }
 
@@ -68,10 +69,9 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     public virtual DbSet<Person> People { get; set; }
 
 
-    public virtual DbSet<Student> Students { get; set; }
 
 
-    public virtual DbSet<StudentEvaluation> StudentEvaluations { get; set; }
+
     public virtual DbSet<Activity> Activities { get; set; }
 
     public virtual DbSet<ActivityImage> ActivitiesImages { get; set; }
@@ -86,6 +86,13 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
 
+
+
+        modelBuilder.Entity<StudentAttendance>()
+            .HasOne(sa => sa.halaqa)
+            .WithMany(h => h.StudentAttendances)
+            .HasForeignKey(sa => sa.HalaqaId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<AcademicYear>(entity =>
         {
             entity.ToTable("AcademicYear");
@@ -337,16 +344,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
         });
 
 
-        modelBuilder.Entity<StudentEvaluation>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__StudentE__3214EC07A58A2D27");
 
-            entity.ToTable("StudentEvaluation");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
-
-        });
 
 
 

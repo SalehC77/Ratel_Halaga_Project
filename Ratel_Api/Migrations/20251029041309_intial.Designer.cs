@@ -12,8 +12,8 @@ using Ratel_Api.Data;
 namespace Ratel_Api.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251011175725_AddConcurrencyAndUniqueConstraintToStudentAttendance")]
-    partial class AddConcurrencyAndUniqueConstraintToStudentAttendance
+    [Migration("20251029041309_intial")]
+    partial class intial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -210,22 +210,37 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AcademicYear", (string)null);
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.ActivitiesImage", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.Activity", b =>
                 {
-                    b.Property<int>("ActivityImageId")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Activities");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.ActivityImage", b =>
+                {
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("ActivityImageID");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ActivityImageId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Caption")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<int>("ExpenseId")
-                        .HasColumnType("int")
-                        .HasColumnName("ExpenseID");
+                    b.Property<int>("ActivityId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
@@ -234,12 +249,9 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("varchar(255)")
                         .HasColumnName("ImageURL");
 
-                    b.Property<DateOnly?>("UploadedAt")
-                        .HasColumnType("date");
+                    b.HasKey("Id");
 
-                    b.HasKey("ActivityImageId");
-
-                    b.HasIndex(new[] { "ExpenseId" }, "IX_ActivitiesImages_ExpenseID");
+                    b.HasIndex("ActivityId");
 
                     b.ToTable("ActivitiesImages");
                 });
@@ -324,6 +336,52 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("AppreciationName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Appreciations");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("AppreciationID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GradeTypeID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaximumScore")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinimumScore")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("AppreciationID");
+
+                    b.HasIndex("GradeTypeID");
+
+                    b.ToTable("AppreciationAndGrades");
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.CenterRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -333,26 +391,31 @@ namespace Ratel_Api.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("BrandColors")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("CenterName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("LogoUrl")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("Overview")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<byte>("Status")
                         .HasColumnType("tinyint");
@@ -365,43 +428,6 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
-                {
-                    b.Property<int>("DailyEvaluationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("DailyEvaluationID");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DailyEvaluationId"));
-
-                    b.Property<string>("AttendanceStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<double?>("MemorizeScore")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("ReviewScore")
-                        .HasColumnType("float");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int")
-                        .HasColumnName("StudentID");
-
-                    b.Property<double?>("TotalScore")
-                        .HasColumnType("float");
-
-                    b.HasKey("DailyEvaluationId");
-
-                    b.HasIndex(new[] { "StudentId" }, "IX_DailyEvaluation_StudentID");
-
-                    b.ToTable("DailyEvaluation", (string)null);
-                });
-
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
@@ -410,10 +436,20 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Appreciation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("Date")
                         .HasColumnType("datetime2");
 
                     b.Property<int?>("FromPage")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentGrade")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentID")
                         .HasColumnType("int");
 
                     b.Property<string>("Surah")
@@ -425,7 +461,35 @@ namespace Ratel_Api.Migrations
                     b.HasKey("Id")
                         .HasName("PK_DailyMemorizePlans");
 
+                    b.HasIndex("StudentID");
+
                     b.ToTable("DailyMemorization", (string)null);
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistakes", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("DailyMemorizationID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeTypeID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("DailyMemorizationID");
+
+                    b.HasIndex("MistakeTypeID");
+
+                    b.ToTable("DailyMemorizationMistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
@@ -433,10 +497,20 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
+                    b.Property<string>("Appreciation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
                     b.Property<int>("FromNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentGrade")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentID")
                         .HasColumnType("int");
 
                     b.Property<string>("Surah")
@@ -450,7 +524,35 @@ namespace Ratel_Api.Migrations
                     b.HasKey("Id")
                         .HasName("PK__DailyRev__3214EC07D9BD83CA");
 
+                    b.HasIndex("StudentID");
+
                     b.ToTable("DailyReview", (string)null);
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("DailyReviewID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeTypeID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("DailyReviewID");
+
+                    b.HasIndex("MistakeTypeID");
+
+                    b.ToTable("DailyReviewMistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
@@ -475,7 +577,7 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<bool>("IsIjazah")
+                    b.Property<bool>("IsMojaz")
                         .HasColumnType("bit");
 
                     b.Property<string>("JobTitle")
@@ -506,6 +608,10 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
 
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("EmployeeId")
                         .HasName("PK__Employee__7AD04F112E0C1FC9");
 
@@ -521,39 +627,15 @@ namespace Ratel_Api.Migrations
                             Courses = "دورة إدارة النظام",
                             Education = "بكالوريوس",
                             Experience = "5 سنوات",
-                            IsIjazah = false,
+                            IsMojaz = false,
                             JobTitle = "مدير النظام",
                             MaritalStatus = "أعزب",
                             MemorizationLevel = "10 أجزاء",
                             NationalId = "1234567890",
                             PassportNumber = "P1234567",
-                            PersonId = 1
+                            PersonId = 1,
+                            UserName = "Ammar"
                         });
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.EvaluationMistake", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Count")
-                        .HasColumnType("int");
-
-                    b.Property<int>("EvaluationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MistakeTypeId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id")
-                        .HasName("PK__Evaluati__3214EC072DC68AC4");
-
-                    b.HasIndex("MistakeTypeId");
-
-                    b.HasIndex(new[] { "EvaluationId", "MistakeTypeId" }, "UQ_EvalMistake")
-                        .IsUnique();
-
-                    b.ToTable("EvaluationMistake", (string)null);
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
@@ -569,11 +651,27 @@ namespace Ratel_Api.Migrations
                     b.Property<DateTime>("EndDateTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("ExamTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ManhajID")
+                        .HasColumnType("int");
+
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("StartDateTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("StudentAppreciation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("StudentGrade")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("StudentID")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -585,13 +683,48 @@ namespace Ratel_Api.Migrations
                     b.HasKey("Id")
                         .HasName("PK__Exam__3214EC078DE95576");
 
+                    b.HasIndex("ExamTypeId");
+
+                    b.HasIndex("ManhajID");
+
+                    b.HasIndex("StudentID");
+
                     b.ToTable("Exam", (string)null);
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("ExamID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeTypeID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("ExamID");
+
+                    b.HasIndex("MistakeTypeID");
+
+                    b.ToTable("ExamMistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
                 {
                     b.Property<int>("Id")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Degree")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -602,6 +735,23 @@ namespace Ratel_Api.Migrations
                         .HasName("PK__ExamType__3214EC07DA73FC26");
 
                     b.ToTable("ExamType", (string)null);
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.GradesType", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("TypeName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("GradesType");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
@@ -647,81 +797,81 @@ namespace Ratel_Api.Migrations
                         {
                             HalaqaId = 1,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáäæÑ",
-                            Period = "ÕÈÇÍí",
+                            Name = "حلقة النور",
+                            Period = "صباحي",
                             TeacherId = 1
                         },
                         new
                         {
                             HalaqaId = 2,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÝÑÞÇä",
-                            Period = "ãÓÇÆí",
+                            Name = "حلقة الفرقان",
+                            Period = "مسائي",
                             TeacherId = 2
                         },
                         new
                         {
                             HalaqaId = 3,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÅíãÇä",
-                            Period = "ÕÈÇÍí",
+                            Name = "حلقة الإيمان",
+                            Period = "صباحي",
                             TeacherId = 3
                         },
                         new
                         {
                             HalaqaId = 4,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáåÏì",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 2
+                            Name = "حلقة الهدى",
+                            Period = "مسائي",
+                            TeacherId = 4
                         },
                         new
                         {
                             HalaqaId = 5,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÝáÇÍ",
-                            Period = "ÕÈÇÍí",
-                            TeacherId = 1
+                            Name = "حلقة الفلاح",
+                            Period = "صباحي",
+                            TeacherId = 5
                         },
                         new
                         {
                             HalaqaId = 6,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÊÞæì",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 2
+                            Name = "حلقة التقوى",
+                            Period = "مسائي",
+                            TeacherId = 6
                         },
                         new
                         {
                             HalaqaId = 7,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÈÑ",
-                            Period = "ÕÈÇÍí",
-                            TeacherId = 1
+                            Name = "حلقة البر",
+                            Period = "صباحي",
+                            TeacherId = 7
                         },
                         new
                         {
                             HalaqaId = 8,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÅÍÓÇä",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 2
+                            Name = "حلقة الإحسان",
+                            Period = "مسائي",
+                            TeacherId = 8
                         },
                         new
                         {
                             HalaqaId = 9,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÕÏíÞ",
-                            Period = "ÕÈÇÍí",
-                            TeacherId = 2
+                            Name = "حلقة الصديق",
+                            Period = "صباحي",
+                            TeacherId = 9
                         },
                         new
                         {
                             HalaqaId = 10,
                             AcademicYearId = 1,
-                            Name = "ÍáÞÉ ÇáÝÇÑæÞ",
-                            Period = "ãÓÇÆí",
-                            TeacherId = 3
+                            Name = "حلقة الفاروق",
+                            Period = "مسائي",
+                            TeacherId = 10
                         });
                 });
 
@@ -738,7 +888,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int")
                         .HasColumnName("HalaqaID");
 
-                    b.Property<int?>("ManhajId")
+                    b.Property<int?>("ManahjID")
                         .HasColumnType("int")
                         .HasColumnName("ManhajID");
 
@@ -746,7 +896,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex(new[] { "HalaqaId" }, "IX_HalaqaManhaj_HalaqaID");
 
-                    b.HasIndex(new[] { "ManhajId" }, "IX_HalaqaManhaj_ManhajID");
+                    b.HasIndex(new[] { "ManahjID" }, "IX_HalaqaManhaj_ManhajID");
 
                     b.ToTable("HalaqaManhaj", (string)null);
                 });
@@ -782,20 +932,17 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
                 {
-                    b.Property<int>("ManhajId")
+                    b.Property<int>("ManahjID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("ManhajID");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ManhajId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ManahjID"));
 
                     b.Property<string>("AuthorName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Goals")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImagePath")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -817,42 +964,42 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("TargetAudionce")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ManhajId");
+                    b.HasKey("ManahjID");
 
                     b.ToTable("Manhaj", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ManhajId = 1,
+                            ManahjID = 1,
                             Goals = "����� ����� �������",
                             Name = "���� �������",
                             Picture = "C:\\Users\\User\\Pictures\\tajweed.jpg"
                         },
                         new
                         {
-                            ManhajId = 2,
+                            ManahjID = 2,
                             Goals = "����� ������� ����� �������",
                             Name = "���� �������",
                             Picture = "C:\\Users\\User\\Pictures\\tohfat-alatfal.jpg"
                         },
                         new
                         {
-                            ManhajId = 3,
+                            ManahjID = 3,
                             Goals = "��� ����� ������� ������ ������",
                             Name = "�������",
                             Picture = "C:\\Users\\User\\Pictures\\jazariya.jpg"
                         },
                         new
                         {
-                            ManhajId = 4,
+                            ManahjID = 4,
                             Goals = "��� ���� �������� �������",
                             Name = "�������� �������",
                             Picture = "C:\\Users\\User\\Pictures\\arbaoon-nawawi.jpg"
                         },
                         new
                         {
-                            ManhajId = 5,
+                            ManahjID = 5,
                             Goals = "���� ������� ������� ���������",
                             Name = "���� ��������",
                             Picture = "C:\\Users\\User\\Pictures\\riyad-al-salihin.jpg"
@@ -891,37 +1038,37 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             PathId = 1,
-                            MemorizeFrom = "ÇáäÇÓ",
-                            MemorizeTo = "ÇáÐÇÑíÇÊ",
-                            Name = "ÇáãÓÊæì ÇáÃæá"
+                            MemorizeFrom = "الناس",
+                            MemorizeTo = "الذاريات",
+                            Name = "المستوى الأول"
                         },
                         new
                         {
                             PathId = 2,
-                            MemorizeFrom = "Þ",
-                            MemorizeTo = "ÇáÔÚÑÇÁ",
-                            Name = "ÇáãÓÊæì ÇáËÇäí"
+                            MemorizeFrom = "ق",
+                            MemorizeTo = "الشعراء",
+                            Name = "المستوى الثاني"
                         },
                         new
                         {
                             PathId = 3,
-                            MemorizeFrom = "ÇáÝÑÞÇä",
-                            MemorizeTo = "ÇáÑÚÏ",
-                            Name = "ÇáãÓÊæì ÇáËÇáË"
+                            MemorizeFrom = "الفرقان",
+                            MemorizeTo = "الرعد",
+                            Name = "المستوى الثالث"
                         },
                         new
                         {
                             PathId = 4,
-                            MemorizeFrom = "íæÓÝ",
-                            MemorizeTo = "ÇáÃäÚÇã",
-                            Name = "ÇáãÓÊæì ÇáÑÇÈÚ"
+                            MemorizeFrom = "يوسف",
+                            MemorizeTo = "الأنعام",
+                            Name = "المستوى الرابع"
                         },
                         new
                         {
                             PathId = 5,
-                            MemorizeFrom = "ÇáãÇÆÏÉ",
-                            MemorizeTo = "ÇáÝÇÊÍÉ",
-                            Name = "ÇáãÓÊæì ÇáÎÇãÓ"
+                            MemorizeFrom = "المائدة",
+                            MemorizeTo = "الفاتحة",
+                            Name = "المستوى الخامس"
                         });
                 });
 
@@ -929,6 +1076,9 @@ namespace Ratel_Api.Migrations
                 {
                     b.Property<int>("Id")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Degree")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -1010,8 +1160,9 @@ namespace Ratel_Api.Migrations
                     b.Property<TimeOnly>("TimeOfDay")
                         .HasColumnType("time");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id")
                         .HasName("PK__Notifica__3214EC07B4B02B7A");
@@ -1087,8 +1238,11 @@ namespace Ratel_Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateOnly?>("BirthDate")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -1108,7 +1262,8 @@ namespace Ratel_Api.Migrations
                         {
                             PersonId = 1,
                             Address = "اليمن - صنعاء",
-                            BirthDate = new DateOnly(1990, 1, 1),
+                            BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = 0,
                             FullName = "مشرف النظام",
                             PhoneNumber = "777777777"
                         });
@@ -1126,6 +1281,9 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("BeginOfMemorize")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("CurrentEducationalLevel")
                         .HasMaxLength(100)
@@ -1201,39 +1359,6 @@ namespace Ratel_Api.Migrations
                     b.ToTable("StudentAttendance", (string)null);
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("(sysutcdatetime())");
-
-                    b.Property<DateOnly>("EvalDate")
-                        .HasColumnType("date");
-
-                    b.Property<byte>("EvalType")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Notes")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TeacherId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id")
-                        .HasName("PK__StudentE__3214EC07A58A2D27");
-
-                    b.HasIndex("StudentId");
-
-                    b.ToTable("StudentEvaluation", (string)null);
-                });
-
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
                 {
                     b.Property<int>("TeacherId")
@@ -1248,29 +1373,9 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<string>("Courses")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<int?>("EmployeeId")
                         .HasColumnType("int")
                         .HasColumnName("EmployeeID");
-
-                    b.Property<string>("Idnumber")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("nvarchar(11)");
-
-                    b.Property<bool>("IsAdministrator")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsMojaz")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("MaritalStatus")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
 
                     b.Property<int?>("PersonId")
                         .HasColumnType("int")
@@ -1373,6 +1478,17 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.ActivityImage", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Activity", "Activity")
+                        .WithMany("Images")
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Activity");
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.AppUser", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Person", "Person")
@@ -1384,15 +1500,83 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Person");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyEvaluation", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
+                        .WithMany("AppreciationAndGrades")
+                        .HasForeignKey("AppreciationID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.GradesType", "GradesType")
+                        .WithMany("AppreciationAndGrades")
+                        .HasForeignKey("GradeTypeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Appreciation");
+
+                    b.Navigation("GradesType");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
+                        .WithMany("dailyMemorizations")
+                        .HasForeignKey("StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistakes", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.DailyMemorization", "DailyMemorization")
+                        .WithMany("DailyMemorizationMistakes")
+                        .HasForeignKey("DailyMemorizationID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                        .WithMany("DailyMemorizationMistakes")
+                        .HasForeignKey("MistakeTypeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DailyMemorization");
+
+                    b.Navigation("MistakeType");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany("dailyReviews")
+                        .HasForeignKey("StudentID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.DailyReview", "DailyReview")
+                        .WithMany("Mistakes")
+                        .HasForeignKey("DailyReviewID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                        .WithMany("DailyReviewMistakes")
+                        .HasForeignKey("MistakeTypeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DailyReview");
+
+                    b.Navigation("MistakeType");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
@@ -1406,13 +1590,48 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Person");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.EvaluationMistake", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
                 {
+                    b.HasOne("Ratel_Api.Entities.ExamType", "ExamType")
+                        .WithMany("exams")
+                        .HasForeignKey("ExamTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
+                        .WithMany("exams")
+                        .HasForeignKey("ManhajID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany("exams")
+                        .HasForeignKey("StudentID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExamType");
+
+                    b.Navigation("Manhaj");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Exam", "Exam")
+                        .WithMany("ExamMistakes")
+                        .HasForeignKey("ExamID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
-                        .WithMany("EvaluationMistakes")
-                        .HasForeignKey("MistakeTypeId")
-                        .IsRequired()
-                        .HasConstraintName("FK_EvaluationMistake");
+                        .WithMany("ExamMistakes")
+                        .HasForeignKey("MistakeTypeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exam");
 
                     b.Navigation("MistakeType");
                 });
@@ -1440,7 +1659,7 @@ namespace Ratel_Api.Migrations
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("HalaqaManhajs")
-                        .HasForeignKey("ManhajId");
+                        .HasForeignKey("ManahjID");
 
                     b.Navigation("Halaqa");
 
@@ -1502,7 +1721,7 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("StudentAttendances")
+                        .WithMany("StudentAttendance")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -1510,17 +1729,6 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Student");
 
                     b.Navigation("halaqa");
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.StudentEvaluation", b =>
-                {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany("StudentEvaluations")
-                        .HasForeignKey("StudentId")
-                        .IsRequired()
-                        .HasConstraintName("FK_Student_Evalution");
-
-                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
@@ -1556,9 +1764,44 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Halaqas");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.Activity", b =>
+                {
+                    b.Navigation("Images");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
+                {
+                    b.Navigation("AppreciationAndGrades");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
+                {
+                    b.Navigation("DailyMemorizationMistakes");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
+                {
+                    b.Navigation("Mistakes");
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.Employee", b =>
                 {
                     b.Navigation("Teachers");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
+                {
+                    b.Navigation("ExamMistakes");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
+                {
+                    b.Navigation("exams");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.GradesType", b =>
+                {
+                    b.Navigation("AppreciationAndGrades");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
@@ -1575,6 +1818,8 @@ namespace Ratel_Api.Migrations
             modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
                 {
                     b.Navigation("HalaqaManhajs");
+
+                    b.Navigation("exams");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.MemorizationPath", b =>
@@ -1584,7 +1829,11 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.MistakeType", b =>
                 {
-                    b.Navigation("EvaluationMistakes");
+                    b.Navigation("DailyMemorizationMistakes");
+
+                    b.Navigation("DailyReviewMistakes");
+
+                    b.Navigation("ExamMistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Parent", b =>
@@ -1603,9 +1852,13 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
                 {
-                    b.Navigation("StudentAttendances");
+                    b.Navigation("StudentAttendance");
 
-                    b.Navigation("StudentEvaluations");
+                    b.Navigation("dailyMemorizations");
+
+                    b.Navigation("dailyReviews");
+
+                    b.Navigation("exams");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>

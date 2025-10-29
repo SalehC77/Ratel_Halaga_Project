@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;
 
-public partial class Student
+public  class Student
 {
     public int StudentId { get; set; }
 
@@ -34,10 +34,7 @@ public partial class Student
     public ICollection<DailyMemorization>? dailyMemorizations { get; set; }
     public ICollection<DailyReview>? dailyReviews { get; set; }
     public ICollection<Exam> exams { get; set; }
+    public ICollection<StudentAttendance>? StudentAttendance { get; set; }
 
-    public virtual ICollection<StudentEvaluation> StudentEvaluations { get; set; } = new List<StudentEvaluation>();
-    public virtual ICollection<StudentAttendance>? StudentAttendances { get; set; } = new List<StudentAttendance>();
-
-   // public virtual ICollection<StudentEvaluation> StudentEvaluations { get; set; } = new List<StudentEvaluation>();
 
 }

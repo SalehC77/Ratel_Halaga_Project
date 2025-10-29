@@ -14,7 +14,7 @@ namespace Ratel_Api.Data.Configurations
             builder.HasKey(e => e.StudentAttendanceId);
 
             builder.HasOne(x => x.Student)
-                .WithMany(x => x.StudentAttendances)
+                .WithMany(x => x.StudentAttendance)
                 .HasForeignKey(x => x.StudentId)
                 .IsRequired()        
                 .OnDelete(DeleteBehavior.Restrict);
