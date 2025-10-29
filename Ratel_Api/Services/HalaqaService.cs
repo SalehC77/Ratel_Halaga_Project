@@ -381,8 +381,8 @@ namespace Ratel_Api.Services
             var studentDtos = new List<StudentDto>();
             foreach (var st in halaqa.Students)
             {
-                var presents = attendanceDict.TryGetValue(st.StudentId, out var p) ? p : 0;
-                var memPages = memorizationDict.TryGetValue(st.StudentId, out var m) ? m : 0;
+                var presents = attendanceDict.TryGetValue(st.StudentID, out var p) ? p : 0;
+                var memPages = memorizationDict.TryGetValue(st.StudentID, out var m) ? m : 0;
 
                 var attendancePercent = totalSessions > 0
                     ? Math.Round((decimal)presents * 100m / totalSessions, 2)
@@ -390,7 +390,7 @@ namespace Ratel_Api.Services
 
                 studentDtos.Add(new StudentDto
                 {
-                    StudentId = st.StudentId,
+                    StudentId = st.StudentID,
                     Name = st.Person?.FullName ?? "غير محدد",
                     SessionsAttended = presents,
                     AttendancePercentage = attendancePercent,

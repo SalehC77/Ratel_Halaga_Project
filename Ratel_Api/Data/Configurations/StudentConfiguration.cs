@@ -9,8 +9,8 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
     {
         builder.ToTable("Student");
 
-        builder.HasKey(e => e.StudentId);
-        builder.Property(e => e.StudentId).HasColumnName("StudentID");
+        builder.HasKey(e => e.StudentID);
+        builder.Property(e => e.StudentID).HasColumnName("StudentID");
 
         builder.Property(e => e.CurrentEducationalLevel).HasMaxLength(100);
         builder.Property(e => e.EducationalQualification).HasMaxLength(100);

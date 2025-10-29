@@ -31,7 +31,7 @@ namespace Ratel_Api.Services
             // Validate Student
             var student = await _context.Students
                 .Include(s => s.Halaqa).Include(s => s.Person)
-                .FirstOrDefaultAsync(s => s.StudentId == dto.StudentID, ct);
+                .FirstOrDefaultAsync(s => s.StudentID == dto.StudentID, ct);
             if (student == null)
                 return ApiResponse<ReturnExamDto>.Error(System.Net.HttpStatusCode.NotFound, "الطالبة غير موجودة");
 
@@ -112,7 +112,7 @@ namespace Ratel_Api.Services
                 return ApiResponse<string>.Error(System.Net.HttpStatusCode.NotFound, "الاختبار غير موجود");
 
             // Validate Student
-            var student = await _context.Students.FirstOrDefaultAsync(s => s.StudentId == dto.StudentID, ct);
+            var student = await _context.Students.FirstOrDefaultAsync(s => s.StudentID == dto.StudentID, ct);
             if (student == null)
                 return ApiResponse<string>.Error(System.Net.HttpStatusCode.NotFound, "الطالبة غير موجودة");
 

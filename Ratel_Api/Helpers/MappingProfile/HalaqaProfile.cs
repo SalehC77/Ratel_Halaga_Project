@@ -19,7 +19,7 @@ namespace Ratel_Api.Helpers.MappingProfile
            .ForMember(d => d.AcademicYearName, o => o.MapFrom(s => s.AcademicYear.AcademicYear1))
            .ForMember(d => d.Manhajs, o => o.MapFrom(s => s.HalaqaManhajs.Select(hm => new ManhajDto { ManhajId = hm.HalaqaManhajId, Name = hm.Manhaj.Name })))
            .ForMember(d => d.Paths, o => o.MapFrom(s => s.PathHalaqaRelationships.Select(p => new PathDto { PathId = p.PathId, Name = p.MemorizationPath.Name })))
-           .ForMember(d => d.Students, o => o.MapFrom(s => s.Students.Select(st => new StudentDto { StudentId = st.StudentId, Name = st.Person.FullName })));
+           .ForMember(d => d.Students, o => o.MapFrom(s => s.Students.Select(st => new StudentDto { StudentId = st.StudentID, Name = st.Person.FullName })));
         }
     }
 }

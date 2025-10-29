@@ -958,10 +958,15 @@ namespace Ratel_Api.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(255)");
 
+                    b.Property<int?>("StudentID")
+                        .HasColumnType("int");
+
                     b.Property<string>("TargetAudionce")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ManahjID");
+
+                    b.HasIndex("StudentID");
 
                     b.ToTable("Manhaj", (string)null);
 
@@ -1268,12 +1273,12 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
                 {
-                    b.Property<int>("StudentId")
+                    b.Property<int>("StudentID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("StudentID");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentID"));
 
                     b.Property<string>("BeginOfMemorize")
                         .HasMaxLength(50)
@@ -1308,7 +1313,7 @@ namespace Ratel_Api.Migrations
                     b.Property<int?>("PersonId")
                         .HasColumnType("int");
 
-                    b.HasKey("StudentId");
+                    b.HasKey("StudentID");
 
                     b.HasIndex("PersonId");
 
@@ -1663,6 +1668,13 @@ namespace Ratel_Api.Migrations
                     b.Navigation("Manhaj");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.Student", null)
+                        .WithMany("Manhajs")
+                        .HasForeignKey("StudentID");
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.PathHalaqaRelationship", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
@@ -1849,6 +1861,8 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
                 {
+                    b.Navigation("Manhajs");
+
                     b.Navigation("StudentAttendance");
 
                     b.Navigation("dailyMemorizations");

@@ -5,7 +5,7 @@ namespace Ratel_Api.Entities;
 
 public  class Student
 {
-    public int StudentId { get; set; }
+    public int StudentID { get; set; }
 
     public string? CurrentEducationalLevel { get; set; }
 
@@ -35,6 +35,7 @@ public  class Student
     public ICollection<DailyReview>? dailyReviews { get; set; }
     public ICollection<Exam> exams { get; set; }
     public ICollection<StudentAttendance>? StudentAttendance { get; set; }
+    public ICollection<Manhaj>? Manhajs { get; set; }
 
 
 }

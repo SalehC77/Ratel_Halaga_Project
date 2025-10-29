@@ -320,7 +320,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.HasIndex(e => e.ParentId, "IX_Student_ParentID");
 
-            entity.Property(e => e.StudentId).HasColumnName("StudentID");
+            entity.Property(e => e.StudentID).HasColumnName("StudentID");
             entity.Property(e => e.BeginOfMemorize).HasMaxLength(50);
             entity.Property(e => e.CurrentEducationalLevel).HasMaxLength(100);
             entity.Property(e => e.EducationalQualification).HasMaxLength(100);

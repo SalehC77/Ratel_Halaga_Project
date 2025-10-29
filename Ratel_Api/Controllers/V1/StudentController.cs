@@ -48,7 +48,16 @@ namespace Ratel_Api.Controllers.V1
             var result = await _studentService.GetByIdAsync(id);
             return Response(result);
         }
-
+        [HttpGet(Routing.Students.Details)]
+        [SwaggerOperation(Summary = "Get detailed student info", Description = "Retrieves full details about a specific student.")]
+        [ProducesResponseType(typeof(StudentDetailsDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetDetailsAsync(
+        [FromRoute, SwaggerParameter("ID of the student", Required = true)] int id)
+        {
+            var result = await _studentService.GetDetailsAsync(id);
+            return Response(result);
+        }
         [HttpPut(Routing.Students.Update)]
         [SwaggerOperation(Summary = "Update a student", Description = "Updates an existing student record.")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]

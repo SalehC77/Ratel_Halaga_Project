@@ -47,6 +47,8 @@ namespace Ratel_Api.Helpers
             public const string GetById = Prefix + "/{id:int}";
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
+            public const string Details = Prefix + "/details/{id:int}";
+
             public const string ChangeHalaqa = Prefix + "/{id:int}/halagat/{halagaId:int}";
             public const string GetHalaqa = Prefix + "/{id:int}/halagat";
         }
