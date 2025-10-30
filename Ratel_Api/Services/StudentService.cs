@@ -263,15 +263,15 @@ namespace Ratel_Api.Services
             {
                 Id = student.StudentID,
                 Name = student.Person?.FullName ?? "غير محدد",
-                BirthDate = (DateTime)student.Person.BirthDate,
-                ParentName = student.Parent.Name??"غير محدد",
+                BirthDate = student.Person?.BirthDate ?? DateTime.MinValue,
+                ParentName = student.Parent?.Name ?? "غير محدد",
                 StudyPeriod = student.Halaqa?.Period ?? "غير محددة",
                 MemorizationTrack = student.CurrentEducationalLevel,
                 AttendanceRate = attendanceRate,
                 MemorizationAndReviewRating = memorizationAndReviewRating,
-                Address = student.Person.Address,
-                PhoneNumber = student.Person.PhoneNumber ,
-                Manahjs = manahjs
+                Address = student.Person?.Address ?? "غير محدد",
+                PhoneNumber = student.Person?.PhoneNumber ?? "غير محدد",
+                Manahjs = manahjs ?? new List<GetManhajDto>()
             };
 
             _logger.LogInformation("Student details fetched successfully for {Id}", id);
