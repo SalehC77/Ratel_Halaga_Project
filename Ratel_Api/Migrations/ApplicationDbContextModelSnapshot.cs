@@ -794,80 +794,80 @@ namespace Ratel_Api.Migrations
                         {
                             HalaqaId = 1,
                             AcademicYearId = 1,
-                            Name = "���� �����",
-                            Period = "�����",
+                            Name = "حلقة النور",
+                            Period = "صباحي",
                             TeacherId = 1
                         },
                         new
                         {
                             HalaqaId = 2,
                             AcademicYearId = 1,
-                            Name = "���� �������",
-                            Period = "�����",
+                            Name = "حلقة الفرقان",
+                            Period = "مسائي",
                             TeacherId = 2
                         },
                         new
                         {
                             HalaqaId = 3,
                             AcademicYearId = 1,
-                            Name = "���� �������",
-                            Period = "�����",
+                            Name = "حلقة الإيمان",
+                            Period = "صباحي",
                             TeacherId = 3
                         },
                         new
                         {
                             HalaqaId = 4,
                             AcademicYearId = 1,
-                            Name = "���� �����",
-                            Period = "�����",
+                            Name = "حلقة الهدى",
+                            Period = "مسائي",
                             TeacherId = 4
                         },
                         new
                         {
                             HalaqaId = 5,
                             AcademicYearId = 1,
-                            Name = "���� ������",
-                            Period = "�����",
+                            Name = "حلقة الفلاح",
+                            Period = "صباحي",
                             TeacherId = 5
                         },
                         new
                         {
                             HalaqaId = 6,
                             AcademicYearId = 1,
-                            Name = "���� ������",
-                            Period = "�����",
+                            Name = "حلقة التقوى",
+                            Period = "مسائي",
                             TeacherId = 6
                         },
                         new
                         {
                             HalaqaId = 7,
                             AcademicYearId = 1,
-                            Name = "���� ����",
-                            Period = "�����",
+                            Name = "حلقة البر",
+                            Period = "صباحي",
                             TeacherId = 7
                         },
                         new
                         {
                             HalaqaId = 8,
                             AcademicYearId = 1,
-                            Name = "���� �������",
-                            Period = "�����",
+                            Name = "حلقة الإحسان",
+                            Period = "مسائي",
                             TeacherId = 8
                         },
                         new
                         {
                             HalaqaId = 9,
                             AcademicYearId = 1,
-                            Name = "���� ������",
-                            Period = "�����",
+                            Name = "حلقة الصديق",
+                            Period = "صباحي",
                             TeacherId = 9
                         },
                         new
                         {
                             HalaqaId = 10,
                             AcademicYearId = 1,
-                            Name = "���� �������",
-                            Period = "�����",
+                            Name = "حلقة الفاروق",
+                            Period = "مسائي",
                             TeacherId = 10
                         });
                 });
@@ -1040,37 +1040,37 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             PathId = 1,
-                            MemorizeFrom = "�����",
-                            MemorizeTo = "��������",
-                            Name = "������� �����"
+                            MemorizeFrom = "الناس",
+                            MemorizeTo = "الذاريات",
+                            Name = "المستوى الأول"
                         },
                         new
                         {
                             PathId = 2,
-                            MemorizeFrom = "�",
-                            MemorizeTo = "�������",
-                            Name = "������� ������"
+                            MemorizeFrom = "ق",
+                            MemorizeTo = "الشعراء",
+                            Name = "المستوى الثاني"
                         },
                         new
                         {
                             PathId = 3,
-                            MemorizeFrom = "�������",
-                            MemorizeTo = "�����",
-                            Name = "������� ������"
+                            MemorizeFrom = "الفرقان",
+                            MemorizeTo = "الرعد",
+                            Name = "المستوى الثالث"
                         },
                         new
                         {
                             PathId = 4,
-                            MemorizeFrom = "����",
-                            MemorizeTo = "�������",
-                            Name = "������� ������"
+                            MemorizeFrom = "يوسف",
+                            MemorizeTo = "الأنعام",
+                            Name = "المستوى الرابع"
                         },
                         new
                         {
                             PathId = 5,
-                            MemorizeFrom = "�������",
-                            MemorizeTo = "�������",
-                            Name = "������� ������"
+                            MemorizeFrom = "المائدة",
+                            MemorizeTo = "الفاتحة",
+                            Name = "المستوى الخامس"
                         });
                 });
 
