@@ -27,102 +27,130 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<ReturnStudentDto>> AddAsync(AddStudentDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("Adding new student");
+            var strategy = _context.Database.CreateExecutionStrategy();
 
-            var halaqaExists = await _context.Halaqas.AnyAsync(h => h.HalaqaId == dto.HalaqaId, ct);
-            if (!halaqaExists)
-                return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-
-
-            if (!string.IsNullOrWhiteSpace(dto.NewParent.Name))
+            return await strategy.ExecuteAsync(async () =>
             {
-                if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
-                    return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+                _logger.LogInformation("إضافة طالب جديد");
 
-                var newParent = new Parent
+                var halaqaExists = await _context.Halaqas.AnyAsync(h => h.HalaqaId == dto.HalaqaId, ct);
+                if (!halaqaExists)
+                    return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+
+
+                int? parentId = dto.ParentId;
+
+                // Handle new parent creation
+                if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
                 {
-                    Name = dto.NewParent.Name,
-                    PhoneNumber = dto.NewParent.PhoneNumber
-                };
+                    if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
+                        return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
 
-                _context.Parents.Add(newParent);
+                    var newParent = new Parent
+                    {
+                        Name = dto.NewParent.Name,
+                        PhoneNumber = dto.NewParent.PhoneNumber
+                    };
+
+                    _context.Parents.Add(newParent);
+                    await _context.SaveChangesAsync(ct);
+
+                    parentId = newParent.ParentId;
+                }
+                else if (parentId.HasValue)
+                {
+                    if (!await _context.Parents.AnyAsync(p => p.ParentId == parentId.Value, ct))
+                        return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
+                }
+
+                var student = _mapper.Map<Student>(dto);
+                student.ParentId = parentId;
+                student.Halaqa = await _context.Halaqas.FindAsync(dto.HalaqaId);
+                
+
+                _context.People.Add(student.Person);
+                _context.Students.Add(student);
                 await _context.SaveChangesAsync(ct);
-            }
 
-            var student = new Student
-            {
-                Person = new Person {
-                   FullName = dto.Name,
-                    BirthDate = dto.BirthDate,
-                    PhoneNumber = dto.PhoneNumber,
-                    Address = dto.Address,
-                },
-                CurrentEducationalLevel = dto.CurrentEducationalLevel,
-                EducationalQualification = dto.EducationalQualification,
-                HalaqaId = dto.HalaqaId,
-                Halaqa = await _context.Halaqas.FindAsync(dto.HalaqaId)
-            };
-           
-            _context.Students.Add(student);
-            _context.People.Add(student.Person);
-            await _context.SaveChangesAsync(ct);
+                var result = _mapper.Map<ReturnStudentDto>(student);
+                return ApiResponse<ReturnStudentDto>.Success(result, "تمت إضافة الطالبة بنجاح");
 
-            var result = _mapper.Map<ReturnStudentDto>(student);
-            return ApiResponse<ReturnStudentDto>.Success(result, "تمت إضافة الطالبة بنجاح");
+            });
+
+            
         }
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateStudentDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("Updating student {Id}", id);
+            var strategy = _context.Database.CreateExecutionStrategy();
 
-            var student = await _context.Students
-                .Include(s => s.Parent)
-                .FirstOrDefaultAsync(s => s.StudentID== id, ct);
-
-            if (student == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            // Save reference to old parent before any changes
-            var oldParent = student.Parent;
-
-            // Check Halaqa existence
-            if (!await _context.Halaqas.AnyAsync(h => h.HalaqaId == dto.HalaqaId, ct))
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-  
- 
-            if (!string.IsNullOrWhiteSpace(dto.NewParent.Name))
+            return await strategy.ExecuteAsync(async () =>
             {
-                if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
-                    return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+                _logger.LogInformation("تحديث الطالب {Id}", id);
 
-                var newParent = new Parent
+                var student = await _context.Students
+                    .Include(s => s.Parent).Include(s => s.Person).Include(s => s.Halaqa)
+                    .FirstOrDefaultAsync(s => s.StudentID == id, ct);
+
+                if (student == null)
+                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+                // Save reference to old parent before any changes
+                var oldParent = student.Parent;
+
+                // Check Halaqa existence
+                if (!await _context.Halaqas.AnyAsync(h => h.HalaqaId == dto.HalaqaId, ct))
+                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+
+
+                int? parentId = dto.ParentId;
+
+                // Handle new parent creation
+                if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
                 {
-                    Name = dto.NewParent.Name,
-                    PhoneNumber = dto.NewParent.PhoneNumber
-                };
+                    if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
+                        return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
 
-                _context.Parents.Add(newParent);
+                    var newParent = new Parent
+                    {
+                        Name = dto.NewParent.Name,
+                        PhoneNumber = dto.NewParent.PhoneNumber
+                    };
+
+                    _context.Parents.Add(newParent);
+                    await _context.SaveChangesAsync(ct);
+
+                    parentId = newParent.ParentId;
+                }
+                else if (parentId.HasValue)
+                {
+                    if (!await _context.Parents.AnyAsync(p => p.ParentId == parentId.Value, ct))
+                        return ApiResponse<string>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
+                }
+
+                _mapper.Map(dto, student);
+                student.ParentId = parentId;
+
                 await _context.SaveChangesAsync(ct);
-
-            }
-
-
-
-            await _context.SaveChangesAsync(ct);
-            bool oldParentHasOtherStudents = await _context.Students.AnyAsync(s => s.ParentId == oldParent.ParentId, ct);
-            if (!oldParentHasOtherStudents)
-            {
-                _context.Parents.Remove(oldParent);
-                await _context.SaveChangesAsync(ct);
-            }
-            return ApiResponse<string>.Success("تم تحديث بيانات الطالبة بنجاح");
+                if (oldParent != null)
+                {
+                    bool oldParentHasOtherStudents = await _context.Students.AnyAsync(s => s.ParentId == oldParent.ParentId, ct);
+                    if (!oldParentHasOtherStudents)
+                    {
+                        _context.Parents.Remove(oldParent);
+                        await _context.SaveChangesAsync(ct);
+                    }
+                }
+                return ApiResponse<string>.Success("تم تحديث بيانات الطالبة بنجاح"); 
+            });
+            
         }
 
         public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
-            _logger.LogInformation("Deleting student {Id}, and possibly parent", id);
+            _logger.LogInformation("حذف الطالب {Id}، وربما ولي الأمر", id);
 
             var student = await _context.Students
                 .Include(s => s.Halaqa)
@@ -154,7 +182,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<IEnumerable<GetStudentDto>>> GetAllAsync(CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching all students");
+            _logger.LogInformation("جلب جميع الطلاب");
 
             var students = await _context.Students
                 .Include(s => s.Halaqa)
@@ -172,7 +200,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching student {Id}", id);
+            _logger.LogInformation("جلب الطالب {Id}", id);
 
             var student = await _context.Students
                 .Include(s => s.Halaqa)
@@ -281,7 +309,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<string>> ChangeHalaqa(int studentId, int newHalaqaId, CancellationToken ct = default)
         {
-            _logger.LogInformation("Changing Halaqa for student {StudentId} to Halaqa {HalaqaId}", studentId, newHalaqaId);
+            _logger.LogInformation("تغيير الحلقة للطالب إلى حلقة اخرى", studentId, newHalaqaId);
 
             var student = await _context.Students.FindAsync(studentId, ct);
             if (student == null)
@@ -302,7 +330,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetHalaqaDto>> GetHalaqa(int id, CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching Halaqa for student {Id}", id);
+            _logger.LogInformation("جلب الحلقة للطالب {Id}", id);
 
             var student = await _context.Students
                 .Include(s => s.Halaqa)
