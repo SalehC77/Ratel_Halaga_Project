@@ -24,8 +24,8 @@ public partial class Exam
     public DateTime? UpdatedAt { get; set; }
     [ForeignKey("ExamType")]
     public int ExamTypeId { get; set; }
-    public decimal StudentGrade { get; set; }
-    public string StudentAppreciation { get; set; }
+    public decimal? StudentGrade { get; set; }
+    public string? StudentAppreciation { get; set; }
     public virtual ExamType? ExamType { get; set; }
     public virtual Student? Student { get; set; }
     public virtual Manhaj? Manhaj { get; set; }

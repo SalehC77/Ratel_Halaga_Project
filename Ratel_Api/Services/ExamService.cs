@@ -26,7 +26,7 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<ReturnExamDto>> AddExamAsync(AddExamDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("إضافة اختبار جديد لمعرف الطالب {StudentId}", dto.StudentID);
+            _logger.LogInformation("إضافة اختبار جديد للطالب {StudentId}", dto.StudentID);
 
             // Validate Student
             var student = await _context.Students
@@ -44,38 +44,37 @@ namespace Ratel_Api.Services
             var examType = await _context.ExamTypes.FirstOrDefaultAsync(e => e.Id == dto.ExamTypeId, ct);
             if (examType == null)
                 return ApiResponse<ReturnExamDto>.Error(System.Net.HttpStatusCode.NotFound, "نوع الاختبار غير موجود");
+            // Validate User
+            var User = await _context.Users.FirstOrDefaultAsync(e => e.Id == dto.UserId, ct);
+            if (User == null)
+                return ApiResponse<ReturnExamDto>.Error(System.Net.HttpStatusCode.NotFound, "نوع المستخدم غير موجود");
 
             // Create Exam entity
-            var exam = new Exam
-            {
-                UserId = dto.UserId,
-                StudentID = dto.StudentID,
-                ManhajID  = dto.ManhajID,
-                ExamTypeId = dto.ExamTypeId,
-                StartDateTime = dto.StartDateTime,
-                EndDateTime = dto.EndDateTime,
-                Notes = dto.Notes,
-                
-                
-                // Add other properties as needed
-            };
+            var exam = _mapper.Map<Exam>(dto);
+            var nextId = await _context.Exams
+              .OrderByDescending(m => m.Id)
+              .Select(m => m.Id)
+              .FirstOrDefaultAsync(ct) + 1;
+            exam.Id = nextId;
+           
+
             decimal SumOfMistakeDegrees = 0;
             if (dto.ExamMistakes != null && dto.ExamMistakes.Any())
             {
                 exam.ExamMistakes = [];
                 foreach (var mistake in dto.ExamMistakes)
                 {
-                    if(await _context.MistakeTypes.AnyAsync(m => m.Id == mistake.Key))
+                    if(await _context.MistakeTypes.AnyAsync(m => m.Id == mistake.MistakeTypeID))
                     {
                        
                         exam.ExamMistakes.Add(new ExamMistakes
                         {
                             ExamID = exam.Id,
-                            MistakeTypeID = mistake.Key,
-                            MistakeCount = mistake.Value
+                            MistakeTypeID = mistake.MistakeTypeID,
+                            MistakeCount = mistake.MistakeCount
                         });
-                        var Mistake = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == mistake.Key);
-                        SumOfMistakeDegrees += Mistake.Degree * mistake.Value ;
+                        var Mistake = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == mistake.MistakeTypeID);
+                        SumOfMistakeDegrees += Mistake.Degree * mistake.MistakeCount;
 
 
                     }
@@ -84,20 +83,20 @@ namespace Ratel_Api.Services
                 }
                
             }
-            SumOfMistakeDegrees = examType.Degree - SumOfMistakeDegrees;
-            exam.StudentGrade = SumOfMistakeDegrees;
+           
+            exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
             var Appreciation = await _context.AppreciationAndGrades.Include( ag => ag.Appreciation).Include(ag => ag.GradesType)
                 .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار" 
             && exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);
 
-            exam.StudentAppreciation = Appreciation.Appreciation.AppreciationName;
+            exam.StudentAppreciation = Appreciation?.Appreciation?.AppreciationName;
 
             _context.Exams.Add(exam);
             await _context.SaveChangesAsync(ct);
 
             // Prepare ReturnExamDto
-            
+
             var result = _mapper.Map<ReturnExamDto>(exam);
             _logger.LogInformation("تمت إضافة الاختبار بنجاح باستخدام معرف {ExamId} لـ StudentId {StudentId}", exam.Id, dto.StudentID);
             return ApiResponse<ReturnExamDto>.Success(result, "تم إضافة الاختبار بنجاح");
@@ -125,24 +124,30 @@ namespace Ratel_Api.Services
             var examType = await _context.ExamTypes.FirstOrDefaultAsync(e => e.Id == dto.ExamTypeId, ct);
             if (examType == null)
                 return ApiResponse<string>.Error(System.Net.HttpStatusCode.NotFound, "نوع الاختبار غير موجود");
+            // Validate User
+            var User = await _context.Users.FirstOrDefaultAsync(e => e.Id == dto.UserId, ct);
+            if (User == null)
+                return ApiResponse<string>.Error(System.Net.HttpStatusCode.NotFound, "نوع المستخدم غير موجود");
 
+            // Update fields
+            _mapper.Map(dto, exam);
             decimal SumOfMistakeDegrees = 0;
             if (dto.ExamMistakes != null && dto.ExamMistakes.Any())
             {
                 exam.ExamMistakes = [];
                 foreach (var mistake in dto.ExamMistakes)
                 {
-                    if (await _context.MistakeTypes.AnyAsync(m => m.Id == mistake.Key))
+                    if (await _context.MistakeTypes.AnyAsync(m => m.Id == mistake.MistakeTypeID))
                     {
 
                         exam.ExamMistakes.Add(new ExamMistakes
                         {
                             ExamID = exam.Id,
-                            MistakeTypeID = mistake.Key,
-                            MistakeCount = mistake.Value
+                            MistakeTypeID = mistake.MistakeTypeID,
+                            MistakeCount = mistake.MistakeCount
                         });
-                        var Mistake = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == mistake.Key);
-                        SumOfMistakeDegrees += Mistake.Degree * mistake.Value;
+                        var Mistake = await _context.MistakeTypes.FirstOrDefaultAsync(m => m.Id == mistake.MistakeTypeID);
+                        SumOfMistakeDegrees += Mistake.Degree * mistake.MistakeCount;
 
 
                     }
@@ -152,8 +157,7 @@ namespace Ratel_Api.Services
 
             }
 
-            SumOfMistakeDegrees = examType.Degree - SumOfMistakeDegrees;
-            exam.StudentGrade = SumOfMistakeDegrees;
+            exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
             var Appreciation = await _context.AppreciationAndGrades.Include(ag => ag.Appreciation).Include(ag => ag.GradesType)
                 .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار"
@@ -161,8 +165,7 @@ namespace Ratel_Api.Services
 
             exam.StudentAppreciation = Appreciation.Appreciation.AppreciationName;
 
-            // Update fields
-            _mapper.Map(dto, exam);
+            
             _context.Exams.Update(exam);
             await _context.SaveChangesAsync(ct);
 
@@ -225,7 +228,57 @@ namespace Ratel_Api.Services
             return ApiResponse<ReturnExamDto>.Success(result, "تم جلب بيانات الاختبار بنجاح");
         }
 
-        
+        public async Task<ApiResponse<ReturnExamDto>> AddExamByTeacherMobileAsync(AddExamDto dto, string teacherUserId, CancellationToken ct = default)
+        {
+            _logger.LogInformation("طلب إضافة اختبار عبر الهاتف المحمول من مستخدم المعلم  للطالب  في يوم معين ", teacherUserId, dto.StudentID, dto.StartDateTime);
+
+            // validate teacher 
+            var teacher = await _context.Teachers
+                .Include(t => t.TeacherAttendances)
+                .Include(t => t.Halaqas)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(t => t.UserId == teacherUserId, ct);
+
+            if (teacher == null)
+                return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.Forbidden, "المعلم غير مصرح");
+
+           
+            var student = await _context.Students
+                .Include(s => s.Halaqa)
+                .FirstOrDefaultAsync(s => s.StudentId == dto.StudentID, ct);
+
+            if (student == null)
+                return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+            // ensure teacher is assigned to the student's Halaqa
+            var studentHalaqa = student.Halaqa;
+            if (studentHalaqa == null || studentHalaqa.TeacherId == null || teacher.TeacherId != studentHalaqa.TeacherId)
+            {
+                _logger.LogWarning("المعلم غير مُكلف بحلقة الطالب", teacher.TeacherId, studentHalaqa?.GetType().GetProperty("HalaqaId")?.Name ?? "N/A");
+                return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.Forbidden, "يرجى التواصل مع مشرف المركز");
+            }
+
+            // determine exam date (use Date portion of StartDateTime)
+            var examDate = DateOnly.FromDateTime(dto.StartDateTime.ToUniversalTime().Date);
+            var todayUtc = DateOnly.FromDateTime(DateTime.UtcNow.Date);
+
+            // allowed if date is today OR teacher has an attendance record for that date
+            var hasAttendanceForDate = teacher.TeacherAttendances.Any(a => a.Date == examDate);
+
+            if (!(examDate == todayUtc || hasAttendanceForDate))
+            {
+                _logger.LogInformation("حاول المعلم إنشاء اختبار ولكن لم يُسمح له بذلك اليوم",
+                    teacher.TeacherId, examDate, todayUtc, hasAttendanceForDate);
+                return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.BadRequest, "يرجى التواصل مع مشرف المركز");
+            }
+
+            dto.UserId = teacherUserId;
+
+            return await AddExamAsync(dto, ct);
+        }
+
+
+
 
 
 

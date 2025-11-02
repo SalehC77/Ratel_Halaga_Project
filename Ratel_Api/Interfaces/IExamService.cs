@@ -13,5 +13,6 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
         Task<ApiResponse<IEnumerable<ReturnExamDto>>> GetAllAsync(CancellationToken ct = default);
         Task<ApiResponse<ReturnExamDto>> GetByIdAsync(int id, CancellationToken ct = default);
+        Task<ApiResponse<ReturnExamDto>> AddExamByTeacherMobileAsync(AddExamDto dto, string teacherUserId, CancellationToken ct = default);
     }
 }

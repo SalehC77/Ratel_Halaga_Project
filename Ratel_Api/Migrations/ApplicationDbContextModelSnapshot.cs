@@ -661,10 +661,9 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("StudentAppreciation")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("StudentGrade")
+                    b.Property<decimal?>("StudentGrade")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("StudentID")

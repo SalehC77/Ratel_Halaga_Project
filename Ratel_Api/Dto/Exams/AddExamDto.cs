@@ -16,6 +16,12 @@ namespace Ratel_Api.Dto.Exams
         public DateTime StartDateTime { get; set; }
         public DateTime EndDateTime { get; set; }
         public string? Notes { get; set; }
-        public Dictionary<int,int>? ExamMistakes { get; set; }
+        public List<AddExamMistakesDto>? ExamMistakes { get; set; }
     }
+}
+
+public class AddExamMistakesDto
+{
+    public int MistakeTypeID { get; set; }
+    public int MistakeCount { get; set; }
 }

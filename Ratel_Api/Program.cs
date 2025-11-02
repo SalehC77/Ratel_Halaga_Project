@@ -203,11 +203,12 @@ builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IExamService, ExamService>();
-builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
-
-builder.Services.AddScoped<ActivitiesService, ActivitiesService>();
-
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
+builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
+builder.Services.AddScoped<IActivitiesService, ActivitiesService>();
+
+
+
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();

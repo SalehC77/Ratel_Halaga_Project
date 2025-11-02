@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.Exams;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
+using System.Security.Claims;
 
 namespace Ratel_Api.Controllers.V1
 {
@@ -70,6 +72,24 @@ namespace Ratel_Api.Controllers.V1
             var result = await _examService.DeleteAsync(id);
             return Response(result);
         }
+
+        [HttpPost("api/mobile/teachers/exams")]
+        [SwaggerOperation(Summary = "Create exam (mobile teacher). Allowed only on scheduled/allowed date.")]
+        [ProducesResponseType(typeof(ReturnExamDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AddExamByTeacherMobileAsync([FromBody] AddExamDto dto,string userId, CancellationToken ct = default)
+        {
+            //// get user id from JWT
+            //string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? User.FindFirst("sub")?.Value;
+            //if (string.IsNullOrWhiteSpace(userId))
+            //{
+            //    return BadRequest(new { message = "المستخدم غير مصرح" });
+            //}
+            var result = await _examService.AddExamByTeacherMobileAsync(dto, userId, ct);
+            return Response(result);
+
+        }
+
 
         //[HttpGet(Routing.Exams.Prepare)]
         //[SwaggerOperation(
