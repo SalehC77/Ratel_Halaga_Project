@@ -42,6 +42,15 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.GetByIdAsync(id));
         }
 
+        [HttpGet(Manhajs.Details)]
+        [SwaggerOperation(Summary = "Get Manhaj details", Description = "Retrieve Manhaj details including associated Halaqas.")]
+        [ProducesResponseType(typeof(GetManhajDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
+        {
+            return Response(await _manhajService.DetailsAsync(id));
+        }
+
         [HttpPost(Manhajs.Add)]
         [Consumes("multipart/form-data")]
         [SwaggerOperation(Summary = "Add a new Manhaj", Description = "Adds a new Manhaj including optional PDF and image.")]
@@ -75,14 +84,6 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _manhajService.DeleteAsync(id));
         }
 
-        [HttpGet(Manhajs.Details)]
-        [SwaggerOperation(Summary = "Get Manhaj details", Description = "Retrieve Manhaj details including associated Halaqas.")]
-        [ProducesResponseType(typeof(GetManhajDto), 200)]
-        [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
-        {
-            return Response(await _manhajService.DetailsAsync(id));
-        }
 
     }
 

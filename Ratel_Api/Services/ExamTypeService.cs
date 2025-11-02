@@ -19,54 +19,6 @@ namespace Ratel_Api.Services
             _context = context;
             _logger = logger;
         }
-
-        public async Task<ApiResponse<GetExamTypeDto>> AddAsync(AddExamTypeDto dto, CancellationToken ct = default)
-        {
-            _logger.LogInformation("إضافة نوع الامتحان ");
-            if (await _context.ExamTypes.AnyAsync(e => e.Name == dto.Name, ct))
-                return ApiResponse<GetExamTypeDto>.Error(HttpStatusCode.BadRequest, "يوجد بالفعل نوع امتحان بنفس الاسم");
-            var nextId = await _context.ExamTypes
-               .OrderByDescending(m => m.Id)
-               .Select(m => m.Id)
-               .FirstOrDefaultAsync(ct) + 1;
-            var examType = new ExamType
-            {
-                Id = nextId,
-                Name = dto.Name,
-                Degree = dto.Degree
-            };
-
-            _context.ExamTypes.Add(examType);
-            await _context.SaveChangesAsync(ct);
-
-            var result = new GetExamTypeDto
-            {
-                Id = examType.Id,
-                Name = examType.Name,
-                Degree = examType.Degree
-            };
-
-            return ApiResponse<GetExamTypeDto>.Success(result, "تمت إضافة نوع الامتحان بنجاح");
-        }
-
-        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("حذف نوع الامتحان ");
-            var examType = await _context.ExamTypes.FirstOrDefaultAsync(e => e.Id == id, ct);
-            if (examType == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "لم يتم العثور على نوع الامتحان");
-
-            // Check if any Exam references this ExamType
-            bool isReferenced = await _context.Exams.AnyAsync(exam => exam.ExamTypeId == id, ct);
-            if (isReferenced)
-                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "لا يمكن حذف نوع الامتحان لأنه مستخدم في اختبارات.");
-
-            _context.ExamTypes.Remove(examType);
-            await _context.SaveChangesAsync(ct);
-
-            return ApiResponse<string>.Success("تم حذف نوع الامتحان بنجاح");
-        }
-
         public async Task<ApiResponse<PagedResponse<GetExamTypeDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("جلب جميع نوع الامتحان");
@@ -115,6 +67,55 @@ namespace Ratel_Api.Services
 
             return ApiResponse<GetExamTypeDto>.Success(examType, "تم جلب نوع الامتحان بنجاح");
         }
+
+
+        public async Task<ApiResponse<GetExamTypeDto>> AddAsync(AddExamTypeDto dto, CancellationToken ct = default)
+        {
+            _logger.LogInformation("إضافة نوع الامتحان ");
+            if (await _context.ExamTypes.AnyAsync(e => e.Name == dto.Name, ct))
+                return ApiResponse<GetExamTypeDto>.Error(HttpStatusCode.BadRequest, "يوجد بالفعل نوع امتحان بنفس الاسم");
+            var nextId = await _context.ExamTypes
+               .OrderByDescending(m => m.Id)
+               .Select(m => m.Id)
+               .FirstOrDefaultAsync(ct) + 1;
+            var examType = new ExamType
+            {
+                Id = nextId,
+                Name = dto.Name,
+                Degree = dto.Degree
+            };
+
+            _context.ExamTypes.Add(examType);
+            await _context.SaveChangesAsync(ct);
+
+            var result = new GetExamTypeDto
+            {
+                Id = examType.Id,
+                Name = examType.Name,
+                Degree = examType.Degree
+            };
+
+            return ApiResponse<GetExamTypeDto>.Success(result, "تمت إضافة نوع الامتحان بنجاح");
+        }
+
+        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("حذف نوع الامتحان ");
+            var examType = await _context.ExamTypes.FirstOrDefaultAsync(e => e.Id == id, ct);
+            if (examType == null)
+                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "لم يتم العثور على نوع الامتحان");
+
+            // Check if any Exam references this ExamType
+            bool isReferenced = await _context.Exams.AnyAsync(exam => exam.ExamTypeId == id, ct);
+            if (isReferenced)
+                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "لا يمكن حذف نوع الامتحان لأنه مستخدم في اختبارات.");
+
+            _context.ExamTypes.Remove(examType);
+            await _context.SaveChangesAsync(ct);
+
+            return ApiResponse<string>.Success("تم حذف نوع الامتحان بنجاح");
+        }
+
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateExamTypeDto dto, CancellationToken ct = default)
         {

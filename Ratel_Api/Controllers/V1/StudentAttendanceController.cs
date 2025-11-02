@@ -14,7 +14,6 @@ namespace Ratel_Api.Controllers.V1
 {
 
     [SwaggerTag("Manage Students  Attendance")]
-    //[Route("api/[controller]")]
     [ApiController]
     public class StudentAttendanceController : AppControllerBase
     {
@@ -25,7 +24,6 @@ namespace Ratel_Api.Controllers.V1
             _studentAttendanceService = studentAttendanceService;
         }
 
-        //[HttpPost("attendance/student")]
         [HttpPost(Routing.StudentAttendanceRouting.Add)]
         [SwaggerOperation(Summary = "Add Student Attendance", Description = "Creates new attendance records for a list of students for the current day.")]
         [ProducesResponseType(typeof(List<AddStudentAttendanceDto>), StatusCodes.Status200OK)]
@@ -47,7 +45,6 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        //[HttpPut("attendance/list")]
         [HttpPut(Routing.StudentAttendanceRouting.UpdateList)]
         [SwaggerOperation(Summary = "Update Full Attendance List",
         Description = "Updates the entire attendance list sent in the body. The list must contain the StudentAttendanceId, HalaqaId, and Date for context.")]
@@ -70,14 +67,6 @@ namespace Ratel_Api.Controllers.V1
         }
 
 
-        /// <summary>
-        /// ترجع سجلات باحصائيات الحضور لحلقة معينه بتطبيق الفلتر
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="filters"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-        //[HttpGet("halaqa/{halaqaId}/statistics")]
         [HttpGet( Routing.StudentAttendanceRouting.HalaqaStatistics)]
         [SwaggerOperation(Summary = "Get All Halaqa Attendance Statists Async", Description = "Retrieves daily attendance statistics for a specific halaqa, with optional filtering and pagination.")]
         [ProducesResponseType(typeof(ApiResponse<PagedResponse<AttendanceDailyCountsDto>>), StatusCodes.Status200OK)]
@@ -101,16 +90,7 @@ namespace Ratel_Api.Controllers.V1
 
 
        
-        ///
-        /// 
-        /// <summary>
-        /// ترجع جميع الحلقات كل حلقة اسمها  -- عدد الطلاب لي فيها --- نسبة الحضور
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="filters"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-        //[HttpGet("overall-statistics")]
+
         [HttpGet(Routing.StudentAttendanceRouting.OverallStatistics)]
         [SwaggerOperation(Summary = "Get Overall Attendance Statistics", Description = "Retrieves overall attendance rate for all halaqas.")]
         [ProducesResponseType(typeof(List<HalaqaOverallStatisticsDto>), StatusCodes.Status200OK)]
@@ -127,17 +107,6 @@ namespace Ratel_Api.Controllers.V1
             return BadRequest(result);
         }
 
-
-
-
-        /// <summary>
-        /// ترجع احصائيات حضور طلاب حلقة معينه
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="filters"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-       // [HttpGet("halaqa/{halaqaId}/students/attendance-percentage")]
         [HttpGet(Routing.StudentAttendanceRouting.HalaqaStudentsPercentage)]
         [SwaggerOperation(Summary = "Get Students Attendance Percentage by Halaqa", Description = "Retrieves a list of students with their attendance percentage for a specific halaqa.")]
         [ProducesResponseType(typeof(ApiResponse<List<StudentAttendancePercentageDto>>), StatusCodes.Status200OK)]
@@ -155,15 +124,7 @@ namespace Ratel_Api.Controllers.V1
             return BadRequest(result);
         }
 
-        /// <summary>
-        /// ترجع نسبة حضور طالب معين عن طريق الاي دي
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="filters"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-
-        //[HttpGet("students/{studentId}/attendance-percentage")]
+    
         [HttpGet(Routing.StudentAttendanceRouting.StudentPercentage)]
         [SwaggerOperation(Summary = "Get Student Attendance Percentage", Description = "Retrieves the attendance percentage for a specific student.")]
         [ProducesResponseType(typeof(ApiResponse<decimal>), StatusCodes.Status200OK)]
@@ -183,14 +144,6 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        /// <summary>
-        /// ترجع سجل تحضير لحلقة معينه لمشاهدته او للتعديل  عليه
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="filters"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-        //[HttpGet("halaqa/{halaqaId}/attendance/edit-record")]
         [HttpGet(Routing.StudentAttendanceRouting.HalaqaAttendanceEdit)]
         [SwaggerOperation(Summary = "Get Existing Attendance Record for Editing or showing",
          Description = "Retrieves the pre-recorded attendance list for a halaqa on a specific date (or today). Returns 404 if no record exists.")]
@@ -212,11 +165,6 @@ namespace Ratel_Api.Controllers.V1
             return NotFound(result);
         }
 
-
-        /// <summary>
-        /// جلب سجلات حضور الطلاب في حلقة معينة خلال فترة (أسبوع / شهر / شهرين / 3 أشهر)
-        /// </summary>
-        //[HttpGet("halaqa/{halaqaId}/attendance")]
         [HttpGet(Routing.StudentAttendanceRouting.HalaqaAttendanceRecord)]
         [SwaggerOperation(
             Summary = "Get Halaqa Attendance Records by Period",
@@ -236,18 +184,6 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-
-
-        /// <summary>
-        /// جلب اعلاء او اقل الطلاب غيابا في حلقة ما --- الافتراضي العدد 5
-        /// </summary>
-        /// <param name="halaqaId"></param>
-        /// <param name="orderBy"></param>
-        /// <param name="take"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-        /// 
-        //[HttpGet("halaqa/{halaqaId}/statistics/top-students")] // ⬅️ Route مناسب للإحصائيات
         [HttpGet(Routing.StudentAttendanceRouting.TopStudents)]
         [SwaggerOperation(
             Summary = "Get Top/Lowest Absent Students by Halaqa",
@@ -261,7 +197,7 @@ namespace Ratel_Api.Controllers.V1
         public async Task<IActionResult> GetTopOrLowestAbsentStudentsAsync(
             [FromRoute, SwaggerParameter("Halaqa ID", Required = true)] int halaqaId,
             [FromQuery, SwaggerParameter("Sorting method: 'highest' (default) for most absent, or 'lowest' for least absent.", Required = false)]
-            string orderBy = "highest", // highest or lowest
+            string orderBy = "highest",
             [FromQuery, SwaggerParameter("Number of records to return (default is 5).", Required = false)]
             int take = 5,
             CancellationToken ct = default)

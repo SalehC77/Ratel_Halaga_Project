@@ -20,6 +20,24 @@ namespace Ratel_Api.Services
             _context = context;
             _logger = logger;
         }
+        public async Task<ApiResponse<GetNotificationScheduleDto>> GetCurrentAsync(CancellationToken ct = default)
+        {
+            var schedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
+            if (schedule == null)
+                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.NotFound, "No schedule found");
+
+            var result = new GetNotificationScheduleDto
+            {
+                Id = schedule.Id,
+                UserId = schedule.UserId,
+                DayOfWeek = schedule.DayOfWeek,
+                TimeOfDay = schedule.TimeOfDay,
+                IsActive = schedule.IsActive,
+                CreatedAt = schedule.CreatedAt
+            };
+
+            return ApiResponse<GetNotificationScheduleDto>.Success(result);
+        }
 
         public async Task<ApiResponse<GetNotificationScheduleDto>> AddAsync(AddNotificationScheduleDto dto, CancellationToken ct = default)
         {
@@ -58,24 +76,7 @@ namespace Ratel_Api.Services
             return ApiResponse<GetNotificationScheduleDto>.Success(result);
         }
 
-        public async Task<ApiResponse<GetNotificationScheduleDto>> GetCurrentAsync(CancellationToken ct = default)
-        {
-            var schedule = await _context.NotificationSchedules.AsNoTracking().FirstOrDefaultAsync(ct);
-            if (schedule == null)
-                return ApiResponse<GetNotificationScheduleDto>.Error(HttpStatusCode.NotFound, "No schedule found");
-
-            var result = new GetNotificationScheduleDto
-            {
-                Id = schedule.Id,
-                UserId = schedule.UserId,
-                DayOfWeek = schedule.DayOfWeek,
-                TimeOfDay = schedule.TimeOfDay,
-                IsActive = schedule.IsActive,
-                CreatedAt = schedule.CreatedAt
-            };
-
-            return ApiResponse<GetNotificationScheduleDto>.Success(result);
-        }
+ 
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateNotificationScheduleDto dto, CancellationToken ct = default)
         {

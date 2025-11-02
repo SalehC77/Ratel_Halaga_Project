@@ -81,30 +81,6 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpPut(Routing.Students.ChangeHalaqa)]
-        [SwaggerOperation(Summary = "ChangeHalaqa", Description = " Change a specific student from halaga to another by their ID.")]
-        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ChangeHalaqa(
-            [FromRoute, SwaggerParameter("ID of the student to Serach and Id of halaga to add at it", Required = true)] int id,int halagaId)
-        {
-            var result = await _studentService.ChangeHalaqa(id,halagaId);
-            return Response(result);
-        }
-
-
-
-        [HttpGet(Routing.Students.GetHalaqa)]
-        [SwaggerOperation(Summary = "Get halaga by studentID", Description = "Retrieves a specific halaga  by their studentID.")]
-        [ProducesResponseType(typeof(GetStudentDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetHalaqa(
-            [FromRoute, SwaggerParameter("ID of the student", Required = true)] int id)
-        {
-            var result = await _studentService.GetHalaqa(id);
-            return Response(result);
-        }
-
 
 
     }

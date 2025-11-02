@@ -25,32 +25,6 @@ namespace Ratel_Api.Services
             _context = context;
             _logger = logger;
         }
-
-        public async Task<ApiResponse<GetMistakeTypeDto>> AddAsync(AddMistakeTypeDto dto, CancellationToken ct = default)
-        {
-            _logger.LogInformation("إضافة نوع خطاء ");
-            var nextId = await _context.MistakeTypes
-               .OrderByDescending(m => m.Id)
-               .Select(m => m.Id)
-               .FirstOrDefaultAsync(ct) + 1;
-
-            var mistakeType = new MistakeType
-            {
-                Id = nextId, 
-                Name = dto.Name,
-                Degree = dto.Degree
-            };
-            if (await _context.MistakeTypes.AnyAsync(m => m.Name == dto.Name, ct))
-            {
-                return ApiResponse<GetMistakeTypeDto>.Error(HttpStatusCode.BadRequest, "Mistake type with the same name already exists");
-            }
-            _context.MistakeTypes.Add(mistakeType);
-            await _context.SaveChangesAsync(ct);
-
-            var result = new GetMistakeTypeDto { Id = mistakeType.Id, Name = mistakeType.Name ,Degree = mistakeType.Degree };
-            return ApiResponse<GetMistakeTypeDto>.Success(result);
-        }
-
         public async Task<ApiResponse<PagedResponse<GetMistakeTypeDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("جلب كل أنواع الأخطاء");
@@ -87,7 +61,7 @@ namespace Ratel_Api.Services
             var mistakeType = await _context.MistakeTypes
                 .AsNoTracking()
                 .Where(m => m.Id == id)
-                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name , Degree = m.Degree })
+                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name, Degree = m.Degree })
                 .FirstOrDefaultAsync(ct);
 
             if (mistakeType == null)
@@ -95,6 +69,33 @@ namespace Ratel_Api.Services
 
             return ApiResponse<GetMistakeTypeDto>.Success(mistakeType);
         }
+
+
+        public async Task<ApiResponse<GetMistakeTypeDto>> AddAsync(AddMistakeTypeDto dto, CancellationToken ct = default)
+        {
+            _logger.LogInformation("إضافة نوع خطاء ");
+            var nextId = await _context.MistakeTypes
+               .OrderByDescending(m => m.Id)
+               .Select(m => m.Id)
+               .FirstOrDefaultAsync(ct) + 1;
+
+            var mistakeType = new MistakeType
+            {
+                Id = nextId, 
+                Name = dto.Name,
+                Degree = dto.Degree
+            };
+            if (await _context.MistakeTypes.AnyAsync(m => m.Name == dto.Name, ct))
+            {
+                return ApiResponse<GetMistakeTypeDto>.Error(HttpStatusCode.BadRequest, "Mistake type with the same name already exists");
+            }
+            _context.MistakeTypes.Add(mistakeType);
+            await _context.SaveChangesAsync(ct);
+
+            var result = new GetMistakeTypeDto { Id = mistakeType.Id, Name = mistakeType.Name ,Degree = mistakeType.Degree };
+            return ApiResponse<GetMistakeTypeDto>.Success(result);
+        }
+
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateMistakeTypeDto dto, CancellationToken ct = default)
         {

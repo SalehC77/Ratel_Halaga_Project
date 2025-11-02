@@ -39,6 +39,98 @@ public class DailyReviewService : IDailyReviewService
         string appreciation = GetAppreciation(grade);
         return (grade, appreciation);
     }
+    public async Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
+    {
+        _logger.LogInformation("Fetching all Daily Review records for Student {StudentID}", studentId);
+
+        if (page <= 0) page = 1;
+        if (pageSize <= 0) pageSize = 10;
+
+        var query = _context.DailyReviews
+            .AsNoTracking()
+            .Include(x => x.Mistakes)
+                .ThenInclude(x => x.MistakeType)
+            .Where(x => x.StudentID == studentId)
+            .OrderByDescending(x => x.Date);
+
+        var totalCount = await query.CountAsync(ct);
+        if (totalCount == 0)
+            return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
+
+        var data = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(r => new ShowDailyReviewDto
+            {
+                Id = r.Id,
+                StudentID = r.StudentID,
+                Date = r.Date, // التعامل بـ DateOnly مباشرة
+                Surah = r.Surah,
+                FromNumber = r.FromNumber,
+                ToNumber = r.ToNumber,
+                StudentGrade = r.StudentGrade,
+                Appreciation = r.Appreciation,
+                MistakesDtos = r.Mistakes != null
+                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
+                    {
+                        ID = m.ID,
+                        DailyMemorizationID = m.DailyReviewID,
+                        MistakeTypeID = m.MistakeTypeID,
+                        MistakeCount = m.MistakeCount,
+                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
+                    }).ToList()
+                    : new List<DailyReviewMistakesDto>()
+            })
+            .ToListAsync(ct);
+
+        var paginatedResult = PagedResponse<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
+        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult);
+    }
+
+    public async Task<ApiResponse<List<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int count = 1, CancellationToken ct = default)
+    {
+        _logger.LogInformation("Fetching last {Count} Daily Review records for Student {StudentID}", count, studentId);
+
+        if (studentId <= 0)
+            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.BadRequest, "رقم الطالب غير صالح");
+
+        if (count <= 0) count = 1;
+
+        var data = await _context.DailyReviews
+            .AsNoTracking()
+            .Include(x => x.Mistakes)
+                .ThenInclude(x => x.MistakeType)
+            .Where(x => x.StudentID == studentId)
+            .OrderByDescending(x => x.Date)
+            .Take(count)
+            .Select(r => new ShowDailyReviewDto
+            {
+                Id = r.Id,
+                StudentID = r.StudentID,
+                Date = r.Date,
+                Surah = r.Surah,
+                FromNumber = r.FromNumber,
+                ToNumber = r.ToNumber,
+                StudentGrade = r.StudentGrade,
+                Appreciation = r.Appreciation,
+                MistakesDtos = r.Mistakes != null
+                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
+                    {
+                        ID = m.ID,
+                        DailyMemorizationID = m.DailyReviewID,
+                        MistakeTypeID = m.MistakeTypeID,
+                        MistakeCount = m.MistakeCount,
+                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
+                    }).ToList()
+                    : new List<DailyReviewMistakesDto>()
+            })
+            .ToListAsync(ct);
+
+        if (data == null || data.Count == 0)
+            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
+
+        return ApiResponse<List<ShowDailyReviewDto>>.Success(data);
+    }
 
     public async Task<ApiResponse<DailyReview>> AddAsync(AddDailyReviewDto dto, CancellationToken ct = default)
     {
@@ -171,96 +263,5 @@ public class DailyReviewService : IDailyReviewService
         }
     }
 
-    public async Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
-    {
-        _logger.LogInformation("Fetching all Daily Review records for Student {StudentID}", studentId);
 
-        if (page <= 0) page = 1;
-        if (pageSize <= 0) pageSize = 10;
-
-        var query = _context.DailyReviews
-            .AsNoTracking()
-            .Include(x => x.Mistakes)
-                .ThenInclude(x => x.MistakeType)
-            .Where(x => x.StudentID == studentId)
-            .OrderByDescending(x => x.Date);
-
-        var totalCount = await query.CountAsync(ct);
-        if (totalCount == 0)
-            return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
-
-        var data = await query
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(r => new ShowDailyReviewDto
-            {
-                Id = r.Id,
-                StudentID = r.StudentID,
-                Date = r.Date, // التعامل بـ DateOnly مباشرة
-                Surah = r.Surah,
-                FromNumber = r.FromNumber,
-                ToNumber = r.ToNumber,
-                StudentGrade = r.StudentGrade,
-                Appreciation = r.Appreciation,
-                MistakesDtos = r.Mistakes != null
-                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
-                    {
-                        ID = m.ID,
-                        DailyMemorizationID = m.DailyReviewID,
-                        MistakeTypeID = m.MistakeTypeID,
-                        MistakeCount = m.MistakeCount,
-                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
-                    }).ToList()
-                    : new List<DailyReviewMistakesDto>()
-            })
-            .ToListAsync(ct);
-
-        var paginatedResult = PagedResponse<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
-        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult);
-    }
-
-    public async Task<ApiResponse<List<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int count = 1, CancellationToken ct = default)
-    {
-        _logger.LogInformation("Fetching last {Count} Daily Review records for Student {StudentID}", count, studentId);
-
-        if (studentId <= 0)
-            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.BadRequest, "رقم الطالب غير صالح");
-
-        if (count <= 0) count = 1;
-
-        var data = await _context.DailyReviews
-            .AsNoTracking()
-            .Include(x => x.Mistakes)
-                .ThenInclude(x => x.MistakeType)
-            .Where(x => x.StudentID == studentId)
-            .OrderByDescending(x => x.Date)
-            .Take(count)
-            .Select(r => new ShowDailyReviewDto
-            {
-                Id = r.Id,
-                StudentID = r.StudentID,
-                Date = r.Date, 
-                Surah = r.Surah,
-                FromNumber = r.FromNumber,
-                ToNumber = r.ToNumber,
-                StudentGrade = r.StudentGrade,
-                Appreciation = r.Appreciation,
-                MistakesDtos = r.Mistakes != null
-                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
-                    {
-                        ID = m.ID,
-                        DailyMemorizationID = m.DailyReviewID,
-                        MistakeTypeID = m.MistakeTypeID,
-                        MistakeCount = m.MistakeCount,
-                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
-                    }).ToList()
-                    : new List<DailyReviewMistakesDto>()
-            })
-            .ToListAsync(ct);
-
-        if (data == null || data.Count == 0)
-            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
-
-        return ApiResponse<List<ShowDailyReviewDto>>.Success(data);
-    }
 }

@@ -66,6 +66,124 @@ namespace Ratel_Api.Services
 
             return ApiResponse<PagedResponse<GetHalaqaDto>>.Success(paginated);
         }
+        public async Task<ApiResponse<GetHalaqaDto>> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching halaqa {Id}", id);
+
+            var halaqa = await _context.Halaqas
+                .Include(h => h.Teacher)
+                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
+                .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+
+            if (halaqa == null)
+                return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+            var result = _mapper.Map<GetHalaqaDto>(halaqa);
+            return ApiResponse<GetHalaqaDto>.Success(result);
+        }
+        public async Task<ApiResponse<DetailsHalaqaDto>> DetailsAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching details for Halaqa {Id}", id);
+
+            var halaqa = await _context.Halaqas
+                .Include(h => h.Teacher).ThenInclude(t => t.Person)
+                .Include(h => h.AcademicYear)
+                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
+                .Include(h => h.PathHalaqaRelationships).ThenInclude(hp => hp.MemorizationPath)
+                .Include(h => h.Students).ThenInclude(s => s.Person)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+
+            if (halaqa == null)
+                return ApiResponse<DetailsHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+            var totalSessions = await _context.Set<StudentAttendance>()
+                .Where(a => a.HalaqaId == id)
+                .Select(a => a.date)
+                .Distinct()
+                .CountAsync(ct);
+
+            var attendancePerStudent = await _context.StudentAttendances
+                .Where(a => a.HalaqaId == id)
+                .GroupBy(a => a.StudentId)
+                .Select(g => new
+                {
+                    StudentId = g.Key,
+                    Presents = g.Count(x => x.AttendanceStatus == AttendanceStatus.Present)
+                })
+                .ToListAsync(ct);
+
+            var memorizationPerStudent = await _context.DailyMemorizations
+                .GroupBy(m => m.StudentID)
+                .Select(g => new
+                {
+                    StudentID = g.Key,
+                    Pages = g.Sum(m => (m.FromPage != null && m.ToPage != null) ? (m.ToPage.Value - m.FromPage.Value + 1) : 0)
+                })
+                .ToListAsync(ct);
+
+            var attendanceDict = attendancePerStudent.ToDictionary(x => x.StudentId, x => x.Presents);
+            var memorizationDict = memorizationPerStudent.ToDictionary(x => x.StudentID, x => x.Pages);
+
+            var studentDtos = new List<StudentDto>();
+            foreach (var st in halaqa.Students)
+            {
+                var presents = attendanceDict.TryGetValue(st.StudentID, out var p) ? p : 0;
+                var memPages = memorizationDict.TryGetValue(st.StudentID, out var m) ? m : 0;
+
+                var attendancePercent = totalSessions > 0
+                    ? Math.Round((decimal)presents * 100m / totalSessions, 2)
+                    : 0m;
+
+                studentDtos.Add(new StudentDto
+                {
+                    StudentId = st.StudentID,
+                    Name = st.Person?.FullName ?? "غير محدد",
+                    SessionsAttended = presents,
+                    AttendancePercentage = attendancePercent,
+                    MemorizedPages = memPages
+                });
+            }
+
+            var avgAttendance = studentDtos.Count > 0
+                ? Math.Round(studentDtos.Average(s => s.AttendancePercentage), 2)
+                : 0m;
+
+            var totalMemPages = studentDtos.Sum(s => s.MemorizedPages);
+
+            var result = new DetailsHalaqaDto
+            {
+                HalaqaId = halaqa.HalaqaId,
+                Name = halaqa.Name,
+                Period = int.TryParse(halaqa.Period, out var periodVal) ? periodVal : 0,
+
+                TeacherName = halaqa.Teacher?.Person?.FullName ?? "غير محدد",
+                AcademicYearName = halaqa.AcademicYear?.AcademicYear1 ?? "غير محدد",
+
+                Manhajs = halaqa.HalaqaManhajs
+                    .Select(hm => new ManhajDto
+                    {
+                        ManhajId = hm.HalaqaManhajId,
+                        Name = hm.Manhaj.Name
+                    }).ToList(),
+
+                Paths = halaqa.PathHalaqaRelationships
+                    .Select(p => new PathDto
+                    {
+                        PathId = p.PathId,
+                        Name = p.MemorizationPath.Name
+                    }).ToList(),
+
+                Students = studentDtos,
+
+                AverageAttendancePercentage = avgAttendance,
+                TotalMemorizedPages = totalMemPages
+            };
+
+            return ApiResponse<DetailsHalaqaDto>.Success(result);
+        }
 
         public async Task<ApiResponse<ReturnHalaqaDto>> AddAsync(AddHalaqaDto dto, CancellationToken ct = default)
         {
@@ -317,124 +435,7 @@ namespace Ratel_Api.Services
 
 
 
-        public async Task<ApiResponse<GetHalaqaDto>> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching halaqa {Id}", id);
 
-            var halaqa = await _context.Halaqas
-                .Include(h => h.Teacher)
-                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
-                .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
-
-            if (halaqa == null)
-                return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-            var result = _mapper.Map<GetHalaqaDto>(halaqa);
-            return ApiResponse<GetHalaqaDto>.Success(result);
-        }
-        public async Task<ApiResponse<DetailsHalaqaDto>> DetailsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching details for Halaqa {Id}", id);
-
-            var halaqa = await _context.Halaqas
-                .Include(h => h.Teacher).ThenInclude(t => t.Person)
-                .Include(h => h.AcademicYear)
-                .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
-                .Include(h => h.PathHalaqaRelationships).ThenInclude(hp => hp.MemorizationPath)
-                .Include(h => h.Students).ThenInclude(s => s.Person)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
-
-            if (halaqa == null)
-                return ApiResponse<DetailsHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-            var totalSessions = await _context.Set<StudentAttendance>()
-                .Where(a => a.HalaqaId == id)
-                .Select(a => a.date)
-                .Distinct()
-                .CountAsync(ct);
-
-            var attendancePerStudent = await _context.StudentAttendances
-                .Where(a => a.HalaqaId == id )
-                .GroupBy(a => a.StudentId)
-                .Select(g => new
-                {
-                    StudentId = g.Key,
-                    Presents = g.Count(x => x.AttendanceStatus == AttendanceStatus.Present)
-                })
-                .ToListAsync(ct);
-
-            var memorizationPerStudent = await _context.DailyMemorizations
-                .GroupBy(m => m.StudentID)
-                .Select(g => new
-                {
-                    StudentID = g.Key,
-                    Pages = g.Sum(m => (m.FromPage != null && m.ToPage != null) ? (m.ToPage.Value - m.FromPage.Value + 1) : 0)
-                })
-                .ToListAsync(ct);
-
-            var attendanceDict = attendancePerStudent.ToDictionary(x => x.StudentId, x => x.Presents);
-            var memorizationDict = memorizationPerStudent.ToDictionary(x => x.StudentID, x => x.Pages);
-
-            var studentDtos = new List<StudentDto>();
-            foreach (var st in halaqa.Students)
-            {
-                var presents = attendanceDict.TryGetValue(st.StudentID, out var p) ? p : 0;
-                var memPages = memorizationDict.TryGetValue(st.StudentID, out var m) ? m : 0;
-
-                var attendancePercent = totalSessions > 0
-                    ? Math.Round((decimal)presents * 100m / totalSessions, 2)
-                    : 0m;
-
-                studentDtos.Add(new StudentDto
-                {
-                    StudentId = st.StudentID,
-                    Name = st.Person?.FullName ?? "غير محدد",
-                    SessionsAttended = presents,
-                    AttendancePercentage = attendancePercent,
-                    MemorizedPages = memPages
-                });
-            }
-
-            var avgAttendance = studentDtos.Count > 0
-                ? Math.Round(studentDtos.Average(s => s.AttendancePercentage), 2)
-                : 0m;
-
-            var totalMemPages = studentDtos.Sum(s => s.MemorizedPages);
-
-            var result = new DetailsHalaqaDto
-            {
-                HalaqaId = halaqa.HalaqaId,
-                Name = halaqa.Name,
-                Period = int.TryParse(halaqa.Period, out var periodVal) ? periodVal : 0,
-
-                TeacherName = halaqa.Teacher?.Person?.FullName ?? "غير محدد",
-                AcademicYearName = halaqa.AcademicYear?.AcademicYear1 ?? "غير محدد",
-
-                Manhajs = halaqa.HalaqaManhajs
-                    .Select(hm => new ManhajDto
-                    {
-                        ManhajId = hm.HalaqaManhajId,
-                        Name = hm.Manhaj.Name
-                    }).ToList(),
-
-                Paths = halaqa.PathHalaqaRelationships
-                    .Select(p => new PathDto
-                    {
-                        PathId = p.PathId,
-                        Name = p.MemorizationPath.Name
-                    }).ToList(),
-
-                Students = studentDtos,
-
-                AverageAttendancePercentage = avgAttendance,
-                TotalMemorizedPages = totalMemPages
-            };
-
-            return ApiResponse<DetailsHalaqaDto>.Success(result);
-        }
 
 
     }

@@ -23,51 +23,6 @@ namespace Ratel_Api.Services
             _logger = logger;
             _imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "activities");
         }
-
-        public async Task<ApiResponse<GetActivitiesDto>> AddAsync(AddActivitiesDto dto, CancellationToken ct = default)
-        {
-            var strategy = _context.Database.CreateExecutionStrategy();
-
-            return await strategy.ExecuteAsync(async () =>
-            {
-                _logger.LogInformation("Adding new Activity {Name}", dto.Name);
-
-                var activity = new Activity
-                {
-                    Name = dto.Name,
-                    Description = dto.Description
-                };
-
-                _context.Activities.Add(activity);
-                await _context.SaveChangesAsync(ct);
-
-                foreach (var file in dto.ImageFiles)
-                {
-                    var imageUrl = await FileHelper.SaveImageAsync(file, $"{_baseUrl}/uploads/activities");
-                    _context.ActivitiesImages.Add(new ActivityImage
-                    {
-                        ActivityId = activity.Id,
-                        ImageUrl = imageUrl
-                    });
-                }
-
-                await _context.SaveChangesAsync(ct);
-
-                var result = new GetActivitiesDto
-                {
-                    Id = activity.Id,
-                    Name = activity.Name,
-                    Description = activity.Description,
-                    Images = await _context.ActivitiesImages
-                        .Where(i => i.ActivityId == activity.Id)
-                        .Select(i => i.ImageUrl)
-                        .ToListAsync(ct)
-                };
-
-                return ApiResponse<GetActivitiesDto>.Success(result);
-            });
-        }
-
         public async Task<ApiResponse<PagedResponse<GetActivitiesDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Activities");
@@ -141,7 +96,7 @@ namespace Ratel_Api.Services
                 Id = activity.Id,
                 Name = activity.Name,
                 Description = activity.Description,
-                CreatedAt = DateTime.UtcNow, 
+                CreatedAt = DateTime.UtcNow,
                 Images = activity.Images
                     .Select(i => File.ReadAllBytes(Path.Combine(_imagePath, Path.GetFileName(i.ImageUrl))))
                     .ToList()
@@ -149,6 +104,52 @@ namespace Ratel_Api.Services
 
             return ApiResponse<GetActivityDetailsDto>.Success(dto);
         }
+
+
+        public async Task<ApiResponse<GetActivitiesDto>> AddAsync(AddActivitiesDto dto, CancellationToken ct = default)
+        {
+            var strategy = _context.Database.CreateExecutionStrategy();
+
+            return await strategy.ExecuteAsync(async () =>
+            {
+                _logger.LogInformation("Adding new Activity {Name}", dto.Name);
+
+                var activity = new Activity
+                {
+                    Name = dto.Name,
+                    Description = dto.Description
+                };
+
+                _context.Activities.Add(activity);
+                await _context.SaveChangesAsync(ct);
+
+                foreach (var file in dto.ImageFiles)
+                {
+                    var imageUrl = await FileHelper.SaveImageAsync(file, $"{_baseUrl}/uploads/activities");
+                    _context.ActivitiesImages.Add(new ActivityImage
+                    {
+                        ActivityId = activity.Id,
+                        ImageUrl = imageUrl
+                    });
+                }
+
+                await _context.SaveChangesAsync(ct);
+
+                var result = new GetActivitiesDto
+                {
+                    Id = activity.Id,
+                    Name = activity.Name,
+                    Description = activity.Description,
+                    Images = await _context.ActivitiesImages
+                        .Where(i => i.ActivityId == activity.Id)
+                        .Select(i => i.ImageUrl)
+                        .ToListAsync(ct)
+                };
+
+                return ApiResponse<GetActivitiesDto>.Success(result);
+            });
+        }
+
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateActivitiesDto dto, CancellationToken ct = default)
         {

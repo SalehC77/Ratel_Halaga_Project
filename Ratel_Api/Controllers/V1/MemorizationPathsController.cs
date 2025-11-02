@@ -17,25 +17,14 @@ namespace Ratel_Api.Controllers.V1
         {
             _service = service;
         }
-
-        [HttpPost(Routing.MemorizationPaths.Add)]
-        [SwaggerOperation(Summary = "Add a new memorization path", Description = "Creates a new memorization path.")]
-        [ProducesResponseType(typeof(GetMemorizationPathDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("Memorization path data to add", Required = true)] AddMemorizationPathDto dto)
-        {
-            var result = await _service.AddAsync(dto);
-            return Response(result);
-        }
-
         [HttpGet(Routing.MemorizationPaths.GetAll)]
         [SwaggerOperation(Summary = "Get all Memorization Paths", Description = "Retrieves all Memorization Paths with pagination and filtering.")]
         [ProducesResponseType(typeof(PagedResponse<GetMemorizationPathDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetAllAsync(
-            [FromQuery] string? name,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 10)
+        [FromQuery] string? name,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
         {
             var result = await _service.GetAllAsync(name, page, pageSize);
             return Response(result);
@@ -50,6 +39,28 @@ namespace Ratel_Api.Controllers.V1
             var result = await _service.GetByIdAsync(id);
             return Response(result);
         }
+
+        [HttpGet(Routing.MemorizationPaths.Details)]
+        [SwaggerOperation(Summary = "Get memorization path details", Description = "Retrieves detailed information about a memorization path.")]
+        [ProducesResponseType(typeof(DetailsMemorizationPathDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the memorization path", Required = true)] int id)
+        {
+            var result = await _service.DetailsAsync(id);
+            return Response(result);
+        }
+
+
+        [HttpPost(Routing.MemorizationPaths.Add)]
+        [SwaggerOperation(Summary = "Add a new memorization path", Description = "Creates a new memorization path.")]
+        [ProducesResponseType(typeof(GetMemorizationPathDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("Memorization path data to add", Required = true)] AddMemorizationPathDto dto)
+        {
+            var result = await _service.AddAsync(dto);
+            return Response(result);
+        }
+
 
         [HttpPut(Routing.MemorizationPaths.Update)]
         [SwaggerOperation(Summary = "Update a memorization path", Description = "Updates an existing memorization path.")]
@@ -74,15 +85,6 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpGet(Routing.MemorizationPaths.Details)]
-        [SwaggerOperation(Summary = "Get memorization path details", Description = "Retrieves detailed information about a memorization path.")]
-        [ProducesResponseType(typeof(DetailsMemorizationPathDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the memorization path", Required = true)] int id)
-        {
-            var result = await _service.DetailsAsync(id);
-            return Response(result);
-        }
 
     }
 }

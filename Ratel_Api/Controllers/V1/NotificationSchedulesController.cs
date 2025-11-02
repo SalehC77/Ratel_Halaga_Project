@@ -17,6 +17,15 @@ namespace Ratel_Api.Controllers.V1
             _service = service;
         }
 
+        [HttpGet(NotificationSchedules.GetCurrent)]
+        [SwaggerOperation(Summary = "Get the current NotificationSchedule", Description = "Retrieves the single NotificationSchedule if it exists.")]
+        [ProducesResponseType(typeof(GetNotificationScheduleDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> GetCurrentAsync()
+        {
+            return Response(await _service.GetCurrentAsync());
+        }
+
         [HttpPost(NotificationSchedules.Add)]
         [SwaggerOperation(Summary = "Add a new NotificationSchedule", Description = "Adds a new NotificationSchedule. Only one schedule is allowed per week.")]
         [ProducesResponseType(typeof(GetNotificationScheduleDto), 201)]
@@ -46,13 +55,5 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _service.DeleteAsync(id));
         }
 
-        [HttpGet(NotificationSchedules.GetCurrent)]
-        [SwaggerOperation(Summary = "Get the current NotificationSchedule", Description = "Retrieves the single NotificationSchedule if it exists.")]
-        [ProducesResponseType(typeof(GetNotificationScheduleDto), 200)]
-        [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetCurrentAsync()
-        {
-            return Response(await _service.GetCurrentAsync());
-        }
     }
 }

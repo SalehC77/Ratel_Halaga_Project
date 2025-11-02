@@ -13,7 +13,6 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<PagedResponse<GetStudentDto>>> GetAllAsync(CancellationToken ct = default);
         Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default);
         Task<ApiResponse<StudentDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default);
-        Task<ApiResponse<string>> ChangeHalaqa(int id,int halagaId, CancellationToken ct = default);
-        Task<ApiResponse<GetHalaqaDto>> GetHalaqa(int id, CancellationToken ct = default);
+
     }
 }

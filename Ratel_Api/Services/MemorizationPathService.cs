@@ -22,27 +22,6 @@ namespace Ratel_Api.Services
             _logger = logger;
             _mapper = mapper;
         }
-
-        public async Task<ApiResponse<GetMemorizationPathDto>> AddAsync(AddMemorizationPathDto dto, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Adding new Memorization Path");
-
-            try
-            {
-                var entity = _mapper.Map<MemorizationPath>(dto);
-                await _context.MemorizationPath.AddAsync(entity, ct);
-                await _context.SaveChangesAsync(ct);
-
-                var result = _mapper.Map<GetMemorizationPathDto>(entity);
-                return ApiResponse<GetMemorizationPathDto>.Success(result, "Memorization Path added successfully");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error adding Memorization Path");
-                return ApiResponse<GetMemorizationPathDto>.Error(HttpStatusCode.BadRequest, "Failed to add Memorization Path");
-            }
-        }
-
         public async Task<ApiResponse<PagedResponse<GetMemorizationPathDto>>> GetAllAsync(string? nameFilter, int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Memorization Paths with filter {Filter}, page {Page}, size {PageSize}",
@@ -91,6 +70,48 @@ namespace Ratel_Api.Services
             var result = _mapper.Map<GetMemorizationPathDto>(entity);
             return ApiResponse<GetMemorizationPathDto>.Success(result);
         }
+        public async Task<ApiResponse<DetailsMemorizationPathDto>> DetailsAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching details for Memorization Path {Id}", id);
+
+            var entity = await _context.MemorizationPath
+                .Include(p => p.PathHalaqaRelationships)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m => m.PathId == id, ct);
+
+            if (entity == null)
+            {
+                _logger.LogWarning("Memorization Path {Id} not found", id);
+                return ApiResponse<DetailsMemorizationPathDto>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
+            }
+
+            var dto = _mapper.Map<DetailsMemorizationPathDto>(entity);
+            dto.HalaqaIds = entity.PathHalaqaRelationships.Select(p => p.HalaqaId).ToList();
+
+            return ApiResponse<DetailsMemorizationPathDto>.Success(dto);
+        }
+
+        public async Task<ApiResponse<GetMemorizationPathDto>> AddAsync(AddMemorizationPathDto dto, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Adding new Memorization Path");
+
+            try
+            {
+                var entity = _mapper.Map<MemorizationPath>(dto);
+                await _context.MemorizationPath.AddAsync(entity, ct);
+                await _context.SaveChangesAsync(ct);
+
+                var result = _mapper.Map<GetMemorizationPathDto>(entity);
+                return ApiResponse<GetMemorizationPathDto>.Success(result, "Memorization Path added successfully");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error adding Memorization Path");
+                return ApiResponse<GetMemorizationPathDto>.Error(HttpStatusCode.BadRequest, "Failed to add Memorization Path");
+            }
+        }
+
+
 
         public async Task<ApiResponse<string>> UpdateAsync(UpdateMemorizationPathDto dto, CancellationToken ct = default)
         {
@@ -128,26 +149,7 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("Memorization Path deleted successfully");
         }
 
-        public async Task<ApiResponse<DetailsMemorizationPathDto>> DetailsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching details for Memorization Path {Id}", id);
 
-            var entity = await _context.MemorizationPath
-                .Include(p => p.PathHalaqaRelationships)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(m => m.PathId == id, ct);
-
-            if (entity == null)
-            {
-                _logger.LogWarning("Memorization Path {Id} not found", id);
-                return ApiResponse<DetailsMemorizationPathDto>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
-            }
-
-            var dto = _mapper.Map<DetailsMemorizationPathDto>(entity);
-            dto.HalaqaIds = entity.PathHalaqaRelationships.Select(p => p.HalaqaId).ToList();
-
-            return ApiResponse<DetailsMemorizationPathDto>.Success(dto);
-        }
 
 
     }

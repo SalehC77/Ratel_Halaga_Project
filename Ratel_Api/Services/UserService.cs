@@ -32,6 +32,196 @@ namespace Ratel_Api.Services
             _dbContext = dbContext;
         }
 
+
+        public async Task<ApiResponse<PagedResponse<GetUserDto>>> GetAllAsync(
+        string? name = null,
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken ct = default)
+        {
+
+            _logger.LogInformation("Fetching users with filters and pagination");
+
+            var query = _userManager.Users
+                .Include(u => u.Person)
+                .ThenInclude(p => p.Employee)
+                    .ThenInclude(e => e.Teachers)
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(name))
+                query = query.Where(u => u.Person.FullName.Contains(name));
+
+            var totalCount = await query.CountAsync(ct);
+
+            if (totalCount == 0)
+                return ApiResponse<PagedResponse<GetUserDto>>
+                    .Error(HttpStatusCode.NotFound, "No users found.");
+
+            var users = await query
+                .OrderBy(u => u.Person.FullName)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(ct);
+
+            var dtos = new List<GetUserDto>();
+            foreach (var user in users)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+
+                var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
+                TeacherDto? teacherDto = null;
+                if (teacher != null)
+                {
+                    teacherDto = new TeacherDto
+                    {
+                        TeacherId = teacher.TeacherId,
+                        AmountOfMemorization = teacher.AmountOfMemorization
+                    };
+
+                    if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
+                        _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", user.Id);
+                }
+                else
+                {
+                    if (roles.Contains("معلم") || roles.Contains("معلمة"))
+                        _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", user.Id);
+                }
+
+                var dto = new GetUserDto
+                {
+                    Id = user.Id,
+                    FullName = user.Person?.FullName,
+                    PhoneNumber = user.PhoneNumber,
+                    Address = user.Person?.Address,
+                    IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
+                    Roles = roles.ToList(),
+                    Teacher = teacherDto
+                };
+
+                dtos.Add(dto);
+            }
+
+            var paginated = PagedResponse<GetUserDto>.Success(dtos, totalCount, page, pageSize);
+
+            return ApiResponse<PagedResponse<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
+
+
+        }
+
+        public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
+        {
+
+            if (string.IsNullOrWhiteSpace(id))
+                return ApiResponse<GetUserDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
+
+            var user = await _userManager.Users
+                .Include(u => u.Person)
+                    .ThenInclude(p => p.Employee)
+                        .ThenInclude(e => e.Teachers)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == id, ct);
+
+            if (user == null)
+                return ApiResponse<GetUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
+            TeacherDto? teacherDto = null;
+
+            if (teacher != null)
+            {
+                teacherDto = new TeacherDto
+                {
+                    TeacherId = teacher.TeacherId,
+                    AmountOfMemorization = teacher.AmountOfMemorization
+                };
+
+                if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
+                    _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", id);
+            }
+            else
+            {
+                if (roles.Contains("معلم") || roles.Contains("معلمة"))
+                    _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
+            }
+            var dto = new GetUserDto
+            {
+                Id = user.Id,
+                FullName = user.Person?.FullName,
+                UserName = user.UserName,
+                PhoneNumber = user.PhoneNumber,
+                Address = user.Person?.Address,
+                IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
+                Roles = roles.ToList(),
+                Teacher = teacherDto
+            };
+
+            return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
+
+        }
+
+        public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(string id, CancellationToken ct = default)
+        {
+
+
+            if (string.IsNullOrWhiteSpace(id))
+                return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
+
+            var user = await _userManager.Users
+                .Include(u => u.Person)
+                    .ThenInclude(p => p.Employee)
+                        .ThenInclude(e => e.Teachers)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == id, ct);
+
+            if (user == null)
+                return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.NotFound, "User not found.");
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
+            TeacherDto? teacherDto = null;
+
+            if (teacher != null)
+            {
+                teacherDto = new TeacherDto
+                {
+                    TeacherId = teacher.TeacherId,
+                    AmountOfMemorization = teacher.AmountOfMemorization
+                };
+
+                if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
+                    _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", id);
+            }
+            else
+            {
+                if (roles.Contains("معلم") || roles.Contains("معلمة"))
+                    _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
+            }
+
+            var dto = new UserDetailsDto
+            {
+                Id = user.Id,
+                FullName = user.Person?.FullName,
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                Address = user.Person?.Address,
+                IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
+                NationalId = user.Person?.Employee?.NationalId,
+                MaritalStatus = user.Person?.Employee?.MaritalStatus,
+                Education = user.Person?.Employee?.Education,
+                JobTitle = user.Person?.Employee?.JobTitle,
+                MemorizationLevel = user.Person?.Employee?.MemorizationLevel,
+                PassportNumber = user.Person?.Employee?.PassportNumber,
+                Roles = roles.ToList(),
+                Teacher = teacherDto
+            };
+
+            return ApiResponse<UserDetailsDto>.Success(dto, "User details retrieved successfully.");
+
+        }
         public async Task<ApiResponse<ReturnUserDto>> AddAsync(AddUserDto dto, CancellationToken ct = default)
         {
             var strategy = _dbContext.Database.CreateExecutionStrategy();
@@ -349,195 +539,6 @@ namespace Ratel_Api.Services
             });
         }
 
-        public async Task<ApiResponse<PagedResponse<GetUserDto>>> GetAllAsync(
-        string? name = null,
-        int page = 1,
-        int pageSize = 10,
-        CancellationToken ct = default)
-        {
-         
-                _logger.LogInformation("Fetching users with filters and pagination");
-
-                var query = _userManager.Users
-                    .Include(u => u.Person)
-                    .ThenInclude(p => p.Employee)
-                        .ThenInclude(e => e.Teachers)
-                    .AsNoTracking()
-                    .AsQueryable();
-
-                if (!string.IsNullOrEmpty(name))
-                    query = query.Where(u => u.Person.FullName.Contains(name));
-
-                var totalCount = await query.CountAsync(ct);
-
-                if (totalCount == 0)
-                    return ApiResponse<PagedResponse<GetUserDto>>
-                        .Error(HttpStatusCode.NotFound, "No users found.");
-
-                var users = await query
-                    .OrderBy(u => u.Person.FullName)
-                    .Skip((page - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToListAsync(ct);
-
-                var dtos = new List<GetUserDto>();
-                foreach (var user in users)
-                {
-                    var roles = await _userManager.GetRolesAsync(user);
-
-                    var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
-                    TeacherDto? teacherDto = null;
-                    if (teacher != null)
-                    {
-                        teacherDto = new TeacherDto
-                        {
-                            TeacherId = teacher.TeacherId,
-                            AmountOfMemorization = teacher.AmountOfMemorization
-                        };
-
-                        if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
-                            _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", user.Id);
-                    }
-                    else
-                    {
-                        if (roles.Contains("معلم") || roles.Contains("معلمة"))
-                            _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", user.Id);
-                    }
-
-                    var dto = new GetUserDto
-                    {
-                        Id = user.Id,
-                        FullName = user.Person?.FullName,
-                        PhoneNumber = user.PhoneNumber,
-                        Address = user.Person?.Address,
-                        IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
-                        Roles = roles.ToList(),
-                        Teacher = teacherDto
-                    };
-
-                    dtos.Add(dto);
-                }
-
-                var paginated = PagedResponse<GetUserDto>.Success(dtos, totalCount, page, pageSize);
-
-                return ApiResponse<PagedResponse<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
-            
-
-        }
-
-        public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
-        {
-          
-                if (string.IsNullOrWhiteSpace(id))
-                    return ApiResponse<GetUserDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
-
-                var user = await _userManager.Users
-                    .Include(u => u.Person)
-                        .ThenInclude(p => p.Employee)
-                            .ThenInclude(e => e.Teachers)
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(u => u.Id == id, ct);
-
-                if (user == null)
-                    return ApiResponse<GetUserDto>.Error(HttpStatusCode.NotFound, "User not found.");
-
-                var roles = await _userManager.GetRolesAsync(user);
-
-                var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
-                TeacherDto? teacherDto = null;
-
-                if (teacher != null)
-                {
-                    teacherDto = new TeacherDto
-                    {
-                        TeacherId = teacher.TeacherId,
-                        AmountOfMemorization = teacher.AmountOfMemorization
-                    };
-
-                    if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
-                        _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", id);
-                }
-                else
-                {
-                    if (roles.Contains("معلم") || roles.Contains("معلمة"))
-                        _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
-                }
-            var dto = new GetUserDto
-            {
-                Id = user.Id,
-                FullName = user.Person?.FullName,
-                UserName = user.UserName, 
-                PhoneNumber = user.PhoneNumber,
-                Address = user.Person?.Address,
-                IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
-                Roles = roles.ToList(),
-                Teacher = teacherDto
-            };
-
-            return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
-          
-        }
-
-        public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(string id, CancellationToken ct = default)
-        {
-           
-           
-                if (string.IsNullOrWhiteSpace(id))
-                    return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
-
-                var user = await _userManager.Users
-                    .Include(u => u.Person)
-                        .ThenInclude(p => p.Employee)
-                            .ThenInclude(e => e.Teachers)
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(u => u.Id == id, ct);
-
-                if (user == null)
-                    return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.NotFound, "User not found.");
-
-                var roles = await _userManager.GetRolesAsync(user);
-
-                var teacher = user.Person?.Employee?.Teachers.FirstOrDefault();
-                TeacherDto? teacherDto = null;
-
-                if (teacher != null)
-                {
-                    teacherDto = new TeacherDto
-                    {
-                        TeacherId = teacher.TeacherId,
-                        AmountOfMemorization = teacher.AmountOfMemorization
-                    };
-
-                    if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
-                        _logger.LogWarning("User {UserId} has a Teacher record but does not have a teacher role.", id);
-                }
-                else
-                {
-                    if (roles.Contains("معلم") || roles.Contains("معلمة"))
-                        _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
-                }
-
-                var dto = new UserDetailsDto
-                {
-                    Id = user.Id,
-                    FullName = user.Person?.FullName,
-                    Email = user.Email,
-                    PhoneNumber = user.PhoneNumber,
-                    Address = user.Person?.Address,
-                    IsMojaz = user.Person?.Employee?.IsMojaz ?? false,
-                    NationalId = user.Person?.Employee?.NationalId,
-                    MaritalStatus = user.Person?.Employee?.MaritalStatus,
-                    Education = user.Person?.Employee?.Education,
-                    JobTitle = user.Person?.Employee?.JobTitle,
-                    MemorizationLevel = user.Person?.Employee?.MemorizationLevel,
-                    PassportNumber = user.Person?.Employee?.PassportNumber,
-                    Roles = roles.ToList(),
-                    Teacher = teacherDto
-                };
-
-                return ApiResponse<UserDetailsDto>.Success(dto, "User details retrieved successfully.");
-         
-        }
 
     }
 }

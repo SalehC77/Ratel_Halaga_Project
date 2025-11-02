@@ -25,6 +25,132 @@ namespace Ratel_Api.Services
             _mapper = mapper;
             _logger = logger;
         }
+        public async Task<ApiResponse<PagedResponse<GetStudentDto>>> GetAllAsync(CancellationToken ct = default)
+        {
+            _logger.LogInformation("جلب جميع الطلاب");
+
+            var students = await _context.Students
+                .Include(s => s.Halaqa)
+                .Include(s => s.Parent)
+                .Include(s => s.Person)
+                .AsNoTracking()
+                .ToListAsync(ct);
+
+            if (!students.Any())
+                return ApiResponse<PagedResponse<GetStudentDto>>.Error(HttpStatusCode.NotFound, "لا توجد طالبات");
+
+            var result = _mapper.Map<PagedResponse<GetStudentDto>>(students);
+            return ApiResponse<PagedResponse<GetStudentDto>>.Success(result, "تم جلب الطالبات بنجاح  ");
+        }
+
+        public async Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("جلب الطالب {Id}", id);
+
+            var student = await _context.Students
+                .Include(s => s.Halaqa)
+                .Include(s => s.Parent)
+                .Include(s => s.Person)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(s => s.StudentID == id, ct);
+
+            if (student == null)
+                return ApiResponse<GetStudentDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+            var result = _mapper.Map<GetStudentDto>(student);
+            return ApiResponse<GetStudentDto>.Success(result, "تم جلب الطالبة بنجاح  ");
+        }
+        public async Task<ApiResponse<StudentDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching detailed info for student {Id}", id);
+
+            var student = await _context.Students
+                .Include(s => s.Parent)
+                .Include(s => s.Person)
+                .Include(s => s.Halaqa)
+                .Include(s => s.Manhajs)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(s => s.StudentID == id, ct);
+
+            if (student == null)
+                return ApiResponse<StudentDetailsDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+            var totalSessions = await _context.StudentAttendances
+                .Where(a => a.HalaqaId == student.HalaqaId)
+                .Select(a => a.date)
+                .Distinct()
+                .CountAsync(ct);
+
+            var presents = await _context.StudentAttendances
+                .Where(a => a.StudentId == id && a.AttendanceStatus == AttendanceStatus.Present)
+                .CountAsync(ct);
+
+            var attendanceRate = totalSessions > 0
+                ? Math.Round((double)presents * 100 / totalSessions, 2)
+                : 0;
+
+            var memStats = await _context.DailyMemorizations
+             .Where(m => m.StudentID == id)
+             .GroupBy(m => m.StudentID)
+             .Select(g => new
+             {
+                 AvgGrade = g.Average(m => (double?)m.StudentGrade) ?? 0,
+                 TotalPages = g.Sum(m => (m.FromPage != null && m.ToPage != null)
+                     ? (m.ToPage.Value - m.FromPage.Value + 1)
+                     : 0)
+             })
+             .FirstOrDefaultAsync(ct);
+
+            var reviewStats = await _context.DailyReviews
+                .Where(r => r.StudentID == id)
+                .GroupBy(r => r.StudentID)
+                .Select(g => new
+                {
+                    AvgGrade = g.Average(r => (double?)r.StudentGrade) ?? 0,
+                    TotalVerses = g.Sum(r => (r.ToNumber - r.FromNumber + 1))
+                })
+                .FirstOrDefaultAsync(ct);
+
+            double memorizationAndReviewRating = 0;
+            if (memStats != null || reviewStats != null)
+            {
+                var avgMemGrade = memStats?.AvgGrade ?? 0;
+                var avgRevGrade = reviewStats?.AvgGrade ?? 0;
+
+                memorizationAndReviewRating = Math.Round(
+                    (avgMemGrade * 0.6) + (avgRevGrade * 0.4), 2);
+            }
+
+            var manahjs = student.Manhajs.Select(m => new GetManhajDto
+            {
+                ManhajId = m.ManahjID,
+                Name = m.Name,
+                NumberOfLessons = m.NumberOfLessons,
+                Goals = m.Goals,
+                AuthorName = m.AuthorName,
+                TargetAudionce = m.TargetAudionce,
+                PdfFilePath = m.PdfFilePath
+            });
+
+            var dto = new StudentDetailsDto
+            {
+                Id = student.StudentID,
+                Name = student.Person?.FullName ?? "غير محدد",
+                BirthDate = student.Person?.BirthDate ?? DateTime.MinValue,
+                ParentName = student.Parent?.Name ?? "غير محدد",
+                StudyPeriod = student.Halaqa?.Period ?? "غير محددة",
+                MemorizationTrack = student.CurrentEducationalLevel,
+                AttendanceRate = attendanceRate,
+                MemorizationAndReviewRating = memorizationAndReviewRating,
+                Address = student.Person?.Address ?? "غير محدد",
+                PhoneNumber = student.Person?.PhoneNumber ?? "غير محدد",
+                Manahjs = manahjs ?? new List<GetManhajDto>()
+            };
+
+            _logger.LogInformation("Student details fetched successfully for {Id}", id);
+            return ApiResponse<StudentDetailsDto>.Success(dto, "تم جلب تفاصيل الطالبة بنجاح");
+        }
+
 
         public async Task<ApiResponse<ReturnStudentDto>> AddAsync(AddStudentDto dto, CancellationToken ct = default)
         {
@@ -181,172 +307,7 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم حذف الطالبة فقط بنجاح");
         }
 
-        public async Task<ApiResponse<PagedResponse<GetStudentDto>>> GetAllAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("جلب جميع الطلاب");
 
-            var students = await _context.Students
-                .Include(s => s.Halaqa)
-                .Include(s => s.Parent)
-                .Include(s => s.Person)
-                .AsNoTracking()
-                .ToListAsync(ct);
-
-            if (!students.Any())
-                return ApiResponse<PagedResponse<GetStudentDto>>.Error(HttpStatusCode.NotFound, "لا توجد طالبات");
-
-            var result = _mapper.Map<PagedResponse<GetStudentDto>>(students);
-            return ApiResponse<PagedResponse<GetStudentDto>>.Success(result, "تم جلب الطالبات بنجاح  ");
-        }
-
-        public async Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("جلب الطالب {Id}", id);
-
-            var student = await _context.Students
-                .Include(s => s.Halaqa)
-                .Include(s => s.Parent)
-                .Include(s => s.Person)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(s => s.StudentID == id, ct);
-
-            if (student == null)
-                return ApiResponse<GetStudentDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            var result = _mapper.Map<GetStudentDto>(student);
-            return ApiResponse<GetStudentDto>.Success(result,"تم جلب الطالبة بنجاح  ");
-        }
-        public async Task<ApiResponse<StudentDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching detailed info for student {Id}", id);
-
-            var student = await _context.Students
-                .Include(s => s.Parent)
-                .Include(s => s.Person)
-                .Include(s => s.Halaqa)
-                .Include(s => s.Manhajs)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(s => s.StudentID == id, ct);
-
-            if (student == null)
-                return ApiResponse<StudentDetailsDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            var totalSessions = await _context.StudentAttendances
-                .Where(a => a.HalaqaId == student.HalaqaId)
-                .Select(a => a.date)
-                .Distinct()
-                .CountAsync(ct);
-
-            var presents = await _context.StudentAttendances
-                .Where(a => a.StudentId == id && a.AttendanceStatus == AttendanceStatus.Present)
-                .CountAsync(ct);
-
-            var attendanceRate = totalSessions > 0
-                ? Math.Round((double)presents * 100 / totalSessions, 2)
-                : 0;
-
-            var memStats = await _context.DailyMemorizations
-             .Where(m => m.StudentID == id)
-             .GroupBy(m => m.StudentID)
-             .Select(g => new
-             {
-                 AvgGrade = g.Average(m => (double?)m.StudentGrade) ?? 0,
-                 TotalPages = g.Sum(m => (m.FromPage != null && m.ToPage != null)
-                     ? (m.ToPage.Value - m.FromPage.Value + 1)
-                     : 0)
-             })
-             .FirstOrDefaultAsync(ct);
-
-            var reviewStats = await _context.DailyReviews
-                .Where(r => r.StudentID == id)
-                .GroupBy(r => r.StudentID)
-                .Select(g => new
-                {
-                    AvgGrade = g.Average(r => (double?)r.StudentGrade) ?? 0,
-                    TotalVerses = g.Sum(r => (r.ToNumber - r.FromNumber + 1))
-                })
-                .FirstOrDefaultAsync(ct);
-
-            double memorizationAndReviewRating = 0;
-            if (memStats != null || reviewStats != null)
-            {
-                var avgMemGrade = memStats?.AvgGrade ?? 0;
-                var avgRevGrade = reviewStats?.AvgGrade ?? 0;
-
-                memorizationAndReviewRating = Math.Round(
-                    (avgMemGrade * 0.6) + (avgRevGrade * 0.4), 2);
-            }
-
-            var manahjs = student.Manhajs.Select(m => new GetManhajDto
-            {
-                ManhajId = m.ManahjID,
-                Name = m.Name,
-                NumberOfLessons = m.NumberOfLessons,
-                Goals= m.Goals,
-                AuthorName= m.AuthorName,
-                TargetAudionce= m.TargetAudionce,
-                PdfFilePath = m.PdfFilePath
-            });
-
-            var dto = new StudentDetailsDto
-            {
-                Id = student.StudentID,
-                Name = student.Person?.FullName ?? "غير محدد",
-                BirthDate = student.Person?.BirthDate ?? DateTime.MinValue,
-                ParentName = student.Parent?.Name ?? "غير محدد",
-                StudyPeriod = student.Halaqa?.Period ?? "غير محددة",
-                MemorizationTrack = student.CurrentEducationalLevel,
-                AttendanceRate = attendanceRate,
-                MemorizationAndReviewRating = memorizationAndReviewRating,
-                Address = student.Person?.Address ?? "غير محدد",
-                PhoneNumber = student.Person?.PhoneNumber ?? "غير محدد",
-                Manahjs = manahjs ?? new List<GetManhajDto>()
-            };
-
-            _logger.LogInformation("Student details fetched successfully for {Id}", id);
-            return ApiResponse<StudentDetailsDto>.Success(dto, "تم جلب تفاصيل الطالبة بنجاح");
-        }
-
-
-        public async Task<ApiResponse<string>> ChangeHalaqa(int studentId, int newHalaqaId, CancellationToken ct = default)
-        {
-            _logger.LogInformation("تغيير الحلقة للطالب إلى حلقة اخرى", studentId, newHalaqaId);
-
-            var student = await _context.Students.FindAsync(studentId, ct);
-            if (student == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            if (student.HalaqaId == newHalaqaId)
-                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "الطالبة موجودة مسبقًا في هذه الحلقة");
-
-            var halaqaExists = await _context.Halaqas.AnyAsync(h => h.HalaqaId == newHalaqaId, ct);
-            if (!halaqaExists)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة الجديدة غير موجودة");
-
-            student.HalaqaId = newHalaqaId;
-            await _context.SaveChangesAsync(ct);
-
-            return ApiResponse<string>.Success("تم نقل الطالبة إلى الحلقة الجديدة بنجاح");
-        }
-
-        public async Task<ApiResponse<GetHalaqaDto>> GetHalaqa(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("جلب الحلقة للطالب {Id}", id);
-
-            var student = await _context.Students
-                .Include(s => s.Halaqa)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(s => s.StudentID == id, ct);
-
-            if (student == null)
-                return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            if (student.Halaqa == null)
-                return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الطالبة ليست مسجلة في أي حلقة");
-
-            var result = _mapper.Map<GetHalaqaDto>(student.Halaqa);
-            return ApiResponse<GetHalaqaDto>.Success(result, "تم جلب الحلقة بنجاح  ");
-        }
 
        
 

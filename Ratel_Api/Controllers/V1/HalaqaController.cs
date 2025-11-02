@@ -18,30 +18,19 @@ namespace Ratel_Api.Controllers.V1
         {
             _halaqaService = halaqaService;
         }
-
-        [HttpPost(Halaqas.Add)]
-        [SwaggerOperation(Summary = "Add a new Halaqa", Description = "Creates a new Halaqa with optional Manhajs and Paths.")]
-        [ProducesResponseType(typeof(ReturnHalaqaDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("Halaqa data to add", Required = true)] AddHalaqaDto dto)
-        {
-            var result = await _halaqaService.AddAsync(dto);
-            return Response(result);
-        }
-
         [HttpGet(Halaqas.GetAll)]
         [SwaggerOperation(Summary = "Get all Halaqat", Description = "Retrieves all Halaqat in the system with optional filters and pagination.")]
         [ProducesResponseType(typeof(PagedResponse<GetHalaqaDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetAllAsync(
-            [FromQuery] string? name,
-            [FromQuery] int? academicYearId,
-            [FromQuery] int? teacherId,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 10,
-            CancellationToken ct = default)
+        [FromQuery] string? name,
+        [FromQuery] int? academicYearId,
+        [FromQuery] int? teacherId,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        CancellationToken ct = default)
         {
-            var result = await _halaqaService.GetAllAsync(name, academicYearId,teacherId, page, pageSize, ct);
+            var result = await _halaqaService.GetAllAsync(name, academicYearId, teacherId, page, pageSize, ct);
             return Response(result);
         }
 
@@ -55,6 +44,27 @@ namespace Ratel_Api.Controllers.V1
             var result = await _halaqaService.GetByIdAsync(id);
             return Response(result);
         }
+        [HttpGet(Halaqas.Details)]
+        [SwaggerOperation(Summary = "Get Halaqa details by ID", Description = "Retrieves full details of a Halaqa including Manhajs, Paths, Students, Teacher, and Academic Year.")]
+        [ProducesResponseType(typeof(DetailsHalaqaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id)
+        {
+            var result = await _halaqaService.DetailsAsync(id);
+            return Response(result);
+        }
+
+        [HttpPost(Halaqas.Add)]
+        [SwaggerOperation(Summary = "Add a new Halaqa", Description = "Creates a new Halaqa with optional Manhajs and Paths.")]
+        [ProducesResponseType(typeof(ReturnHalaqaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AddAsync([FromBody, SwaggerParameter("Halaqa data to add", Required = true)] AddHalaqaDto dto)
+        {
+            var result = await _halaqaService.AddAsync(dto);
+            return Response(result);
+        }
+
+
 
         [HttpPut(Halaqas.Update)]
         [SwaggerOperation(Summary = "Update a Halaqa", Description = "Updates an existing Halaqa, including Manhajs and Paths.")]
@@ -77,15 +87,7 @@ namespace Ratel_Api.Controllers.V1
             var result = await _halaqaService.DeleteAsync(id);
             return Response(result);
         }
-        [HttpGet(Halaqas.Details)]
-        [SwaggerOperation(Summary = "Get Halaqa details by ID", Description = "Retrieves full details of a Halaqa including Manhajs, Paths, Students, Teacher, and Academic Year.")]
-        [ProducesResponseType(typeof(DetailsHalaqaDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the Halaqa", Required = true)] int id)
-        {
-            var result = await _halaqaService.DetailsAsync(id);
-            return Response(result);
-        }
+
 
 
 

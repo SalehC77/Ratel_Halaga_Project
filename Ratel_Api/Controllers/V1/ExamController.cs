@@ -17,18 +17,6 @@ namespace Ratel_Api.Controllers.V1
         {
             _examService = examService;
         }
-
-        [HttpPost(Routing.Exams.Add)]
-        [SwaggerOperation(Summary = "Add a new Exam", Description = "Creates a new Exam record.")]
-        [ProducesResponseType(typeof(ReturnExamDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AddAsync(
-                    [FromBody, SwaggerParameter("Exam data to add", Required = true)] AddExamDto examDto)
-        {
-            var result = await _examService.AddExamAsync(examDto);
-            return Response(result);
-        }
-
         [HttpGet(Routing.Exams.GetAll)]
         [SwaggerOperation(Summary = "Get all Exams", Description = "Retrieves all Exams in the system.")]
         [ProducesResponseType(typeof(IEnumerable<ReturnExamDto>), StatusCodes.Status200OK)]
@@ -49,6 +37,19 @@ namespace Ratel_Api.Controllers.V1
             var result = await _examService.GetByIdAsync(id);
             return Response(result);
         }
+
+
+        [HttpPost(Routing.Exams.Add)]
+        [SwaggerOperation(Summary = "Add a new Exam", Description = "Creates a new Exam record.")]
+        [ProducesResponseType(typeof(ReturnExamDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> AddAsync(
+                    [FromBody, SwaggerParameter("Exam data to add", Required = true)] AddExamDto examDto)
+        {
+            var result = await _examService.AddExamAsync(examDto);
+            return Response(result);
+        }
+
 
         [HttpPut(Routing.Exams.Update)]
         [SwaggerOperation(Summary = "Update a Exam", Description = "Updates an existing Exam record.")]
@@ -79,46 +80,12 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddExamByTeacherMobileAsync([FromBody] AddExamDto dto,string userId, CancellationToken ct = default)
         {
-            //// get user id from JWT
-            //string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? User.FindFirst("sub")?.Value;
-            //if (string.IsNullOrWhiteSpace(userId))
-            //{
-            //    return BadRequest(new { message = "المستخدم غير مصرح" });
-            //}
+
             var result = await _examService.AddExamByTeacherMobileAsync(dto, userId, ct);
             return Response(result);
 
         }
 
 
-        //[HttpGet(Routing.Exams.Prepare)]
-        //[SwaggerOperation(
-        //    Summary = "Prepare exam entry rows",
-        //    Description = "Loads students for a specific Halaqa so exams can be entered."
-        //)]
-        //[ProducesResponseType(typeof(IEnumerable<ExamEntryRowDto>), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        //public async Task<IActionResult> PrepareAsync(
-        //    [FromQuery, SwaggerParameter("Halaqa ID to prepare exam for", Required = true)] int halaqaId,
-        //    [FromQuery, SwaggerParameter("Exam date (optional)", Required = false)] DateTime? selectedDate,
-        //    [FromQuery, SwaggerParameter("Exam type: شهري or نهائي", Required = true)] string examType)
-        //{
-        //    var result = await _examService.PrepareExamEntriesAsync(halaqaId, selectedDate, examType);
-        //    return Response(result);
-        //}
-
-        //[HttpPost(Routing.Exams.Save)]
-        //[SwaggerOperation(
-        //    Summary = "Save exam results",
-        //    Description = "Saves exam results for all students in a Halaqa."
-        //)]
-        //[ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        //public async Task<IActionResult> SaveAsync(
-        //    [FromBody, SwaggerParameter("Exam results data to save", Required = true)] SaveExamDto dto)
-        //{
-        //    var result = await _examService.SaveExamAsync(dto);
-        //    return Response(result);
-        //}
     }
 }

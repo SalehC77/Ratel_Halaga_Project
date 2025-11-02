@@ -41,50 +41,50 @@ namespace Ratel_Api.Helpers
         public static class Students
         {
             public const string Prefix = Rule + "students";
-
-            public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
-            public const string Update = Prefix + "/{id:int}";
-            public const string Delete = Prefix + "/{id:int}";
             public const string Details = Prefix + "/details/{id:int}";
 
-            public const string ChangeHalaqa = Prefix + "/{id:int}/halagat/{halagaId:int}";
-            public const string GetHalaqa = Prefix + "/{id:int}/halagat";
+            public const string Add = Prefix;
+
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
         }
         public static class Halaqas
         {
             public const string Prefix = Rule + "halaqas";
 
-            public const string Add = Prefix;
+
             public const string GetAll =Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Details = Prefix + "/details/{id:int}";
+            public const string Add = Prefix;
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string Details = Prefix + "/details/{id:int}";
+
 
         }
         public static class Manhajs
         {
             public const string Prefix = Rule+"manhajs";
-            public const string Add = Prefix;
+
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Details = Prefix + "/details/{id:int}";
+
+            public const string Add = Prefix;
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string Details = Prefix + "/details/{id:int}";
-            public const string Exists = Prefix + "/exists";
         }
         public static class MemorizationPaths
         {
             public const string Prefix = Rule+"memorization-paths";
-            public const string Add =Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Details = Prefix + "details/{id:int}";
+            public const string Add =Prefix;
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix+ "/{id:int}";
-            public const string Details = Prefix+ "details/{id:int}";
-            public const string Exists = Prefix + "/exists";
         }
 
 
@@ -93,13 +93,9 @@ namespace Ratel_Api.Helpers
 
         { 
             public const string Prefix = Rule + "exams";
-
-            public const string Prepare = Prefix ;
-            public const string Save = Prefix;
-
-            public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Add = Prefix;
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
            
@@ -107,10 +103,10 @@ namespace Ratel_Api.Helpers
         public static class ExamsTypes
         {
             public const string Prefix = Rule + "examstypes";
-
-            public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
            
@@ -137,18 +133,20 @@ namespace Ratel_Api.Helpers
         public static class MistakeTypes
         {
             public const string Prefix = Rule + "mistake-types";
-            public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }
         public static class Activities
         {
             public const string Prefix = Rule + "activities";
-            public const string Add = Prefix;
             public const string GetAll = Prefix;
             public const string GetById = Prefix + "/{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }
@@ -156,9 +154,9 @@ namespace Ratel_Api.Helpers
         public static class NotificationSchedules
         {
             public const string Prefix = Rule + "notification-schedules";
-            public const string Add = Prefix;
             public const string GetCurrent = Prefix;
-            public const string GetById = Prefix + "/{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }
@@ -166,21 +164,25 @@ namespace Ratel_Api.Helpers
         public static class DailyMemorizationRouting
         {
             public const string Prefix = Rule + "memorization";
-            public const string Add = Prefix;
             public const string Get = Prefix;
-            public const string GetLast = Prefix +"/last{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
+            public const string GetLast = Prefix + "/last{id:int}";
+
         }
 
         public static class DailyReviewRouting
         {
             public const string Prefix = Rule + "Review";
-            public const string Add = Prefix;
             public const string Get = Prefix;
-            public const string GetLast = Prefix + "/last{id:int}";
+            public const string Add = Prefix;
+
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
+            public const string GetLast = Prefix + "/last{id:int}";
+
         }
 
 
@@ -211,22 +213,16 @@ namespace Ratel_Api.Helpers
         {
             public const string Prefix = Rule + "teacher-attendance";
 
-            // POST: api/teacher-attendance
             public const string Add = Prefix+"Add";
 
-            // PUT: api/teacher-attendance/{id:int}
             public const string Update = Prefix + "/{id:int}/Update";
 
-            // GET: api/teacher-attendance/daily
             public const string GetDaily = Prefix + "/daily";
 
-            // GET: api/teacher-attendance/percentage/{teacherId:int}
             public const string GetPercentage = Prefix + "/percentage/{teacherId:int}";
 
-            // GET: api/teacher-attendance/statistics
             public const string GetStatistics = Prefix + "/statistics";
 
-            // GET: api/teacher-attendance/logs/{teacherId:int}
             public const string GetLogs = Prefix + "/logs/{teacherId:int}";
         }
 

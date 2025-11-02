@@ -65,6 +65,59 @@ namespace Ratel_Api.Services
             return ApiResponse<PagedResponse<GetAllManhajDto>>.Success(paginated);
         }
 
+        public async Task<ApiResponse<GetManhajDto>> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching Manhaj by ID {Id}", id);
+
+            var manhaj = await _context.Manhajs
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
+
+            if (manhaj == null)
+                return ApiResponse<GetManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
+
+            var dto = new GetManhajDto
+            {
+                ManhajId = manhaj.ManahjID,
+                Name = manhaj.Name,
+                AuthorName = manhaj.AuthorName,
+                NumberOfLessons = manhaj.NumberOfLessons,
+                PdfFilePath = manhaj.PdfFilePath,
+                TargetAudionce = manhaj.TargetAudionce,
+                Goals = manhaj.Goals,
+
+
+            };
+
+            return ApiResponse<GetManhajDto>.Success(dto);
+        }
+
+
+        public async Task<ApiResponse<DetailsManhajDto>> DetailsAsync(int id, CancellationToken ct = default)
+        {
+            _logger.LogInformation("Fetching details for Manhaj {Id}", id);
+
+            var manhaj = await _context.Manhajs
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
+
+            if (manhaj == null)
+                return ApiResponse<DetailsManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
+
+            var dto = new DetailsManhajDto
+            {
+                ManhajId = manhaj.ManahjID,
+                Name = manhaj.Name,
+                AuthorName = manhaj.AuthorName,
+                NumberOfLessons = manhaj.NumberOfLessons,
+                PdfFilePath = manhaj.PdfFilePath,
+                TargetAudionce = manhaj.TargetAudionce,
+                Goals = manhaj.Goals,
+
+            };
+
+            return ApiResponse<DetailsManhajDto>.Success(dto);
+        }
 
         public async Task<ApiResponse<GetManhajDto>> AddAsync(AddManhajDto dto, CancellationToken ct = default)
         {
@@ -100,32 +153,6 @@ namespace Ratel_Api.Services
             return ApiResponse<GetManhajDto>.Success(result);
         }
 
-        public async Task<ApiResponse<GetManhajDto>> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching Manhaj by ID {Id}", id);
-
-            var manhaj = await _context.Manhajs
-                .AsNoTracking()
-                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
-
-            if (manhaj == null)
-                return ApiResponse<GetManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
-
-            var dto = new GetManhajDto
-            {
-                ManhajId = manhaj.ManahjID,
-                Name = manhaj.Name,
-                AuthorName = manhaj.AuthorName,
-                NumberOfLessons = manhaj.NumberOfLessons,
-                PdfFilePath = manhaj.PdfFilePath,
-                TargetAudionce = manhaj.TargetAudionce,
-                Goals = manhaj.Goals,
-
-
-            };
-
-            return ApiResponse<GetManhajDto>.Success(dto);
-        }
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateManhajDto dto, CancellationToken ct = default)
         {
@@ -174,30 +201,5 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("Manhaj deleted successfully");
         }
 
-        public async Task<ApiResponse<DetailsManhajDto>> DetailsAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching details for Manhaj {Id}", id);
-
-            var manhaj = await _context.Manhajs
-                .AsNoTracking()
-                .FirstOrDefaultAsync(m => m.ManahjID == id, ct);
-
-            if (manhaj == null)
-                return ApiResponse<DetailsManhajDto>.Error(HttpStatusCode.NotFound, "Manhaj not found");
-
-            var dto = new DetailsManhajDto
-            {
-                ManhajId = manhaj.ManahjID,
-                Name = manhaj.Name,
-                AuthorName = manhaj.AuthorName,
-                NumberOfLessons = manhaj.NumberOfLessons,
-                PdfFilePath = manhaj.PdfFilePath,
-                TargetAudionce = manhaj.TargetAudionce,
-                Goals = manhaj.Goals,
-
-            };
-
-            return ApiResponse<DetailsManhajDto>.Success(dto);
-        }
     }
 }

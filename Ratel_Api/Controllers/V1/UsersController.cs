@@ -17,18 +17,6 @@ namespace Ratel_Api.Controllers.V1
         {
             _userService = userService;
         }
-
-        [HttpPost(Routing.Users.Add)]
-        [SwaggerOperation(Summary = "Create user", Description = "Creates a new user and assigns a role.")]
-        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AddAsync(
-            [FromBody, SwaggerParameter("User data to add", Required = true)] AddUserDto dto)
-        {
-            var result = await _userService.AddAsync(dto);
-            return Response(result);
-        }
-
         [HttpGet(Routing.Users.GetAll)]
         [SwaggerOperation(Summary = "Get all users", Description = "Retrieves a list of all users with their roles.")]
         [ProducesResponseType(typeof(IEnumerable<GetUserDto>), StatusCodes.Status200OK)]
@@ -50,6 +38,25 @@ namespace Ratel_Api.Controllers.V1
             var result = await _userService.GetByIdAsync(id);
             return Response(result);
         }
+        [HttpGet(Routing.Users.Details)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the user to Details (string GUID)", Required = true)] string id)
+        {
+            var result = await _userService.DetailsAsync(id);
+            return Response(result);
+        }
+
+
+        [HttpPost(Routing.Users.Add)]
+        [SwaggerOperation(Summary = "Create user", Description = "Creates a new user and assigns a role.")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> AddAsync(
+            [FromBody, SwaggerParameter("User data to add", Required = true)] AddUserDto dto)
+        {
+            var result = await _userService.AddAsync(dto);
+            return Response(result);
+        }
+
 
         [HttpPut(Routing.Users.Update)]
         [SwaggerOperation(Summary = "Update user", Description = "Updates an existing user's details and role.")]
@@ -73,11 +80,6 @@ namespace Ratel_Api.Controllers.V1
             var result = await _userService.DeleteAsync(id);
             return Response(result);
         }
-        [HttpGet(Routing.Users.Details)]
-        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the user to Details (string GUID)", Required = true)] string id)
-        {
-            var result = await _userService.DetailsAsync(id);
-            return Response(result);
-        }
+
     }
 }
