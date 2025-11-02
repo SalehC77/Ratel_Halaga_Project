@@ -30,7 +30,7 @@ namespace Ratel_Api.Controllers.V1
 
         [HttpGet(Routing.MemorizationPaths.GetAll)]
         [SwaggerOperation(Summary = "Get all Memorization Paths", Description = "Retrieves all Memorization Paths with pagination and filtering.")]
-        [ProducesResponseType(typeof(PaginatedResult<GetMemorizationPathDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(PagedResponse<GetMemorizationPathDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetAllAsync(
             [FromQuery] string? name,

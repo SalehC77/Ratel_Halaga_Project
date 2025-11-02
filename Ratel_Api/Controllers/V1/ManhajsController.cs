@@ -21,7 +21,7 @@ namespace Ratel_Api.Controllers.V1
 
         [HttpGet(Manhajs.GetAll)]
         [SwaggerOperation(Summary = "Retrieve all Manhajs", Description = "Retrieves all Manhajs with filters and pagination.")]
-        [ProducesResponseType(typeof(PaginatedResult<GetManhajDto>), 200)]
+        [ProducesResponseType(typeof(PagedResponse<GetManhajDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> GetAllAsync(
          [FromQuery] string? name,

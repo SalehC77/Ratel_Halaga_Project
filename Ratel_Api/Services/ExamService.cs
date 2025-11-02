@@ -186,7 +186,7 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم حذف الاختبار بنجاح");
         }
 
-        public async Task<ApiResponse<IEnumerable<ReturnExamDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<ReturnExamDto>>> GetAllAsync(CancellationToken ct = default)
         {
             _logger.LogInformation("جلب جميع الامتحانات");
 
@@ -201,10 +201,10 @@ namespace Ratel_Api.Services
                 .ToListAsync(ct);
 
             if (!exams.Any())
-                return ApiResponse<IEnumerable<ReturnExamDto>>.Error(System.Net.HttpStatusCode.NotFound, "لا توجد اختبارات");
+                return ApiResponse<PagedResponse<ReturnExamDto>>.Error(System.Net.HttpStatusCode.NotFound, "لا توجد اختبارات");
 
-            var result = _mapper.Map<IEnumerable<ReturnExamDto>>(exams);
-            return ApiResponse<IEnumerable<ReturnExamDto>>.Success(result, "تم جلب الاختبارات بنجاح");
+            var result = _mapper.Map<PagedResponse<ReturnExamDto>>(exams);
+            return ApiResponse<PagedResponse<ReturnExamDto>>.Success(result, "تم جلب الاختبارات بنجاح");
         }
 
         public async Task<ApiResponse<ReturnExamDto>> GetByIdAsync(int id, CancellationToken ct = default)
@@ -245,7 +245,7 @@ namespace Ratel_Api.Services
            
             var student = await _context.Students
                 .Include(s => s.Halaqa)
-                .FirstOrDefaultAsync(s => s.StudentId == dto.StudentID, ct);
+                .FirstOrDefaultAsync(s => s.StudentID == dto.StudentID, ct);
 
             if (student == null)
                 return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");

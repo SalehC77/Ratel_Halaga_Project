@@ -10,6 +10,7 @@ using Ratel_Api.Dto.MistakeType;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using System.Net;
+using Ratel_Api.Helpers;
 
 
 namespace Ratel_Api.Services
@@ -50,19 +51,35 @@ namespace Ratel_Api.Services
             return ApiResponse<GetMistakeTypeDto>.Success(result);
         }
 
-        public async Task<ApiResponse<List<GetMistakeTypeDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<GetMistakeTypeDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
-            _logger.LogInformation("جلب كل أنواع الأخطاء ");
-            var mistakeTypes = await _context.MistakeTypes
+            _logger.LogInformation("جلب كل أنواع الأخطاء");
+
+            var query = _context.MistakeTypes
                 .AsNoTracking()
-                .Select(m => new GetMistakeTypeDto { Id = m.Id, Name = m.Name , Degree = m.Degree })
+                .Select(m => new GetMistakeTypeDto
+                {
+                    Id = m.Id,
+                    Name = m.Name,
+                    Degree = m.Degree
+                });
+
+            var totalCount = await query.CountAsync(ct);
+            var mistakeTypes = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync(ct);
 
             if (!mistakeTypes.Any())
-                return ApiResponse<List<GetMistakeTypeDto>>.Error(HttpStatusCode.NotFound, "No mistake types found");
+                return ApiResponse<PagedResponse<GetMistakeTypeDto>>.Error(HttpStatusCode.NotFound, "لم يتم العثور على أنواع الأخطاء");
 
-            return ApiResponse<List<GetMistakeTypeDto>>.Success(mistakeTypes);
+            var response = PagedResponse<GetMistakeTypeDto>.Success(mistakeTypes, totalCount, page, pageSize);
+
+            return ApiResponse<PagedResponse<GetMistakeTypeDto>>.Success(
+                response,
+                $"تم جلب أنواع الأخطاء بنجاح. الصفحة {page} من {response.Pagination.TotalPages}.");
         }
+
 
         public async Task<ApiResponse<GetMistakeTypeDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {

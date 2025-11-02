@@ -9,7 +9,7 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<ReturnUserDto>> AddAsync(AddUserDto dto, CancellationToken ct = default);
         Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default);
         Task<ApiResponse<bool>> DeleteAsync(string id, CancellationToken ct = default);
-        Task<ApiResponse<PaginatedResult<GetUserDto>>> GetAllAsync(
+        Task<ApiResponse<PagedResponse<GetUserDto>>> GetAllAsync(
         string? name = null,
         int page = 1,
         int pageSize = 10,

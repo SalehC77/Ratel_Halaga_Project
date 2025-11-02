@@ -349,7 +349,7 @@ namespace Ratel_Api.Services
             });
         }
 
-        public async Task<ApiResponse<PaginatedResult<GetUserDto>>> GetAllAsync(
+        public async Task<ApiResponse<PagedResponse<GetUserDto>>> GetAllAsync(
         string? name = null,
         int page = 1,
         int pageSize = 10,
@@ -371,7 +371,7 @@ namespace Ratel_Api.Services
                 var totalCount = await query.CountAsync(ct);
 
                 if (totalCount == 0)
-                    return ApiResponse<PaginatedResult<GetUserDto>>
+                    return ApiResponse<PagedResponse<GetUserDto>>
                         .Error(HttpStatusCode.NotFound, "No users found.");
 
                 var users = await query
@@ -418,9 +418,9 @@ namespace Ratel_Api.Services
                     dtos.Add(dto);
                 }
 
-                var paginated = PaginatedResult<GetUserDto>.Success(dtos, totalCount, page, pageSize);
+                var paginated = PagedResponse<GetUserDto>.Success(dtos, totalCount, page, pageSize);
 
-                return ApiResponse<PaginatedResult<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
+                return ApiResponse<PagedResponse<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
             
 
         }

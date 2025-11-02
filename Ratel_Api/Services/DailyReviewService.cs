@@ -171,7 +171,7 @@ public class DailyReviewService : IDailyReviewService
         }
     }
 
-    public async Task<ApiResponse<PaginatedResult<ShowDailyReviewDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
+    public async Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
     {
         _logger.LogInformation("Fetching all Daily Review records for Student {StudentID}", studentId);
 
@@ -187,7 +187,7 @@ public class DailyReviewService : IDailyReviewService
 
         var totalCount = await query.CountAsync(ct);
         if (totalCount == 0)
-            return ApiResponse<PaginatedResult<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
+            return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
 
         var data = await query
             .Skip((page - 1) * pageSize)
@@ -215,8 +215,8 @@ public class DailyReviewService : IDailyReviewService
             })
             .ToListAsync(ct);
 
-        var paginatedResult = PaginatedResult<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
-        return ApiResponse<PaginatedResult<ShowDailyReviewDto>>.Success(paginatedResult);
+        var paginatedResult = PagedResponse<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
+        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult);
     }
 
     public async Task<ApiResponse<List<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int count = 1, CancellationToken ct = default)

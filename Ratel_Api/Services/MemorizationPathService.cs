@@ -43,7 +43,7 @@ namespace Ratel_Api.Services
             }
         }
 
-        public async Task<ApiResponse<PaginatedResult<GetMemorizationPathDto>>> GetAllAsync(string? nameFilter, int page = 1, int pageSize = 10, CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<GetMemorizationPathDto>>> GetAllAsync(string? nameFilter, int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Memorization Paths with filter {Filter}, page {Page}, size {PageSize}",
                 nameFilter, page, pageSize);
@@ -60,7 +60,7 @@ namespace Ratel_Api.Services
             if (count == 0)
             {
                 _logger.LogWarning("No Memorization Paths found");
-                return ApiResponse<PaginatedResult<GetMemorizationPathDto>>
+                return ApiResponse<PagedResponse<GetMemorizationPathDto>>
                     .Error(HttpStatusCode.NotFound, "No Memorization Paths found");
             }
 
@@ -72,9 +72,9 @@ namespace Ratel_Api.Services
 
             var result = _mapper.Map<List<GetMemorizationPathDto>>(list);
 
-            var paginated = PaginatedResult<GetMemorizationPathDto>.Success(result, count, page, pageSize);
+            var paginated = PagedResponse<GetMemorizationPathDto>.Success(result, count, page, pageSize);
 
-            return ApiResponse<PaginatedResult<GetMemorizationPathDto>>.Success(paginated);
+            return ApiResponse<PagedResponse<GetMemorizationPathDto>>.Success(paginated);
         }
 
         public async Task<ApiResponse<GetMemorizationPathDto>> GetByIdAsync(int id, CancellationToken ct = default)

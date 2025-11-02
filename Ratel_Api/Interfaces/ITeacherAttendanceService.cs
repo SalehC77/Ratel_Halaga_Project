@@ -12,7 +12,7 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<string>> UpdateTeacherAttendanceAsync(int id, UpdateTeacherAttendanceDto dto, CancellationToken ct = default);
         Task<ApiResponse<IEnumerable<GetTeacherAttendanceDto>>> GetTeacherAttendanceDailyAsync(DateOnly? date, CancellationToken ct = default);
 
-        Task<ApiResponse<PaginatedResult<TeacharAttendanceStatistsDto>>> AllTeacherAttendanceStatists(int teacherId, int page = 1, int pageSize = 10, CancellationToken ct = default);
+        Task<ApiResponse<PagedResponse<TeacharAttendanceStatistsDto>>> AllTeacherAttendanceStatists(int teacherId, int page = 1, int pageSize = 10, CancellationToken ct = default);
         Task<ApiResponse<decimal>> GetTeacherAttendancePercentageAsync(int teacherId, CancellationToken ct);
         Task<ApiResponse<List<AllTeachersAttendanceStatistcs>>> GetOverallTeachersAttendanceStatisticsAsync(CancellationToken ct);
 

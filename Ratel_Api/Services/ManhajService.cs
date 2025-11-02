@@ -23,7 +23,7 @@ namespace Ratel_Api.Services
             _pdfPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "pdfs");
         }
 
-        public async Task<ApiResponse<PaginatedResult<GetAllManhajDto>>> GetAllAsync(
+        public async Task<ApiResponse<PagedResponse<GetAllManhajDto>>> GetAllAsync(
             string? name = null,
             string? authorName = null,
             int page = 1,
@@ -47,7 +47,7 @@ namespace Ratel_Api.Services
             var totalCount = await query.CountAsync(ct);
 
             if (totalCount == 0)
-                return ApiResponse<PaginatedResult<GetAllManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
+                return ApiResponse<PagedResponse<GetAllManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
 
             var manahjs = await query
                 .OrderBy(m => m.Name)
@@ -61,8 +61,8 @@ namespace Ratel_Api.Services
                 })
                 .ToListAsync(ct);
 
-            var paginated = PaginatedResult<GetAllManhajDto>.Success(manahjs, totalCount, page, pageSize);
-            return ApiResponse<PaginatedResult<GetAllManhajDto>>.Success(paginated);
+            var paginated = PagedResponse<GetAllManhajDto>.Success(manahjs, totalCount, page, pageSize);
+            return ApiResponse<PagedResponse<GetAllManhajDto>>.Success(paginated);
         }
 
 

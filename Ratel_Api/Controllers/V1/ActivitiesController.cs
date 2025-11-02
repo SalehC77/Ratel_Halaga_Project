@@ -21,9 +21,10 @@ namespace Ratel_Api.Controllers.V1
         [SwaggerOperation(Summary = "Retrieve all Activities", Description = "Retrieves all Activities.")]
         [ProducesResponseType(typeof(IEnumerable<GetActivitiesDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetAllAsync(CancellationToken ct = default)
+        public async Task<IActionResult> GetAllAsync([FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10, CancellationToken ct = default)
         {
-            var result = await _ActivitiesService.GetAllAsync(ct);
+            var result = await _ActivitiesService.GetAllAsync(page,pageSize,ct);
             return Response(result);
         }
 

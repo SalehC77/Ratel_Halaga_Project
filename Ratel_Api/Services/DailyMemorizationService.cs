@@ -168,7 +168,7 @@ public class DailyMemorizationService : IDailyMemorizationService
     }
 
 
-    public async Task<ApiResponse<PaginatedResult<ShowDailyMemorizationDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
+    public async Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
     {
         _logger.LogInformation("Fetching all memorization records for student {StudentId} | Page: {Page}, Size: {PageSize}",
             studentId, page, pageSize);
@@ -187,7 +187,7 @@ public class DailyMemorizationService : IDailyMemorizationService
         var totalCount = await query.CountAsync(ct);
 
         if (totalCount == 0)
-            return ApiResponse<PaginatedResult<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
+            return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
 
         var data = await query
         .Skip((page - 1) * pageSize)
@@ -215,9 +215,9 @@ public class DailyMemorizationService : IDailyMemorizationService
         })
         .ToListAsync(ct);
 
-        var paginatedResult = PaginatedResult<ShowDailyMemorizationDto>.Success(data, totalCount, page, pageSize);
+        var paginatedResult = PagedResponse<ShowDailyMemorizationDto>.Success(data, totalCount, page, pageSize);
 
-        return ApiResponse<PaginatedResult<ShowDailyMemorizationDto>>.Success(paginatedResult, "تم جلب سجلات الحفظ بنجاح");
+        return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Success(paginatedResult, "تم جلب سجلات الحفظ بنجاح");
     }
 
     public async Task<ApiResponse<List<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(

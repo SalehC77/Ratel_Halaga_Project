@@ -80,7 +80,7 @@ namespace Ratel_Api.Controllers.V1
         //[HttpGet("halaqa/{halaqaId}/statistics")]
         [HttpGet( Routing.StudentAttendanceRouting.HalaqaStatistics)]
         [SwaggerOperation(Summary = "Get All Halaqa Attendance Statists Async", Description = "Retrieves daily attendance statistics for a specific halaqa, with optional filtering and pagination.")]
-        [ProducesResponseType(typeof(ApiResponse<PaginatedResult<AttendanceDailyCountsDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<PagedResponse<AttendanceDailyCountsDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [MapToApiVersion("1.0")]
         public async Task<IActionResult> GetAllHalaqaAttendanceStatistsAsync(

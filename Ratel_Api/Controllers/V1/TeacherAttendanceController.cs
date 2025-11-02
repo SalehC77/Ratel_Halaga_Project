@@ -77,7 +77,7 @@ namespace Ratel_Api.Controllers.V1
 
         [HttpGet(Routing.TeacherAttendance.GetLogs)]
         [SwaggerOperation(Summary = "Get paginated teacher attendance records", Description = "Retrieve paginated attendance records for a specific teacher.")]
-        [ProducesResponseType(typeof(PaginatedResult<TeacharAttendanceStatistsDto>), 200)]
+        [ProducesResponseType(typeof(PagedResponse<TeacharAttendanceStatistsDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> GetTeacherAttendanceStatistsPaginatedAsync(int teacherId, [FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken ct = default)
         {

@@ -11,7 +11,7 @@ namespace Ratel_Api.Interfaces
 
                    CancellationToken ct = default);
 
-        Task<ApiResponse<PaginatedResult<GetAllManhajDto>>> GetAllAsync(
+        Task<ApiResponse<PagedResponse<GetAllManhajDto>>> GetAllAsync(
          string? name = null,
          string? authorName = null,
          int page = 1,

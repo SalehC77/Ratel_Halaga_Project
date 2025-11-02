@@ -24,7 +24,7 @@ namespace Ratel_Api.Services
             _mapper = mapper;
             _logger = logger;
         }
-        public async Task<ApiResponse<PaginatedResult<GetHalaqaDto>>> GetAllAsync(
+        public async Task<ApiResponse<PagedResponse<GetHalaqaDto>>> GetAllAsync(
                 string? name = null,
                 int? academicYearId = null,
                 int? teacherId=null,
@@ -52,7 +52,7 @@ namespace Ratel_Api.Services
             var totalCount = await query.CountAsync(ct);
 
             if (totalCount == 0)
-                return ApiResponse<PaginatedResult<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
+                return ApiResponse<PagedResponse<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
 
             var halaqat = await query
                 .OrderBy(h => h.Name) 
@@ -62,9 +62,9 @@ namespace Ratel_Api.Services
 
             var result = _mapper.Map<List<GetHalaqaDto>>(halaqat);
 
-            var paginated = PaginatedResult<GetHalaqaDto>.Success(result, totalCount, page, pageSize);
+            var paginated = PagedResponse<GetHalaqaDto>.Success(result, totalCount, page, pageSize);
 
-            return ApiResponse<PaginatedResult<GetHalaqaDto>>.Success(paginated);
+            return ApiResponse<PagedResponse<GetHalaqaDto>>.Success(paginated);
         }
 
         public async Task<ApiResponse<ReturnHalaqaDto>> AddAsync(AddHalaqaDto dto, CancellationToken ct = default)

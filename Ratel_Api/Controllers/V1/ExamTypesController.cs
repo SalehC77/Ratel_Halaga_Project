@@ -21,9 +21,9 @@ namespace Ratel_Api.Controllers.V1
         [SwaggerOperation(Summary = "Retrieve all ExamTypes", Description = "Retrieves all ExamTypes.")]
         [ProducesResponseType(typeof(IEnumerable<GetExamTypeDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetAllAsync(CancellationToken ct = default)
+        public async Task<IActionResult> GetAllAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken ct = default)
         {
-            var result = await _ExamTypeService.GetAllAsync(ct);
+            var result = await _ExamTypeService.GetAllAsync(page, pageSize, ct);
             return Response(result);
         }
 

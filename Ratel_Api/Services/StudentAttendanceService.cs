@@ -250,7 +250,7 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<PaginatedResult<AttendanceDailyCountsDto>>> AllHalaqaAttendanceStatists(
+        public async Task<ApiResponse<PagedResponse<AttendanceDailyCountsDto>>> AllHalaqaAttendanceStatists(
        int halaqaId, DailyStatisticsFilterDto filters, CancellationToken ct)
         {
             _logger.LogInformation("Getting all Halaqa attendance statistics for HalaqaId: {HalaqaId}", halaqaId);
@@ -259,7 +259,7 @@ namespace Ratel_Api.Services
             if (!halaqaExists)
             {
                 _logger.LogWarning("Halaqa with ID {HalaqaId} not found", halaqaId);
-                return ApiResponse<PaginatedResult<AttendanceDailyCountsDto>>.Error(
+                return ApiResponse<PagedResponse<AttendanceDailyCountsDto>>.Error(
                     HttpStatusCode.NotFound, $"لم يتم العثور على حلقة بالرقم التعريفي {halaqaId}.");
             }
 
@@ -299,13 +299,13 @@ namespace Ratel_Api.Services
                 })
                 .ToListAsync(ct);
 
-            var paginatedResult = new PaginatedResult<AttendanceDailyCountsDto>(
+            var paginatedResult = PagedResponse<AttendanceDailyCountsDto>.Success(
                 statistics, totalCount, filters.PageNumber, filters.PageSize);
 
             _logger.LogInformation("Successfully retrieved {Count} attendance day stats for Halaqa {HalaqaId}",
                 statistics.Count, halaqaId);
 
-            return ApiResponse<PaginatedResult<AttendanceDailyCountsDto>>.Success(
+            return ApiResponse<PagedResponse<AttendanceDailyCountsDto>>.Success(
                 paginatedResult,
                 "تم استرداد إحصائيات الحضور اليومية بنجاح.");
         }

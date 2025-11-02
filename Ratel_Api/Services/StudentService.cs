@@ -7,6 +7,7 @@ using Ratel_Api.Dto.Manahj;
 using Ratel_Api.Dto.Student;
 using Ratel_Api.Entities;
 using Ratel_Api.enums;
+using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using System.Net;
 
@@ -180,7 +181,7 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم حذف الطالبة فقط بنجاح");
         }
 
-        public async Task<ApiResponse<IEnumerable<GetStudentDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<GetStudentDto>>> GetAllAsync(CancellationToken ct = default)
         {
             _logger.LogInformation("جلب جميع الطلاب");
 
@@ -192,10 +193,10 @@ namespace Ratel_Api.Services
                 .ToListAsync(ct);
 
             if (!students.Any())
-                return ApiResponse<IEnumerable<GetStudentDto>>.Error(HttpStatusCode.NotFound, "لا توجد طالبات");
+                return ApiResponse<PagedResponse<GetStudentDto>>.Error(HttpStatusCode.NotFound, "لا توجد طالبات");
 
-            var result = _mapper.Map<IEnumerable<GetStudentDto>>(students);
-            return ApiResponse<IEnumerable<GetStudentDto>>.Success(result, "تم جلب الطالبات بنجاح  ");
+            var result = _mapper.Map<PagedResponse<GetStudentDto>>(students);
+            return ApiResponse<PagedResponse<GetStudentDto>>.Success(result, "تم جلب الطالبات بنجاح  ");
         }
 
         public async Task<ApiResponse<GetStudentDto>> GetByIdAsync(int id, CancellationToken ct = default)

@@ -68,11 +68,11 @@ namespace Ratel_Api.Services
             });
         }
 
-        public async Task<ApiResponse<List<GetActivitiesDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<GetActivitiesDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Activities");
 
-            var activities = await _context.Activities
+            var query = _context.Activities
                 .AsNoTracking()
                 .Include(a => a.Images)
                 .Select(a => new GetActivitiesDto
@@ -81,14 +81,24 @@ namespace Ratel_Api.Services
                     Name = a.Name,
                     Description = a.Description,
                     Images = a.Images.Select(i => i.ImageUrl).ToList()
-                })
+                });
+
+            var totalCount = await query.CountAsync(ct);
+            var activities = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync(ct);
 
             if (!activities.Any())
-                return ApiResponse<List<GetActivitiesDto>>.Error(HttpStatusCode.NotFound, "لا توجد أنشطة");
+                return ApiResponse<PagedResponse<GetActivitiesDto>>.Error(HttpStatusCode.NotFound, "لا توجد أنشطة");
 
-            return ApiResponse<List<GetActivitiesDto>>.Success(activities);
+            var response = PagedResponse<GetActivitiesDto>.Success(activities, totalCount, page, pageSize);
+
+            return ApiResponse<PagedResponse<GetActivitiesDto>>.Success(
+                response,
+                $"تم استرداد الأنشطة بنجاح. الصفحة {page} من {response.Pagination.TotalPages}.");
         }
+
 
         public async Task<ApiResponse<GetActivitiesDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {

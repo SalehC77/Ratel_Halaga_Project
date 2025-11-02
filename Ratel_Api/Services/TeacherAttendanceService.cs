@@ -229,7 +229,7 @@ namespace Ratel_Api.Services
         /// </summary>
         /// <param name="ct"></param>
         /// <returns></returns>
-        public async Task<ApiResponse<PaginatedResult<TeacharAttendanceStatistsDto>>> AllTeacherAttendanceStatists(
+        public async Task<ApiResponse<PagedResponse<TeacharAttendanceStatistsDto>>> AllTeacherAttendanceStatists(
         int teacherId, int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching paginated attendance log for Teacher ID: {TeacherId}. Page: {Page}, Size: {Size}",
@@ -240,7 +240,7 @@ namespace Ratel_Api.Services
 
             if (!teacherExists)
             {
-                return ApiResponse<PaginatedResult<TeacharAttendanceStatistsDto>>.Error(
+                return ApiResponse<PagedResponse<TeacharAttendanceStatistsDto>>.Error(
                     HttpStatusCode.NotFound,
                     $"لم يتم العثور على معلم بالرقم التعريفي {teacherId}.");
             }
@@ -265,19 +265,19 @@ namespace Ratel_Api.Services
                 .Take(pageSize)
                 .ToListAsync(ct);
 
-            var paginatedResult = PaginatedResult<TeacharAttendanceStatistsDto>.Success(items, totalCount, page, pageSize);
+            var paginatedResult = PagedResponse<TeacharAttendanceStatistsDto>.Success(items, totalCount, page, pageSize);
 
-            if (paginatedResult.TotalCount == 0)
+            if (paginatedResult.Pagination.TotalItems == 0)
             {
                 _logger.LogWarning("No attendance records found for Teacher ID: {TeacherId}", teacherId);
-                return ApiResponse<PaginatedResult<TeacharAttendanceStatistsDto>>.Error(
+                return ApiResponse<PagedResponse<TeacharAttendanceStatistsDto>>.Error(
                     HttpStatusCode.NotFound,
                     "لم تُسجل أي سجلات حضور لهذا المعلم بعد.");
             }
 
-            return ApiResponse<PaginatedResult<TeacharAttendanceStatistsDto>>.Success(
+            return ApiResponse<PagedResponse<TeacharAttendanceStatistsDto>>.Success(
                 paginatedResult,
-                $"تم استرداد سجل حضور المعلم بنجاح. الصفحة {paginatedResult.CurrentPage} من {paginatedResult.TotalPages}.");
+                $"تم استرداد سجل حضور المعلم بنجاح. الصفحة {paginatedResult.Pagination.CurrentPage} من {paginatedResult.Pagination.TotalPages}.");
         }
 
 

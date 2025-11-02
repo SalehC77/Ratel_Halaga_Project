@@ -5,6 +5,7 @@ using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
+using Ratel_Api.Helpers;
 
 namespace Ratel_Api.Services
 {
@@ -66,23 +67,33 @@ namespace Ratel_Api.Services
             return ApiResponse<string>.Success("تم حذف نوع الامتحان بنجاح");
         }
 
-        public async Task<ApiResponse<List<GetExamTypeDto>>> GetAllAsync(CancellationToken ct = default)
+        public async Task<ApiResponse<PagedResponse<GetExamTypeDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
-            _logger.LogInformation("جلب جميع نوع الامتحان ");
-            var examTypes = await _context.ExamTypes
+            _logger.LogInformation("جلب جميع نوع الامتحان");
+
+            var query = _context.ExamTypes
                 .AsNoTracking()
                 .Select(e => new GetExamTypeDto
                 {
                     Id = e.Id,
                     Name = e.Name,
                     Degree = e.Degree
-                })
+                });
+
+            var totalCount = await query.CountAsync(ct);
+            var examTypes = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync(ct);
 
             if (!examTypes.Any())
-                return ApiResponse<List<GetExamTypeDto>>.Error(HttpStatusCode.NotFound, "لم يتم العثور على أنواع الامتحانات");
+                return ApiResponse<PagedResponse<GetExamTypeDto>>.Error(HttpStatusCode.NotFound, "لم يتم العثور على أنواع الامتحانات");
 
-            return ApiResponse<List<GetExamTypeDto>>.Success(examTypes, "تم جلب أنواع الامتحانات بنجاح");
+            var response = PagedResponse<GetExamTypeDto>.Success(examTypes, totalCount, page, pageSize);
+
+            return ApiResponse<PagedResponse<GetExamTypeDto>>.Success(
+                response,
+                $"تم جلب أنواع الامتحانات بنجاح. الصفحة {page} من {response.Pagination.TotalPages}.");
         }
 
         public async Task<ApiResponse<GetExamTypeDto>> GetByIdAsync(int id, CancellationToken ct = default)

@@ -22,9 +22,10 @@ namespace Ratel_Api.Controllers.V1
         [SwaggerOperation(Summary = "Retrieve all MistakeTypes", Description = "Retrieves all MistakeTypes.")]
         [ProducesResponseType(typeof(IEnumerable<GetMistakeTypeDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetAllAsync(CancellationToken ct = default)
+        public async Task<IActionResult> GetAllAsync([FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10, CancellationToken ct = default)
         {
-            var result = await _mistakeTypeService.GetAllAsync(ct);
+            var result = await _mistakeTypeService.GetAllAsync(page, pageSize, ct);
             return Response(result);
         }
 

@@ -8,7 +8,7 @@ namespace Ratel_Api.Interfaces
     {
         Task<ApiResponse<ReturnHalaqaDto>> AddAsync(AddHalaqaDto dto, CancellationToken ct = default);
 
-        Task<ApiResponse<PaginatedResult<GetHalaqaDto>>> GetAllAsync(
+        Task<ApiResponse<PagedResponse<GetHalaqaDto>>> GetAllAsync(
             string? name = null,
             int? academicYearId = null,
             int? teacherId = null,
