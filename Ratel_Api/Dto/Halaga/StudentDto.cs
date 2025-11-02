@@ -7,7 +7,8 @@
 
         public int SessionsAttended { get; set; }          
         public decimal AttendancePercentage { get; set; }  
-        public int MemorizedPages { get; set; }           
+        public int MemorizedPages { get; set; }     
+        
     }
 
 

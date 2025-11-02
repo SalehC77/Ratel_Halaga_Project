@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ratel_Api.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Dto.Halaga
 {
@@ -20,5 +21,27 @@ namespace Ratel_Api.Dto.Halaga
         [Required(ErrorMessage = "يجب اختيار المنهاج")]
 
         public IEnumerable<string> Manhajs { get; set; }
+
+        public static GetHalaqaDto Create(Halaqa halaqa)
+        {
+            return new GetHalaqaDto
+            {
+                HalaqaId = halaqa.HalaqaId,
+                Name = halaqa.Name ?? string.Empty,
+                Period = halaqa.Period ?? string.Empty,
+                TeacherName = halaqa.Teacher?.Person?.FullName ?? "غير معروف",
+                Paths = halaqa.PathHalaqaRelationships?
+                                .Select(r => r.MemorizationPath?.Name ?? "غير معروف")
+                                .ToList() ?? new List<string>(),
+                Manhajs = halaqa.HalaqaManhajs?
+                                .Select(m => m.Manhaj?.Name ?? "غير معروف")
+                                .ToList() ?? new List<string>()
+            };
+        }
+
+        public static List<GetHalaqaDto> CreateList(IEnumerable<Halaqa> halaqat)
+        {
+            return halaqat.Select(Create).ToList();
+        }
     }
 }

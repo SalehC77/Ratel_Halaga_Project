@@ -60,7 +60,7 @@ namespace Ratel_Api.Services
                 .Take(pageSize)
                 .ToListAsync(ct);
 
-            var result = _mapper.Map<List<GetHalaqaDto>>(halaqat);
+            var result = GetHalaqaDto.CreateList(halaqat);
 
             var paginated = PagedResponse<GetHalaqaDto>.Success(result, totalCount, page, pageSize);
 

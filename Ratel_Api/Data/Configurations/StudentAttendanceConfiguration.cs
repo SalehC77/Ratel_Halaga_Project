@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Ratel_Api.Entities;
+using Ratel_Api.enums;
 using System.Reflection.Emit;
 
 namespace Ratel_Api.Data.Configurations
@@ -27,7 +28,27 @@ namespace Ratel_Api.Data.Configurations
             builder.HasIndex(sa => new { sa.HalaqaId, sa.StudentId, sa.date })
            .IsUnique() 
            .HasDatabaseName("UQ_StudentAttendance_Composite");
+            var random = new Random();
+            var attendanceList = new List<StudentAttendance>();
+
+            var statuses = Enum.GetValues(typeof(AttendanceStatus)).Cast<AttendanceStatus>().ToArray();
+
+            for (int i = 1; i <= 100; i++)
+            {
+                attendanceList.Add(new StudentAttendance
+                {
+                    StudentAttendanceId = i,
+                    StudentId = i,
+                    HalaqaId = random.Next(1, 11), // 1–10
+                    date = DateOnly.FromDateTime(DateTime.Today.AddDays(-i)),
+                    AttendanceStatus = statuses[random.Next(statuses.Length)]
+                });
+            }
+
+            builder.HasData(attendanceList);
+
 
         }
+
     }
 }
