@@ -3,13 +3,13 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.Attendance;
-using Ratel_Api.Dto.StudentAttendanceDto;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 using Ratel_Api.Helpers;
+using Ratel_Api.Dto.StudentAttendanceDto;
 namespace Ratel_Api.Controllers.V1
 {
 

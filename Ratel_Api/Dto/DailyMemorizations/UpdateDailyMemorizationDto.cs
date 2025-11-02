@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Ratel_Api.Dto.DailyMemorization
+namespace Ratel_Api.Dto.DailyMemorizations
 {
     public class UpdateDailyMemorizationDto
     {

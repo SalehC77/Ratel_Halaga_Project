@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ratel_Api.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Dto.ActivitiesImage
 {
@@ -11,5 +12,14 @@ namespace Ratel_Api.Dto.ActivitiesImage
         public string Name { get; set; } = string.Empty;
 
         public string? Description { get; set; }
+
+        public static Activity ToEntity(AddActivitiesDto dto)
+        {
+            return new Activity
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
+        }
     }
 }

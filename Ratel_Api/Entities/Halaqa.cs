@@ -11,13 +11,13 @@ public partial class Halaqa
 
     public string Period { get; set; } = null!;
 
-    public int? TeacherId { get; set; }
+    public int TeacherId { get; set; }
 
-    public int? AcademicYearId { get; set; }
+    public int AcademicYearId { get; set; }
 
-    public int? Capacity { get; set; }
+    public int Capacity { get; set; }
 
-    public virtual AcademicYear? AcademicYear { get; set; }
+    public virtual AcademicYear AcademicYear { get; set; }
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();
 

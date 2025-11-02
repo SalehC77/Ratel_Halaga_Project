@@ -10,7 +10,7 @@ namespace Ratel_Api.Dto.Halaga
         public string Name { get; set; }
 
         [Required(ErrorMessage = "يجب اختيار المعلمة")]
-        public int? TeacherID { get; set; }
+        public int TeacherID { get; set; }
         public int? PathID { get; set; }
         public int? ManhajID { get; set; }
 

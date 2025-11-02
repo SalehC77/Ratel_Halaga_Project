@@ -67,14 +67,8 @@ namespace Ratel_Api.Services
             if (activity == null)
                 return ApiResponse<GetActivitiesDto>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
 
-            var dto = new GetActivitiesDto
-            {
-                Id = activity.Id,
-                Name = activity.Name,
-                Description = activity.Description,
-                Images = activity.Images.Select(i => i.ImageUrl).ToList()
-            };
-
+            
+            var dto = GetActivitiesDto.FromEntity(activity);
             return ApiResponse<GetActivitiesDto>.Success(dto);
         }
 
@@ -91,17 +85,7 @@ namespace Ratel_Api.Services
             if (activity == null)
                 return ApiResponse<GetActivityDetailsDto>.Error(HttpStatusCode.NotFound, "النشاط غير موجود");
 
-            var dto = new GetActivityDetailsDto
-            {
-                Id = activity.Id,
-                Name = activity.Name,
-                Description = activity.Description,
-                CreatedAt = DateTime.UtcNow,
-                Images = activity.Images
-                    .Select(i => File.ReadAllBytes(Path.Combine(_imagePath, Path.GetFileName(i.ImageUrl))))
-                    .ToList()
-            };
-
+            var dto = GetActivityDetailsDto.FromEntity(activity,_imagePath);
             return ApiResponse<GetActivityDetailsDto>.Success(dto);
         }
 
@@ -114,11 +98,7 @@ namespace Ratel_Api.Services
             {
                 _logger.LogInformation("Adding new Activity {Name}", dto.Name);
 
-                var activity = new Activity
-                {
-                    Name = dto.Name,
-                    Description = dto.Description
-                };
+                var activity = AddActivitiesDto.ToEntity(dto);
 
                 _context.Activities.Add(activity);
                 await _context.SaveChangesAsync(ct);
@@ -135,17 +115,7 @@ namespace Ratel_Api.Services
 
                 await _context.SaveChangesAsync(ct);
 
-                var result = new GetActivitiesDto
-                {
-                    Id = activity.Id,
-                    Name = activity.Name,
-                    Description = activity.Description,
-                    Images = await _context.ActivitiesImages
-                        .Where(i => i.ActivityId == activity.Id)
-                        .Select(i => i.ImageUrl)
-                        .ToListAsync(ct)
-                };
-
+                var result = GetActivitiesDto.FromEntity(activity);
                 return ApiResponse<GetActivitiesDto>.Success(result);
             });
         }

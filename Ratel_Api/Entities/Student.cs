@@ -33,7 +33,7 @@ public  class Student
     public virtual Person? Person { get; set; }
     public ICollection<DailyMemorization>? dailyMemorizations { get; set; }
     public ICollection<DailyReview>? dailyReviews { get; set; }
-    public ICollection<Exam> exams { get; set; }
+    public ICollection<Exam>? exams { get; set; }
     public ICollection<StudentAttendance>? StudentAttendance { get; set; }
     public ICollection<Manhaj>? Manhajs { get; set; }
 

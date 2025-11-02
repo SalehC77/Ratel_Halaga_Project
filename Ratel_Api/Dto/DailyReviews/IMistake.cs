@@ -1,4 +1,4 @@
-﻿namespace Ratel_Api.Dto.DailyReview
+﻿namespace Ratel_Api.Dto.DailyReviews
 {
     public interface IMistake
     {

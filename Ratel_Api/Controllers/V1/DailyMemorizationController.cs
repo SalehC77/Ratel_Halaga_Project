@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Ratel_Api.Dto.DailyMemorization;
+using Ratel_Api.Dto.DailyMemorizations;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
@@ -84,10 +84,11 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetLastMemorizationAsync(
             [FromQuery, SwaggerParameter("ID of the student", Required = true)] int studentId,
-            [FromQuery, SwaggerParameter("Number of last records to fetch (default: 1)")] int count = 1,
+            [FromQuery, SwaggerParameter("Page number (default: 1)")] int page = 1,
+            [FromQuery, SwaggerParameter("Page size (default: 10)")] int pageSize = 10,
             CancellationToken ct = default)
         {
-            var result = await _dailyMemorizationService.GetLastMemorizationAsync(studentId, count, ct);
+            var result = await _dailyMemorizationService.GetLastMemorizationAsync(studentId, page,pageSize, ct);
             return Response(result);
         }
     }

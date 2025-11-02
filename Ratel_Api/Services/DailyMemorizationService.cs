@@ -2,8 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
-using Ratel_Api.Dto.DailyMemorization;
-using Ratel_Api.Dto.DailyReview;
+using Ratel_Api.Dto.DailyMemorizations;
+using Ratel_Api.Dto.DailyReviews;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
@@ -63,81 +63,47 @@ public class DailyMemorizationService : IDailyMemorizationService
             return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
 
         var data = await query
-        .Skip((page - 1) * pageSize)
-        .Take(pageSize)
-        .Select(m => new ShowDailyMemorizationDto
-        {
-            Id = m.Id,
-            StudentID = m.StudentID,
-            Date = m.Date,
-            Surah = m.Surah,
-            FromPage = m.FromPage ?? 0,
-            ToPage = m.ToPage ?? 0,
-            StudentGrade = m.StudentGrade,
-            Appreciation = m.Appreciation,
-            DailyMemorizationMistakesDtos = m.DailyMemorizationMistakes != null ?
-            m.DailyMemorizationMistakes.Select(x => new DailyMemorizationMistakesDto
-            {
-                ID = x.ID,
-                DailyMemorizationID = x.DailyMemorizationID,
-                MistakeTypeID = x.MistakeTypeID,
-                MistakeCount = x.MistakeCount,
-                MistakeTypeName = x.MistakeType != null ? x.MistakeType.Name : string.Empty
-            }).ToList()
-                : new List<DailyMemorizationMistakesDto>()
-        })
-        .ToListAsync(ct);
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(m => ShowDailyMemorizationDto.FromEntity(m))
+            .ToListAsync(ct);
 
         var paginatedResult = PagedResponse<ShowDailyMemorizationDto>.Success(data, totalCount, page, pageSize);
 
         return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Success(paginatedResult, "تم جلب سجلات الحفظ بنجاح");
     }
 
-    public async Task<ApiResponse<List<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(
-     int studentId, int count = 1, CancellationToken ct = default)
+    public async Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(
+     int studentId,int page=1,int pageSize=10 , CancellationToken ct = default)
     {
-        _logger.LogInformation("Fetching last {Count} memorization records for student {StudentId}", count, studentId);
+        _logger.LogInformation("Fetching last {Count} memorization records for student {StudentId}", studentId);
 
-        if (studentId <= 0)
-            return ApiResponse<List<ShowDailyMemorizationDto>>.Error(HttpStatusCode.BadRequest, "رقم الطالب غير صالح");
 
-        if (count <= 0)
-            count = 1;
 
-        var data = await _context.DailyMemorizations
-            .AsNoTracking()
-            .Include(x => x.DailyMemorizationMistakes)
-                .ThenInclude(x => x.MistakeType)
-            .Where(x => x.StudentID == studentId)
-            .OrderByDescending(x => x.Date)
-            .Take(count)
-            .Select(m => new ShowDailyMemorizationDto
-            {
-                Id = m.Id,
-                StudentID = m.StudentID,
-                Date = m.Date,
-                Surah = m.Surah,
-                FromPage = m.FromPage ?? 0,
-                ToPage = m.ToPage ?? 0,
-                StudentGrade = m.StudentGrade,
-                Appreciation = m.Appreciation,
-                DailyMemorizationMistakesDtos = m.DailyMemorizationMistakes != null
-                    ? m.DailyMemorizationMistakes.Select(x => new DailyMemorizationMistakesDto
-                    {
-                        ID = x.ID,
-                        DailyMemorizationID = x.DailyMemorizationID,
-                        MistakeTypeID = x.MistakeTypeID,
-                        MistakeCount = x.MistakeCount,
-                        MistakeTypeName = x.MistakeType != null ? x.MistakeType.Name : string.Empty
-                    }).ToList()
-                    : new List<DailyMemorizationMistakesDto>()
-            })
+        var query = _context.DailyMemorizations
+        .AsNoTracking()
+        .Include(x => x.DailyMemorizationMistakes)
+            .ThenInclude(x => x.MistakeType)
+        .Where(x => x.StudentID == studentId)
+        .OrderByDescending(x => x.Date)
+        .AsQueryable();
+
+        var totalCount = await query.CountAsync(ct);
+
+        if (totalCount == 0)
+            return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
+
+        var data = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(m => ShowDailyMemorizationDto.FromEntity(m))
             .ToListAsync(ct);
-
         if (data == null || data.Count == 0)
-            return ApiResponse<List<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
+            return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات حفظ للطالب المحدد");
 
-        return ApiResponse<List<ShowDailyMemorizationDto>>.Success(data, "تم جلب آخر سجلات الحفظ بنجاح");
+        var paginatedResult = PagedResponse<ShowDailyMemorizationDto>.Success(data, totalCount, page, pageSize);
+
+        return ApiResponse<PagedResponse<ShowDailyMemorizationDto>>.Success(paginatedResult, "تم جلب آخر سجلات الحفظ بنجاح");
     }
 
     public async Task<ApiResponse<DailyMemorization>> AddAsync(AddDailyMemorizationDto dto, CancellationToken ct = default)
@@ -157,21 +123,8 @@ public class DailyMemorizationService : IDailyMemorizationService
 
         var (grade, appreciation) = CalculateStudentGrade(dto.DailyMemorizationMistakesDtos);
 
-        var entity = new DailyMemorization
-        {
-            StudentID = dto.StudentID,
-            Date = dto.Date ?? DateTime.Today,
-            Surah = dto.Surah,
-            FromPage = dto.FromPage,
-            ToPage = dto.ToPage,
-            StudentGrade = grade,
-            Appreciation = appreciation,
-            DailyMemorizationMistakes = dto.DailyMemorizationMistakesDtos.Select(x => new DailyMemorizationMistakes
-            {
-                MistakeTypeID = x.MistakeTypeID,
-                MistakeCount = x.MistakeCount
-            }).ToList()
-        };
+        var entity =  AddDailyMemorizationDto.ToEntity(dto, grade, appreciation);
+
 
         await _context.DailyMemorizations.AddAsync(entity, ct);
         await _context.SaveChangesAsync(ct);

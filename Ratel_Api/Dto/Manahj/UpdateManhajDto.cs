@@ -20,7 +20,7 @@ namespace Ratel_Api.Dto.Manahj
         public string TargetAudionce { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "عدد الدروس يجب أن يكون أكبر من صفر")]
-        public int? NumberOfLessons { get; set; }
+        public int NumberOfLessons { get; set; }
 
         [Required(ErrorMessage = "الأهداف مطلوبة")]
         [StringLength(1000, ErrorMessage = "الأهداف لا يمكن أن تتجاوز 1000 حرف")]

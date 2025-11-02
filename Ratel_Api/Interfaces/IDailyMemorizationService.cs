@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
-using Ratel_Api.Dto.DailyMemorization;
+using Ratel_Api.Dto.DailyMemorizations;
 using Ratel_Api.Dto.ManahjPath;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
@@ -14,6 +14,6 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<DailyMemorization>> UpdateAsync(UpdateDailyMemorizationDto dailyMemorizationDto , CancellationToken ct = default);
         Task<ApiResponse<string>> DeleteAsync(int dailyMemorizationId , CancellationToken ct = default);
         Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default);
-        Task<ApiResponse<List<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(int studentId, int count = 1, CancellationToken ct = default);
+        Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(int studentId, int page = 1,int pageSize=10, CancellationToken ct = default);
     }
 }

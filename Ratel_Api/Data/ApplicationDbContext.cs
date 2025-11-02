@@ -35,7 +35,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
     public virtual DbSet<DailyReview> DailyReviews { get; set; }
 
-    public virtual DbSet<Employee> Employees { get; set; }
 
     public virtual DbSet<Exam> Exams { get; set; }
 
@@ -136,21 +135,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.Surah).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<Employee>(entity =>
-        {
-            entity.HasKey(e => e.EmployeeId).HasName("PK__Employee__7AD04F112E0C1FC9");
 
-            entity.ToTable("Employee");
-
-            entity.Property(e => e.Education).HasMaxLength(100);
-            entity.Property(e => e.Experience).HasMaxLength(100);
-            entity.Property(e => e.JobTitle).HasMaxLength(100);
-            entity.Property(e => e.PassportNumber).HasMaxLength(255);
-        });
-        modelBuilder.Entity<Employee>()
-                    .HasOne(e => e.Person)               // Employee has one Person
-                    .WithOne(p => p.Employee)            // Person has one Employee
-                    .HasForeignKey<Employee>(e => e.PersonId);
 
         modelBuilder.Entity<Exam>(entity =>
         {
@@ -160,6 +145,15 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
+            entity.HasOne(e => e.Manhaj)
+                  .WithMany(m => m.exams)
+                  .HasForeignKey(e => e.ManhajID)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Student)
+                  .WithMany() 
+                  .HasForeignKey(e => e.StudentID)
+                  .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<ExamType>(entity =>
@@ -348,7 +342,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
 
 
-
         modelBuilder.Entity<Teacher>(entity =>
         {
             entity.ToTable("Teacher");
@@ -359,9 +352,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.Property(e => e.AmountOfMemorization).HasMaxLength(20);
 
 
-            entity.HasOne(d => d.Employee).WithMany(p => p.Teachers)
-                .HasForeignKey(d => d.EmployeeId)
-                .HasConstraintName("FK_Teacher_Employee");
+
 
             entity.HasOne(d => d.Person).WithMany(p => p.Teachers)
                 .HasForeignKey(d => d.PersonId)

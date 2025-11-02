@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
-using Ratel_Api.Dto.DailyReview;
+using Ratel_Api.Dto.DailyReviews;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
@@ -47,6 +47,32 @@ public class DailyReviewService : IDailyReviewService
         if (pageSize <= 0) pageSize = 10;
 
         var query = _context.DailyReviews
+     .AsNoTracking()
+     .Include(x => x.Mistakes)
+         .ThenInclude(x => x.MistakeType)
+     .Where(x => x.StudentID == studentId)
+     .OrderByDescending(x => x.Date);
+
+        var totalCount = await query.CountAsync(ct);
+        if (totalCount == 0)
+            return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
+
+        var data = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(r => ShowDailyReviewDto.FromEntity(r))
+            .ToListAsync(ct);
+
+        var paginatedResult = PagedResponse<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
+        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult);
+    }
+
+    public async Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
+    {
+        _logger.LogInformation("Fetching last  Daily Review records for Student {StudentID}", studentId);
+
+
+        var query = _context.DailyReviews
             .AsNoTracking()
             .Include(x => x.Mistakes)
                 .ThenInclude(x => x.MistakeType)
@@ -60,76 +86,12 @@ public class DailyReviewService : IDailyReviewService
         var data = await query
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(r => new ShowDailyReviewDto
-            {
-                Id = r.Id,
-                StudentID = r.StudentID,
-                Date = r.Date, // التعامل بـ DateOnly مباشرة
-                Surah = r.Surah,
-                FromNumber = r.FromNumber,
-                ToNumber = r.ToNumber,
-                StudentGrade = r.StudentGrade,
-                Appreciation = r.Appreciation,
-                MistakesDtos = r.Mistakes != null
-                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
-                    {
-                        ID = m.ID,
-                        DailyMemorizationID = m.DailyReviewID,
-                        MistakeTypeID = m.MistakeTypeID,
-                        MistakeCount = m.MistakeCount,
-                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
-                    }).ToList()
-                    : new List<DailyReviewMistakesDto>()
-            })
+            .Select(r => ShowDailyReviewDto.FromEntity(r))
             .ToListAsync(ct);
-
         var paginatedResult = PagedResponse<ShowDailyReviewDto>.Success(data, totalCount, page, pageSize);
-        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult);
-    }
+        return ApiResponse<PagedResponse<ShowDailyReviewDto>>.Success(paginatedResult); 
+ 
 
-    public async Task<ApiResponse<List<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int count = 1, CancellationToken ct = default)
-    {
-        _logger.LogInformation("Fetching last {Count} Daily Review records for Student {StudentID}", count, studentId);
-
-        if (studentId <= 0)
-            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.BadRequest, "رقم الطالب غير صالح");
-
-        if (count <= 0) count = 1;
-
-        var data = await _context.DailyReviews
-            .AsNoTracking()
-            .Include(x => x.Mistakes)
-                .ThenInclude(x => x.MistakeType)
-            .Where(x => x.StudentID == studentId)
-            .OrderByDescending(x => x.Date)
-            .Take(count)
-            .Select(r => new ShowDailyReviewDto
-            {
-                Id = r.Id,
-                StudentID = r.StudentID,
-                Date = r.Date,
-                Surah = r.Surah,
-                FromNumber = r.FromNumber,
-                ToNumber = r.ToNumber,
-                StudentGrade = r.StudentGrade,
-                Appreciation = r.Appreciation,
-                MistakesDtos = r.Mistakes != null
-                    ? r.Mistakes.Select(m => new DailyReviewMistakesDto
-                    {
-                        ID = m.ID,
-                        DailyMemorizationID = m.DailyReviewID,
-                        MistakeTypeID = m.MistakeTypeID,
-                        MistakeCount = m.MistakeCount,
-                        MistakeTypeName = m.MistakeType != null ? m.MistakeType.Name : string.Empty
-                    }).ToList()
-                    : new List<DailyReviewMistakesDto>()
-            })
-            .ToListAsync(ct);
-
-        if (data == null || data.Count == 0)
-            return ApiResponse<List<ShowDailyReviewDto>>.Error(HttpStatusCode.NotFound, "لا توجد سجلات مراجعة");
-
-        return ApiResponse<List<ShowDailyReviewDto>>.Success(data);
     }
 
     public async Task<ApiResponse<DailyReview>> AddAsync(AddDailyReviewDto dto, CancellationToken ct = default)
@@ -151,27 +113,14 @@ public class DailyReviewService : IDailyReviewService
 
         var (grade, appreciation) = CalculateStudentGrade(dto.MistakesDtos);
 
-        var entity = new DailyReview
-        {
-            StudentID = dto.StudentID,
-            Date = dateOnly,
-            Surah = dto.Surah,
-            FromNumber = dto.FromNumber,
-            ToNumber = dto.ToNumber,
-            StudentGrade = grade,
-            Appreciation = appreciation,
-            Mistakes = dto.MistakesDtos?.Select(x => new DailyReviewMistakes
-            {
-                MistakeTypeID = x.MistakeTypeID,
-                MistakeCount = x.MistakeCount
-            }).ToList() ?? new List<DailyReviewMistakes>()
-        };
+        var entity = AddDailyReviewDto.ToEntity(dto, grade, appreciation);
 
         await _context.DailyReviews.AddAsync(entity, ct);
         await _context.SaveChangesAsync(ct);
 
-        return ApiResponse<DailyReview>.Success(entity, "تم إضافة سجل المراجعة بنجاح");
+    return ApiResponse<DailyReview>.Success(entity, "تم إضافة سجل المراجعة بنجاح");
     }
+
 
     public async Task<ApiResponse<DailyReview>> UpdateAsync(UpdateDailyReviewDto dto, CancellationToken ct = default)
     {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Ratel_Api.Dto.DailyReview
+namespace Ratel_Api.Dto.DailyReviews
 {
     public class UpdateDailyReviewDto
     {
@@ -19,13 +19,7 @@ namespace Ratel_Api.Dto.DailyReview
     }
 
 
-    public class UpdateDailyReviewMistakesDto : IMistake
-    {
-        public int ID { get; set; }
-        public int DailyMemorizationID { get; set; }
-        public int MistakeTypeID { get; set; }
-        public int MistakeCount { get; set; }
-    }
+
 
 
    

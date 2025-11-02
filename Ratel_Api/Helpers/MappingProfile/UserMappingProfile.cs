@@ -17,16 +17,6 @@ public class UserMappingProfile : Profile
             .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address));
             
 
-        CreateMap<AddUserDto, Employee>()
-            .ForMember(dest => dest.JobTitle, opt => opt.MapFrom(src => src.JobTitle))
-            .ForMember(dest => dest.Education, opt => opt.MapFrom(src => src.Education))
-            .ForMember(dest => dest.Experience, opt => opt.MapFrom(src => src.Experience))
-            .ForMember(dest => dest.Courses, opt => opt.MapFrom(src => src.Courses))
-            .ForMember(dest => dest.NationalId, opt => opt.MapFrom(src => src.NationalId))
-            .ForMember(dest => dest.MaritalStatus, opt => opt.MapFrom(src => src.MaritalStatus))
-            .ForMember(dest => dest.MemorizationLevel, opt => opt.MapFrom(src => src.MemorizationLevel))
-            .ForMember(dest => dest.PassportNumber, opt => opt.MapFrom(src => src.PassportNumber))
-            .ForMember(dest => dest.IsMojaz, opt => opt.MapFrom(src => src.IsMojaz));
 
 
         CreateMap<UpdateUserDto, AppUser>()
@@ -40,15 +30,6 @@ public class UserMappingProfile : Profile
             .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address));
 
 
-        CreateMap<UpdateUserDto, Employee>()
-            .ForMember(dest => dest.JobTitle, opt => opt.MapFrom(src => src.JobTitle))
-            .ForMember(dest => dest.Education, opt => opt.MapFrom(src => src.Education))
-            .ForMember(dest => dest.Experience, opt => opt.MapFrom(src => src.Experience))
-            .ForMember(dest => dest.Courses, opt => opt.MapFrom(src => src.Courses))
-            .ForMember(dest => dest.NationalId, opt => opt.MapFrom(src => src.NationalId))
-            .ForMember(dest => dest.MaritalStatus, opt => opt.MapFrom(src => src.MaritalStatus))
-            .ForMember(dest => dest.MemorizationLevel, opt => opt.MapFrom(src => src.MemorizationLevel))
-            .ForMember(dest => dest.PassportNumber, opt => opt.MapFrom(src => src.PassportNumber))
-            .ForMember(dest => dest.IsMojaz, opt => opt.MapFrom(src => src.IsMojaz));
+       
     }
 }
