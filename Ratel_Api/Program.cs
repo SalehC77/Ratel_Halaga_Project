@@ -204,8 +204,10 @@ builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleSer
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
+
 builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
 builder.Services.AddScoped<IActivitiesService, ActivitiesService>();
+builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesService>();
 
 
 

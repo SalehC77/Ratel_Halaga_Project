@@ -161,7 +161,7 @@ namespace Ratel_Api.Helpers
             public const string Delete = Prefix + "/{id:int}";
         }
 
-        public static class DailyMemorizationRouting
+        public static class DailyMemorization
         {
             public const string Prefix = Rule + "memorization";
             public const string Get = Prefix;
@@ -169,7 +169,7 @@ namespace Ratel_Api.Helpers
 
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string GetLast = Prefix + "/last{id:int}";
+            public const string GetLast = Prefix + "/last/{studentId:int}";
 
         }
 
@@ -181,7 +181,7 @@ namespace Ratel_Api.Helpers
 
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string GetLast = Prefix + "/last{id:int}";
+            public const string GetLast = Prefix + "/last/{studentId:int}";
 
         }
 

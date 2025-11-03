@@ -291,29 +291,3 @@ namespace Ratel_Api.Services
 
 
 
-
-
-//public async Task<ApiResponse<IEnumerable<GetTeacherAttendanceDto>>> GetTeacherDailyAsync(DateOnly? date, CancellationToken ct = default)
-//{
-//    var selectedDate = date ?? DateOnly.FromDateTime(DateTime.Today);
-//    _logger.LogInformation("Fetching teacher daily attendance for Date: {Date}", selectedDate);
-
-//    var teachers = await _context.Teachers
-//        .Select(t => new GetTeacherAttendanceDto
-//        {
-//            TeacherId = t.TeacherId,
-//            Date = selectedDate,
-//            Status = _context.TeacherAttendances.Where(a => a.TeacherId == t.TeacherId && a.Date == selectedDate)
-//                .Select(a => a.Status)
-//                .FirstOrDefault() ?? "غير مسجل",
-//        }).ToListAsync(ct);
-
-//    if (!teachers.Any())
-//    {
-//        _logger.LogWarning("No teacher attendance records found for Date: {Date}", selectedDate);
-//        return ApiResponse<IEnumerable<GetTeacherAttendanceDto>>.Error(HttpStatusCode.NotFound, "لا يوجد حضور للمعلمات لليوم المحدد");
-//    }
-
-//    return ApiResponse<IEnumerable<GetTeacherAttendanceDto>>.Success(teachers);
-//}
-

@@ -13,7 +13,7 @@ namespace Ratel_Api.Interfaces
         Task<ApiResponse<DailyMemorization>> AddAsync(AddDailyMemorizationDto dailyMemorizationDto , CancellationToken ct = default);
         Task<ApiResponse<DailyMemorization>> UpdateAsync(UpdateDailyMemorizationDto dailyMemorizationDto , CancellationToken ct = default);
         Task<ApiResponse<string>> DeleteAsync(int dailyMemorizationId , CancellationToken ct = default);
-        Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default);
+        Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync(int page = 1, int pageSize = 10, CancellationToken ct = default);
         Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(int studentId, int page = 1,int pageSize=10, CancellationToken ct = default);
     }
 }

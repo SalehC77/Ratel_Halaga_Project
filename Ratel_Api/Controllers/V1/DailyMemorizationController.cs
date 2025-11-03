@@ -16,23 +16,22 @@ namespace Ratel_Api.Controllers.V1
         {
             _dailyMemorizationService = dailyMemorizationService;
         }
-        [HttpGet(Routing.DailyMemorizationRouting.Get)]
+        [HttpGet(Routing.DailyMemorization.Get)]
         [SwaggerOperation(
          Summary = "Get all memorization records for a student",
          Description = "Retrieves all daily memorization records for a specific student with pagination.")]
             [ProducesResponseType(typeof(IEnumerable<ShowDailyMemorizationDto>), StatusCodes.Status200OK)]
             [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
             public async Task<IActionResult> GetAllAsync(
-         [FromQuery, SwaggerParameter("ID of the student", Required = true)] int studentId,
          [FromQuery, SwaggerParameter("Page number (default: 1)")] int page = 1,
          [FromQuery, SwaggerParameter("Page size (default: 10)")] int pageSize = 10,
          CancellationToken ct = default)
         {
-            var result = await _dailyMemorizationService.GetAllAsync(studentId, page, pageSize, ct);
+            var result = await _dailyMemorizationService.GetAllAsync( page, pageSize, ct);
             return Response(result);
         }
 
-        [HttpPost(Routing.DailyMemorizationRouting.Add)]
+        [HttpPost(Routing.DailyMemorization.Add)]
         [SwaggerOperation(
             Summary = "Add a new student memorization record",
             Description = "Creates a new daily memorization record for a specific student.")]
@@ -46,7 +45,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpPut(Routing.DailyMemorizationRouting.Update)]
+        [HttpPut(Routing.DailyMemorization.Update)]
         [SwaggerOperation(
             Summary = "Update a student memorization record",
             Description = "Updates an existing daily memorization record for a specific student.")]
@@ -60,7 +59,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpDelete(Routing.DailyMemorizationRouting.Delete)]
+        [HttpDelete(Routing.DailyMemorization.Delete)]
         [SwaggerOperation(
             Summary = "Delete a student memorization record",
             Description = "Deletes a specific daily memorization record by its ID.")]
@@ -76,14 +75,14 @@ namespace Ratel_Api.Controllers.V1
 
  
 
-        [HttpGet(Routing.DailyMemorizationRouting.GetLast)]
+        [HttpGet(Routing.DailyMemorization.GetLast)]
         [SwaggerOperation(
             Summary = "Get last memorization records for a student",
             Description = "Retrieves the most recent memorization records for a specific student. You can specify how many records to fetch.")]
         [ProducesResponseType(typeof(IEnumerable<ShowDailyMemorizationDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetLastMemorizationAsync(
-            [FromQuery, SwaggerParameter("ID of the student", Required = true)] int studentId,
+            [FromRoute, SwaggerParameter("ID of the student", Required = true)] int studentId,
             [FromQuery, SwaggerParameter("Page number (default: 1)")] int page = 1,
             [FromQuery, SwaggerParameter("Page size (default: 10)")] int pageSize = 10,
             CancellationToken ct = default)

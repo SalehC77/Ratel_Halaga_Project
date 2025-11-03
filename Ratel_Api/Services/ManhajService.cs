@@ -58,6 +58,7 @@ namespace Ratel_Api.Services
                     Name = m.Name,
                     Picture = m.Picture,
                     TargetAudionce = m.TargetAudionce,
+                    AuthorName=m.AuthorName
                 })
                 .ToListAsync(ct);
 

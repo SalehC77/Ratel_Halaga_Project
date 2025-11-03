@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
@@ -41,19 +42,17 @@ public class DailyMemorizationService : IDailyMemorizationService
         return (grade, appreciation);
     }
 
-    public async Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default)
+    public async Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetAllAsync( int page = 1, int pageSize = 10, CancellationToken ct = default)
     {
-        _logger.LogInformation("Fetching all memorization records for student {StudentId} | Page: {Page}, Size: {PageSize}",
-            studentId, page, pageSize);
+        _logger.LogInformation("Fetching all memorization records for student  | Page: {Page}, Size: {PageSize}",
+            page, pageSize);
 
-        if (page <= 0) page = 1;
-        if (pageSize <= 0) pageSize = 10;
+
 
         var query = _context.DailyMemorizations
             .AsNoTracking()
             .Include(x => x.DailyMemorizationMistakes)
                 .ThenInclude(x => x.MistakeType)
-            .Where(x => x.StudentID == studentId)
             .OrderByDescending(x => x.Date)
             .AsQueryable();
 
@@ -74,7 +73,7 @@ public class DailyMemorizationService : IDailyMemorizationService
     }
 
     public async Task<ApiResponse<PagedResponse<ShowDailyMemorizationDto>>> GetLastMemorizationAsync(
-     int studentId,int page=1,int pageSize=10 , CancellationToken ct = default)
+     int studentId, int page=1,int pageSize=10 , CancellationToken ct = default)
     {
         _logger.LogInformation("Fetching last {Count} memorization records for student {StudentId}", studentId);
 

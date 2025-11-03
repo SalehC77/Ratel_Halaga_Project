@@ -642,11 +642,64 @@ namespace Ratel_Api.Migrations
 
                     b.Property<string>("AppreciationName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("ID");
 
-                    b.ToTable("Appreciations");
+                    b.ToTable("Appreciation", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            AppreciationName = "جهد ممتاز"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            AppreciationName = "تقدم كبير"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            AppreciationName = "عمل جيد"
+                        },
+                        new
+                        {
+                            ID = 4,
+                            AppreciationName = "أداء متوسط"
+                        },
+                        new
+                        {
+                            ID = 5,
+                            AppreciationName = "يحتاج إلى تحسين"
+                        },
+                        new
+                        {
+                            ID = 6,
+                            AppreciationName = "إنجاز متميز"
+                        },
+                        new
+                        {
+                            ID = 7,
+                            AppreciationName = "تحسن مستمر"
+                        },
+                        new
+                        {
+                            ID = 8,
+                            AppreciationName = "مجتهد"
+                        },
+                        new
+                        {
+                            ID = 9,
+                            AppreciationName = "انضباط رائع"
+                        },
+                        new
+                        {
+                            ID = 10,
+                            AppreciationName = "سلوك إيجابي"
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
@@ -675,7 +728,89 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex("GradeTypeID");
 
-                    b.ToTable("AppreciationAndGrades");
+                    b.ToTable("AppreciationAndGrades", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            AppreciationID = 1,
+                            GradeTypeID = 1,
+                            MaximumScore = 100,
+                            MinimumScore = 95
+                        },
+                        new
+                        {
+                            ID = 2,
+                            AppreciationID = 2,
+                            GradeTypeID = 2,
+                            MaximumScore = 94,
+                            MinimumScore = 90
+                        },
+                        new
+                        {
+                            ID = 3,
+                            AppreciationID = 3,
+                            GradeTypeID = 3,
+                            MaximumScore = 89,
+                            MinimumScore = 80
+                        },
+                        new
+                        {
+                            ID = 4,
+                            AppreciationID = 4,
+                            GradeTypeID = 4,
+                            MaximumScore = 79,
+                            MinimumScore = 70
+                        },
+                        new
+                        {
+                            ID = 5,
+                            AppreciationID = 5,
+                            GradeTypeID = 5,
+                            MaximumScore = 69,
+                            MinimumScore = 60
+                        },
+                        new
+                        {
+                            ID = 6,
+                            AppreciationID = 6,
+                            GradeTypeID = 7,
+                            MaximumScore = 100,
+                            MinimumScore = 98
+                        },
+                        new
+                        {
+                            ID = 7,
+                            AppreciationID = 7,
+                            GradeTypeID = 8,
+                            MaximumScore = 84,
+                            MinimumScore = 75
+                        },
+                        new
+                        {
+                            ID = 8,
+                            AppreciationID = 8,
+                            GradeTypeID = 3,
+                            MaximumScore = 90,
+                            MinimumScore = 85
+                        },
+                        new
+                        {
+                            ID = 9,
+                            AppreciationID = 9,
+                            GradeTypeID = 2,
+                            MaximumScore = 95,
+                            MinimumScore = 90
+                        },
+                        new
+                        {
+                            ID = 10,
+                            AppreciationID = 10,
+                            GradeTypeID = 4,
+                            MaximumScore = 79,
+                            MinimumScore = 70
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.CenterRequest", b =>
@@ -5345,7 +5480,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Degree")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -5356,6 +5491,68 @@ namespace Ratel_Api.Migrations
                         .HasName("PK__ExamType__3214EC07DA73FC26");
 
                     b.ToTable("ExamType", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Degree = 50m,
+                            Name = "اختبار منتصف الفصل"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Degree = 100m,
+                            Name = "الاختبار النهائي"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Degree = 10m,
+                            Name = "اختبار أسبوعي"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Degree = 25m,
+                            Name = "اختبار شهري"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Degree = 40m,
+                            Name = "اختبار ربع سنوي"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Degree = 15m,
+                            Name = "اختبار شفهي"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Degree = 20m,
+                            Name = "اختبار عملي"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Degree = 30m,
+                            Name = "اختبار مراجعة"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Degree = 5m,
+                            Name = "اختبار مفاجئ"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Degree = 50m,
+                            Name = "اختبار تعويضي"
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.GradesType", b =>
@@ -5368,11 +5565,64 @@ namespace Ratel_Api.Migrations
 
                     b.Property<string>("TypeName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("ID");
 
-                    b.ToTable("GradesType");
+                    b.ToTable("GradesType", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            TypeName = "ممتاز"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            TypeName = "جيد جدًا"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            TypeName = "جيد"
+                        },
+                        new
+                        {
+                            ID = 4,
+                            TypeName = "متوسط"
+                        },
+                        new
+                        {
+                            ID = 5,
+                            TypeName = "ضعيف"
+                        },
+                        new
+                        {
+                            ID = 6,
+                            TypeName = "راسب"
+                        },
+                        new
+                        {
+                            ID = 7,
+                            TypeName = "متميز"
+                        },
+                        new
+                        {
+                            ID = 8,
+                            TypeName = "مرضي"
+                        },
+                        new
+                        {
+                            ID = 9,
+                            TypeName = "يحتاج تحسين"
+                        },
+                        new
+                        {
+                            ID = 10,
+                            TypeName = "غير مكتمل"
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
@@ -5530,6 +5780,68 @@ namespace Ratel_Api.Migrations
                     b.HasIndex(new[] { "ManahjID" }, "IX_HalaqaManhaj_ManhajID");
 
                     b.ToTable("HalaqaManhaj", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            HalaqaManhajId = 1,
+                            HalaqaId = 1,
+                            ManahjID = 1
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 2,
+                            HalaqaId = 2,
+                            ManahjID = 2
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 3,
+                            HalaqaId = 3,
+                            ManahjID = 3
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 4,
+                            HalaqaId = 4,
+                            ManahjID = 4
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 5,
+                            HalaqaId = 5,
+                            ManahjID = 5
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 6,
+                            HalaqaId = 6,
+                            ManahjID = 6
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 7,
+                            HalaqaId = 7,
+                            ManahjID = 7
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 8,
+                            HalaqaId = 8,
+                            ManahjID = 8
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 9,
+                            HalaqaId = 9,
+                            ManahjID = 9
+                        },
+                        new
+                        {
+                            HalaqaManhajId = 10,
+                            HalaqaId = 10,
+                            ManahjID = 10
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.LeaderboardCriterion", b =>
@@ -6183,7 +6495,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Degree")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -6197,6 +6509,68 @@ namespace Ratel_Api.Migrations
                         .IsUnique();
 
                     b.ToTable("MistakeType", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Degree = 1.0m,
+                            Name = "خطأ في النطق"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Degree = 2.0m,
+                            Name = "كلمة ناقصة"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Degree = 1.5m,
+                            Name = "كلمة زائدة"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Degree = 3.0m,
+                            Name = "تجاوز آية"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Degree = 1.0m,
+                            Name = "خطأ في أحكام التجويد"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Degree = 2.5m,
+                            Name = "نقص في الحفظ"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Degree = 1.5m,
+                            Name = "ضعف في الاسترجاع"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Degree = 2.0m,
+                            Name = "خطأ في المعنى"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Degree = 0.5m,
+                            Name = "بطء في التلاوة"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Degree = 1.0m,
+                            Name = "قلة التركيز"
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.NotificationLog", b =>
@@ -7031,6 +7405,78 @@ namespace Ratel_Api.Migrations
                     b.HasIndex(new[] { "MemorizationPathPathId" }, "IX_Path_Halaqa_Relationship_MemorizationPathPathId");
 
                     b.ToTable("Path_Halaqa_Relationship", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            PathHalaqaId = 1,
+                            HalaqaId = 1,
+                            MemorizationPathPathId = 1,
+                            PathId = 1
+                        },
+                        new
+                        {
+                            PathHalaqaId = 2,
+                            HalaqaId = 2,
+                            MemorizationPathPathId = 2,
+                            PathId = 2
+                        },
+                        new
+                        {
+                            PathHalaqaId = 3,
+                            HalaqaId = 3,
+                            MemorizationPathPathId = 3,
+                            PathId = 3
+                        },
+                        new
+                        {
+                            PathHalaqaId = 4,
+                            HalaqaId = 4,
+                            MemorizationPathPathId = 4,
+                            PathId = 4
+                        },
+                        new
+                        {
+                            PathHalaqaId = 5,
+                            HalaqaId = 5,
+                            MemorizationPathPathId = 5,
+                            PathId = 5
+                        },
+                        new
+                        {
+                            PathHalaqaId = 6,
+                            HalaqaId = 6,
+                            MemorizationPathPathId = 1,
+                            PathId = 1
+                        },
+                        new
+                        {
+                            PathHalaqaId = 7,
+                            HalaqaId = 7,
+                            MemorizationPathPathId = 2,
+                            PathId = 2
+                        },
+                        new
+                        {
+                            PathHalaqaId = 8,
+                            HalaqaId = 8,
+                            MemorizationPathPathId = 3,
+                            PathId = 3
+                        },
+                        new
+                        {
+                            PathHalaqaId = 9,
+                            HalaqaId = 9,
+                            MemorizationPathPathId = 4,
+                            PathId = 4
+                        },
+                        new
+                        {
+                            PathHalaqaId = 10,
+                            HalaqaId = 10,
+                            MemorizationPathPathId = 5,
+                            PathId = 5
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Person", b =>
@@ -7921,7 +8367,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 1,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(2372),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4347),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -7934,7 +8380,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 2,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(2927),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4868),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -7947,7 +8393,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 3,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(2945),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4886),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -7960,7 +8406,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 4,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(2950),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4892),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -7973,7 +8419,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 5,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(2994),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4947),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -7986,7 +8432,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 6,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3000),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4955),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -7999,7 +8445,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 7,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3005),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4960),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -8012,7 +8458,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 8,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3010),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4966),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -8025,7 +8471,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 9,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3015),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4971),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -8038,7 +8484,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 10,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3020),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4977),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -8051,7 +8497,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 11,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3025),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4982),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -8064,7 +8510,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 12,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3030),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4988),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -8077,7 +8523,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 13,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3035),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(4995),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -8090,7 +8536,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 14,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3078),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5001),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -8103,7 +8549,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 15,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3083),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5006),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -8116,7 +8562,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 16,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3088),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5011),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -8129,7 +8575,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 17,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3117),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5042),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -8142,7 +8588,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 18,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3122),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5047),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -8155,7 +8601,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 19,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3127),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5053),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -8168,7 +8614,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 20,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3144),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5058),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -8181,7 +8627,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 21,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3149),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5064),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -8194,7 +8640,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 22,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3154),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5074),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -8207,7 +8653,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 23,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3159),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5080),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -8220,7 +8666,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 24,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3164),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5088),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -8233,7 +8679,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 25,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3169),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5096),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -8246,7 +8692,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 26,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3174),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5101),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -8259,7 +8705,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 27,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3179),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5108),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -8272,7 +8718,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 28,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3207),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5139),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -8285,7 +8731,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 29,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3212),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5145),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -8298,7 +8744,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 30,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3217),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5150),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -8311,7 +8757,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 31,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3222),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5155),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -8324,7 +8770,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 32,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3227),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5161),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -8337,7 +8783,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 33,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3232),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5166),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -8350,7 +8796,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 34,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3237),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5172),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -8363,7 +8809,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 35,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3242),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5179),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -8376,7 +8822,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 36,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3247),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5184),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -8389,7 +8835,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 37,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3252),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5191),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -8402,7 +8848,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 38,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3257),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5197),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -8415,7 +8861,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 39,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3300),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5235),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -8428,7 +8874,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 40,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3305),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5240),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -8441,7 +8887,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 41,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3310),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5246),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -8454,7 +8900,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 42,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3315),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5251),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -8467,7 +8913,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 43,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3319),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5256),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -8480,7 +8926,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 44,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3324),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5261),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -8493,7 +8939,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 45,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3329),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5267),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -8506,7 +8952,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 46,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3334),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5272),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -8519,7 +8965,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 47,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3339),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5277),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -8532,7 +8978,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 48,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3344),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5283),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -8545,7 +8991,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 49,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3349),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5288),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -8558,7 +9004,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 50,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3389),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5323),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -8571,7 +9017,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 51,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3395),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5328),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -8584,7 +9030,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 52,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3400),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5334),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -8597,7 +9043,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 53,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3405),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5339),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -8610,7 +9056,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 54,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3409),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5363),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -8623,7 +9069,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 55,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3414),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5369),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -8636,7 +9082,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 56,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3419),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5376),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -8649,7 +9095,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 57,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3424),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5382),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -8662,7 +9108,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 58,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3429),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5387),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -8675,7 +9121,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 59,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3434),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5397),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -8688,7 +9134,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 60,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3439),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5402),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -8701,7 +9147,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 61,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3471),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5434),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -8714,7 +9160,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 62,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3477),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5440),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -8727,7 +9173,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 63,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3482),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5447),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -8740,7 +9186,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 64,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3487),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5455),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -8753,7 +9199,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 65,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3492),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5472),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -8766,7 +9212,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 66,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3497),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5478),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -8779,7 +9225,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 67,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3502),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5484),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -8792,7 +9238,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 68,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3520),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5489),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -8805,7 +9251,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 69,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3525),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5494),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -8818,7 +9264,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 70,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3539),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5500),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -8831,7 +9277,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 71,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3545),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5505),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -8844,7 +9290,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 72,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3573),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5534),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -8857,7 +9303,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 73,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3578),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5540),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -8870,7 +9316,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 74,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3584),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5545),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -8883,7 +9329,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 75,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3590),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5551),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -8896,7 +9342,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 76,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3596),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5556),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -8909,7 +9355,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 77,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3602),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5561),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -8922,7 +9368,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 78,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3608),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5567),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -8935,7 +9381,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 79,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3623),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5572),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -8948,7 +9394,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 80,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3630),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5577),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -8961,7 +9407,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 81,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3636),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5583),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -8974,7 +9420,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 82,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3642),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5588),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -8987,7 +9433,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 83,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3718),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5618),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -9000,7 +9446,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 84,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3740),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5623),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -9013,7 +9459,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 85,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3749),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5628),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -9026,7 +9472,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 86,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3757),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5634),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -9039,7 +9485,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 87,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3768),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5639),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -9052,7 +9498,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 88,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3774),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5644),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -9065,7 +9511,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 89,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3780),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5649),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -9078,7 +9524,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 90,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3787),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5655),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -9091,7 +9537,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 91,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3793),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5660),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -9104,7 +9550,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 92,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3800),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5665),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -9117,7 +9563,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 93,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3806),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5671),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -9130,7 +9576,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 94,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3860),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5702),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -9143,7 +9589,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 95,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3869),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5707),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -9156,7 +9602,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 96,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3875),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5712),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -9169,7 +9615,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 97,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3881),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5718),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -9182,7 +9628,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 98,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3888),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5723),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -9195,7 +9641,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 99,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3895),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5729),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -9208,7 +9654,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 100,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3901),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5734),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -9221,7 +9667,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 101,
                             BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3908),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5740),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -9234,7 +9680,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 102,
                             BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3914),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5745),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -9247,7 +9693,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 103,
                             BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3921),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5751),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -9260,7 +9706,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 104,
                             BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3927),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5756),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -9273,7 +9719,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 105,
                             BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3971),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5789),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -9286,7 +9732,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 106,
                             BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3980),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5795),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -9299,7 +9745,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 107,
                             BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(3987),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5800),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -9312,7 +9758,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 108,
                             BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4003),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5817),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -9325,7 +9771,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 109,
                             BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4010),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5823),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -9338,7 +9784,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 110,
                             BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4017),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5829),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -9351,7 +9797,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 111,
                             BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4024),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5834),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -9364,7 +9810,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 112,
                             BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4030),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5839),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -9377,7 +9823,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 113,
                             BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4037),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5844),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -9390,7 +9836,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 114,
                             BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4044),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5850),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -9403,7 +9849,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 115,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4051),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5857),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -9416,7 +9862,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 116,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4120),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5887),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -9429,7 +9875,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 117,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4143),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5893),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -9442,7 +9888,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 118,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4151),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5898),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -9455,7 +9901,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 119,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4164),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5903),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -9468,7 +9914,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 120,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4170),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5908),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -9481,7 +9927,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 121,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4179),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5914),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -9494,7 +9940,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 122,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4205),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5920),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -9507,7 +9953,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 123,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4210),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5925),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -9520,7 +9966,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 124,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4215),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5931),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -9533,7 +9979,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 125,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4220),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5938),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -9546,7 +9992,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 126,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4225),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5943),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -9559,7 +10005,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 127,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4237),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5948),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -9572,7 +10018,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 128,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4276),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5978),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -9585,7 +10031,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 129,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4282),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5984),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -9598,7 +10044,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 130,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4287),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5989),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -9611,7 +10057,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 131,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4292),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5994),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -9624,7 +10070,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 132,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4297),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(5999),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -9637,7 +10083,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 133,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4302),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6005),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -9650,7 +10096,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 134,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4306),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6012),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -9663,7 +10109,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 135,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4316),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6017),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -9676,7 +10122,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 136,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4321),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6022),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -9689,7 +10135,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 137,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4326),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6028),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -9702,7 +10148,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 138,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4331),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6033),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -9715,7 +10161,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 139,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4359),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6063),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -9728,7 +10174,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 140,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4364),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6068),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -9741,7 +10187,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 141,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4369),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6073),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -9754,7 +10200,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 142,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4374),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6079),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -9767,7 +10213,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 143,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4379),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6084),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -9780,7 +10226,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 144,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4393),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6089),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -9793,7 +10239,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 145,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4398),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6097),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -9806,7 +10252,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 146,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4403),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6102),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -9819,7 +10265,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 147,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4408),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6107),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -9832,7 +10278,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 148,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4415),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6112),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -9845,7 +10291,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 149,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4420),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6118),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -9858,7 +10304,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 150,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4447),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6148),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -9871,7 +10317,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 151,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4453),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6153),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -9884,7 +10330,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 152,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4458),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6158),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -9897,7 +10343,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 153,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4472),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6163),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -9910,7 +10356,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 154,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4477),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6169),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -9923,7 +10369,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 155,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4482),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6175),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -9936,7 +10382,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 156,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4487),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6180),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -9949,7 +10395,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 157,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4492),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6186),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -9962,7 +10408,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 158,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4497),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6191),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -9975,7 +10421,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 159,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4502),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6196),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -9988,7 +10434,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 160,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4507),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6201),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -10001,7 +10447,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 161,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4550),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6233),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -10014,7 +10460,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 162,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4555),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6249),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -10027,7 +10473,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 163,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4560),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6254),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -10040,7 +10486,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 164,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4565),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6260),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -10053,7 +10499,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 165,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4570),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6266),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -10066,7 +10512,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 166,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4575),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6271),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -10079,7 +10525,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 167,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4580),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6276),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -10092,7 +10538,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 168,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4585),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6282),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -10105,7 +10551,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 169,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4590),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6288),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -10118,7 +10564,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 170,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4594),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6293),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -10131,7 +10577,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 171,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4599),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6299),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -10144,7 +10590,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 172,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4640),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6329),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -10157,7 +10603,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 173,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4645),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6334),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -10170,7 +10616,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 174,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4650),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6340),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -10183,7 +10629,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 175,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4655),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6345),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -10196,7 +10642,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 176,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4673),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6350),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -10209,7 +10655,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 177,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4678),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6356),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -10222,7 +10668,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 178,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4683),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6361),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -10235,7 +10681,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 179,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4688),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6366),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -10248,7 +10694,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 180,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4693),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6371),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -10261,7 +10707,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 181,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4707),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6377),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -10274,7 +10720,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 182,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4712),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6382),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -10287,7 +10733,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 183,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4740),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6412),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -10300,7 +10746,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 184,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4745),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6417),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -10313,7 +10759,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 185,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4750),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6423),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -10326,7 +10772,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 186,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4755),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6428),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -10339,7 +10785,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 187,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4759),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6434),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -10352,7 +10798,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 188,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4764),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6439),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -10365,7 +10811,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 189,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4769),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6444),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -10378,7 +10824,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 190,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4784),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6450),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -10391,7 +10837,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 191,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4789),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6455),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -10404,7 +10850,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 192,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4794),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6460),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -10417,7 +10863,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 193,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4799),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6466),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -10430,7 +10876,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 194,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4827),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6499),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -10443,7 +10889,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 195,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4832),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6504),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -10456,7 +10902,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 196,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4836),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6510),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -10469,7 +10915,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 197,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4841),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6515),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -10482,7 +10928,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 198,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4846),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6520),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -10495,7 +10941,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 199,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4851),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6525),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -10508,7 +10954,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 200,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4864),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6531),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -10521,7 +10967,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 201,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4869),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6536),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -10534,7 +10980,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 202,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4874),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6541),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -10547,7 +10993,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 203,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4879),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6547),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -10560,7 +11006,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 204,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4884),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6552),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -10573,7 +11019,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 205,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4911),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6582),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -10586,7 +11032,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 206,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4917),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6588),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -10599,7 +11045,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 207,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4921),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6593),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -10612,7 +11058,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 208,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4926),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6598),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -10625,7 +11071,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 209,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4931),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6605),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -10638,7 +11084,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 210,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4943),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6610),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -10651,7 +11097,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 211,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4948),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6615),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -10664,7 +11110,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 212,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4953),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6621),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -10677,7 +11123,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 213,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4958),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6626),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -10690,7 +11136,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 214,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4963),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6631),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -10703,7 +11149,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 215,
                             BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4968),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6642),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -10716,7 +11162,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 216,
                             BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(4996),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6687),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -10729,7 +11175,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 217,
                             BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5002),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6693),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -10742,7 +11188,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 218,
                             BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5006),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6698),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -10755,7 +11201,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 219,
                             BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5019),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6704),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -10768,7 +11214,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 220,
                             BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5023),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6709),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -10781,7 +11227,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 221,
                             BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5028),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6716),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -10794,7 +11240,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 222,
                             BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5033),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6721),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -10807,7 +11253,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 223,
                             BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5038),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6727),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -10820,7 +11266,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 224,
                             BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5043),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6732),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -10833,7 +11279,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 225,
                             BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5048),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6737),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -10846,7 +11292,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 226,
                             BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5053),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6742),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -10859,7 +11305,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 227,
                             BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5096),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6773),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -10872,7 +11318,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 228,
                             BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5101),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6780),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -10885,7 +11331,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 229,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5106),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6786),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -10898,7 +11344,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 230,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5124),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6791),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -10911,7 +11357,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 231,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5129),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6797),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -10924,7 +11370,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 232,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5134),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6802),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -10937,7 +11383,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 233,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5139),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6808),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -10950,7 +11396,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 234,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5144),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6813),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -10963,7 +11409,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 235,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5149),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6819),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -10976,7 +11422,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 236,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5154),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6824),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -10989,7 +11435,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 237,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5158),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6830),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -11002,7 +11448,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 238,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5163),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6835),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -11015,7 +11461,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 239,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5190),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6866),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -11028,7 +11474,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 240,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5195),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6872),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -11041,7 +11487,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 241,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5200),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6877),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -11054,7 +11500,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 242,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5205),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6882),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -11067,7 +11513,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 243,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5210),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6887),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -11080,7 +11526,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 244,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5214),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6893),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -11093,7 +11539,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 245,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5219),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6898),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -11106,7 +11552,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 246,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5224),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6903),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -11119,7 +11565,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 247,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5229),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6908),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -11132,7 +11578,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 248,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5234),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6914),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -11145,7 +11591,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 249,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5239),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6919),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -11158,7 +11604,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 250,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5266),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6955),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -11171,7 +11617,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 251,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5271),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6960),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -11184,7 +11630,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 252,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5276),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6965),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -11197,7 +11643,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 253,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5281),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6970),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -11210,7 +11656,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 254,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5286),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6976),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -11223,7 +11669,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 255,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5291),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6981),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -11236,7 +11682,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 256,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5296),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6986),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -11249,7 +11695,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 257,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5301),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6992),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -11262,7 +11708,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 258,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5306),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(6997),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -11275,7 +11721,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 259,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5311),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7002),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -11288,7 +11734,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 260,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5316),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7007),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -11301,7 +11747,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 261,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5342),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7043),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -11314,7 +11760,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 262,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5347),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7049),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -11327,7 +11773,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 263,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5352),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7054),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -11340,7 +11786,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 264,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5357),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7059),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -11353,7 +11799,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 265,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5362),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7065),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -11366,7 +11812,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 266,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5367),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7070),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -11379,7 +11825,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 267,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5372),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7076),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -11392,7 +11838,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 268,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5377),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7081),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -11405,7 +11851,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 269,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5382),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7087),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -11418,7 +11864,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 270,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5387),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7102),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -11431,7 +11877,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 271,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5392),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7107),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -11444,7 +11890,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 272,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5419),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7138),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -11457,7 +11903,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 273,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5424),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7143),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -11470,7 +11916,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 274,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5429),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7148),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -11483,7 +11929,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 275,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5434),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7153),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -11496,7 +11942,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 276,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5438),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7159),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -11509,7 +11955,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 277,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5443),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7164),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -11522,7 +11968,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 278,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5448),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7169),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -11535,7 +11981,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 279,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5453),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7174),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -11548,7 +11994,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 280,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5458),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7180),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -11561,7 +12007,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 281,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5463),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7187),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -11574,7 +12020,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 282,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5468),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7192),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -11587,7 +12033,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 283,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5495),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7222),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -11600,7 +12046,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 284,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5511),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7227),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -11613,7 +12059,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 285,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5516),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7233),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -11626,7 +12072,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 286,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5521),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7238),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -11639,7 +12085,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 287,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5526),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7243),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -11652,7 +12098,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 288,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5531),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7249),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -11665,7 +12111,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 289,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5535),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7254),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -11678,7 +12124,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 290,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5540),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7266),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -11691,7 +12137,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 291,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5545),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7271),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -11704,7 +12150,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 292,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5550),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7277),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -11717,7 +12163,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 293,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5555),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7284),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -11730,7 +12176,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 294,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5589),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7314),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -11743,7 +12189,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 295,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5594),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7320),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -11756,7 +12202,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 296,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5599),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7325),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -11769,7 +12215,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 297,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5604),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7331),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -11782,7 +12228,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 298,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5609),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7336),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -11795,7 +12241,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 299,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5614),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7346),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -11808,7 +12254,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 300,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5618),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7352),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -11821,7 +12267,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 301,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5623),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7358),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -11834,7 +12280,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 302,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5628),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7364),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -11847,7 +12293,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 303,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5633),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7369),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -11860,7 +12306,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 304,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5646),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7375),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -11873,7 +12319,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 305,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5674),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7404),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -11886,7 +12332,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 306,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5679),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7410),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -11899,7 +12345,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 307,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5683),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7418),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -11912,7 +12358,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 308,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5688),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7424),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -11925,7 +12371,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 309,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5693),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7429),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -11938,7 +12384,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 310,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5698),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7435),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -11951,7 +12397,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 311,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5703),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7442),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -11964,7 +12410,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 312,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5707),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7447),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -11977,7 +12423,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 313,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5712),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7452),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -11990,7 +12436,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 314,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5725),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7458),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -12003,7 +12449,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 315,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5730),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7463),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -12016,7 +12462,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 316,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5758),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7500),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -12029,7 +12475,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 317,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5763),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7505),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -12042,7 +12488,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 318,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5768),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7511),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -12055,7 +12501,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 319,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5773),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7516),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -12068,7 +12514,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 320,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5778),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7521),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -12081,7 +12527,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 321,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5783),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7527),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -12094,7 +12540,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 322,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5788),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7532),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -12107,7 +12553,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 323,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5792),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7537),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -12120,7 +12566,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 324,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5802),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7551),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -12133,7 +12579,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 325,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5807),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7557),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -12146,7 +12592,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 326,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5811),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7562),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -12159,7 +12605,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 327,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5838),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7592),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -12172,7 +12618,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 328,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5843),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7598),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -12185,7 +12631,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 329,
                             BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5848),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7604),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -12198,7 +12644,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 330,
                             BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5853),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7609),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -12211,7 +12657,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 331,
                             BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5858),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7614),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -12224,7 +12670,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 332,
                             BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5863),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7620),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -12237,7 +12683,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 333,
                             BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5868),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7625),
                             CurrentEducationalLevel = "الإعدادية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -12250,7 +12696,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 334,
                             BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5881),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7630),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -12263,7 +12709,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 335,
                             BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5885),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7636),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -12276,7 +12722,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 336,
                             BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5890),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7641),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -12289,7 +12735,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 337,
                             BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5895),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7646),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -12302,7 +12748,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 338,
                             BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5935),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7677),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -12315,7 +12761,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 339,
                             BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5940),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7683),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -12328,7 +12774,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 340,
                             BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5945),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7688),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -12341,7 +12787,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 341,
                             BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5950),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7694),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -12354,7 +12800,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 342,
                             BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5958),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7699),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -12367,7 +12813,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 343,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5963),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7704),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -12380,7 +12826,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 344,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5968),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7709),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -12393,7 +12839,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 345,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5973),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7715),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -12406,7 +12852,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 346,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5978),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7720),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -12419,7 +12865,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 347,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5983),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7725),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -12432,7 +12878,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 348,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5988),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7731),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -12445,7 +12891,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 349,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(5993),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7736),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -12458,7 +12904,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 350,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6020),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7766),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -12471,7 +12917,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 351,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6025),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7771),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -12484,7 +12930,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 352,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6035),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7777),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -12497,7 +12943,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 353,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6040),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7782),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -12510,7 +12956,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 354,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6045),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7787),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -12523,7 +12969,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 355,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6050),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7793),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -12536,7 +12982,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 356,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6055),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7798),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -12549,7 +12995,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 357,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6060),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7803),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -12562,7 +13008,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 358,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6065),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7808),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -12575,7 +13021,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 359,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6070),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7815),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -12588,7 +13034,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 360,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6075),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7820),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -12601,7 +13047,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 361,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6108),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7850),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -12614,7 +13060,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 362,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6113),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7855),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -12627,7 +13073,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 363,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6120),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7861),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -12640,7 +13086,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 364,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6125),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7866),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -12653,7 +13099,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 365,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6130),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7871),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -12666,7 +13112,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 366,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6135),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7876),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -12679,7 +13125,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 367,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6140),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7882),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -12692,7 +13138,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 368,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6145),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7889),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -12705,7 +13151,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 369,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6150),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7895),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -12718,7 +13164,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 370,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6155),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7900),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -12731,7 +13177,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 371,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6159),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7905),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -12744,7 +13190,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 372,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6196),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7935),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -12757,7 +13203,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 373,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6201),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7940),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -12770,7 +13216,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 374,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6206),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7945),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -12783,7 +13229,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 375,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6210),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7951),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -12796,7 +13242,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 376,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6223),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7956),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -12809,7 +13255,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 377,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6228),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7961),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -12822,7 +13268,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 378,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6233),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7975),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -12835,7 +13281,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 379,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6239),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7980),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -12848,7 +13294,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 380,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6243),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7986),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -12861,7 +13307,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 381,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6248),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7991),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -12874,7 +13320,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 382,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6253),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(7996),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -12887,7 +13333,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 383,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6283),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8027),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -12900,7 +13346,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 384,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6288),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8033),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -12913,7 +13359,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 385,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6294),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8038),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -12926,7 +13372,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 386,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6298),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8045),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -12939,7 +13385,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 387,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6312),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8051),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -12952,7 +13398,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 388,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6317),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8056),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -12965,7 +13411,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 389,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6321),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8061),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -12978,7 +13424,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 390,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6327),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8067),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -12991,7 +13437,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 391,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6331),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8072),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -13004,7 +13450,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 392,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6421),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8077),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -13017,7 +13463,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 393,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6426),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8082),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -13030,7 +13476,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 394,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6462),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8113),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -13043,7 +13489,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 395,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6467),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8119),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -13056,7 +13502,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 396,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6472),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8124),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -13069,7 +13515,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 397,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6477),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8129),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -13082,7 +13528,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 398,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6482),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8135),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -13095,7 +13541,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 399,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6498),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8140),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -13108,7 +13554,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 400,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6503),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8146),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -13121,7 +13567,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 401,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6508),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8151),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -13134,7 +13580,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 402,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6514),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8157),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -13147,7 +13593,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 403,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6522),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8162),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -13160,7 +13606,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 404,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6528),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8167),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -13173,7 +13619,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 405,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6566),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8202),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -13186,7 +13632,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 406,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6571),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8208),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -13199,7 +13645,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 407,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6576),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8213),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -13212,7 +13658,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 408,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6581),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8218),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -13225,7 +13671,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 409,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6594),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8224),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -13238,7 +13684,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 410,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6599),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8229),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -13251,7 +13697,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 411,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6604),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8235),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -13264,7 +13710,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 412,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6609),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8240),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -13277,7 +13723,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 413,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6614),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8245),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -13290,7 +13736,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 414,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6627),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8251),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -13303,7 +13749,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 415,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6632),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8256),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -13316,7 +13762,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 416,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6672),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8293),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -13329,7 +13775,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 417,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6677),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8298),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -13342,7 +13788,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 418,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6682),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8303),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -13355,7 +13801,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 419,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6699),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8309),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -13368,7 +13814,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 420,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6703),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8314),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -13381,7 +13827,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 421,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6708),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8319),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -13394,7 +13840,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 422,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6713),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8324),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -13407,7 +13853,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 423,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6718),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8330),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -13420,7 +13866,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 424,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6731),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8335),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -13433,7 +13879,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 425,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6736),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8340),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -13446,7 +13892,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 426,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6749),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8345),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -13459,7 +13905,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 427,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6780),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8376),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -13472,7 +13918,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 428,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6785),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8381),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -13485,7 +13931,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 429,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6790),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8387),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -13498,7 +13944,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 430,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6795),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8392),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -13511,7 +13957,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 431,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6800),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8397),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -13524,7 +13970,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 432,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6805),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8413),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -13537,7 +13983,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 433,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6819),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8418),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -13550,7 +13996,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 434,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6824),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8423),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -13563,7 +14009,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 435,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6829),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8428),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -13576,7 +14022,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 436,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6834),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8434),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -13589,7 +14035,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 437,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6839),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8439),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -13602,7 +14048,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 438,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6867),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8469),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -13615,7 +14061,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 439,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6872),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8475),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -13628,7 +14074,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 440,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6877),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8480),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -13641,7 +14087,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 441,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6882),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8485),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -13654,7 +14100,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 442,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6896),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8491),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -13667,7 +14113,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 443,
                             BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6901),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8496),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -13680,7 +14126,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 444,
                             BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6905),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8501),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -13693,7 +14139,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 445,
                             BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6910),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8507),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -13706,7 +14152,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 446,
                             BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6931),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8512),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -13719,7 +14165,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 447,
                             BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6936),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8518),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -13732,7 +14178,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 448,
                             BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6941),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8524),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -13745,7 +14191,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 449,
                             BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6986),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8553),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -13758,7 +14204,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 450,
                             BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6991),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8560),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -13771,7 +14217,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 451,
                             BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(6995),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8566),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -13784,7 +14230,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 452,
                             BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7000),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8571),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -13797,7 +14243,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 453,
                             BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7006),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8576),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -13810,7 +14256,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 454,
                             BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7010),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8581),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -13823,7 +14269,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 455,
                             BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7015),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8587),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -13836,7 +14282,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 456,
                             BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7020),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8592),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -13849,7 +14295,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 457,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7025),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8597),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -13862,7 +14308,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 458,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7030),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8602),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -13875,7 +14321,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 459,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7035),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8608),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -13888,7 +14334,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 460,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7040),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8615),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -13901,7 +14347,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 461,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7068),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8645),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -13914,7 +14360,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 462,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7073),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8650),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -13927,7 +14373,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 463,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7078),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8656),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -13940,7 +14386,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 464,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7082),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8661),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -13953,7 +14399,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 465,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7087),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8673),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -13966,7 +14412,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 466,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7092),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8678),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -13979,7 +14425,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 467,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7097),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8683),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -13992,7 +14438,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 468,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7102),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8689),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -14005,7 +14451,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 469,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7107),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8694),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -14018,7 +14464,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 470,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7112),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8699),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -14031,7 +14477,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 471,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7117),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8704),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -14044,7 +14490,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 472,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7146),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8734),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -14057,7 +14503,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 473,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7151),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8739),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -14070,7 +14516,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 474,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7156),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8745),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -14083,7 +14529,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 475,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7161),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8750),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -14096,7 +14542,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 476,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7166),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8755),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -14109,7 +14555,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 477,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7170),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8760),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -14122,7 +14568,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 478,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7175),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8766),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -14135,7 +14581,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 479,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7180),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8771),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -14148,7 +14594,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 480,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7185),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8776),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -14161,7 +14607,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 481,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7190),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8783),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -14174,7 +14620,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 482,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7195),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8788),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -14187,7 +14633,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 483,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7222),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8818),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -14200,7 +14646,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 484,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7227),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8823),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -14213,7 +14659,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 485,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7232),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8829),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -14226,7 +14672,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 486,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7237),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8842),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -14239,7 +14685,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 487,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7242),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8848),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -14252,7 +14698,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 488,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7247),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8853),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -14265,7 +14711,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 489,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7252),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8859),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -14278,7 +14724,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 490,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7257),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8864),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -14291,7 +14737,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 491,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7262),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8870),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -14304,7 +14750,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 492,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7266),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8875),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -14317,7 +14763,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 493,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7271),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8880),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -14330,7 +14776,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 494,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7276),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8886),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -14343,7 +14789,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 495,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7290),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8891),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -14356,7 +14802,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 496,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7295),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8897),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -14369,7 +14815,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 497,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7300),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8902),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -14382,7 +14828,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 498,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7305),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8907),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -14395,7 +14841,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 499,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7310),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8913),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -14408,7 +14854,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 500,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 2, 8, 37, 46, 392, DateTimeKind.Local).AddTicks(7327),
+                            CreatedAt = new DateTime(2025, 11, 2, 20, 58, 50, 316, DateTimeKind.Local).AddTicks(8918),
                             CurrentEducationalLevel = "الثانوية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -14459,32 +14905,32 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 1,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 1,
                             date = new DateOnly(2025, 11, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 2,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 2,
                             date = new DateOnly(2025, 10, 31)
                         },
                         new
                         {
                             StudentAttendanceId = 3,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 3,
                             date = new DateOnly(2025, 10, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 4,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
                             StudentId = 4,
                             date = new DateOnly(2025, 10, 29)
                         },
@@ -14492,7 +14938,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 5,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 8,
                             StudentId = 5,
                             date = new DateOnly(2025, 10, 28)
                         },
@@ -14500,31 +14946,31 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 6,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            HalaqaId = 4,
                             StudentId = 6,
                             date = new DateOnly(2025, 10, 27)
                         },
                         new
                         {
                             StudentAttendanceId = 7,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 7,
                             date = new DateOnly(2025, 10, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 8,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
                             StudentId = 8,
                             date = new DateOnly(2025, 10, 25)
                         },
                         new
                         {
                             StudentAttendanceId = 9,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
                             StudentId = 9,
                             date = new DateOnly(2025, 10, 24)
                         },
@@ -14532,22 +14978,22 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 10,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            HalaqaId = 9,
                             StudentId = 10,
                             date = new DateOnly(2025, 10, 23)
                         },
                         new
                         {
                             StudentAttendanceId = 11,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 11,
                             date = new DateOnly(2025, 10, 22)
                         },
                         new
                         {
                             StudentAttendanceId = 12,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 2,
                             HalaqaId = 2,
                             StudentId = 12,
                             date = new DateOnly(2025, 10, 21)
@@ -14555,31 +15001,31 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 13,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 13,
                             date = new DateOnly(2025, 10, 20)
                         },
                         new
                         {
                             StudentAttendanceId = 14,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
                             StudentId = 14,
                             date = new DateOnly(2025, 10, 19)
                         },
                         new
                         {
                             StudentAttendanceId = 15,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 15,
                             date = new DateOnly(2025, 10, 18)
                         },
                         new
                         {
                             StudentAttendanceId = 16,
-                            AttendanceStatus = 2,
+                            AttendanceStatus = 1,
                             HalaqaId = 10,
                             StudentId = 16,
                             date = new DateOnly(2025, 10, 17)
@@ -14587,7 +15033,7 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 17,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 2,
                             HalaqaId = 9,
                             StudentId = 17,
                             date = new DateOnly(2025, 10, 16)
@@ -14603,32 +15049,32 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 19,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 19,
                             date = new DateOnly(2025, 10, 14)
                         },
                         new
                         {
                             StudentAttendanceId = 20,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
                             StudentId = 20,
                             date = new DateOnly(2025, 10, 13)
                         },
                         new
                         {
                             StudentAttendanceId = 21,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
                             StudentId = 21,
                             date = new DateOnly(2025, 10, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 22,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 22,
                             date = new DateOnly(2025, 10, 11)
                         },
@@ -14636,15 +15082,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 23,
                             AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            HalaqaId = 10,
                             StudentId = 23,
                             date = new DateOnly(2025, 10, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 24,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 24,
                             date = new DateOnly(2025, 10, 9)
                         },
@@ -14652,15 +15098,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 25,
                             AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            HalaqaId = 2,
                             StudentId = 25,
                             date = new DateOnly(2025, 10, 8)
                         },
                         new
                         {
                             StudentAttendanceId = 26,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 26,
                             date = new DateOnly(2025, 10, 7)
                         },
@@ -14668,14 +15114,14 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 27,
                             AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            HalaqaId = 5,
                             StudentId = 27,
                             date = new DateOnly(2025, 10, 6)
                         },
                         new
                         {
                             StudentAttendanceId = 28,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 1,
                             HalaqaId = 10,
                             StudentId = 28,
                             date = new DateOnly(2025, 10, 5)
@@ -14683,16 +15129,16 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 29,
-                            AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
                             StudentId = 29,
                             date = new DateOnly(2025, 10, 4)
                         },
                         new
                         {
                             StudentAttendanceId = 30,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 30,
                             date = new DateOnly(2025, 10, 3)
                         },
@@ -14700,7 +15146,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 31,
                             AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            HalaqaId = 5,
                             StudentId = 31,
                             date = new DateOnly(2025, 10, 2)
                         },
@@ -14708,7 +15154,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 32,
                             AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            HalaqaId = 9,
                             StudentId = 32,
                             date = new DateOnly(2025, 10, 1)
                         },
@@ -14716,7 +15162,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 33,
                             AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            HalaqaId = 6,
                             StudentId = 33,
                             date = new DateOnly(2025, 9, 30)
                         },
@@ -14724,38 +15170,38 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 34,
                             AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            HalaqaId = 6,
                             StudentId = 34,
                             date = new DateOnly(2025, 9, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 35,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 35,
                             date = new DateOnly(2025, 9, 28)
                         },
                         new
                         {
                             StudentAttendanceId = 36,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
                             StudentId = 36,
                             date = new DateOnly(2025, 9, 27)
                         },
                         new
                         {
                             StudentAttendanceId = 37,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 37,
                             date = new DateOnly(2025, 9, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 38,
-                            AttendanceStatus = 2,
+                            AttendanceStatus = 3,
                             HalaqaId = 6,
                             StudentId = 38,
                             date = new DateOnly(2025, 9, 25)
@@ -14763,8 +15209,8 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 39,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 39,
                             date = new DateOnly(2025, 9, 24)
                         },
@@ -14772,14 +15218,14 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 40,
                             AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            HalaqaId = 1,
                             StudentId = 40,
                             date = new DateOnly(2025, 9, 23)
                         },
                         new
                         {
                             StudentAttendanceId = 41,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 2,
                             HalaqaId = 4,
                             StudentId = 41,
                             date = new DateOnly(2025, 9, 22)
@@ -14788,39 +15234,39 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 42,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 3,
                             StudentId = 42,
                             date = new DateOnly(2025, 9, 21)
                         },
                         new
                         {
                             StudentAttendanceId = 43,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 43,
                             date = new DateOnly(2025, 9, 20)
                         },
                         new
                         {
                             StudentAttendanceId = 44,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 44,
                             date = new DateOnly(2025, 9, 19)
                         },
                         new
                         {
                             StudentAttendanceId = 45,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
                             StudentId = 45,
                             date = new DateOnly(2025, 9, 18)
                         },
                         new
                         {
                             StudentAttendanceId = 46,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
                             StudentId = 46,
                             date = new DateOnly(2025, 9, 17)
                         },
@@ -14828,15 +15274,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 47,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
+                            HalaqaId = 7,
                             StudentId = 47,
                             date = new DateOnly(2025, 9, 16)
                         },
                         new
                         {
                             StudentAttendanceId = 48,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
                             StudentId = 48,
                             date = new DateOnly(2025, 9, 15)
                         },
@@ -14852,7 +15298,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 50,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
+                            HalaqaId = 3,
                             StudentId = 50,
                             date = new DateOnly(2025, 9, 13)
                         },
@@ -14860,15 +15306,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 51,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            HalaqaId = 5,
                             StudentId = 51,
                             date = new DateOnly(2025, 9, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 52,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 52,
                             date = new DateOnly(2025, 9, 11)
                         },
@@ -14876,23 +15322,23 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 53,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 53,
                             date = new DateOnly(2025, 9, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 54,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 54,
                             date = new DateOnly(2025, 9, 9)
                         },
                         new
                         {
                             StudentAttendanceId = 55,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 55,
                             date = new DateOnly(2025, 9, 8)
                         },
@@ -14900,31 +15346,31 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 56,
                             AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            HalaqaId = 10,
                             StudentId = 56,
                             date = new DateOnly(2025, 9, 7)
                         },
                         new
                         {
                             StudentAttendanceId = 57,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 57,
                             date = new DateOnly(2025, 9, 6)
                         },
                         new
                         {
                             StudentAttendanceId = 58,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
                             StudentId = 58,
                             date = new DateOnly(2025, 9, 5)
                         },
                         new
                         {
                             StudentAttendanceId = 59,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 59,
                             date = new DateOnly(2025, 9, 4)
                         },
@@ -14932,15 +15378,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 60,
                             AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            HalaqaId = 3,
                             StudentId = 60,
                             date = new DateOnly(2025, 9, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 61,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 61,
                             date = new DateOnly(2025, 9, 2)
                         },
@@ -14948,7 +15394,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 62,
                             AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            HalaqaId = 10,
                             StudentId = 62,
                             date = new DateOnly(2025, 9, 1)
                         },
@@ -14956,7 +15402,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 63,
                             AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            HalaqaId = 6,
                             StudentId = 63,
                             date = new DateOnly(2025, 8, 31)
                         },
@@ -14964,7 +15410,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 64,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 1,
                             StudentId = 64,
                             date = new DateOnly(2025, 8, 30)
                         },
@@ -14972,14 +15418,14 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 65,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 2,
                             StudentId = 65,
                             date = new DateOnly(2025, 8, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 66,
-                            AttendanceStatus = 2,
+                            AttendanceStatus = 1,
                             HalaqaId = 5,
                             StudentId = 66,
                             date = new DateOnly(2025, 8, 28)
@@ -14995,32 +15441,32 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 68,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 68,
                             date = new DateOnly(2025, 8, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 69,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
                             StudentId = 69,
                             date = new DateOnly(2025, 8, 25)
                         },
                         new
                         {
                             StudentAttendanceId = 70,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 70,
                             date = new DateOnly(2025, 8, 24)
                         },
                         new
                         {
                             StudentAttendanceId = 71,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
                             StudentId = 71,
                             date = new DateOnly(2025, 8, 23)
                         },
@@ -15028,22 +15474,22 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 72,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 9,
                             StudentId = 72,
                             date = new DateOnly(2025, 8, 22)
                         },
                         new
                         {
                             StudentAttendanceId = 73,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 73,
                             date = new DateOnly(2025, 8, 21)
                         },
                         new
                         {
                             StudentAttendanceId = 74,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 2,
                             HalaqaId = 8,
                             StudentId = 74,
                             date = new DateOnly(2025, 8, 20)
@@ -15051,8 +15497,8 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 75,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
                             StudentId = 75,
                             date = new DateOnly(2025, 8, 19)
                         },
@@ -15060,7 +15506,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 76,
                             AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            HalaqaId = 1,
                             StudentId = 76,
                             date = new DateOnly(2025, 8, 18)
                         },
@@ -15068,15 +15514,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 77,
                             AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            HalaqaId = 9,
                             StudentId = 77,
                             date = new DateOnly(2025, 8, 17)
                         },
                         new
                         {
                             StudentAttendanceId = 78,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
                             StudentId = 78,
                             date = new DateOnly(2025, 8, 16)
                         },
@@ -15084,15 +15530,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 79,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            HalaqaId = 7,
                             StudentId = 79,
                             date = new DateOnly(2025, 8, 15)
                         },
                         new
                         {
                             StudentAttendanceId = 80,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
                             StudentId = 80,
                             date = new DateOnly(2025, 8, 14)
                         },
@@ -15100,22 +15546,22 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 81,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 7,
                             StudentId = 81,
                             date = new DateOnly(2025, 8, 13)
                         },
                         new
                         {
                             StudentAttendanceId = 82,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
                             StudentId = 82,
                             date = new DateOnly(2025, 8, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 83,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 1,
                             HalaqaId = 7,
                             StudentId = 83,
                             date = new DateOnly(2025, 8, 11)
@@ -15123,24 +15569,24 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 84,
-                            AttendanceStatus = 2,
-                            HalaqaId = 9,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
                             StudentId = 84,
                             date = new DateOnly(2025, 8, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 85,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 85,
                             date = new DateOnly(2025, 8, 9)
                         },
                         new
                         {
                             StudentAttendanceId = 86,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
                             StudentId = 86,
                             date = new DateOnly(2025, 8, 8)
                         },
@@ -15148,7 +15594,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 87,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 1,
                             StudentId = 87,
                             date = new DateOnly(2025, 8, 7)
                         },
@@ -15163,8 +15609,8 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             StudentAttendanceId = 89,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
                             StudentId = 89,
                             date = new DateOnly(2025, 8, 5)
                         },
@@ -15172,7 +15618,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 90,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 9,
                             StudentId = 90,
                             date = new DateOnly(2025, 8, 4)
                         },
@@ -15180,47 +15626,47 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 91,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            HalaqaId = 2,
                             StudentId = 91,
                             date = new DateOnly(2025, 8, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 92,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 92,
                             date = new DateOnly(2025, 8, 2)
                         },
                         new
                         {
                             StudentAttendanceId = 93,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
                             StudentId = 93,
                             date = new DateOnly(2025, 8, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 94,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 94,
                             date = new DateOnly(2025, 7, 31)
                         },
                         new
                         {
                             StudentAttendanceId = 95,
-                            AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
                             StudentId = 95,
                             date = new DateOnly(2025, 7, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 96,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 96,
                             date = new DateOnly(2025, 7, 29)
                         },
@@ -15228,7 +15674,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 97,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            HalaqaId = 6,
                             StudentId = 97,
                             date = new DateOnly(2025, 7, 28)
                         },
@@ -15236,7 +15682,7 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 98,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            HalaqaId = 4,
                             StudentId = 98,
                             date = new DateOnly(2025, 7, 27)
                         },
@@ -15244,15 +15690,15 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 99,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            HalaqaId = 2,
                             StudentId = 99,
                             date = new DateOnly(2025, 7, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 100,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 100,
                             date = new DateOnly(2025, 7, 25)
                         });
@@ -16866,23 +17312,23 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 1,
                             Date = new DateOnly(2025, 11, 1),
-                            RecordedBy = 3,
-                            Status = 3,
+                            RecordedBy = 2,
+                            Status = 1,
                             TeacherId = 1
                         },
                         new
                         {
                             TeacherAttendanceId = 2,
                             Date = new DateOnly(2025, 10, 31),
-                            RecordedBy = 7,
-                            Status = 3,
+                            RecordedBy = 5,
+                            Status = 2,
                             TeacherId = 2
                         },
                         new
                         {
                             TeacherAttendanceId = 3,
                             Date = new DateOnly(2025, 10, 30),
-                            RecordedBy = 9,
+                            RecordedBy = 1,
                             Status = 1,
                             TeacherId = 3
                         },
@@ -16890,15 +17336,15 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 4,
                             Date = new DateOnly(2025, 10, 29),
-                            RecordedBy = 4,
-                            Status = 2,
+                            RecordedBy = 8,
+                            Status = 1,
                             TeacherId = 4
                         },
                         new
                         {
                             TeacherAttendanceId = 5,
                             Date = new DateOnly(2025, 10, 28),
-                            RecordedBy = 6,
+                            RecordedBy = 1,
                             Status = 1,
                             TeacherId = 5
                         },
@@ -16906,7 +17352,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 6,
                             Date = new DateOnly(2025, 10, 27),
-                            RecordedBy = 1,
+                            RecordedBy = 8,
                             Status = 2,
                             TeacherId = 6
                         },
@@ -16914,7 +17360,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 7,
                             Date = new DateOnly(2025, 10, 26),
-                            RecordedBy = 9,
+                            RecordedBy = 5,
                             Status = 1,
                             TeacherId = 7
                         },
@@ -16922,7 +17368,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 8,
                             Date = new DateOnly(2025, 10, 25),
-                            RecordedBy = 2,
+                            RecordedBy = 3,
                             Status = 2,
                             TeacherId = 8
                         },
@@ -16930,15 +17376,15 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 9,
                             Date = new DateOnly(2025, 10, 24),
-                            RecordedBy = 3,
-                            Status = 2,
+                            RecordedBy = 5,
+                            Status = 1,
                             TeacherId = 9
                         },
                         new
                         {
                             TeacherAttendanceId = 10,
                             Date = new DateOnly(2025, 10, 23),
-                            RecordedBy = 1,
+                            RecordedBy = 3,
                             Status = 2,
                             TeacherId = 10
                         },
@@ -16946,15 +17392,15 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 11,
                             Date = new DateOnly(2025, 10, 22),
-                            RecordedBy = 3,
-                            Status = 3,
+                            RecordedBy = 5,
+                            Status = 1,
                             TeacherId = 11
                         },
                         new
                         {
                             TeacherAttendanceId = 12,
                             Date = new DateOnly(2025, 10, 21),
-                            RecordedBy = 6,
+                            RecordedBy = 9,
                             Status = 2,
                             TeacherId = 12
                         },
@@ -16962,7 +17408,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 13,
                             Date = new DateOnly(2025, 10, 20),
-                            RecordedBy = 3,
+                            RecordedBy = 2,
                             Status = 2,
                             TeacherId = 13
                         },
@@ -16970,7 +17416,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 14,
                             Date = new DateOnly(2025, 10, 19),
-                            RecordedBy = 5,
+                            RecordedBy = 9,
                             Status = 1,
                             TeacherId = 14
                         },
@@ -16978,8 +17424,8 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 15,
                             Date = new DateOnly(2025, 10, 18),
-                            RecordedBy = 9,
-                            Status = 2,
+                            RecordedBy = 5,
+                            Status = 1,
                             TeacherId = 15
                         },
                         new
@@ -16994,7 +17440,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 17,
                             Date = new DateOnly(2025, 10, 16),
-                            RecordedBy = 2,
+                            RecordedBy = 8,
                             Status = 3,
                             TeacherId = 17
                         },
@@ -17002,55 +17448,55 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 18,
                             Date = new DateOnly(2025, 10, 15),
-                            RecordedBy = 7,
-                            Status = 1,
+                            RecordedBy = 5,
+                            Status = 2,
                             TeacherId = 18
                         },
                         new
                         {
                             TeacherAttendanceId = 19,
                             Date = new DateOnly(2025, 10, 14),
-                            RecordedBy = 6,
-                            Status = 3,
+                            RecordedBy = 2,
+                            Status = 2,
                             TeacherId = 19
                         },
                         new
                         {
                             TeacherAttendanceId = 20,
                             Date = new DateOnly(2025, 10, 13),
-                            RecordedBy = 5,
-                            Status = 1,
+                            RecordedBy = 3,
+                            Status = 3,
                             TeacherId = 20
                         },
                         new
                         {
                             TeacherAttendanceId = 21,
                             Date = new DateOnly(2025, 10, 12),
-                            RecordedBy = 8,
-                            Status = 1,
+                            RecordedBy = 6,
+                            Status = 3,
                             TeacherId = 21
                         },
                         new
                         {
                             TeacherAttendanceId = 22,
                             Date = new DateOnly(2025, 10, 11),
-                            RecordedBy = 9,
-                            Status = 1,
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 22
                         },
                         new
                         {
                             TeacherAttendanceId = 23,
                             Date = new DateOnly(2025, 10, 10),
-                            RecordedBy = 6,
-                            Status = 1,
+                            RecordedBy = 9,
+                            Status = 2,
                             TeacherId = 23
                         },
                         new
                         {
                             TeacherAttendanceId = 24,
                             Date = new DateOnly(2025, 10, 9),
-                            RecordedBy = 1,
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 24
                         },
@@ -17058,16 +17504,16 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 25,
                             Date = new DateOnly(2025, 10, 8),
-                            RecordedBy = 2,
-                            Status = 3,
+                            RecordedBy = 4,
+                            Status = 1,
                             TeacherId = 25
                         },
                         new
                         {
                             TeacherAttendanceId = 26,
                             Date = new DateOnly(2025, 10, 7),
-                            RecordedBy = 3,
-                            Status = 3,
+                            RecordedBy = 10,
+                            Status = 2,
                             TeacherId = 26
                         },
                         new
@@ -17075,23 +17521,23 @@ namespace Ratel_Api.Migrations
                             TeacherAttendanceId = 27,
                             Date = new DateOnly(2025, 10, 6),
                             RecordedBy = 8,
-                            Status = 3,
+                            Status = 1,
                             TeacherId = 27
                         },
                         new
                         {
                             TeacherAttendanceId = 28,
                             Date = new DateOnly(2025, 10, 5),
-                            RecordedBy = 7,
-                            Status = 1,
+                            RecordedBy = 5,
+                            Status = 3,
                             TeacherId = 28
                         },
                         new
                         {
                             TeacherAttendanceId = 29,
                             Date = new DateOnly(2025, 10, 4),
-                            RecordedBy = 10,
-                            Status = 1,
+                            RecordedBy = 7,
+                            Status = 2,
                             TeacherId = 29
                         },
                         new
@@ -17106,7 +17552,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 31,
                             Date = new DateOnly(2025, 10, 2),
-                            RecordedBy = 1,
+                            RecordedBy = 2,
                             Status = 3,
                             TeacherId = 31
                         },
@@ -17114,7 +17560,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 32,
                             Date = new DateOnly(2025, 10, 1),
-                            RecordedBy = 5,
+                            RecordedBy = 3,
                             Status = 1,
                             TeacherId = 32
                         },
@@ -17122,39 +17568,39 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 33,
                             Date = new DateOnly(2025, 9, 30),
-                            RecordedBy = 3,
-                            Status = 2,
+                            RecordedBy = 5,
+                            Status = 1,
                             TeacherId = 33
                         },
                         new
                         {
                             TeacherAttendanceId = 34,
                             Date = new DateOnly(2025, 9, 29),
-                            RecordedBy = 8,
-                            Status = 1,
+                            RecordedBy = 2,
+                            Status = 3,
                             TeacherId = 34
                         },
                         new
                         {
                             TeacherAttendanceId = 35,
                             Date = new DateOnly(2025, 9, 28),
-                            RecordedBy = 6,
-                            Status = 1,
+                            RecordedBy = 8,
+                            Status = 2,
                             TeacherId = 35
                         },
                         new
                         {
                             TeacherAttendanceId = 36,
                             Date = new DateOnly(2025, 9, 27),
-                            RecordedBy = 6,
-                            Status = 2,
+                            RecordedBy = 2,
+                            Status = 3,
                             TeacherId = 36
                         },
                         new
                         {
                             TeacherAttendanceId = 37,
                             Date = new DateOnly(2025, 9, 26),
-                            RecordedBy = 5,
+                            RecordedBy = 4,
                             Status = 3,
                             TeacherId = 37
                         },
@@ -17162,7 +17608,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 38,
                             Date = new DateOnly(2025, 9, 25),
-                            RecordedBy = 3,
+                            RecordedBy = 7,
                             Status = 1,
                             TeacherId = 38
                         },
@@ -17170,7 +17616,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 39,
                             Date = new DateOnly(2025, 9, 24),
-                            RecordedBy = 3,
+                            RecordedBy = 7,
                             Status = 3,
                             TeacherId = 39
                         },
@@ -17186,31 +17632,31 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 41,
                             Date = new DateOnly(2025, 9, 22),
-                            RecordedBy = 9,
-                            Status = 1,
+                            RecordedBy = 5,
+                            Status = 2,
                             TeacherId = 41
                         },
                         new
                         {
                             TeacherAttendanceId = 42,
                             Date = new DateOnly(2025, 9, 21),
-                            RecordedBy = 3,
-                            Status = 2,
+                            RecordedBy = 6,
+                            Status = 3,
                             TeacherId = 42
                         },
                         new
                         {
                             TeacherAttendanceId = 43,
                             Date = new DateOnly(2025, 9, 20),
-                            RecordedBy = 9,
-                            Status = 2,
+                            RecordedBy = 10,
+                            Status = 1,
                             TeacherId = 43
                         },
                         new
                         {
                             TeacherAttendanceId = 44,
                             Date = new DateOnly(2025, 9, 19),
-                            RecordedBy = 6,
+                            RecordedBy = 1,
                             Status = 1,
                             TeacherId = 44
                         },
@@ -17219,22 +17665,22 @@ namespace Ratel_Api.Migrations
                             TeacherAttendanceId = 45,
                             Date = new DateOnly(2025, 9, 18),
                             RecordedBy = 9,
-                            Status = 1,
+                            Status = 2,
                             TeacherId = 45
                         },
                         new
                         {
                             TeacherAttendanceId = 46,
                             Date = new DateOnly(2025, 9, 17),
-                            RecordedBy = 2,
-                            Status = 2,
+                            RecordedBy = 1,
+                            Status = 1,
                             TeacherId = 46
                         },
                         new
                         {
                             TeacherAttendanceId = 47,
                             Date = new DateOnly(2025, 9, 16),
-                            RecordedBy = 6,
+                            RecordedBy = 7,
                             Status = 3,
                             TeacherId = 47
                         },
@@ -17242,7 +17688,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 48,
                             Date = new DateOnly(2025, 9, 15),
-                            RecordedBy = 8,
+                            RecordedBy = 4,
                             Status = 2,
                             TeacherId = 48
                         },
@@ -17250,7 +17696,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 49,
                             Date = new DateOnly(2025, 9, 14),
-                            RecordedBy = 7,
+                            RecordedBy = 1,
                             Status = 2,
                             TeacherId = 49
                         },
@@ -17258,55 +17704,55 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 50,
                             Date = new DateOnly(2025, 9, 13),
-                            RecordedBy = 10,
-                            Status = 3,
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 50
                         },
                         new
                         {
                             TeacherAttendanceId = 51,
                             Date = new DateOnly(2025, 9, 12),
-                            RecordedBy = 2,
-                            Status = 2,
+                            RecordedBy = 4,
+                            Status = 3,
                             TeacherId = 51
                         },
                         new
                         {
                             TeacherAttendanceId = 52,
                             Date = new DateOnly(2025, 9, 11),
-                            RecordedBy = 7,
-                            Status = 2,
+                            RecordedBy = 8,
+                            Status = 3,
                             TeacherId = 52
                         },
                         new
                         {
                             TeacherAttendanceId = 53,
                             Date = new DateOnly(2025, 9, 10),
-                            RecordedBy = 4,
-                            Status = 1,
+                            RecordedBy = 3,
+                            Status = 2,
                             TeacherId = 53
                         },
                         new
                         {
                             TeacherAttendanceId = 54,
                             Date = new DateOnly(2025, 9, 9),
-                            RecordedBy = 8,
-                            Status = 1,
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 54
                         },
                         new
                         {
                             TeacherAttendanceId = 55,
                             Date = new DateOnly(2025, 9, 8),
-                            RecordedBy = 4,
-                            Status = 1,
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 55
                         },
                         new
                         {
                             TeacherAttendanceId = 56,
                             Date = new DateOnly(2025, 9, 7),
-                            RecordedBy = 3,
+                            RecordedBy = 6,
                             Status = 1,
                             TeacherId = 56
                         },
@@ -17315,14 +17761,14 @@ namespace Ratel_Api.Migrations
                             TeacherAttendanceId = 57,
                             Date = new DateOnly(2025, 9, 6),
                             RecordedBy = 7,
-                            Status = 1,
+                            Status = 2,
                             TeacherId = 57
                         },
                         new
                         {
                             TeacherAttendanceId = 58,
                             Date = new DateOnly(2025, 9, 5),
-                            RecordedBy = 9,
+                            RecordedBy = 8,
                             Status = 3,
                             TeacherId = 58
                         },
@@ -17330,39 +17776,39 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 59,
                             Date = new DateOnly(2025, 9, 4),
-                            RecordedBy = 9,
-                            Status = 2,
+                            RecordedBy = 7,
+                            Status = 3,
                             TeacherId = 59
                         },
                         new
                         {
                             TeacherAttendanceId = 60,
                             Date = new DateOnly(2025, 9, 3),
-                            RecordedBy = 3,
-                            Status = 1,
+                            RecordedBy = 5,
+                            Status = 3,
                             TeacherId = 60
                         },
                         new
                         {
                             TeacherAttendanceId = 61,
                             Date = new DateOnly(2025, 9, 2),
-                            RecordedBy = 4,
-                            Status = 3,
+                            RecordedBy = 8,
+                            Status = 1,
                             TeacherId = 61
                         },
                         new
                         {
                             TeacherAttendanceId = 62,
                             Date = new DateOnly(2025, 9, 1),
-                            RecordedBy = 1,
-                            Status = 2,
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 62
                         },
                         new
                         {
                             TeacherAttendanceId = 63,
                             Date = new DateOnly(2025, 8, 31),
-                            RecordedBy = 5,
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 63
                         },
@@ -17370,15 +17816,15 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 64,
                             Date = new DateOnly(2025, 8, 30),
-                            RecordedBy = 6,
-                            Status = 3,
+                            RecordedBy = 10,
+                            Status = 1,
                             TeacherId = 64
                         },
                         new
                         {
                             TeacherAttendanceId = 65,
                             Date = new DateOnly(2025, 8, 29),
-                            RecordedBy = 5,
+                            RecordedBy = 1,
                             Status = 1,
                             TeacherId = 65
                         },
@@ -17386,23 +17832,23 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 66,
                             Date = new DateOnly(2025, 8, 28),
-                            RecordedBy = 2,
-                            Status = 3,
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 66
                         },
                         new
                         {
                             TeacherAttendanceId = 67,
                             Date = new DateOnly(2025, 8, 27),
-                            RecordedBy = 4,
-                            Status = 2,
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 67
                         },
                         new
                         {
                             TeacherAttendanceId = 68,
                             Date = new DateOnly(2025, 8, 26),
-                            RecordedBy = 7,
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 68
                         },
@@ -17410,39 +17856,39 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 69,
                             Date = new DateOnly(2025, 8, 25),
-                            RecordedBy = 10,
-                            Status = 1,
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 69
                         },
                         new
                         {
                             TeacherAttendanceId = 70,
                             Date = new DateOnly(2025, 8, 24),
-                            RecordedBy = 5,
-                            Status = 3,
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 70
                         },
                         new
                         {
                             TeacherAttendanceId = 71,
                             Date = new DateOnly(2025, 8, 23),
-                            RecordedBy = 3,
-                            Status = 2,
+                            RecordedBy = 10,
+                            Status = 1,
                             TeacherId = 71
                         },
                         new
                         {
                             TeacherAttendanceId = 72,
                             Date = new DateOnly(2025, 8, 22),
-                            RecordedBy = 4,
-                            Status = 2,
+                            RecordedBy = 10,
+                            Status = 3,
                             TeacherId = 72
                         },
                         new
                         {
                             TeacherAttendanceId = 73,
                             Date = new DateOnly(2025, 8, 21),
-                            RecordedBy = 5,
+                            RecordedBy = 10,
                             Status = 2,
                             TeacherId = 73
                         },
@@ -17450,31 +17896,31 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 74,
                             Date = new DateOnly(2025, 8, 20),
-                            RecordedBy = 9,
-                            Status = 2,
+                            RecordedBy = 4,
+                            Status = 3,
                             TeacherId = 74
                         },
                         new
                         {
                             TeacherAttendanceId = 75,
                             Date = new DateOnly(2025, 8, 19),
-                            RecordedBy = 3,
-                            Status = 3,
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 75
                         },
                         new
                         {
                             TeacherAttendanceId = 76,
                             Date = new DateOnly(2025, 8, 18),
-                            RecordedBy = 5,
-                            Status = 2,
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 76
                         },
                         new
                         {
                             TeacherAttendanceId = 77,
                             Date = new DateOnly(2025, 8, 17),
-                            RecordedBy = 2,
+                            RecordedBy = 3,
                             Status = 2,
                             TeacherId = 77
                         },
@@ -17482,95 +17928,95 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 78,
                             Date = new DateOnly(2025, 8, 16),
-                            RecordedBy = 7,
-                            Status = 1,
+                            RecordedBy = 2,
+                            Status = 3,
                             TeacherId = 78
                         },
                         new
                         {
                             TeacherAttendanceId = 79,
                             Date = new DateOnly(2025, 8, 15),
-                            RecordedBy = 8,
-                            Status = 3,
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 79
                         },
                         new
                         {
                             TeacherAttendanceId = 80,
                             Date = new DateOnly(2025, 8, 14),
-                            RecordedBy = 5,
-                            Status = 2,
+                            RecordedBy = 3,
+                            Status = 3,
                             TeacherId = 80
                         },
                         new
                         {
                             TeacherAttendanceId = 81,
                             Date = new DateOnly(2025, 8, 13),
-                            RecordedBy = 7,
-                            Status = 1,
+                            RecordedBy = 5,
+                            Status = 2,
                             TeacherId = 81
                         },
                         new
                         {
                             TeacherAttendanceId = 82,
                             Date = new DateOnly(2025, 8, 12),
-                            RecordedBy = 9,
-                            Status = 3,
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 82
                         },
                         new
                         {
                             TeacherAttendanceId = 83,
                             Date = new DateOnly(2025, 8, 11),
-                            RecordedBy = 8,
-                            Status = 2,
+                            RecordedBy = 1,
+                            Status = 3,
                             TeacherId = 83
                         },
                         new
                         {
                             TeacherAttendanceId = 84,
                             Date = new DateOnly(2025, 8, 10),
-                            RecordedBy = 1,
-                            Status = 3,
+                            RecordedBy = 3,
+                            Status = 2,
                             TeacherId = 84
                         },
                         new
                         {
                             TeacherAttendanceId = 85,
                             Date = new DateOnly(2025, 8, 9),
-                            RecordedBy = 10,
-                            Status = 1,
+                            RecordedBy = 2,
+                            Status = 2,
                             TeacherId = 85
                         },
                         new
                         {
                             TeacherAttendanceId = 86,
                             Date = new DateOnly(2025, 8, 8),
-                            RecordedBy = 9,
-                            Status = 3,
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 86
                         },
                         new
                         {
                             TeacherAttendanceId = 87,
                             Date = new DateOnly(2025, 8, 7),
-                            RecordedBy = 9,
-                            Status = 1,
+                            RecordedBy = 2,
+                            Status = 2,
                             TeacherId = 87
                         },
                         new
                         {
                             TeacherAttendanceId = 88,
                             Date = new DateOnly(2025, 8, 6),
-                            RecordedBy = 7,
-                            Status = 1,
+                            RecordedBy = 2,
+                            Status = 3,
                             TeacherId = 88
                         },
                         new
                         {
                             TeacherAttendanceId = 89,
                             Date = new DateOnly(2025, 8, 5),
-                            RecordedBy = 9,
+                            RecordedBy = 4,
                             Status = 3,
                             TeacherId = 89
                         },
@@ -17578,7 +18024,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 90,
                             Date = new DateOnly(2025, 8, 4),
-                            RecordedBy = 8,
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 90
                         },
@@ -17586,7 +18032,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 91,
                             Date = new DateOnly(2025, 8, 3),
-                            RecordedBy = 10,
+                            RecordedBy = 5,
                             Status = 2,
                             TeacherId = 91
                         },
@@ -17594,7 +18040,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 92,
                             Date = new DateOnly(2025, 8, 2),
-                            RecordedBy = 7,
+                            RecordedBy = 3,
                             Status = 3,
                             TeacherId = 92
                         },
@@ -17602,7 +18048,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 93,
                             Date = new DateOnly(2025, 8, 1),
-                            RecordedBy = 10,
+                            RecordedBy = 8,
                             Status = 2,
                             TeacherId = 93
                         },
@@ -17618,16 +18064,16 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 95,
                             Date = new DateOnly(2025, 7, 30),
-                            RecordedBy = 9,
-                            Status = 2,
+                            RecordedBy = 1,
+                            Status = 3,
                             TeacherId = 95
                         },
                         new
                         {
                             TeacherAttendanceId = 96,
                             Date = new DateOnly(2025, 7, 29),
-                            RecordedBy = 3,
-                            Status = 3,
+                            RecordedBy = 9,
+                            Status = 2,
                             TeacherId = 96
                         },
                         new
@@ -17642,7 +18088,7 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 98,
                             Date = new DateOnly(2025, 7, 27),
-                            RecordedBy = 4,
+                            RecordedBy = 1,
                             Status = 2,
                             TeacherId = 98
                         },
@@ -17650,16 +18096,16 @@ namespace Ratel_Api.Migrations
                         {
                             TeacherAttendanceId = 99,
                             Date = new DateOnly(2025, 7, 26),
-                            RecordedBy = 6,
-                            Status = 2,
+                            RecordedBy = 9,
+                            Status = 1,
                             TeacherId = 99
                         },
                         new
                         {
                             TeacherAttendanceId = 100,
                             Date = new DateOnly(2025, 7, 25),
-                            RecordedBy = 5,
-                            Status = 1,
+                            RecordedBy = 4,
+                            Status = 3,
                             TeacherId = 100
                         });
                 });
@@ -17742,13 +18188,13 @@ namespace Ratel_Api.Migrations
                     b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
                         .WithMany("AppreciationAndGrades")
                         .HasForeignKey("AppreciationID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.GradesType", "GradesType")
                         .WithMany("AppreciationAndGrades")
                         .HasForeignKey("GradeTypeID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Appreciation");
@@ -17889,11 +18335,13 @@ namespace Ratel_Api.Migrations
                 {
                     b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
                         .WithMany("HalaqaManhajs")
-                        .HasForeignKey("HalaqaId");
+                        .HasForeignKey("HalaqaId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("HalaqaManhajs")
-                        .HasForeignKey("ManahjID");
+                        .HasForeignKey("ManahjID")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Halaqa");
 
