@@ -34,17 +34,16 @@ namespace Ratel_Api.Services
 
 
         public async Task<ApiResponse<PagedResponse<GetUserDto>>> GetAllAsync(
-        string? name = null,
-        int page = 1,
-        int pageSize = 10,
-        CancellationToken ct = default)
+            string? name = null,
+            int page = 1,
+            int pageSize = 10,
+            CancellationToken ct = default)
         {
-
             _logger.LogInformation("Fetching users with filters and pagination");
 
             var query = _userManager.Users
                 .Include(u => u.Person)
-                    .ThenInclude(e => e.Teachers)
+                    .ThenInclude(p => p.Teachers) 
                 .AsNoTracking()
                 .AsQueryable();
 
@@ -64,18 +63,29 @@ namespace Ratel_Api.Services
                 .ToListAsync(ct);
 
             var dtos = new List<GetUserDto>();
+
             foreach (var user in users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
 
-                var teacher = user.Person?.Teachers.FirstOrDefault();
+                var teacher = user.Person?.Teachers?.FirstOrDefault();
                 TeacherDto? teacherDto = null;
+
                 if (teacher != null)
                 {
                     teacherDto = new TeacherDto
                     {
                         TeacherId = teacher.TeacherId,
-                        AmountOfMemorization = teacher.AmountOfMemorization
+                        AmountOfMemorization = teacher.AmountOfMemorization,
+                        JobTitle = teacher.JobTitle,
+                        Education = teacher.Education,
+                        Experience = teacher.Experience,
+                        Courses = teacher.Courses,
+                        NationalId = teacher.NationalId,
+                        MaritalStatus = teacher.MaritalStatus,
+                        MemorizationLevel = teacher.MemorizationLevel,
+                        PassportNumber = teacher.PassportNumber,
+                        IsMojaz = teacher.IsMojaz
                     };
 
                     if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
@@ -93,6 +103,7 @@ namespace Ratel_Api.Services
                     FullName = user.Person?.FullName,
                     PhoneNumber = user.PhoneNumber,
                     Address = user.Person?.Address,
+                    IsMojaz = teacher?.IsMojaz ?? false,
                     Roles = roles.ToList(),
                     Teacher = teacherDto
                 };
@@ -103,19 +114,17 @@ namespace Ratel_Api.Services
             var paginated = PagedResponse<GetUserDto>.Success(dtos, totalCount, page, pageSize);
 
             return ApiResponse<PagedResponse<GetUserDto>>.Success(paginated, "Users retrieved successfully.");
-
-
         }
+
 
         public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
         {
-
             if (string.IsNullOrWhiteSpace(id))
                 return ApiResponse<GetUserDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
             var user = await _userManager.Users
                 .Include(u => u.Person)
-                        .ThenInclude(e => e.Teachers)
+                    .ThenInclude(p => p.Teachers) 
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id, ct);
 
@@ -124,7 +133,7 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teachers.FirstOrDefault();
+            var teacher = user.Person?.Teachers?.FirstOrDefault();
             TeacherDto? teacherDto = null;
 
             if (teacher != null)
@@ -132,7 +141,16 @@ namespace Ratel_Api.Services
                 teacherDto = new TeacherDto
                 {
                     TeacherId = teacher.TeacherId,
-                    AmountOfMemorization = teacher.AmountOfMemorization
+                    AmountOfMemorization = teacher.AmountOfMemorization,
+                    JobTitle = teacher.JobTitle,
+                    Education = teacher.Education,
+                    Experience = teacher.Experience,
+                    Courses = teacher.Courses,
+                    NationalId = teacher.NationalId,
+                    MaritalStatus = teacher.MaritalStatus,
+                    MemorizationLevel = teacher.MemorizationLevel,
+                    PassportNumber = teacher.PassportNumber,
+                    IsMojaz = teacher.IsMojaz
                 };
 
                 if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
@@ -143,6 +161,7 @@ namespace Ratel_Api.Services
                 if (roles.Contains("معلم") || roles.Contains("معلمة"))
                     _logger.LogWarning("User {UserId} has a teacher role but no Teacher record exists.", id);
             }
+
             var dto = new GetUserDto
             {
                 Id = user.Id,
@@ -150,25 +169,23 @@ namespace Ratel_Api.Services
                 UserName = user.UserName,
                 PhoneNumber = user.PhoneNumber,
                 Address = user.Person?.Address,
-                IsMojaz = user.Person?.Teachers.FirstOrDefault()?.IsMojaz ?? false,
+                IsMojaz = teacher?.IsMojaz ?? false, 
                 Roles = roles.ToList(),
                 Teacher = teacherDto
             };
 
             return ApiResponse<GetUserDto>.Success(dto, "User retrieved successfully.");
-
         }
+
 
         public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(string id, CancellationToken ct = default)
         {
-
-
             if (string.IsNullOrWhiteSpace(id))
                 return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
             var user = await _userManager.Users
                 .Include(u => u.Person)
-                        .ThenInclude(e => e.Teachers)
+                    .ThenInclude(p => p.Teachers)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id, ct);
 
@@ -177,7 +194,7 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teachers.FirstOrDefault();
+            var teacher = user.Person?.Teachers?.FirstOrDefault();
             TeacherDto? teacherDto = null;
 
             if (teacher != null)
@@ -185,7 +202,16 @@ namespace Ratel_Api.Services
                 teacherDto = new TeacherDto
                 {
                     TeacherId = teacher.TeacherId,
-                    AmountOfMemorization = teacher.AmountOfMemorization
+                    AmountOfMemorization = teacher.AmountOfMemorization,
+                    JobTitle = teacher.JobTitle,
+                    Education = teacher.Education,
+                    Experience = teacher.Experience,
+                    Courses = teacher.Courses,
+                    NationalId = teacher.NationalId,
+                    MaritalStatus = teacher.MaritalStatus,
+                    MemorizationLevel = teacher.MemorizationLevel,
+                    PassportNumber = teacher.PassportNumber,
+                    IsMojaz = teacher.IsMojaz
                 };
 
                 if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
@@ -204,20 +230,20 @@ namespace Ratel_Api.Services
                 Email = user.Email,
                 PhoneNumber = user.PhoneNumber,
                 Address = user.Person?.Address,
-                IsMojaz = ?? false,
-                NationalId = user.Person?.Employee?.NationalId,
-                MaritalStatus = user.Person?.Employee?.MaritalStatus,
-                Education = user.Person?.Employee?.Education,
-                JobTitle = user.Person?.Employee?.JobTitle,
-                MemorizationLevel = user.Person?.Employee?.MemorizationLevel,
-                PassportNumber = user.Person?.Employee?.PassportNumber,
+                IsMojaz = teacher?.IsMojaz ?? false,
+                NationalId = teacher?.NationalId,
+                MaritalStatus = teacher?.MaritalStatus,
+                Education = teacher?.Education,
+                JobTitle = teacher?.JobTitle,
+                MemorizationLevel = teacher?.MemorizationLevel,
+                PassportNumber = teacher?.PassportNumber,
                 Roles = roles.ToList(),
                 Teacher = teacherDto
             };
 
             return ApiResponse<UserDetailsDto>.Success(dto, "User details retrieved successfully.");
-
         }
+
         public async Task<ApiResponse<ReturnUserDto>> AddAsync(AddUserDto dto, CancellationToken ct = default)
         {
             var strategy = _dbContext.Database.CreateExecutionStrategy();
@@ -235,9 +261,9 @@ namespace Ratel_Api.Services
 
                 if (await _userManager.Users
                     .Include(u => u.Person)
-                    .AnyAsync(u => u.Person.Employee.UserName == dto.UserName, ct))
+                    .AnyAsync(u => u.Person.FullName == dto.FullName && u.UserName == dto.UserName, ct))
                 {
-                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "User Name already in use.");
+                    return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest, "User name already in use.");
                 }
 
                 await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);
@@ -252,21 +278,6 @@ namespace Ratel_Api.Services
                         BirthDate = dto.BirthDate
                     };
 
-                    var employee = new Employee
-                    {
-                        JobTitle = dto.JobTitle,
-                        Education = dto.Education,
-                        Experience = dto.Experience,
-                        Courses = dto.Courses,
-                        NationalId = dto.NationalId,
-                        MaritalStatus = dto.MaritalStatus,
-                        MemorizationLevel = dto.MemorizationLevel,
-                        PassportNumber = dto.PassportNumber,
-                        IsMojaz = dto.IsMojaz,
-                        UserName = dto.UserName,
-                        Person = person
-                    };
-
                     var user = new AppUser
                     {
                         Email = dto.Email,
@@ -278,8 +289,10 @@ namespace Ratel_Api.Services
                     if (!result.Succeeded)
                     {
                         await transaction.RollbackAsync(ct);
-                        return ApiResponse<ReturnUserDto>.Error(HttpStatusCode.BadRequest,
-                            string.Join("; ", result.Errors.Select(e => e.Description)));
+                        return ApiResponse<ReturnUserDto>.Error(
+                            HttpStatusCode.BadRequest,
+                            string.Join("; ", result.Errors.Select(e => e.Description))
+                        );
                     }
 
                     if (dto.Roles?.Any() == true)
@@ -300,10 +313,17 @@ namespace Ratel_Api.Services
                             var teacher = new Teacher
                             {
                                 AmountOfMemorization = dto.MemorizationLevel ?? "غير محدد",
+                                JobTitle = dto.JobTitle,
+                                Education = dto.Education,
+                                Experience = dto.Experience,
+                                Courses = dto.Courses,
+                                NationalId = dto.NationalId,
+                                MaritalStatus = dto.MaritalStatus,
+                                MemorizationLevel = dto.MemorizationLevel,
+                                PassportNumber = dto.PassportNumber,
+                                IsMojaz = dto.IsMojaz,
                                 UserId = user.Id,
-                                //Employee = employee,
                                 Person = person
-
                             };
 
                             _dbContext.Teachers.Add(teacher);
@@ -347,6 +367,7 @@ namespace Ratel_Api.Services
 
 
 
+
         public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default)
         {
             var strategy = _dbContext.Database.CreateExecutionStrategy();
@@ -355,6 +376,7 @@ namespace Ratel_Api.Services
             {
                 var user = await _userManager.Users
                     .Include(u => u.Person)
+                        .ThenInclude(p => p.Teachers)
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
@@ -373,19 +395,6 @@ namespace Ratel_Api.Services
                         user.Person.FullName = dto.FullName ?? user.Person.FullName;
                         user.Person.Address = dto.Address ?? user.Person.Address;
                         user.Person.BirthDate = dto.BirthDate ?? user.Person.BirthDate;
-
-                        if (user.Person.Employee != null)
-                        {
-                            user.Person.Employee.JobTitle = dto.JobTitle ?? user.Person.Employee.JobTitle;
-                            user.Person.Employee.Education = dto.Education ?? user.Person.Employee.Education;
-                            user.Person.Employee.Experience = dto.Experience ?? user.Person.Employee.Experience;
-                            user.Person.Employee.Courses = dto.Courses ?? user.Person.Employee.Courses;
-                            user.Person.Employee.MaritalStatus = dto.MaritalStatus ?? user.Person.Employee.MaritalStatus;
-                            user.Person.Employee.MemorizationLevel = dto.MemorizationLevel ?? user.Person.Employee.MemorizationLevel;
-                            user.Person.Employee.PassportNumber = dto.PassportNumber ?? user.Person.Employee.PassportNumber;
-                            user.Person.Employee.IsMojaz = dto.IsMojaz;
-                            user.UserName = dto.UserName;
-                        }
                     }
 
                     var updateResult = await _userManager.UpdateAsync(user);
@@ -433,18 +442,34 @@ namespace Ratel_Api.Services
                         {
                             teacher = new Teacher
                             {
-                                AmountOfMemorization = dto.MemorizationLevel ?? user.Person?.Employee?.MemorizationLevel ?? "غير محدد",
+                                AmountOfMemorization = dto.MemorizationLevel ?? "غير محدد",
+                                JobTitle = dto.JobTitle,
+                                Education = dto.Education,
+                                Experience = dto.Experience,
+                                Courses = dto.Courses,
+                                NationalId = dto.NationalId,
+                                MaritalStatus = dto.MaritalStatus,
+                                MemorizationLevel = dto.MemorizationLevel,
+                                PassportNumber = dto.PassportNumber,
+                                IsMojaz = dto.IsMojaz,
                                 UserId = user.Id,
-                                PersonId = user.Person?.PersonId,
-                                EmployeeId = user.Person?.Employee?.EmployeeId
+                                PersonId = user.Person?.PersonId
                             };
                             _dbContext.Teachers.Add(teacher);
                         }
                         else
                         {
                             teacher.AmountOfMemorization = dto.MemorizationLevel ?? teacher.AmountOfMemorization;
+                            teacher.JobTitle = dto.JobTitle ?? teacher.JobTitle;
+                            teacher.Education = dto.Education ?? teacher.Education;
+                            teacher.Experience = dto.Experience ?? teacher.Experience;
+                            teacher.Courses = dto.Courses ?? teacher.Courses;
+                            teacher.NationalId = dto.NationalId ?? teacher.NationalId;
+                            teacher.MaritalStatus = dto.MaritalStatus ?? teacher.MaritalStatus;
+                            teacher.MemorizationLevel = dto.MemorizationLevel ?? teacher.MemorizationLevel;
+                            teacher.PassportNumber = dto.PassportNumber ?? teacher.PassportNumber;
+                            teacher.IsMojaz = dto.IsMojaz;
                             teacher.PersonId = user.Person?.PersonId;
-                            teacher.EmployeeId = user.Person?.Employee?.EmployeeId;
                         }
 
                         await _dbContext.SaveChangesAsync(ct);
@@ -492,7 +517,7 @@ namespace Ratel_Api.Services
             {
                 var user = await _userManager.Users
                     .Include(u => u.Person)
-                    .ThenInclude(p => p.Employee)
+                        .ThenInclude(p => p.Teachers)
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
@@ -502,12 +527,8 @@ namespace Ratel_Api.Services
 
                 try
                 {
-                    var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
-                    if (teacher != null)
-                        _dbContext.Teachers.Remove(teacher);
-
-                    if (user.Person?.Employee != null)
-                        _dbContext.Employees.Remove(user.Person.Employee);
+                    if (user.Person?.Teachers != null && user.Person.Teachers.Any())
+                        _dbContext.Teachers.RemoveRange(user.Person.Teachers);
 
                     if (user.Person != null)
                         _dbContext.People.Remove(user.Person);
@@ -532,6 +553,7 @@ namespace Ratel_Api.Services
                 }
             });
         }
+
 
 
     }
