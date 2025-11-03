@@ -186,12 +186,12 @@ namespace Ratel_Api.Helpers
         }
 
 
-        public static class StudentAttendanceRouting
+        public static class StudentAttendances
         {
             public const string Prefix = Rule + "student-attendance";
 
-            public const string Add = Prefix+"Add"  ;
-            public const string UpdateList = Prefix +"Update";
+            public const string Add = Prefix+"/Add"  ;
+            public const string UpdateList = Prefix +"/Update/{Id:int}";
 
             public const string HalaqaStatistics = Prefix + "/halaqa/{halaqaId:int}/statistics";
             public const string OverallStatistics = Prefix + "/overall-statistics";
@@ -209,11 +209,11 @@ namespace Ratel_Api.Helpers
 
 
 
-        public static class TeacherAttendance
+        public static class TeacherAttendances
         {
             public const string Prefix = Rule + "teacher-attendance";
 
-            public const string Add = Prefix+"Add";
+            public const string Add = Prefix+"/Add";
 
             public const string Update = Prefix + "/{id:int}/Update";
 
@@ -226,7 +226,7 @@ namespace Ratel_Api.Helpers
             public const string GetLogs = Prefix + "/logs/{teacherId:int}";
         }
 
-        public static class AppreciationAndGradesRouting
+        public static class AppreciationAndGrades
         {
             public const string Prefix = Rule + "AppreciationAndGrades";
             public const string Add = Prefix;

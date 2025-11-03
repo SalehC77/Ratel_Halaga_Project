@@ -24,7 +24,7 @@ namespace Ratel_Api.Controllers.V1
             _studentAttendanceService = studentAttendanceService;
         }
 
-        [HttpPost(Routing.StudentAttendanceRouting.Add)]
+        [HttpPost(Routing.StudentAttendances.Add)]
         [SwaggerOperation(Summary = "Add Student Attendance", Description = "Creates new attendance records for a list of students for the current day.")]
         [ProducesResponseType(typeof(List<AddStudentAttendanceDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -45,7 +45,7 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        [HttpPut(Routing.StudentAttendanceRouting.UpdateList)]
+        [HttpPut(Routing.StudentAttendances.UpdateList)]
         [SwaggerOperation(Summary = "Update Full Attendance List",
         Description = "Updates the entire attendance list sent in the body. The list must contain the StudentAttendanceId, HalaqaId, and Date for context.")]
         [ProducesResponseType(typeof(ApiResponse<List<GetStudentAttendanceDto>>), StatusCodes.Status200OK)]
@@ -67,7 +67,7 @@ namespace Ratel_Api.Controllers.V1
         }
 
 
-        [HttpGet( Routing.StudentAttendanceRouting.HalaqaStatistics)]
+        [HttpGet( Routing.StudentAttendances.HalaqaStatistics)]
         [SwaggerOperation(Summary = "Get All Halaqa Attendance Statists Async", Description = "Retrieves daily attendance statistics for a specific halaqa, with optional filtering and pagination.")]
         [ProducesResponseType(typeof(ApiResponse<PagedResponse<AttendanceDailyCountsDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -91,7 +91,7 @@ namespace Ratel_Api.Controllers.V1
 
        
 
-        [HttpGet(Routing.StudentAttendanceRouting.OverallStatistics)]
+        [HttpGet(Routing.StudentAttendances.OverallStatistics)]
         [SwaggerOperation(Summary = "Get Overall Attendance Statistics", Description = "Retrieves overall attendance rate for all halaqas.")]
         [ProducesResponseType(typeof(List<HalaqaOverallStatisticsDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -107,7 +107,7 @@ namespace Ratel_Api.Controllers.V1
             return BadRequest(result);
         }
 
-        [HttpGet(Routing.StudentAttendanceRouting.HalaqaStudentsPercentage)]
+        [HttpGet(Routing.StudentAttendances.HalaqaStudentsPercentage)]
         [SwaggerOperation(Summary = "Get Students Attendance Percentage by Halaqa", Description = "Retrieves a list of students with their attendance percentage for a specific halaqa.")]
         [ProducesResponseType(typeof(ApiResponse<List<StudentAttendancePercentageDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -125,7 +125,7 @@ namespace Ratel_Api.Controllers.V1
         }
 
     
-        [HttpGet(Routing.StudentAttendanceRouting.StudentPercentage)]
+        [HttpGet(Routing.StudentAttendances.StudentPercentage)]
         [SwaggerOperation(Summary = "Get Student Attendance Percentage", Description = "Retrieves the attendance percentage for a specific student.")]
         [ProducesResponseType(typeof(ApiResponse<decimal>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -144,7 +144,7 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        [HttpGet(Routing.StudentAttendanceRouting.HalaqaAttendanceEdit)]
+        [HttpGet(Routing.StudentAttendances.HalaqaAttendanceEdit)]
         [SwaggerOperation(Summary = "Get Existing Attendance Record for Editing or showing",
          Description = "Retrieves the pre-recorded attendance list for a halaqa on a specific date (or today). Returns 404 if no record exists.")]
         [ProducesResponseType(typeof(ApiResponse<List<GetStudentAttendanceDto>>), StatusCodes.Status200OK)]
@@ -165,7 +165,7 @@ namespace Ratel_Api.Controllers.V1
             return NotFound(result);
         }
 
-        [HttpGet(Routing.StudentAttendanceRouting.HalaqaAttendanceRecord)]
+        [HttpGet(Routing.StudentAttendances.HalaqaAttendanceRecord)]
         [SwaggerOperation(
             Summary = "Get Halaqa Attendance Records by Period",
             Description = "Retrieves all recorded attendance logs for a specific Halaqa, filtered by a time period (week, month, 2months, etc.)."
@@ -184,7 +184,7 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-        [HttpGet(Routing.StudentAttendanceRouting.TopStudents)]
+        [HttpGet(Routing.StudentAttendances.TopStudents)]
         [SwaggerOperation(
             Summary = "Get Top/Lowest Absent Students by Halaqa",
             Description = "Retrieves the top (most absent) or bottom (least absent/most present) students in a halaqa based on total absence count."

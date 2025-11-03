@@ -20,7 +20,7 @@ namespace Ratel_Api.Controllers.V1
             _logger = logger;
         }
 
-        [HttpGet(AppreciationAndGradesRouting.Get)]
+        [HttpGet(AppreciationAndGrades.Get)]
         [SwaggerOperation(Summary = "Retrieve all Appreciation and Grades", Description = "Retrieves all Appreciation and Grades records.")]
         [ProducesResponseType(typeof(IEnumerable<GetAppreciationAndGradesDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -31,7 +31,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(result);
         }
 
-        [HttpGet(AppreciationAndGradesRouting.GetById)]
+        [HttpGet(AppreciationAndGrades.GetById)]
         [SwaggerOperation(Summary = "Get Appreciation and Grades by ID", Description = "Retrieve a specific Appreciation and Grades record by its ID.")]
         [ProducesResponseType(typeof(GetAppreciationAndGradesDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -43,7 +43,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _service.GetAppreciationAndGradesByIdAsync(id, ct));
         }
 
-        [HttpPost(AppreciationAndGradesRouting.Add)]
+        [HttpPost(AppreciationAndGrades.Add)]
         [SwaggerOperation(Summary = "Add new Appreciation and Grades", Description = "Creates a new Appreciation and Grades record.")]
         [ProducesResponseType(typeof(AddAppreciationAndGradesDto), 201)]
         [ProducesResponseType(typeof(ProblemDetails), 400)]
@@ -55,7 +55,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _service.AddAppreciationAndGradesAsync(dto, ct));
         }
 
-        [HttpPut(AppreciationAndGradesRouting.Update)]
+        [HttpPut(AppreciationAndGrades.Update)]
         [SwaggerOperation(Summary = "Update Appreciation and Grades", Description = "Updates an existing Appreciation and Grades record.")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -69,7 +69,7 @@ namespace Ratel_Api.Controllers.V1
             return Response(await _service.UpdateAppreciationAndGradesByIdAsync(dto, ct));
         }
 
-        [HttpDelete(AppreciationAndGradesRouting.Delete)]
+        [HttpDelete(AppreciationAndGrades.Delete)]
         [SwaggerOperation(Summary = "Delete Appreciation and Grades", Description = "Deletes a specific Appreciation and Grades record by ID.")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]

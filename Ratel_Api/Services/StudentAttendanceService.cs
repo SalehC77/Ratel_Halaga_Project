@@ -36,64 +36,70 @@ namespace Ratel_Api.Services
             var firstDto = dtoList.First();
             var todayDate = DateOnly.FromDateTime(DateTime.Now);
 
-            await using var transaction = await _context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
+            var strategy = _context.Database.CreateExecutionStrategy();
 
-            try
+            return await strategy.ExecuteAsync(async () =>
             {
-                bool isRecorded = await _context.StudentAttendances
-                    .AsNoTracking()
-                    .AnyAsync(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate, ct);
+                await using var transaction = await _context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
 
-                if (isRecorded)
+                try
                 {
-                    _logger.LogWarning(" Attendance already recorded for Halaqa {HalaqaId} on {Date}", firstDto.HalaqaId, todayDate);
-                    return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.Conflict, "التحضير موجود بالفعل لهذا اليوم. يرجى التعديل.");
-                }
+                    bool isRecorded = await _context.StudentAttendances
+                        .AsNoTracking()
+                        .AnyAsync(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate, ct);
 
-                var newAttendances = dtoList.Select(dto => new StudentAttendance
-                {
-                    StudentId = dto.StudentId,
-                    HalaqaId = dto.HalaqaId,
-                    date = todayDate,
-                    AttendanceStatus = dto.AttendanceStatus
-                }).ToList();
-
-                await _context.StudentAttendances.AddRangeAsync(newAttendances, ct);
-                await _context.SaveChangesAsync(ct);
-                await transaction.CommitAsync(ct);
-
-                var studentIds = dtoList.Select(d => d.StudentId).ToHashSet();
-                var addedRecords = await _context.StudentAttendances
-                    .AsNoTracking()
-                    .Where(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate && studentIds.Contains(sa.StudentId))
-                    .Select(sa => new GetStudentAttendanceDto
+                    if (isRecorded)
                     {
-                        StudentAttendanceId = sa.StudentAttendanceId,
-                        StudentName = sa.Student != null ? (sa.Student.Person != null ? sa.Student.Person.FullName : "غير معروف") : "غير معروف",
+                        _logger.LogWarning("Attendance already recorded for Halaqa {HalaqaId} on {Date}", firstDto.HalaqaId, todayDate);
+                        return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.Conflict, "التحضير موجود بالفعل لهذا اليوم. يرجى التعديل.");
+                    }
 
-                        StudentId = sa.StudentId,
-                        HalaqaId = sa.HalaqaId,
-                        AttendanceStatus = sa.AttendanceStatus,
-                        Date = sa.date
-                    })
-                    .ToListAsync(ct);
+                    var newAttendances = dtoList.Select(dto => new StudentAttendance
+                    {
+                        StudentId = dto.StudentId,
+                        HalaqaId = dto.HalaqaId,
+                        date = todayDate,
+                        AttendanceStatus = dto.AttendanceStatus
+                    }).ToList();
 
-                _logger.LogInformation("Added {Count} attendance records successfully for Halaqa {HalaqaId}.", addedRecords.Count, firstDto.HalaqaId);
+                    await _context.StudentAttendances.AddRangeAsync(newAttendances, ct);
+                    await _context.SaveChangesAsync(ct);
 
-                return ApiResponse<List<GetStudentAttendanceDto>>.Success(addedRecords, "تم حفظ التحضير بنجاح.");
-            }
-            catch (DbUpdateException ex) when (ex.InnerException?.Message.Contains("UQ_StudentAttendance") == true)
-            {
-                await transaction.RollbackAsync(ct);
-                _logger.LogWarning(" Duplicate attendance prevented by unique constraint for Halaqa {HalaqaId}.", firstDto.HalaqaId);
-                return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.Conflict, "التحضير موجود بالفعل لهذا اليوم.");
-            }
-            catch (Exception ex)
-            {
-                await transaction.RollbackAsync(ct);
-                _logger.LogError(ex, " Unexpected error occurred while adding student attendance.");
-                return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.InternalServerError, "حدث خطأ غير متوقع أثناء الحفظ.");
-            }
+                    await transaction.CommitAsync(ct);
+
+                    var studentIds = dtoList.Select(d => d.StudentId).ToHashSet();
+                    var addedRecords = await _context.StudentAttendances
+                        .AsNoTracking()
+                        .Where(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate && studentIds.Contains(sa.StudentId))
+                        .Select(sa => new GetStudentAttendanceDto
+                        {
+                            StudentAttendanceId = sa.StudentAttendanceId,
+                            StudentName = sa.Student != null ? (sa.Student.Person != null ? sa.Student.Person.FullName : "غير معروف") : "غير معروف",
+                            StudentId = sa.StudentId,
+                            HalaqaId = sa.HalaqaId,
+                            AttendanceStatus = sa.AttendanceStatus,
+                            Date = sa.date
+                        })
+                        .ToListAsync(ct);
+
+                    _logger.LogInformation("Added {Count} attendance records successfully for Halaqa {HalaqaId}.", addedRecords.Count, firstDto.HalaqaId);
+
+                    return ApiResponse<List<GetStudentAttendanceDto>>.Success(addedRecords, "تم حفظ التحضير بنجاح.");
+                }
+                catch (DbUpdateException ex) when (ex.InnerException?.Message.Contains("UQ_StudentAttendance") == true)
+                {
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogWarning("Duplicate attendance prevented by unique constraint for Halaqa {HalaqaId}.", firstDto.HalaqaId);
+                    return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.Conflict, "التحضير موجود بالفعل لهذا اليوم.");
+                }
+                catch (Exception ex)
+                {
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogError(ex, "Unexpected error occurred while adding student attendance.");
+                    return ApiResponse<List<GetStudentAttendanceDto>>.Error(HttpStatusCode.InternalServerError, "حدث خطأ غير متوقع أثناء الحفظ.");
+                }
+            });
+
         }
 
 
@@ -109,73 +115,77 @@ namespace Ratel_Api.Services
             var halaqaId = firstDto.HalaqaId;
             var targetDate = firstDto.Date;
 
-            await using var transaction = await _context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
+            var strategy = _context.Database.CreateExecutionStrategy();
 
-            try
+            return await strategy.ExecuteAsync(async () =>
             {
-                var attendanceIds = dtoList.Select(d => d.StudentAttendanceId).ToHashSet();
-                var updateMap = dtoList.ToDictionary(d => d.StudentAttendanceId, d => d.AttendanceStatus);
+                await using var transaction = await _context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
 
-
-                var existingAttendances = await _context.StudentAttendances
-                    .Where(sa => attendanceIds.Contains(sa.StudentAttendanceId)
-                                 && sa.HalaqaId == halaqaId
-                                 && sa.date == targetDate)
-                    .ToListAsync(ct);
-
-                if (existingAttendances.Count != dtoList.Count)
+                try
                 {
-                    _logger.LogWarning("Mismatch in record count for update — expected {Expected}, found {Found}",
-                        dtoList.Count, existingAttendances.Count);
+                    var attendanceIds = dtoList.Select(d => d.StudentAttendanceId).ToHashSet();
+                    var updateMap = dtoList.ToDictionary(d => d.StudentAttendanceId, d => d.AttendanceStatus);
 
+                    var existingAttendances = await _context.StudentAttendances
+                        .Where(sa => attendanceIds.Contains(sa.StudentAttendanceId)
+                                     && sa.HalaqaId == halaqaId
+                                     && sa.date == targetDate)
+                        .ToListAsync(ct);
+
+                    if (existingAttendances.Count != dtoList.Count)
+                    {
+                        _logger.LogWarning("Mismatch in record count for update — expected {Expected}, found {Found}",
+                            dtoList.Count, existingAttendances.Count);
+
+                        return ApiResponse<List<GetStudentAttendanceDto>>.Error(
+                            HttpStatusCode.NotFound,
+                            $"فشل التعديل: لم يتم العثور على جميع سجلات التحضير المطلوبة للحلقة {halaqaId} في تاريخ {targetDate}.");
+                    }
+
+                    foreach (var existing in existingAttendances)
+                    {
+                        if (updateMap.TryGetValue(existing.StudentAttendanceId, out var newStatus))
+                            existing.AttendanceStatus = newStatus;
+                    }
+
+                    await _context.SaveChangesAsync(ct);
+                    await transaction.CommitAsync(ct);
+
+                    var updatedRecords = existingAttendances.Select(sa => new GetStudentAttendanceDto
+                    {
+                        StudentAttendanceId = sa.StudentAttendanceId,
+                        StudentName = sa.Student?.Person?.FullName ?? "غير معروف",
+                        StudentId = sa.StudentId,
+                        HalaqaId = sa.HalaqaId,
+                        AttendanceStatus = sa.AttendanceStatus,
+                        Date = sa.date
+                    }).ToList();
+
+                    _logger.LogInformation("Successfully updated {Count} attendance records for Halaqa {HalaqaId}.",
+                        updatedRecords.Count, halaqaId);
+
+                    return ApiResponse<List<GetStudentAttendanceDto>>.Success(
+                        updatedRecords,
+                        "تم تعديل سجل التحضير بنجاح.");
+                }
+                catch (DbUpdateConcurrencyException ex)
+                {
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogWarning(ex, "Concurrency conflict detected during update (possible race condition).");
                     return ApiResponse<List<GetStudentAttendanceDto>>.Error(
-                        HttpStatusCode.NotFound,
-                        $"فشل التعديل: لم يتم العثور على جميع سجلات التحضير المطلوبة للحلقة {halaqaId} في تاريخ {targetDate}.");
+                        HttpStatusCode.Conflict,
+                        "تم تعديل نفس البيانات من قبل مستخدم آخر، يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى.");
                 }
-
-
-                foreach (var existing in existingAttendances)
+                catch (Exception ex)
                 {
-                    if (updateMap.TryGetValue(existing.StudentAttendanceId, out var newStatus))
-                        existing.AttendanceStatus = newStatus;
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogError(ex, "Unexpected error while updating student attendance.");
+                    return ApiResponse<List<GetStudentAttendanceDto>>.Error(
+                        HttpStatusCode.InternalServerError,
+                        "حدث خطأ غير متوقع أثناء حفظ التعديلات.");
                 }
+            });
 
-                await _context.SaveChangesAsync(ct);
-                await transaction.CommitAsync(ct);
-
-                var updatedRecords = existingAttendances.Select(sa => new GetStudentAttendanceDto
-                {
-                    StudentAttendanceId = sa.StudentAttendanceId,
-                    StudentName = sa.Student?.Person?.FullName ?? "غير معروف",
-                    StudentId = sa.StudentId,
-                    HalaqaId = sa.HalaqaId,
-                    AttendanceStatus = sa.AttendanceStatus,
-                    Date = sa.date
-                }).ToList();
-
-                _logger.LogInformation("Successfully updated {Count} attendance records for Halaqa {HalaqaId}.",
-                    updatedRecords.Count, halaqaId);
-
-                return ApiResponse<List<GetStudentAttendanceDto>>.Success(
-                    updatedRecords,
-                    "تم تعديل سجل التحضير بنجاح.");
-            }
-            catch (DbUpdateConcurrencyException ex)
-            {
-                await transaction.RollbackAsync(ct);
-                _logger.LogWarning(ex, "Concurrency conflict detected during update (possible race condition).");
-                return ApiResponse<List<GetStudentAttendanceDto>>.Error(
-                    HttpStatusCode.Conflict,
-                    "تم تعديل نفس البيانات من قبل مستخدم آخر، يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى.");
-            }
-            catch (Exception ex)
-            {
-                await transaction.RollbackAsync(ct);
-                _logger.LogError(ex, "Unexpected error while updating student attendance.");
-                return ApiResponse<List<GetStudentAttendanceDto>>.Error(
-                    HttpStatusCode.InternalServerError,
-                    "حدث خطأ غير متوقع أثناء حفظ التعديلات.");
-            }
         }
 
 

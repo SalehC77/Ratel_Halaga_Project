@@ -19,7 +19,7 @@ namespace Ratel_Api.Controllers.V1
             _teacherAttendanceService = teacherAttendanceService;
         }
 
-        [HttpPost(Routing.TeacherAttendance.Add)]
+        [HttpPost(Routing.TeacherAttendances.Add)]
         [SwaggerOperation(Summary = "Add teacher attendance", Description = "Adds a new teacher attendance record.")]
         [ProducesResponseType(typeof(GetTeacherAttendanceDto), 201)]
         [ProducesResponseType(typeof(ProblemDetails), 400)]
@@ -30,7 +30,7 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-        [HttpPut( Routing.TeacherAttendance.Update)]
+        [HttpPut( Routing.TeacherAttendances.Update)]
         [SwaggerOperation(Summary = "Update teacher attendance", Description = "Updates an existing teacher attendance record.")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -42,7 +42,7 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        [HttpGet(Routing.TeacherAttendance.GetDaily)]
+        [HttpGet(Routing.TeacherAttendances.GetDaily)]
         [SwaggerOperation(Summary = "Get daily teacher attendance", Description = "Retrieve teacher attendance records for a specific day.")]
         [ProducesResponseType(typeof(IEnumerable<GetTeacherAttendanceDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -52,7 +52,7 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-        [HttpGet(Routing.TeacherAttendance.GetPercentage)]
+        [HttpGet(Routing.TeacherAttendances.GetPercentage)]
         [SwaggerOperation(Summary = "Get teacher attendance percentage", Description = "Calculate attendance percentage for a specific teacher.")]
         [ProducesResponseType(typeof(decimal), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -62,7 +62,7 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-        [HttpGet(Routing.TeacherAttendance.GetStatistics)]
+        [HttpGet(Routing.TeacherAttendances.GetStatistics)]
         [SwaggerOperation(Summary = "Get overall teachers attendance statistics", Description = "Retrieve attendance statistics for all teachers.")]
         [ProducesResponseType(typeof(List<AllTeachersAttendanceStatistcs>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -75,7 +75,7 @@ namespace Ratel_Api.Controllers.V1
 
 
 
-        [HttpGet(Routing.TeacherAttendance.GetLogs)]
+        [HttpGet(Routing.TeacherAttendances.GetLogs)]
         [SwaggerOperation(Summary = "Get paginated teacher attendance records", Description = "Retrieve paginated attendance records for a specific teacher.")]
         [ProducesResponseType(typeof(PagedResponse<TeacharAttendanceStatistsDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]

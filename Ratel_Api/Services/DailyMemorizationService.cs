@@ -27,7 +27,7 @@ public class DailyMemorizationService : IDailyMemorizationService
     {
         var approjection = _context.AppreciationAndGrades
             .Include(x => x.Appreciation)
-            .SingleOrDefault(x => x.GradeTypeID == (int)EnTypeMistake.Memorization && grade <= x.MaximumScore && grade >= x.MinimumScore);
+            .SingleOrDefault(x => x.GradeTypeID == (int)EnTypeMistake.Memorization && grade >= x.MaximumScore && grade <= x.MinimumScore);
 
         return approjection?.Appreciation?.AppreciationName ?? "بدون تقدير";
 
