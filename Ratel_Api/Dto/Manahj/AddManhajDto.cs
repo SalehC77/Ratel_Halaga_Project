@@ -23,9 +23,12 @@ namespace Ratel_Api.Dto.Manahj
         [StringLength(1000, ErrorMessage = "الأهداف لا يمكن أن تتجاوز 1000 حرف")]
         public string Goals { get; set; }
 
-        [Required(ErrorMessage =" صورة المنهج مطلوب")]
+        [Required(ErrorMessage =("pdf المنهج مطلوب"))]
         [DataType(DataType.Upload)]
         public IFormFile PdfFile { get; set; }
+        [Required(ErrorMessage = " صورة المنهج مطلوب")]
+        [DataType(DataType.Upload)]
+        public IFormFile? ImageFile { get; set; }
 
 
     }

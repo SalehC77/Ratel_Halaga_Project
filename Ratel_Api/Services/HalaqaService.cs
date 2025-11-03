@@ -7,6 +7,7 @@ using Ratel_Api.Entities;
 using Ratel_Api.enums;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
+using System.Linq;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -25,19 +26,20 @@ namespace Ratel_Api.Services
             _logger = logger;
         }
         public async Task<ApiResponse<PagedResponse<GetHalaqaDto>>> GetAllAsync(
-                string? name = null,
-                int? academicYearId = null,
-                int? teacherId=null,
-                int page = 1,
-                int pageSize = 10,
-                CancellationToken ct = default)
+        string? name = null,
+        int? academicYearId = null,
+        int? teacherId = null,
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching all Halaqat with filters and pagination");
 
             var query = _context.Halaqas
-                .Include(h => h.Teacher)
+                .Include(h => h.Teacher).ThenInclude(t => t.Person)
                 .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
                 .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
+                .Include(h => h.Students) 
                 .AsNoTracking()
                 .AsQueryable();
 
@@ -46,6 +48,7 @@ namespace Ratel_Api.Services
 
             if (academicYearId.HasValue)
                 query = query.Where(h => h.AcademicYearId == academicYearId);
+
             if (teacherId.HasValue)
                 query = query.Where(h => h.TeacherId == teacherId);
 
@@ -55,17 +58,52 @@ namespace Ratel_Api.Services
                 return ApiResponse<PagedResponse<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
 
             var halaqat = await query
-                .OrderBy(h => h.Name) 
+                .OrderBy(h => h.Name)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync(ct);
 
             var result = GetHalaqaDto.CreateList(halaqat);
 
+            foreach (var halaqa in halaqat)
+            {
+                var totalSessions = await _context.StudentAttendances
+                    .Where(a => a.HalaqaId == halaqa.HalaqaId)
+                    .Select(a => a.date)
+                    .Distinct()
+                    .CountAsync(ct);
+
+                if (totalSessions == 0)
+                    continue;
+
+                var attendancePerStudent = await _context.StudentAttendances
+                    .Where(a => a.HalaqaId == halaqa.HalaqaId)
+                    .GroupBy(a => a.StudentId)
+                    .Select(g => new
+                    {
+                        StudentId = g.Key,
+                        Presents = g.Count(x => x.AttendanceStatus == AttendanceStatus.Present)
+                    })
+                    .ToListAsync(ct);
+
+                var percentages = attendancePerStudent
+                    .Select(a => Math.Round((decimal)a.Presents * 100m / totalSessions, 2))
+                    .ToList();
+
+                var avgAttendance = percentages.Any()
+                    ? Math.Round(percentages.Average(), 2)
+                    : 0m;
+
+                var dto = result.FirstOrDefault(r => r.HalaqaId == halaqa.HalaqaId);
+                if (dto != null)
+                    dto.AverageAttendancePercentage = avgAttendance;
+            }
+
             var paginated = PagedResponse<GetHalaqaDto>.Success(result, totalCount, page, pageSize);
 
             return ApiResponse<PagedResponse<GetHalaqaDto>>.Success(paginated);
         }
+
         public async Task<ApiResponse<GetHalaqaDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
             _logger.LogInformation("Fetching halaqa {Id}", id);
@@ -157,7 +195,7 @@ namespace Ratel_Api.Services
             {
                 HalaqaId = halaqa.HalaqaId,
                 Name = halaqa.Name,
-                Period = int.TryParse(halaqa.Period, out var periodVal) ? periodVal : 0,
+                Period = halaqa.Period,
 
                 TeacherName = halaqa.Teacher?.Person?.FullName ?? "غير محدد",
                 AcademicYearName = halaqa.AcademicYear?.AcademicYear1 ?? "غير محدد",

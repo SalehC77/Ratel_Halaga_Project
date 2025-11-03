@@ -1,4 +1,6 @@
-﻿namespace Ratel_Api.Dto.Manahj
+﻿using System.Security.Cryptography.Pkcs;
+
+namespace Ratel_Api.Dto.Manahj
 {
     public class GetManhajDto
     {
@@ -9,6 +11,7 @@
         public string? PdfFilePath { get; set; }
         public string? TargetAudionce { get; set; }
         public string? Goals { get; set; }
+        public string? ImageUrl { get; set; }
 
 
     }

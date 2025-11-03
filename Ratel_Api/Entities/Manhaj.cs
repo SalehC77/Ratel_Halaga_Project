@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Ratel_Api.Entities;
@@ -21,6 +22,9 @@ public  class Manhaj
     public string TargetAudionce { get; set; }
 
     public string Goals { get; set; }
+
+    [MaxLength(500)]
+    public string? ImageUrl { get; set; }
 
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();

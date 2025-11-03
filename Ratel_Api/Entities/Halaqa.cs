@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ratel_Api.Dto.Halaga;
+using System;
 using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;
@@ -16,6 +17,7 @@ public partial class Halaqa
     public int AcademicYearId { get; set; }
 
     public int Capacity { get; set; }
+    public HalaqaStatus Status { get; set; }
 
     public virtual AcademicYear AcademicYear { get; set; }
 

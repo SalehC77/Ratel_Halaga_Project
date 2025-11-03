@@ -11,7 +11,7 @@ namespace Ratel_Api.Dto.Halaga
         [StringLength(30, MinimumLength = 3, ErrorMessage = "اسم الحلقة يجب أن يكون بين 3 و 30 حرفًا")]
         public string Name { get; set; }
         [Required(ErrorMessage = "فترة الحلقة مطلوبة")]
-        public int Period { get; set; }
+        public string Period { get; set; }
         [Required(ErrorMessage = "يجب اختيار المعلمة")]
         public string TeacherName { get; set; }
         [Required(ErrorMessage = "السنة الدراسية مطلوبة")]
