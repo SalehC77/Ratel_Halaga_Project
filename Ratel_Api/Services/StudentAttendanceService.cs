@@ -351,6 +351,8 @@ namespace Ratel_Api.Services
         }
 
 
+        
+        
         public async Task<ApiResponse<IEnumerable<GetStudentAttendanceDto>>>
           GetHalaqaAttendanceByPeroidAsync(int halaqaId, string period, CancellationToken ct = default)
         {

@@ -226,6 +226,15 @@ namespace Ratel_Api.Helpers
             public const string GetLogs = Prefix + "/logs/{teacherId:int}";
         }
 
+        public static class AppreciationAndGradesRouting
+        {
+            public const string Prefix = Rule + "AppreciationAndGrades";
+            public const string Add = Prefix;
+            public const string Get = Prefix;
+            public const string GetById = Prefix + "{id:int}";
+            public const string Update = Prefix + "/{id:int}";
+            public const string Delete = Prefix + "/{id:int}";
+        }
 
     }
 }
