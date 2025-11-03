@@ -186,7 +186,7 @@ loggerConfig.ReadFrom.Configuration(context.Configuration));
 
 #region DI Services
 builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
-//builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
 builder.Services.AddScoped<ITeacherAttendanceService, TeacherAttendanceService>();

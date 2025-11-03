@@ -12,5 +12,6 @@ namespace Ratel_Api.Dto.Auth
         [PasswordPropertyText(true)]
         public string Password { get; set; }
         public string RoleType { get; set; }
+
     }
 }

@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Ratel_Api.ApiResponse;
+using Ratel_Api.Data;
 using Ratel_Api.Dto.Auth;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
@@ -18,11 +20,13 @@ namespace Ratel_Api.Services
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly ApplicationDbContext _context;
         private readonly IEmailSender _emailSender;
         private readonly JWT _jwt;
         private readonly ILogger<AuthService> _logger;
-        public AuthService(UserManager<AppUser> userManager, IOptions<JWT> jwt, SignInManager<AppUser> signInManager, IEmailSender emailSender, ILogger<AuthService> logger)
+        public AuthService(UserManager<AppUser> userManager, IOptions<JWT> jwt, SignInManager<AppUser> signInManager, IEmailSender emailSender, ILogger<AuthService> logger,ApplicationDbContext context)
         {
+            _context = context;
             _userManager = userManager;
             _jwt = jwt.Value;
             _signInManager = signInManager;
@@ -46,6 +50,7 @@ namespace Ratel_Api.Services
            if (!string.IsNullOrEmpty(loginDto.RoleType) && !roles.Contains(loginDto.RoleType))
                 return ApiResponse<UserResponse>.Error(HttpStatusCode.Forbidden, "هذا المستخدم لا يملك الصلاحية المطلوبة.");
 
+                
             var jwtSecurityToken = await CreateJwtToken(user);
 
             UserResponse userResponse = new UserResponse
@@ -55,8 +60,18 @@ namespace Ratel_Api.Services
                 SelectedRole = loginDto.RoleType, 
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
             };
+            if (roles.Contains("معلم"))
+            {
+                var teacher = await _context.Teachers
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(t => t.UserId == user.Id);
+
+                if (teacher != null)
+                    userResponse.TeacherId = teacher.TeacherId;
+            }
 
             return ApiResponse<UserResponse>.Success(userResponse, "تم تسجيل الدخول بنجاح.");
+ 
         }
 
 

@@ -85,7 +85,10 @@ namespace Ratel_Api.Services
                         MaritalStatus = teacher.MaritalStatus,
                         MemorizationLevel = teacher.MemorizationLevel,
                         PassportNumber = teacher.PassportNumber,
-                        IsMojaz = teacher.IsMojaz
+                        IsMojaz = teacher.IsMojaz,
+                       
+                        
+                        
                     };
 
                     if (!roles.Contains("معلم") && !roles.Contains("معلمة"))
@@ -105,7 +108,8 @@ namespace Ratel_Api.Services
                     Address = user.Person?.Address,
                     IsMojaz = teacher?.IsMojaz ?? false,
                     Roles = roles.ToList(),
-                    Teacher = teacherDto
+                    Teacher = teacherDto,
+                    UserName=user.UserName
                 };
 
                 dtos.Add(dto);
