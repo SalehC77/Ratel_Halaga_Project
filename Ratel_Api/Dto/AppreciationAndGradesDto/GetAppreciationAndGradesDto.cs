@@ -8,7 +8,7 @@ namespace Ratel_Api.Dto.AppreciationAndGradesDto
         public int AppreciationID { get; set; }
         public int GradeTypeID { get; set; }
 
-        public int MinimumScore { get; set; }
-        public int MaximumScore { get; set; }
+        public decimal MinimumScore { get; set; }
+        public decimal MaximumScore { get; set; }
     }
 }

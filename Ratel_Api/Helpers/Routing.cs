@@ -163,14 +163,12 @@ namespace Ratel_Api.Helpers
 
         public static class DailyMemorization
         {
-            public const string Prefix = Rule + "memorization";
-            public const string Get = Prefix;
+            public const string Prefix = Rule + "daily-memorization";
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
             public const string Add = Prefix;
-
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
-            public const string GetLast = Prefix + "/last/{studentId:int}";
-
         }
 
         public static class DailyReviewRouting

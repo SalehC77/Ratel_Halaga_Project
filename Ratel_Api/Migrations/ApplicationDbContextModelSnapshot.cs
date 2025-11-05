@@ -713,20 +713,20 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("AppreciationID")
                         .HasColumnType("int");
 
-                    b.Property<int>("GradeTypeID")
+                    b.Property<int?>("GradesTypeID")
                         .HasColumnType("int");
 
-                    b.Property<int>("MaximumScore")
-                        .HasColumnType("int");
+                    b.Property<decimal>("MaximumScore")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("MinimumScore")
-                        .HasColumnType("int");
+                    b.Property<decimal>("MinimumScore")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("ID");
 
                     b.HasIndex("AppreciationID");
 
-                    b.HasIndex("GradeTypeID");
+                    b.HasIndex("GradesTypeID");
 
                     b.ToTable("AppreciationAndGrades", (string)null);
 
@@ -735,81 +735,71 @@ namespace Ratel_Api.Migrations
                         {
                             ID = 1,
                             AppreciationID = 1,
-                            GradeTypeID = 1,
-                            MaximumScore = 100,
-                            MinimumScore = 95
+                            MaximumScore = 100m,
+                            MinimumScore = 95m
                         },
                         new
                         {
                             ID = 2,
                             AppreciationID = 2,
-                            GradeTypeID = 2,
-                            MaximumScore = 94,
-                            MinimumScore = 90
+                            MaximumScore = 94m,
+                            MinimumScore = 90m
                         },
                         new
                         {
                             ID = 3,
                             AppreciationID = 3,
-                            GradeTypeID = 3,
-                            MaximumScore = 89,
-                            MinimumScore = 80
+                            MaximumScore = 89m,
+                            MinimumScore = 80m
                         },
                         new
                         {
                             ID = 4,
                             AppreciationID = 4,
-                            GradeTypeID = 4,
-                            MaximumScore = 79,
-                            MinimumScore = 70
+                            MaximumScore = 79m,
+                            MinimumScore = 70m
                         },
                         new
                         {
                             ID = 5,
                             AppreciationID = 5,
-                            GradeTypeID = 5,
-                            MaximumScore = 69,
-                            MinimumScore = 60
+                            MaximumScore = 69m,
+                            MinimumScore = 60m
                         },
                         new
                         {
                             ID = 6,
                             AppreciationID = 6,
-                            GradeTypeID = 7,
-                            MaximumScore = 100,
-                            MinimumScore = 98
+                            MaximumScore = 100m,
+                            MinimumScore = 98m
                         },
                         new
                         {
                             ID = 7,
                             AppreciationID = 7,
-                            GradeTypeID = 8,
-                            MaximumScore = 84,
-                            MinimumScore = 75
+                            MaximumScore = 84m,
+                            MinimumScore = 75m
                         },
                         new
                         {
                             ID = 8,
                             AppreciationID = 8,
-                            GradeTypeID = 3,
-                            MaximumScore = 90,
-                            MinimumScore = 85
+                            MaximumScore = 90m,
+                            MinimumScore = 85m
                         },
                         new
                         {
                             ID = 9,
                             AppreciationID = 9,
-                            GradeTypeID = 2,
-                            MaximumScore = 95,
-                            MinimumScore = 90
+                            MaximumScore = 95m,
+                            MinimumScore = 90m
                         },
                         new
                         {
                             ID = 10,
                             AppreciationID = 10,
-                            GradeTypeID = 4,
-                            MaximumScore = 79,
-                            MinimumScore = 70
+                            MaximumScore = 79m,
+                            MinimumScore = 70m
                         });
                 });
 
@@ -859,6 +849,48 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.CenterSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("ID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("SettingName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Value")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CenterSetting", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            SettingName = "DailyMemorization.BaseScore",
+                            Value = 10.0m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            SettingName = "DailyReview.BaseScore",
+                            Value = 5.0m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            SettingName = "Exam.BaseScore",
+                            Value = 20.0m
+                        });
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
@@ -867,15 +899,27 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Appreciation")
+                    b.Property<int>("AppreciationID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AppreciationName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("Date")
+                    b.Property<decimal>("BaseScore")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("FromPage")
+                    b.Property<decimal>("FinalScore")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("FromSurah")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Penalty")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("StudentGrade")
                         .HasColumnType("int");
@@ -884,9 +928,10 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Surah")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("ToPage")
+                    b.Property<int>("ToSurah")
                         .HasColumnType("int");
 
                     b.HasKey("Id")
@@ -900,2202 +945,3002 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             Id = 1,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 243,
+                            FinalScore = 79m,
+                            FromSurah = 243,
+                            Penalty = 21m,
                             StudentGrade = 79,
                             StudentID = 45,
                             Surah = "التوبة",
-                            ToPage = 246
+                            ToSurah = 246
                         },
                         new
                         {
                             Id = 2,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 288,
+                            FinalScore = 72m,
+                            FromSurah = 288,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 64,
                             Surah = "الأنعام",
-                            ToPage = 290
+                            ToSurah = 290
                         },
                         new
                         {
                             Id = 3,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 124,
+                            FinalScore = 77m,
+                            FromSurah = 124,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 46,
                             Surah = "آل عمران",
-                            ToPage = 125
+                            ToSurah = 125
                         },
                         new
                         {
                             Id = 4,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 306,
+                            FinalScore = 94m,
+                            FromSurah = 306,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 72,
                             Surah = "الأعراف",
-                            ToPage = 308
+                            ToSurah = 308
                         },
                         new
                         {
                             Id = 5,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 340,
+                            FinalScore = 77m,
+                            FromSurah = 340,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 86,
                             Surah = "المائدة",
-                            ToPage = 341
+                            ToSurah = 341
                         },
                         new
                         {
                             Id = 6,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 233,
+                            FinalScore = 84m,
+                            FromSurah = 233,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 100,
                             Surah = "الأعراف",
-                            ToPage = 236
+                            ToSurah = 236
                         },
                         new
                         {
                             Id = 7,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 495,
+                            FinalScore = 94m,
+                            FromSurah = 495,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 66,
                             Surah = "التوبة",
-                            ToPage = 497
+                            ToSurah = 497
                         },
                         new
                         {
                             Id = 8,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 3,
+                            FinalScore = 74m,
+                            FromSurah = 3,
+                            Penalty = 26m,
                             StudentGrade = 74,
                             StudentID = 34,
                             Surah = "النساء",
-                            ToPage = 4
+                            ToSurah = 4
                         },
                         new
                         {
                             Id = 9,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 242,
+                            FinalScore = 91m,
+                            FromSurah = 242,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 66,
                             Surah = "الأعراف",
-                            ToPage = 244
+                            ToSurah = 244
                         },
                         new
                         {
                             Id = 10,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 299,
+                            FinalScore = 72m,
+                            FromSurah = 299,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 99,
                             Surah = "البقرة",
-                            ToPage = 300
+                            ToSurah = 300
                         },
                         new
                         {
                             Id = 11,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 17,
+                            FinalScore = 91m,
+                            FromSurah = 17,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 76,
                             Surah = "الأنفال",
-                            ToPage = 19
+                            ToSurah = 19
                         },
                         new
                         {
                             Id = 12,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 338,
+                            FinalScore = 75m,
+                            FromSurah = 338,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 87,
                             Surah = "الأعراف",
-                            ToPage = 339
+                            ToSurah = 339
                         },
                         new
                         {
                             Id = 13,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 81,
+                            FinalScore = 72m,
+                            FromSurah = 81,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 22,
                             Surah = "التوبة",
-                            ToPage = 83
+                            ToSurah = 83
                         },
                         new
                         {
                             Id = 14,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 463,
+                            FinalScore = 85m,
+                            FromSurah = 463,
+                            Penalty = 15m,
                             StudentGrade = 85,
                             StudentID = 48,
                             Surah = "آل عمران",
-                            ToPage = 465
+                            ToSurah = 465
                         },
                         new
                         {
                             Id = 15,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 34,
+                            FinalScore = 98m,
+                            FromSurah = 34,
+                            Penalty = 2m,
                             StudentGrade = 98,
                             StudentID = 11,
                             Surah = "البقرة",
-                            ToPage = 37
+                            ToSurah = 37
                         },
                         new
                         {
                             Id = 16,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 485,
+                            FinalScore = 99m,
+                            FromSurah = 485,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 58,
                             Surah = "البقرة",
-                            ToPage = 488
+                            ToSurah = 488
                         },
                         new
                         {
                             Id = 17,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 59,
+                            FinalScore = 94m,
+                            FromSurah = 59,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 92,
                             Surah = "الأعراف",
-                            ToPage = 61
+                            ToSurah = 61
                         },
                         new
                         {
                             Id = 18,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 212,
+                            FinalScore = 92m,
+                            FromSurah = 212,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 30,
                             Surah = "التوبة",
-                            ToPage = 214
+                            ToSurah = 214
                         },
                         new
                         {
                             Id = 19,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 157,
+                            FinalScore = 81m,
+                            FromSurah = 157,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 50,
                             Surah = "التوبة",
-                            ToPage = 160
+                            ToSurah = 160
                         },
                         new
                         {
                             Id = 20,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 132,
+                            FinalScore = 78m,
+                            FromSurah = 132,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 27,
                             Surah = "الأنعام",
-                            ToPage = 133
+                            ToSurah = 133
                         },
                         new
                         {
                             Id = 21,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 205,
+                            FinalScore = 91m,
+                            FromSurah = 205,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 75,
                             Surah = "آل عمران",
-                            ToPage = 206
+                            ToSurah = 206
                         },
                         new
                         {
                             Id = 22,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 450,
+                            FinalScore = 90m,
+                            FromSurah = 450,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 35,
                             Surah = "البقرة",
-                            ToPage = 451
+                            ToSurah = 451
                         },
                         new
                         {
                             Id = 23,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 146,
+                            FinalScore = 75m,
+                            FromSurah = 146,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 10,
                             Surah = "الأنفال",
-                            ToPage = 148
+                            ToSurah = 148
                         },
                         new
                         {
                             Id = 24,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 204,
+                            FinalScore = 80m,
+                            FromSurah = 204,
+                            Penalty = 20m,
                             StudentGrade = 80,
                             StudentID = 95,
                             Surah = "الأعراف",
-                            ToPage = 205
+                            ToSurah = 205
                         },
                         new
                         {
                             Id = 25,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 363,
+                            FinalScore = 89m,
+                            FromSurah = 363,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 19,
                             Surah = "الأعراف",
-                            ToPage = 365
+                            ToSurah = 365
                         },
                         new
                         {
                             Id = 26,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 406,
+                            FinalScore = 82m,
+                            FromSurah = 406,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 63,
                             Surah = "النساء",
-                            ToPage = 409
+                            ToSurah = 409
                         },
                         new
                         {
                             Id = 27,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 447,
+                            FinalScore = 94m,
+                            FromSurah = 447,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 56,
                             Surah = "الأنعام",
-                            ToPage = 450
+                            ToSurah = 450
                         },
                         new
                         {
                             Id = 28,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 71,
+                            FinalScore = 81m,
+                            FromSurah = 71,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 7,
                             Surah = "المائدة",
-                            ToPage = 73
+                            ToSurah = 73
                         },
                         new
                         {
                             Id = 29,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 162,
+                            FinalScore = 89m,
+                            FromSurah = 162,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 85,
                             Surah = "المائدة",
-                            ToPage = 163
+                            ToSurah = 163
                         },
                         new
                         {
                             Id = 30,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 103,
+                            FinalScore = 82m,
+                            FromSurah = 103,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 30,
                             Surah = "المائدة",
-                            ToPage = 104
+                            ToSurah = 104
                         },
                         new
                         {
                             Id = 31,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 312,
+                            FinalScore = 73m,
+                            FromSurah = 312,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 46,
                             Surah = "البقرة",
-                            ToPage = 314
+                            ToSurah = 314
                         },
                         new
                         {
                             Id = 32,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 125,
+                            FinalScore = 84m,
+                            FromSurah = 125,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 48,
                             Surah = "الأنفال",
-                            ToPage = 127
+                            ToSurah = 127
                         },
                         new
                         {
                             Id = 33,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 455,
+                            FinalScore = 75m,
+                            FromSurah = 455,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 85,
                             Surah = "الأنعام",
-                            ToPage = 458
+                            ToSurah = 458
                         },
                         new
                         {
                             Id = 34,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 486,
+                            FinalScore = 91m,
+                            FromSurah = 486,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 27,
                             Surah = "التوبة",
-                            ToPage = 488
+                            ToSurah = 488
                         },
                         new
                         {
                             Id = 35,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 19,
+                            FinalScore = 91m,
+                            FromSurah = 19,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 50,
                             Surah = "الأعراف",
-                            ToPage = 20
+                            ToSurah = 20
                         },
                         new
                         {
                             Id = 36,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 94,
+                            FinalScore = 88m,
+                            FromSurah = 94,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 75,
                             Surah = "البقرة",
-                            ToPage = 96
+                            ToSurah = 96
                         },
                         new
                         {
                             Id = 37,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 323,
+                            FinalScore = 77m,
+                            FromSurah = 323,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 78,
                             Surah = "الأنعام",
-                            ToPage = 325
+                            ToSurah = 325
                         },
                         new
                         {
                             Id = 38,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 318,
+                            FinalScore = 92m,
+                            FromSurah = 318,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 66,
                             Surah = "آل عمران",
-                            ToPage = 321
+                            ToSurah = 321
                         },
                         new
                         {
                             Id = 39,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 351,
+                            FinalScore = 98m,
+                            FromSurah = 351,
+                            Penalty = 2m,
                             StudentGrade = 98,
                             StudentID = 46,
                             Surah = "الأنفال",
-                            ToPage = 354
+                            ToSurah = 354
                         },
                         new
                         {
                             Id = 40,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 30,
+                            FinalScore = 77m,
+                            FromSurah = 30,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 12,
                             Surah = "البقرة",
-                            ToPage = 33
+                            ToSurah = 33
                         },
                         new
                         {
                             Id = 41,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 146,
+                            FinalScore = 76m,
+                            FromSurah = 146,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 43,
                             Surah = "النساء",
-                            ToPage = 149
+                            ToSurah = 149
                         },
                         new
                         {
                             Id = 42,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 474,
+                            FinalScore = 79m,
+                            FromSurah = 474,
+                            Penalty = 21m,
                             StudentGrade = 79,
                             StudentID = 80,
                             Surah = "النساء",
-                            ToPage = 476
+                            ToSurah = 476
                         },
                         new
                         {
                             Id = 43,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 196,
+                            FinalScore = 84m,
+                            FromSurah = 196,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 1,
                             Surah = "النساء",
-                            ToPage = 197
+                            ToSurah = 197
                         },
                         new
                         {
                             Id = 44,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 102,
+                            FinalScore = 75m,
+                            FromSurah = 102,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 48,
                             Surah = "آل عمران",
-                            ToPage = 103
+                            ToSurah = 103
                         },
                         new
                         {
                             Id = 45,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 187,
+                            FinalScore = 91m,
+                            FromSurah = 187,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 97,
                             Surah = "الأعراف",
-                            ToPage = 190
+                            ToSurah = 190
                         },
                         new
                         {
                             Id = 46,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 183,
+                            FinalScore = 89m,
+                            FromSurah = 183,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 60,
                             Surah = "النساء",
-                            ToPage = 186
+                            ToSurah = 186
                         },
                         new
                         {
                             Id = 47,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 34,
+                            FinalScore = 96m,
+                            FromSurah = 34,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 4,
                             Surah = "البقرة",
-                            ToPage = 35
+                            ToSurah = 35
                         },
                         new
                         {
                             Id = 48,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 440,
+                            FinalScore = 99m,
+                            FromSurah = 440,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 80,
                             Surah = "آل عمران",
-                            ToPage = 441
+                            ToSurah = 441
                         },
                         new
                         {
                             Id = 49,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 24,
+                            FinalScore = 89m,
+                            FromSurah = 24,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 53,
                             Surah = "آل عمران",
-                            ToPage = 27
+                            ToSurah = 27
                         },
                         new
                         {
                             Id = 50,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 307,
+                            FinalScore = 88m,
+                            FromSurah = 307,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 99,
                             Surah = "المائدة",
-                            ToPage = 310
+                            ToSurah = 310
                         },
                         new
                         {
                             Id = 51,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 101,
+                            FinalScore = 96m,
+                            FromSurah = 101,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 76,
                             Surah = "النساء",
-                            ToPage = 104
+                            ToSurah = 104
                         },
                         new
                         {
                             Id = 52,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 276,
+                            FinalScore = 91m,
+                            FromSurah = 276,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 3,
                             Surah = "البقرة",
-                            ToPage = 279
+                            ToSurah = 279
                         },
                         new
                         {
                             Id = 53,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 411,
+                            FinalScore = 93m,
+                            FromSurah = 411,
+                            Penalty = 7m,
                             StudentGrade = 93,
                             StudentID = 63,
                             Surah = "التوبة",
-                            ToPage = 412
+                            ToSurah = 412
                         },
                         new
                         {
                             Id = 54,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 135,
+                            FinalScore = 90m,
+                            FromSurah = 135,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 51,
                             Surah = "الأنفال",
-                            ToPage = 136
+                            ToSurah = 136
                         },
                         new
                         {
                             Id = 55,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 267,
+                            FinalScore = 78m,
+                            FromSurah = 267,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 96,
                             Surah = "البقرة",
-                            ToPage = 269
+                            ToSurah = 269
                         },
                         new
                         {
                             Id = 56,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 306,
+                            FinalScore = 89m,
+                            FromSurah = 306,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 9,
                             Surah = "النساء",
-                            ToPage = 307
+                            ToSurah = 307
                         },
                         new
                         {
                             Id = 57,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 491,
+                            FinalScore = 81m,
+                            FromSurah = 491,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 3,
                             Surah = "آل عمران",
-                            ToPage = 494
+                            ToSurah = 494
                         },
                         new
                         {
                             Id = 58,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 498,
+                            FinalScore = 78m,
+                            FromSurah = 498,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 28,
                             Surah = "آل عمران",
-                            ToPage = 500
+                            ToSurah = 500
                         },
                         new
                         {
                             Id = 59,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 188,
+                            FinalScore = 73m,
+                            FromSurah = 188,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 47,
                             Surah = "الأنعام",
-                            ToPage = 190
+                            ToSurah = 190
                         },
                         new
                         {
                             Id = 60,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 426,
+                            FinalScore = 90m,
+                            FromSurah = 426,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 65,
                             Surah = "الأعراف",
-                            ToPage = 427
+                            ToSurah = 427
                         },
                         new
                         {
                             Id = 61,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 415,
+                            FinalScore = 97m,
+                            FromSurah = 415,
+                            Penalty = 3m,
                             StudentGrade = 97,
                             StudentID = 79,
                             Surah = "البقرة",
-                            ToPage = 418
+                            ToSurah = 418
                         },
                         new
                         {
                             Id = 62,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 428,
+                            FinalScore = 84m,
+                            FromSurah = 428,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 31,
                             Surah = "الأنعام",
-                            ToPage = 430
+                            ToSurah = 430
                         },
                         new
                         {
                             Id = 63,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 164,
+                            FinalScore = 83m,
+                            FromSurah = 164,
+                            Penalty = 17m,
                             StudentGrade = 83,
                             StudentID = 73,
                             Surah = "المائدة",
-                            ToPage = 165
+                            ToSurah = 165
                         },
                         new
                         {
                             Id = 64,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 51,
+                            FinalScore = 73m,
+                            FromSurah = 51,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 84,
                             Surah = "التوبة",
-                            ToPage = 53
+                            ToSurah = 53
                         },
                         new
                         {
                             Id = 65,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 279,
+                            FinalScore = 77m,
+                            FromSurah = 279,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 64,
                             Surah = "النساء",
-                            ToPage = 281
+                            ToSurah = 281
                         },
                         new
                         {
                             Id = 66,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 480,
+                            FinalScore = 72m,
+                            FromSurah = 480,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 86,
                             Surah = "البقرة",
-                            ToPage = 481
+                            ToSurah = 481
                         },
                         new
                         {
                             Id = 67,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 435,
+                            FinalScore = 85m,
+                            FromSurah = 435,
+                            Penalty = 15m,
                             StudentGrade = 85,
                             StudentID = 1,
                             Surah = "آل عمران",
-                            ToPage = 436
+                            ToSurah = 436
                         },
                         new
                         {
                             Id = 68,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 408,
+                            FinalScore = 82m,
+                            FromSurah = 408,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 98,
                             Surah = "التوبة",
-                            ToPage = 409
+                            ToSurah = 409
                         },
                         new
                         {
                             Id = 69,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 40,
+                            FinalScore = 76m,
+                            FromSurah = 40,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 5,
                             Surah = "آل عمران",
-                            ToPage = 41
+                            ToSurah = 41
                         },
                         new
                         {
                             Id = 70,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 161,
+                            FinalScore = 70m,
+                            FromSurah = 161,
+                            Penalty = 30m,
                             StudentGrade = 70,
                             StudentID = 32,
                             Surah = "البقرة",
-                            ToPage = 162
+                            ToSurah = 162
                         },
                         new
                         {
                             Id = 71,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 273,
+                            FinalScore = 89m,
+                            FromSurah = 273,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 61,
                             Surah = "الأنعام",
-                            ToPage = 276
+                            ToSurah = 276
                         },
                         new
                         {
                             Id = 72,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 360,
+                            FinalScore = 87m,
+                            FromSurah = 360,
+                            Penalty = 13m,
                             StudentGrade = 87,
                             StudentID = 19,
                             Surah = "البقرة",
-                            ToPage = 361
+                            ToSurah = 361
                         },
                         new
                         {
                             Id = 73,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 32,
+                            FinalScore = 90m,
+                            FromSurah = 32,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 70,
                             Surah = "الأنعام",
-                            ToPage = 33
+                            ToSurah = 33
                         },
                         new
                         {
                             Id = 74,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 14,
+                            FinalScore = 75m,
+                            FromSurah = 14,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 20,
                             Surah = "النساء",
-                            ToPage = 15
+                            ToSurah = 15
                         },
                         new
                         {
                             Id = 75,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 410,
+                            FinalScore = 72m,
+                            FromSurah = 410,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 100,
                             Surah = "آل عمران",
-                            ToPage = 412
+                            ToSurah = 412
                         },
                         new
                         {
                             Id = 76,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 228,
+                            FinalScore = 82m,
+                            FromSurah = 228,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 73,
                             Surah = "آل عمران",
-                            ToPage = 230
+                            ToSurah = 230
                         },
                         new
                         {
                             Id = 77,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 225,
+                            FinalScore = 88m,
+                            FromSurah = 225,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 94,
                             Surah = "التوبة",
-                            ToPage = 227
+                            ToSurah = 227
                         },
                         new
                         {
                             Id = 78,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 471,
+                            FinalScore = 95m,
+                            FromSurah = 471,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 20,
                             Surah = "الأنفال",
-                            ToPage = 473
+                            ToSurah = 473
                         },
                         new
                         {
                             Id = 79,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 34,
+                            FinalScore = 97m,
+                            FromSurah = 34,
+                            Penalty = 3m,
                             StudentGrade = 97,
                             StudentID = 92,
                             Surah = "الأعراف",
-                            ToPage = 35
+                            ToSurah = 35
                         },
                         new
                         {
                             Id = 80,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 415,
+                            FinalScore = 92m,
+                            FromSurah = 415,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 19,
                             Surah = "النساء",
-                            ToPage = 418
+                            ToSurah = 418
                         },
                         new
                         {
                             Id = 81,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 213,
+                            FinalScore = 72m,
+                            FromSurah = 213,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 57,
                             Surah = "المائدة",
-                            ToPage = 215
+                            ToSurah = 215
                         },
                         new
                         {
                             Id = 82,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 196,
+                            FinalScore = 74m,
+                            FromSurah = 196,
+                            Penalty = 26m,
                             StudentGrade = 74,
                             StudentID = 51,
                             Surah = "التوبة",
-                            ToPage = 197
+                            ToSurah = 197
                         },
                         new
                         {
                             Id = 83,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 147,
+                            FinalScore = 78m,
+                            FromSurah = 147,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 4,
                             Surah = "آل عمران",
-                            ToPage = 150
+                            ToSurah = 150
                         },
                         new
                         {
                             Id = 84,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 352,
+                            FinalScore = 87m,
+                            FromSurah = 352,
+                            Penalty = 13m,
                             StudentGrade = 87,
                             StudentID = 30,
                             Surah = "المائدة",
-                            ToPage = 354
+                            ToSurah = 354
                         },
                         new
                         {
                             Id = 85,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 318,
+                            FinalScore = 100m,
+                            FromSurah = 318,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 90,
                             Surah = "الأعراف",
-                            ToPage = 321
+                            ToSurah = 321
                         },
                         new
                         {
                             Id = 86,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 385,
+                            FinalScore = 89m,
+                            FromSurah = 385,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 35,
                             Surah = "الأنعام",
-                            ToPage = 388
+                            ToSurah = 388
                         },
                         new
                         {
                             Id = 87,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 217,
+                            FinalScore = 76m,
+                            FromSurah = 217,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 21,
                             Surah = "الأنفال",
-                            ToPage = 218
+                            ToSurah = 218
                         },
                         new
                         {
                             Id = 88,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 221,
+                            FinalScore = 78m,
+                            FromSurah = 221,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 98,
                             Surah = "الأعراف",
-                            ToPage = 224
+                            ToSurah = 224
                         },
                         new
                         {
                             Id = 89,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 73,
+                            FinalScore = 84m,
+                            FromSurah = 73,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 60,
                             Surah = "المائدة",
-                            ToPage = 75
+                            ToSurah = 75
                         },
                         new
                         {
                             Id = 90,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 299,
+                            FinalScore = 99m,
+                            FromSurah = 299,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 66,
                             Surah = "الأنفال",
-                            ToPage = 302
+                            ToSurah = 302
                         },
                         new
                         {
                             Id = 91,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 432,
+                            FinalScore = 73m,
+                            FromSurah = 432,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 33,
                             Surah = "التوبة",
-                            ToPage = 435
+                            ToSurah = 435
                         },
                         new
                         {
                             Id = 92,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 390,
+                            FinalScore = 97m,
+                            FromSurah = 390,
+                            Penalty = 3m,
                             StudentGrade = 97,
                             StudentID = 28,
                             Surah = "التوبة",
-                            ToPage = 392
+                            ToSurah = 392
                         },
                         new
                         {
                             Id = 93,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 384,
+                            FinalScore = 86m,
+                            FromSurah = 384,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 80,
                             Surah = "الأنفال",
-                            ToPage = 387
+                            ToSurah = 387
                         },
                         new
                         {
                             Id = 94,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 93,
+                            FinalScore = 95m,
+                            FromSurah = 93,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 53,
                             Surah = "النساء",
-                            ToPage = 95
+                            ToSurah = 95
                         },
                         new
                         {
                             Id = 95,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 169,
+                            FinalScore = 86m,
+                            FromSurah = 169,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 67,
                             Surah = "البقرة",
-                            ToPage = 170
+                            ToSurah = 170
                         },
                         new
                         {
                             Id = 96,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 367,
+                            FinalScore = 94m,
+                            FromSurah = 367,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 47,
                             Surah = "البقرة",
-                            ToPage = 370
+                            ToSurah = 370
                         },
                         new
                         {
                             Id = 97,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 425,
+                            FinalScore = 72m,
+                            FromSurah = 425,
+                            Penalty = 28m,
                             StudentGrade = 72,
                             StudentID = 1,
                             Surah = "التوبة",
-                            ToPage = 427
+                            ToSurah = 427
                         },
                         new
                         {
                             Id = 98,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 61,
+                            FinalScore = 76m,
+                            FromSurah = 61,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 53,
                             Surah = "الأعراف",
-                            ToPage = 64
+                            ToSurah = 64
                         },
                         new
                         {
                             Id = 99,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 380,
+                            FinalScore = 83m,
+                            FromSurah = 380,
+                            Penalty = 17m,
                             StudentGrade = 83,
                             StudentID = 13,
                             Surah = "النساء",
-                            ToPage = 382
+                            ToSurah = 382
                         },
                         new
                         {
                             Id = 100,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 349,
+                            FinalScore = 100m,
+                            FromSurah = 349,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 15,
                             Surah = "التوبة",
-                            ToPage = 352
+                            ToSurah = 352
                         },
                         new
                         {
                             Id = 101,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 291,
+                            FinalScore = 96m,
+                            FromSurah = 291,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 38,
                             Surah = "الأعراف",
-                            ToPage = 293
+                            ToSurah = 293
                         },
                         new
                         {
                             Id = 102,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 364,
+                            FinalScore = 76m,
+                            FromSurah = 364,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 96,
                             Surah = "النساء",
-                            ToPage = 365
+                            ToSurah = 365
                         },
                         new
                         {
                             Id = 103,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 24,
+                            FinalScore = 96m,
+                            FromSurah = 24,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 43,
                             Surah = "المائدة",
-                            ToPage = 26
+                            ToSurah = 26
                         },
                         new
                         {
                             Id = 104,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 416,
+                            FinalScore = 83m,
+                            FromSurah = 416,
+                            Penalty = 17m,
                             StudentGrade = 83,
                             StudentID = 71,
                             Surah = "الأعراف",
-                            ToPage = 418
+                            ToSurah = 418
                         },
                         new
                         {
                             Id = 105,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 220,
+                            FinalScore = 92m,
+                            FromSurah = 220,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 10,
                             Surah = "البقرة",
-                            ToPage = 221
+                            ToSurah = 221
                         },
                         new
                         {
                             Id = 106,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 385,
+                            FinalScore = 81m,
+                            FromSurah = 385,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 85,
                             Surah = "النساء",
-                            ToPage = 387
+                            ToSurah = 387
                         },
                         new
                         {
                             Id = 107,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 97,
+                            FinalScore = 99m,
+                            FromSurah = 97,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 44,
                             Surah = "التوبة",
-                            ToPage = 100
+                            ToSurah = 100
                         },
                         new
                         {
                             Id = 108,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 345,
+                            FinalScore = 100m,
+                            FromSurah = 345,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 5,
                             Surah = "الأنعام",
-                            ToPage = 346
+                            ToSurah = 346
                         },
                         new
                         {
                             Id = 109,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 195,
+                            FinalScore = 75m,
+                            FromSurah = 195,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 93,
                             Surah = "التوبة",
-                            ToPage = 197
+                            ToSurah = 197
                         },
                         new
                         {
                             Id = 110,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 245,
+                            FinalScore = 86m,
+                            FromSurah = 245,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 55,
                             Surah = "الأعراف",
-                            ToPage = 246
+                            ToSurah = 246
                         },
                         new
                         {
                             Id = 111,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 11,
+                            FinalScore = 75m,
+                            FromSurah = 11,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 82,
                             Surah = "الأعراف",
-                            ToPage = 13
+                            ToSurah = 13
                         },
                         new
                         {
                             Id = 112,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 439,
+                            FinalScore = 96m,
+                            FromSurah = 439,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 66,
                             Surah = "المائدة",
-                            ToPage = 442
+                            ToSurah = 442
                         },
                         new
                         {
                             Id = 113,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 183,
+                            FinalScore = 78m,
+                            FromSurah = 183,
+                            Penalty = 22m,
                             StudentGrade = 78,
                             StudentID = 75,
                             Surah = "التوبة",
-                            ToPage = 185
+                            ToSurah = 185
                         },
                         new
                         {
                             Id = 114,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 451,
+                            FinalScore = 100m,
+                            FromSurah = 451,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 92,
                             Surah = "البقرة",
-                            ToPage = 454
+                            ToSurah = 454
                         },
                         new
                         {
                             Id = 115,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 191,
+                            FinalScore = 90m,
+                            FromSurah = 191,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 44,
                             Surah = "التوبة",
-                            ToPage = 194
+                            ToSurah = 194
                         },
                         new
                         {
                             Id = 116,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 371,
+                            FinalScore = 81m,
+                            FromSurah = 371,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 94,
                             Surah = "الأنعام",
-                            ToPage = 372
+                            ToSurah = 372
                         },
                         new
                         {
                             Id = 117,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 413,
+                            FinalScore = 86m,
+                            FromSurah = 413,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 2,
                             Surah = "النساء",
-                            ToPage = 414
+                            ToSurah = 414
                         },
                         new
                         {
                             Id = 118,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 197,
+                            FinalScore = 77m,
+                            FromSurah = 197,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 68,
                             Surah = "آل عمران",
-                            ToPage = 200
+                            ToSurah = 200
                         },
                         new
                         {
                             Id = 119,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 154,
+                            FinalScore = 99m,
+                            FromSurah = 154,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 18,
                             Surah = "التوبة",
-                            ToPage = 157
+                            ToSurah = 157
                         },
                         new
                         {
                             Id = 120,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 483,
+                            FinalScore = 95m,
+                            FromSurah = 483,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 70,
                             Surah = "المائدة",
-                            ToPage = 486
+                            ToSurah = 486
                         },
                         new
                         {
                             Id = 121,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 184,
+                            FinalScore = 70m,
+                            FromSurah = 184,
+                            Penalty = 30m,
                             StudentGrade = 70,
                             StudentID = 54,
                             Surah = "الأنفال",
-                            ToPage = 185
+                            ToSurah = 185
                         },
                         new
                         {
                             Id = 122,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 237,
+                            FinalScore = 93m,
+                            FromSurah = 237,
+                            Penalty = 7m,
                             StudentGrade = 93,
                             StudentID = 27,
                             Surah = "البقرة",
-                            ToPage = 239
+                            ToSurah = 239
                         },
                         new
                         {
                             Id = 123,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 347,
+                            FinalScore = 80m,
+                            FromSurah = 347,
+                            Penalty = 20m,
                             StudentGrade = 80,
                             StudentID = 31,
                             Surah = "الأنعام",
-                            ToPage = 349
+                            ToSurah = 349
                         },
                         new
                         {
                             Id = 124,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 34,
+                            FinalScore = 95m,
+                            FromSurah = 34,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 68,
                             Surah = "آل عمران",
-                            ToPage = 36
+                            ToSurah = 36
                         },
                         new
                         {
                             Id = 125,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 46,
+                            FinalScore = 89m,
+                            FromSurah = 46,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 96,
                             Surah = "التوبة",
-                            ToPage = 49
+                            ToSurah = 49
                         },
                         new
                         {
                             Id = 126,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 360,
+                            FinalScore = 94m,
+                            FromSurah = 360,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 64,
                             Surah = "النساء",
-                            ToPage = 363
+                            ToSurah = 363
                         },
                         new
                         {
                             Id = 127,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 459,
+                            FinalScore = 82m,
+                            FromSurah = 459,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 95,
                             Surah = "الأنفال",
-                            ToPage = 460
+                            ToSurah = 460
                         },
                         new
                         {
                             Id = 128,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 434,
+                            FinalScore = 96m,
+                            FromSurah = 434,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 5,
                             Surah = "الأعراف",
-                            ToPage = 436
+                            ToSurah = 436
                         },
                         new
                         {
                             Id = 129,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 456,
+                            FinalScore = 94m,
+                            FromSurah = 456,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 23,
                             Surah = "الأنعام",
-                            ToPage = 457
+                            ToSurah = 457
                         },
                         new
                         {
                             Id = 130,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 223,
+                            FinalScore = 86m,
+                            FromSurah = 223,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 36,
                             Surah = "المائدة",
-                            ToPage = 226
+                            ToSurah = 226
                         },
                         new
                         {
                             Id = 131,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 130,
+                            FinalScore = 71m,
+                            FromSurah = 130,
+                            Penalty = 29m,
                             StudentGrade = 71,
                             StudentID = 100,
                             Surah = "آل عمران",
-                            ToPage = 132
+                            ToSurah = 132
                         },
                         new
                         {
                             Id = 132,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 472,
+                            FinalScore = 94m,
+                            FromSurah = 472,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 12,
                             Surah = "الأنفال",
-                            ToPage = 475
+                            ToSurah = 475
                         },
                         new
                         {
                             Id = 133,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 207,
+                            FinalScore = 84m,
+                            FromSurah = 207,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 16,
                             Surah = "الأنعام",
-                            ToPage = 209
+                            ToSurah = 209
                         },
                         new
                         {
                             Id = 134,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 360,
+                            FinalScore = 75m,
+                            FromSurah = 360,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 14,
                             Surah = "التوبة",
-                            ToPage = 363
+                            ToSurah = 363
                         },
                         new
                         {
                             Id = 135,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 36,
+                            FinalScore = 79m,
+                            FromSurah = 36,
+                            Penalty = 21m,
                             StudentGrade = 79,
                             StudentID = 56,
                             Surah = "الأنعام",
-                            ToPage = 38
+                            ToSurah = 38
                         },
                         new
                         {
                             Id = 136,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 36,
+                            FinalScore = 82m,
+                            FromSurah = 36,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 84,
                             Surah = "الأنفال",
-                            ToPage = 38
+                            ToSurah = 38
                         },
                         new
                         {
                             Id = 137,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 263,
+                            FinalScore = 90m,
+                            FromSurah = 263,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 67,
                             Surah = "الأنعام",
-                            ToPage = 264
+                            ToSurah = 264
                         },
                         new
                         {
                             Id = 138,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 239,
+                            FinalScore = 83m,
+                            FromSurah = 239,
+                            Penalty = 17m,
                             StudentGrade = 83,
                             StudentID = 15,
                             Surah = "الأنعام",
-                            ToPage = 242
+                            ToSurah = 242
                         },
                         new
                         {
                             Id = 139,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 370,
+                            FinalScore = 73m,
+                            FromSurah = 370,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 67,
                             Surah = "التوبة",
-                            ToPage = 372
+                            ToSurah = 372
                         },
                         new
                         {
                             Id = 140,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 36,
+                            FinalScore = 88m,
+                            FromSurah = 36,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 50,
                             Surah = "آل عمران",
-                            ToPage = 38
+                            ToSurah = 38
                         },
                         new
                         {
                             Id = 141,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 26,
+                            FinalScore = 89m,
+                            FromSurah = 26,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 83,
                             Surah = "النساء",
-                            ToPage = 27
+                            ToSurah = 27
                         },
                         new
                         {
                             Id = 142,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 184,
+                            FinalScore = 92m,
+                            FromSurah = 184,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 41,
                             Surah = "البقرة",
-                            ToPage = 187
+                            ToSurah = 187
                         },
                         new
                         {
                             Id = 143,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 374,
+                            FinalScore = 100m,
+                            FromSurah = 374,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 84,
                             Surah = "الأنعام",
-                            ToPage = 376
+                            ToSurah = 376
                         },
                         new
                         {
                             Id = 144,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 180,
+                            FinalScore = 71m,
+                            FromSurah = 180,
+                            Penalty = 29m,
                             StudentGrade = 71,
                             StudentID = 64,
                             Surah = "الأعراف",
-                            ToPage = 181
+                            ToSurah = 181
                         },
                         new
                         {
                             Id = 145,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 316,
+                            FinalScore = 88m,
+                            FromSurah = 316,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 12,
                             Surah = "المائدة",
-                            ToPage = 317
+                            ToSurah = 317
                         },
                         new
                         {
                             Id = 146,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 147,
+                            FinalScore = 99m,
+                            FromSurah = 147,
+                            Penalty = 1m,
                             StudentGrade = 99,
                             StudentID = 80,
                             Surah = "التوبة",
-                            ToPage = 150
+                            ToSurah = 150
                         },
                         new
                         {
                             Id = 147,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 14,
+                            FinalScore = 82m,
+                            FromSurah = 14,
+                            Penalty = 18m,
                             StudentGrade = 82,
                             StudentID = 33,
                             Surah = "الأنفال",
-                            ToPage = 17
+                            ToSurah = 17
                         },
                         new
                         {
                             Id = 148,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 459,
+                            FinalScore = 70m,
+                            FromSurah = 459,
+                            Penalty = 30m,
                             StudentGrade = 70,
                             StudentID = 92,
                             Surah = "النساء",
-                            ToPage = 461
+                            ToSurah = 461
                         },
                         new
                         {
                             Id = 149,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 351,
+                            FinalScore = 73m,
+                            FromSurah = 351,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 66,
                             Surah = "البقرة",
-                            ToPage = 354
+                            ToSurah = 354
                         },
                         new
                         {
                             Id = 150,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 45,
+                            FinalScore = 94m,
+                            FromSurah = 45,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 30,
                             Surah = "التوبة",
-                            ToPage = 46
+                            ToSurah = 46
                         },
                         new
                         {
                             Id = 151,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 451,
+                            FinalScore = 83m,
+                            FromSurah = 451,
+                            Penalty = 17m,
                             StudentGrade = 83,
                             StudentID = 89,
                             Surah = "البقرة",
-                            ToPage = 453
+                            ToSurah = 453
                         },
                         new
                         {
                             Id = 152,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 435,
+                            FinalScore = 96m,
+                            FromSurah = 435,
+                            Penalty = 4m,
                             StudentGrade = 96,
                             StudentID = 15,
                             Surah = "النساء",
-                            ToPage = 438
+                            ToSurah = 438
                         },
                         new
                         {
                             Id = 153,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 464,
+                            FinalScore = 81m,
+                            FromSurah = 464,
+                            Penalty = 19m,
                             StudentGrade = 81,
                             StudentID = 88,
                             Surah = "التوبة",
-                            ToPage = 466
+                            ToSurah = 466
                         },
                         new
                         {
                             Id = 154,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 154,
+                            FinalScore = 95m,
+                            FromSurah = 154,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 95,
                             Surah = "التوبة",
-                            ToPage = 157
+                            ToSurah = 157
                         },
                         new
                         {
                             Id = 155,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 33,
+                            FinalScore = 74m,
+                            FromSurah = 33,
+                            Penalty = 26m,
                             StudentGrade = 74,
                             StudentID = 26,
                             Surah = "الأعراف",
-                            ToPage = 35
+                            ToSurah = 35
                         },
                         new
                         {
                             Id = 156,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 110,
+                            FinalScore = 85m,
+                            FromSurah = 110,
+                            Penalty = 15m,
                             StudentGrade = 85,
                             StudentID = 56,
                             Surah = "الأنفال",
-                            ToPage = 112
+                            ToSurah = 112
                         },
                         new
                         {
                             Id = 157,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 335,
+                            FinalScore = 80m,
+                            FromSurah = 335,
+                            Penalty = 20m,
                             StudentGrade = 80,
                             StudentID = 34,
                             Surah = "البقرة",
-                            ToPage = 336
+                            ToSurah = 336
                         },
                         new
                         {
                             Id = 158,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 173,
+                            FinalScore = 91m,
+                            FromSurah = 173,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 37,
                             Surah = "النساء",
-                            ToPage = 174
+                            ToSurah = 174
                         },
                         new
                         {
                             Id = 159,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 7,
+                            FinalScore = 88m,
+                            FromSurah = 7,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 24,
                             Surah = "آل عمران",
-                            ToPage = 8
+                            ToSurah = 8
                         },
                         new
                         {
                             Id = 160,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 156,
+                            FinalScore = 95m,
+                            FromSurah = 156,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 28,
                             Surah = "التوبة",
-                            ToPage = 159
+                            ToSurah = 159
                         },
                         new
                         {
                             Id = 161,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 422,
+                            FinalScore = 71m,
+                            FromSurah = 422,
+                            Penalty = 29m,
                             StudentGrade = 71,
                             StudentID = 80,
                             Surah = "النساء",
-                            ToPage = 424
+                            ToSurah = 424
                         },
                         new
                         {
                             Id = 162,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 208,
+                            FinalScore = 90m,
+                            FromSurah = 208,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 23,
                             Surah = "آل عمران",
-                            ToPage = 211
+                            ToSurah = 211
                         },
                         new
                         {
                             Id = 163,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 208,
+                            FinalScore = 95m,
+                            FromSurah = 208,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 42,
                             Surah = "المائدة",
-                            ToPage = 209
+                            ToSurah = 209
                         },
                         new
                         {
                             Id = 164,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 38,
+                            FinalScore = 77m,
+                            FromSurah = 38,
+                            Penalty = 23m,
                             StudentGrade = 77,
                             StudentID = 88,
                             Surah = "الأنفال",
-                            ToPage = 39
+                            ToSurah = 39
                         },
                         new
                         {
                             Id = 165,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 79,
+                            FinalScore = 79m,
+                            FromSurah = 79,
+                            Penalty = 21m,
                             StudentGrade = 79,
                             StudentID = 40,
                             Surah = "البقرة",
-                            ToPage = 80
+                            ToSurah = 80
                         },
                         new
                         {
                             Id = 166,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 262,
+                            FinalScore = 98m,
+                            FromSurah = 262,
+                            Penalty = 2m,
                             StudentGrade = 98,
                             StudentID = 44,
                             Surah = "التوبة",
-                            ToPage = 263
+                            ToSurah = 263
                         },
                         new
                         {
                             Id = 167,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 359,
+                            FinalScore = 86m,
+                            FromSurah = 359,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 48,
                             Surah = "البقرة",
-                            ToPage = 361
+                            ToSurah = 361
                         },
                         new
                         {
                             Id = 168,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 281,
+                            FinalScore = 91m,
+                            FromSurah = 281,
+                            Penalty = 9m,
                             StudentGrade = 91,
                             StudentID = 38,
                             Surah = "الأنعام",
-                            ToPage = 282
+                            ToSurah = 282
                         },
                         new
                         {
                             Id = 169,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 302,
+                            FinalScore = 95m,
+                            FromSurah = 302,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 77,
                             Surah = "الأنفال",
-                            ToPage = 304
+                            ToSurah = 304
                         },
                         new
                         {
                             Id = 170,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 211,
+                            FinalScore = 75m,
+                            FromSurah = 211,
+                            Penalty = 25m,
                             StudentGrade = 75,
                             StudentID = 45,
                             Surah = "الأنعام",
-                            ToPage = 213
+                            ToSurah = 213
                         },
                         new
                         {
                             Id = 171,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 204,
+                            FinalScore = 86m,
+                            FromSurah = 204,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 22,
                             Surah = "آل عمران",
-                            ToPage = 206
+                            ToSurah = 206
                         },
                         new
                         {
                             Id = 172,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 233,
+                            FinalScore = 73m,
+                            FromSurah = 233,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 3,
                             Surah = "المائدة",
-                            ToPage = 236
+                            ToSurah = 236
                         },
                         new
                         {
                             Id = 173,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 197,
+                            FinalScore = 71m,
+                            FromSurah = 197,
+                            Penalty = 29m,
                             StudentGrade = 71,
                             StudentID = 48,
                             Surah = "الأنعام",
-                            ToPage = 199
+                            ToSurah = 199
                         },
                         new
                         {
                             Id = 174,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 37,
+                            FinalScore = 76m,
+                            FromSurah = 37,
+                            Penalty = 24m,
                             StudentGrade = 76,
                             StudentID = 35,
                             Surah = "الأنعام",
-                            ToPage = 38
+                            ToSurah = 38
                         },
                         new
                         {
                             Id = 175,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 5,
+                            FinalScore = 84m,
+                            FromSurah = 5,
+                            Penalty = 16m,
                             StudentGrade = 84,
                             StudentID = 90,
                             Surah = "النساء",
-                            ToPage = 8
+                            ToSurah = 8
                         },
                         new
                         {
                             Id = 176,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 430,
+                            FinalScore = 90m,
+                            FromSurah = 430,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 22,
                             Surah = "البقرة",
-                            ToPage = 432
+                            ToSurah = 432
                         },
                         new
                         {
                             Id = 177,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 493,
+                            FinalScore = 92m,
+                            FromSurah = 493,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 93,
                             Surah = "التوبة",
-                            ToPage = 494
+                            ToSurah = 494
                         },
                         new
                         {
                             Id = 178,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 303,
+                            FinalScore = 88m,
+                            FromSurah = 303,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 86,
                             Surah = "النساء",
-                            ToPage = 305
+                            ToSurah = 305
                         },
                         new
                         {
                             Id = 179,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 268,
+                            FinalScore = 97m,
+                            FromSurah = 268,
+                            Penalty = 3m,
                             StudentGrade = 97,
                             StudentID = 48,
                             Surah = "المائدة",
-                            ToPage = 270
+                            ToSurah = 270
                         },
                         new
                         {
                             Id = 180,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 244,
+                            FinalScore = 93m,
+                            FromSurah = 244,
+                            Penalty = 7m,
                             StudentGrade = 93,
                             StudentID = 48,
                             Surah = "المائدة",
-                            ToPage = 247
+                            ToSurah = 247
                         },
                         new
                         {
                             Id = 181,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 428,
+                            FinalScore = 87m,
+                            FromSurah = 428,
+                            Penalty = 13m,
                             StudentGrade = 87,
                             StudentID = 21,
                             Surah = "آل عمران",
-                            ToPage = 429
+                            ToSurah = 429
                         },
                         new
                         {
                             Id = 182,
-                            Appreciation = "جيد",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 176,
+                            FinalScore = 70m,
+                            FromSurah = 176,
+                            Penalty = 30m,
                             StudentGrade = 70,
                             StudentID = 2,
                             Surah = "البقرة",
-                            ToPage = 178
+                            ToSurah = 178
                         },
                         new
                         {
                             Id = 183,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 21,
+                            FinalScore = 92m,
+                            FromSurah = 21,
+                            Penalty = 8m,
                             StudentGrade = 92,
                             StudentID = 8,
                             Surah = "البقرة",
-                            ToPage = 24
+                            ToSurah = 24
                         },
                         new
                         {
                             Id = 184,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 224,
+                            FinalScore = 100m,
+                            FromSurah = 224,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 44,
                             Surah = "الأنفال",
-                            ToPage = 226
+                            ToSurah = 226
                         },
                         new
                         {
                             Id = 185,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 431,
+                            FinalScore = 87m,
+                            FromSurah = 431,
+                            Penalty = 13m,
                             StudentGrade = 87,
                             StudentID = 73,
                             Surah = "النساء",
-                            ToPage = 432
+                            ToSurah = 432
                         },
                         new
                         {
                             Id = 186,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 225,
+                            FinalScore = 100m,
+                            FromSurah = 225,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 97,
                             Surah = "المائدة",
-                            ToPage = 226
+                            ToSurah = 226
                         },
                         new
                         {
                             Id = 187,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 46,
+                            FinalScore = 73m,
+                            FromSurah = 46,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 53,
                             Surah = "الأنعام",
-                            ToPage = 48
+                            ToSurah = 48
                         },
                         new
                         {
                             Id = 188,
-                            Appreciation = "جيد",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 36,
+                            FinalScore = 86m,
+                            FromSurah = 36,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 14,
                             Surah = "البقرة",
-                            ToPage = 37
+                            ToSurah = 37
                         },
                         new
                         {
                             Id = 189,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 136,
+                            FinalScore = 100m,
+                            FromSurah = 136,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 61,
                             Surah = "آل عمران",
-                            ToPage = 138
+                            ToSurah = 138
                         },
                         new
                         {
                             Id = 190,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 484,
+                            FinalScore = 86m,
+                            FromSurah = 484,
+                            Penalty = 14m,
                             StudentGrade = 86,
                             StudentID = 43,
                             Surah = "الأعراف",
-                            ToPage = 487
+                            ToSurah = 487
                         },
                         new
                         {
                             Id = 191,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 69,
+                            FinalScore = 74m,
+                            FromSurah = 69,
+                            Penalty = 26m,
                             StudentGrade = 74,
                             StudentID = 30,
                             Surah = "التوبة",
-                            ToPage = 72
+                            ToSurah = 72
                         },
                         new
                         {
                             Id = 192,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 291,
+                            FinalScore = 90m,
+                            FromSurah = 291,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 11,
                             Surah = "التوبة",
-                            ToPage = 293
+                            ToSurah = 293
                         },
                         new
                         {
                             Id = 193,
-                            Appreciation = "مقبول",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 418,
+                            FinalScore = 73m,
+                            FromSurah = 418,
+                            Penalty = 27m,
                             StudentGrade = 73,
                             StudentID = 33,
                             Surah = "النساء",
-                            ToPage = 421
+                            ToSurah = 421
                         },
                         new
                         {
                             Id = 194,
-                            Appreciation = "مقبول",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 23,
+                            FinalScore = 88m,
+                            FromSurah = 23,
+                            Penalty = 12m,
                             StudentGrade = 88,
                             StudentID = 16,
                             Surah = "المائدة",
-                            ToPage = 26
+                            ToSurah = 26
                         },
                         new
                         {
                             Id = 195,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 3,
+                            AppreciationName = "جيد",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 294,
+                            FinalScore = 79m,
+                            FromSurah = 294,
+                            Penalty = 21m,
                             StudentGrade = 79,
                             StudentID = 8,
                             Surah = "النساء",
-                            ToPage = 296
+                            ToSurah = 296
                         },
                         new
                         {
                             Id = 196,
-                            Appreciation = "جيد جدًا",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 347,
+                            FinalScore = 100m,
+                            FromSurah = 347,
+                            Penalty = 0m,
                             StudentGrade = 100,
                             StudentID = 60,
                             Surah = "الأنفال",
-                            ToPage = 349
+                            ToSurah = 349
                         },
                         new
                         {
                             Id = 197,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 2,
+                            AppreciationName = "جيد جدًا",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 15,
+                            FinalScore = 89m,
+                            FromSurah = 15,
+                            Penalty = 11m,
                             StudentGrade = 89,
                             StudentID = 18,
                             Surah = "البقرة",
-                            ToPage = 16
+                            ToSurah = 16
                         },
                         new
                         {
                             Id = 198,
-                            Appreciation = "جيد",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 270,
+                            FinalScore = 90m,
+                            FromSurah = 270,
+                            Penalty = 10m,
                             StudentGrade = 90,
                             StudentID = 66,
                             Surah = "المائدة",
-                            ToPage = 273
+                            ToSurah = 273
                         },
                         new
                         {
                             Id = 199,
-                            Appreciation = "ممتاز",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 99,
+                            FinalScore = 95m,
+                            FromSurah = 99,
+                            Penalty = 5m,
                             StudentGrade = 95,
                             StudentID = 86,
                             Surah = "التوبة",
-                            ToPage = 101
+                            ToSurah = 101
                         },
                         new
                         {
                             Id = 200,
-                            Appreciation = "مقبول",
+                            AppreciationID = 1,
+                            AppreciationName = "ممتاز",
+                            BaseScore = 100m,
                             Date = new DateTime(2025, 4, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FromPage = 129,
+                            FinalScore = 94m,
+                            FromSurah = 129,
+                            Penalty = 6m,
                             StudentGrade = 94,
                             StudentID = 5,
                             Surah = "المائدة",
-                            ToPage = 132
+                            ToSurah = 132
                         });
                 });
 
@@ -8369,6 +9214,10 @@ namespace Ratel_Api.Migrations
                     b.Property<int?>("PersonId")
                         .HasColumnType("int");
 
+                    b.Property<string>("StudentName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("StudentID");
 
                     b.HasIndex("PersonId");
@@ -8384,6501 +9233,1401 @@ namespace Ratel_Api.Migrations
                         {
                             StudentID = 1,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(1730),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1496),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
                             HalaqaId = 1,
                             MemorizationQuorum = "11 آية",
                             ParentId = 1,
-                            PersonId = 1
+                            PersonId = 1,
+                            StudentName = "أحمد محمد"
                         },
                         new
                         {
                             StudentID = 2,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2088),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1858),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
                             HalaqaId = 2,
                             MemorizationQuorum = "12 آية",
                             ParentId = 2,
-                            PersonId = 2
+                            PersonId = 2,
+                            StudentName = "محمد علي"
                         },
                         new
                         {
                             StudentID = 3,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2098),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1870),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
                             HalaqaId = 3,
                             MemorizationQuorum = "13 آية",
                             ParentId = 3,
-                            PersonId = 3
+                            PersonId = 3,
+                            StudentName = "علي سعيد"
                         },
                         new
                         {
                             StudentID = 4,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2102),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1877),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
                             HalaqaId = 4,
                             MemorizationQuorum = "14 آية",
                             ParentId = 4,
-                            PersonId = 4
+                            PersonId = 4,
+                            StudentName = "خالد حسن"
                         },
                         new
                         {
                             StudentID = 5,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2129),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1912),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
                             HalaqaId = 5,
                             MemorizationQuorum = "15 آية",
                             ParentId = 5,
-                            PersonId = 5
+                            PersonId = 5,
+                            StudentName = "يوسف إبراهيم"
                         },
                         new
                         {
                             StudentID = 6,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2133),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1934),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
                             HalaqaId = 6,
                             MemorizationQuorum = "16 آية",
                             ParentId = 6,
-                            PersonId = 6
+                            PersonId = 6,
+                            StudentName = "سليمان حماد"
                         },
                         new
                         {
                             StudentID = 7,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2136),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1938),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
                             HalaqaId = 7,
                             MemorizationQuorum = "17 آية",
                             ParentId = 7,
-                            PersonId = 7
+                            PersonId = 7,
+                            StudentName = "حسن عبدالله"
                         },
                         new
                         {
                             StudentID = 8,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2139),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1942),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
                             HalaqaId = 8,
                             MemorizationQuorum = "18 آية",
                             ParentId = 8,
-                            PersonId = 8
+                            PersonId = 8,
+                            StudentName = "عمر خالد"
                         },
                         new
                         {
                             StudentID = 9,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2142),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1946),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
                             HalaqaId = 9,
                             MemorizationQuorum = "19 آية",
                             ParentId = 9,
-                            PersonId = 9
+                            PersonId = 9,
+                            StudentName = "حمزة محمود"
                         },
                         new
                         {
                             StudentID = 10,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2145),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1955),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
                             HalaqaId = 10,
                             MemorizationQuorum = "20 آية",
                             ParentId = 10,
-                            PersonId = 10
+                            PersonId = 10,
+                            StudentName = "ريان ناصر"
                         },
                         new
                         {
                             StudentID = 11,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2172),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1958),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
                             HalaqaId = 1,
                             MemorizationQuorum = "21 آية",
                             ParentId = 11,
-                            PersonId = 11
+                            PersonId = 11,
+                            StudentName = "عمر سامي"
                         },
                         new
                         {
                             StudentID = 12,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2175),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1962),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
                             HalaqaId = 2,
                             MemorizationQuorum = "22 آية",
                             ParentId = 12,
-                            PersonId = 12
+                            PersonId = 12,
+                            StudentName = "زياد رائد"
                         },
                         new
                         {
                             StudentID = 13,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2178),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1966),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
                             HalaqaId = 3,
                             MemorizationQuorum = "23 آية",
                             ParentId = 13,
-                            PersonId = 13
+                            PersonId = 13,
+                            StudentName = "باسل فهد"
                         },
                         new
                         {
                             StudentID = 14,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2181),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1970),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
                             HalaqaId = 4,
                             MemorizationQuorum = "24 آية",
                             ParentId = 14,
-                            PersonId = 14
+                            PersonId = 14,
+                            StudentName = "طارق سمير"
                         },
                         new
                         {
                             StudentID = 15,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2185),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1993),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
                             HalaqaId = 5,
                             MemorizationQuorum = "25 آية",
                             ParentId = 15,
-                            PersonId = 15
+                            PersonId = 15,
+                            StudentName = "سعيد يحيى"
                         },
                         new
                         {
                             StudentID = 16,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2188),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(1997),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
                             HalaqaId = 6,
                             MemorizationQuorum = "26 آية",
                             ParentId = 16,
-                            PersonId = 16
+                            PersonId = 16,
+                            StudentName = "نادر كمال"
                         },
                         new
                         {
                             StudentID = 17,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2205),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2000),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
                             HalaqaId = 7,
                             MemorizationQuorum = "27 آية",
                             ParentId = 17,
-                            PersonId = 17
+                            PersonId = 17,
+                            StudentName = "ماهر ربيع"
                         },
                         new
                         {
                             StudentID = 18,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2208),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2004),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
                             HalaqaId = 8,
                             MemorizationQuorum = "28 آية",
                             ParentId = 18,
-                            PersonId = 18
+                            PersonId = 18,
+                            StudentName = "مجد وائل"
                         },
                         new
                         {
                             StudentID = 19,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2211),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2008),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
                             HalaqaId = 9,
                             MemorizationQuorum = "29 آية",
                             ParentId = 19,
-                            PersonId = 19
+                            PersonId = 19,
+                            StudentName = "فارس جمال"
                         },
                         new
                         {
                             StudentID = 20,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2214),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2012),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
                             HalaqaId = 10,
                             MemorizationQuorum = "10 آية",
                             ParentId = 20,
-                            PersonId = 20
+                            PersonId = 20,
+                            StudentName = "مازن عماد"
                         },
                         new
                         {
                             StudentID = 21,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2217),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2016),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
                             HalaqaId = 1,
                             MemorizationQuorum = "11 آية",
                             ParentId = 21,
-                            PersonId = 21
+                            PersonId = 21,
+                            StudentName = "أيمن خالد"
                         },
                         new
                         {
                             StudentID = 22,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2220),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2034),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
                             HalaqaId = 2,
                             MemorizationQuorum = "12 آية",
                             ParentId = 22,
-                            PersonId = 22
+                            PersonId = 22,
+                            StudentName = "شادي لطفي"
                         },
                         new
                         {
                             StudentID = 23,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2223),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2039),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
                             HalaqaId = 3,
                             MemorizationQuorum = "13 آية",
                             ParentId = 23,
-                            PersonId = 23
+                            PersonId = 23,
+                            StudentName = "قاسم هاني"
                         },
                         new
                         {
                             StudentID = 24,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2226),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2043),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
                             HalaqaId = 4,
                             MemorizationQuorum = "14 آية",
                             ParentId = 24,
-                            PersonId = 24
+                            PersonId = 24,
+                            StudentName = "حميد فرحان"
                         },
                         new
                         {
                             StudentID = 25,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2229),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2063),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
                             HalaqaId = 5,
                             MemorizationQuorum = "15 آية",
                             ParentId = 25,
-                            PersonId = 25
+                            PersonId = 25,
+                            StudentName = "طارق نور"
                         },
                         new
                         {
                             StudentID = 26,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2232),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2067),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
                             HalaqaId = 6,
                             MemorizationQuorum = "16 آية",
                             ParentId = 26,
-                            PersonId = 26
+                            PersonId = 26,
+                            StudentName = "مروان سليم"
                         },
                         new
                         {
                             StudentID = 27,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2243),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2071),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
                             HalaqaId = 7,
                             MemorizationQuorum = "17 آية",
                             ParentId = 27,
-                            PersonId = 27
+                            PersonId = 27,
+                            StudentName = "رائد كاظم"
                         },
                         new
                         {
                             StudentID = 28,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2259),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2075),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
                             HalaqaId = 8,
                             MemorizationQuorum = "18 آية",
                             ParentId = 28,
-                            PersonId = 28
+                            PersonId = 28,
+                            StudentName = "نبيل عاطف"
                         },
                         new
                         {
                             StudentID = 29,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2262),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2080),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
                             HalaqaId = 9,
                             MemorizationQuorum = "19 آية",
                             ParentId = 29,
-                            PersonId = 29
+                            PersonId = 29,
+                            StudentName = "طارق مصطفى"
                         },
                         new
                         {
                             StudentID = 30,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2266),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2083),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
                             HalaqaId = 10,
                             MemorizationQuorum = "20 آية",
                             ParentId = 30,
-                            PersonId = 30
+                            PersonId = 30,
+                            StudentName = "زهير أيمن"
                         },
                         new
                         {
                             StudentID = 31,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2269),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2088),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
                             HalaqaId = 1,
                             MemorizationQuorum = "21 آية",
                             ParentId = 31,
-                            PersonId = 31
+                            PersonId = 31,
+                            StudentName = "فهد وهّاب"
                         },
                         new
                         {
                             StudentID = 32,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2272),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2092),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
                             HalaqaId = 2,
                             MemorizationQuorum = "22 آية",
                             ParentId = 32,
-                            PersonId = 32
+                            PersonId = 32,
+                            StudentName = "نواف خليل"
                         },
                         new
                         {
                             StudentID = 33,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2275),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2096),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
                             HalaqaId = 3,
                             MemorizationQuorum = "23 آية",
                             ParentId = 33,
-                            PersonId = 33
+                            PersonId = 33,
+                            StudentName = "جواد لطفي"
                         },
                         new
                         {
                             StudentID = 34,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2277),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2110),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
                             HalaqaId = 4,
                             MemorizationQuorum = "24 آية",
                             ParentId = 34,
-                            PersonId = 34
+                            PersonId = 34,
+                            StudentName = "صالح عزيز"
                         },
                         new
                         {
                             StudentID = 35,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2281),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2130),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
                             HalaqaId = 5,
                             MemorizationQuorum = "25 آية",
                             ParentId = 35,
-                            PersonId = 35
+                            PersonId = 35,
+                            StudentName = "ياسر مروان"
                         },
                         new
                         {
                             StudentID = 36,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2284),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2134),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
                             HalaqaId = 6,
                             MemorizationQuorum = "26 آية",
                             ParentId = 36,
-                            PersonId = 36
+                            PersonId = 36,
+                            StudentName = "أيمن راضي"
                         },
                         new
                         {
                             StudentID = 37,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2287),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2138),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
                             HalaqaId = 7,
                             MemorizationQuorum = "27 آية",
                             ParentId = 37,
-                            PersonId = 37
+                            PersonId = 37,
+                            StudentName = "رفيق توفيق"
                         },
                         new
                         {
                             StudentID = 38,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2290),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2142),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
                             HalaqaId = 8,
                             MemorizationQuorum = "28 آية",
                             ParentId = 38,
-                            PersonId = 38
+                            PersonId = 38,
+                            StudentName = "أنس قيس"
                         },
                         new
                         {
                             StudentID = 39,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2320),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2146),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
                             HalaqaId = 9,
                             MemorizationQuorum = "29 آية",
                             ParentId = 39,
-                            PersonId = 39
+                            PersonId = 39,
+                            StudentName = "سعد رمزي"
                         },
                         new
                         {
                             StudentID = 40,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2323),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2150),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
                             HalaqaId = 10,
                             MemorizationQuorum = "10 آية",
                             ParentId = 40,
-                            PersonId = 40
+                            PersonId = 40,
+                            StudentName = "مراد شاكر"
                         },
                         new
                         {
                             StudentID = 41,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2326),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2154),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
                             HalaqaId = 1,
                             MemorizationQuorum = "11 آية",
                             ParentId = 41,
-                            PersonId = 41
+                            PersonId = 41,
+                            StudentName = "كريم مرسي"
                         },
                         new
                         {
                             StudentID = 42,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2329),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2158),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
                             HalaqaId = 2,
                             MemorizationQuorum = "12 آية",
                             ParentId = 42,
-                            PersonId = 42
+                            PersonId = 42,
+                            StudentName = "وليد شهاب"
                         },
                         new
                         {
                             StudentID = 43,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2332),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2161),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
                             HalaqaId = 3,
                             MemorizationQuorum = "13 آية",
                             ParentId = 43,
-                            PersonId = 43
+                            PersonId = 43,
+                            StudentName = "علاء نادر"
                         },
                         new
                         {
                             StudentID = 44,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2336),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2165),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
                             HalaqaId = 4,
                             MemorizationQuorum = "14 آية",
                             ParentId = 44,
-                            PersonId = 44
+                            PersonId = 44,
+                            StudentName = "نبيل أيوب"
                         },
                         new
                         {
                             StudentID = 45,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2338),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2169),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
                             HalaqaId = 5,
                             MemorizationQuorum = "15 آية",
                             ParentId = 45,
-                            PersonId = 45
+                            PersonId = 45,
+                            StudentName = "عادل ياسر"
                         },
                         new
                         {
                             StudentID = 46,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2342),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2193),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
                             HalaqaId = 6,
                             MemorizationQuorum = "16 آية",
                             ParentId = 46,
-                            PersonId = 46
+                            PersonId = 46,
+                            StudentName = "حازم ربيع"
                         },
                         new
                         {
                             StudentID = 47,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2345),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2197),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
                             HalaqaId = 7,
                             MemorizationQuorum = "17 آية",
                             ParentId = 47,
-                            PersonId = 47
+                            PersonId = 47,
+                            StudentName = "عدنان فوزي"
                         },
                         new
                         {
                             StudentID = 48,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2348),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2200),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
                             HalaqaId = 8,
                             MemorizationQuorum = "18 آية",
                             ParentId = 48,
-                            PersonId = 48
+                            PersonId = 48,
+                            StudentName = "ريان فؤاد"
                         },
                         new
                         {
                             StudentID = 49,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2351),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2204),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
                             HalaqaId = 9,
                             MemorizationQuorum = "19 آية",
                             ParentId = 49,
-                            PersonId = 49
+                            PersonId = 49,
+                            StudentName = "زياد ربيع"
                         },
                         new
                         {
                             StudentID = 50,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2367),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2208),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
                             HalaqaId = 10,
                             MemorizationQuorum = "20 آية",
                             ParentId = 50,
-                            PersonId = 50
+                            PersonId = 50,
+                            StudentName = "سامي بشير"
                         },
                         new
                         {
                             StudentID = 51,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2371),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2212),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
                             HalaqaId = 1,
                             MemorizationQuorum = "21 آية",
                             ParentId = 51,
-                            PersonId = 51
+                            PersonId = 51,
+                            StudentName = "بلال قاسم"
                         },
                         new
                         {
                             StudentID = 52,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2374),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2216),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
                             HalaqaId = 2,
                             MemorizationQuorum = "22 آية",
                             ParentId = 52,
-                            PersonId = 52
+                            PersonId = 52,
+                            StudentName = "رامي سليم"
                         },
                         new
                         {
                             StudentID = 53,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2376),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2219),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
                             HalaqaId = 3,
                             MemorizationQuorum = "23 آية",
                             ParentId = 53,
-                            PersonId = 53
+                            PersonId = 53,
+                            StudentName = "زياد عادل"
                         },
                         new
                         {
                             StudentID = 54,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2380),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2223),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
                             HalaqaId = 4,
                             MemorizationQuorum = "24 آية",
                             ParentId = 54,
-                            PersonId = 54
+                            PersonId = 54,
+                            StudentName = "قاسم سيف"
                         },
                         new
                         {
                             StudentID = 55,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2383),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2227),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
                             HalaqaId = 5,
                             MemorizationQuorum = "25 آية",
                             ParentId = 55,
-                            PersonId = 55
+                            PersonId = 55,
+                            StudentName = "كامل منير"
                         },
                         new
                         {
                             StudentID = 56,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2386),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2247),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
                             HalaqaId = 6,
                             MemorizationQuorum = "26 آية",
                             ParentId = 56,
-                            PersonId = 56
+                            PersonId = 56,
+                            StudentName = "زين العابدين"
                         },
                         new
                         {
                             StudentID = 57,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2389),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2275),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
                             HalaqaId = 7,
                             MemorizationQuorum = "27 آية",
                             ParentId = 57,
-                            PersonId = 57
+                            PersonId = 57,
+                            StudentName = "مصطفى نصر"
                         },
                         new
                         {
                             StudentID = 58,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2392),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2279),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
                             HalaqaId = 8,
                             MemorizationQuorum = "28 آية",
                             ParentId = 58,
-                            PersonId = 58
+                            PersonId = 58,
+                            StudentName = "منصور جميل"
                         },
                         new
                         {
                             StudentID = 59,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2395),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2283),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
                             HalaqaId = 9,
                             MemorizationQuorum = "29 آية",
                             ParentId = 59,
-                            PersonId = 59
+                            PersonId = 59,
+                            StudentName = "عدي حسان"
                         },
                         new
                         {
                             StudentID = 60,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2398),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2287),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
                             HalaqaId = 10,
                             MemorizationQuorum = "10 آية",
                             ParentId = 60,
-                            PersonId = 60
+                            PersonId = 60,
+                            StudentName = "جمال توفيق"
                         },
                         new
                         {
                             StudentID = 61,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2415),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2291),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
                             HalaqaId = 1,
                             MemorizationQuorum = "11 آية",
                             ParentId = 61,
-                            PersonId = 61
+                            PersonId = 61,
+                            StudentName = "مؤمن فؤاد"
                         },
                         new
                         {
                             StudentID = 62,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2418),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2295),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
                             HalaqaId = 2,
                             MemorizationQuorum = "12 آية",
                             ParentId = 62,
-                            PersonId = 62
+                            PersonId = 62,
+                            StudentName = "حميد بلال"
                         },
                         new
                         {
                             StudentID = 63,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2421),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2298),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
                             HalaqaId = 3,
                             MemorizationQuorum = "13 آية",
                             ParentId = 63,
-                            PersonId = 63
+                            PersonId = 63,
+                            StudentName = "طارق نوح"
                         },
                         new
                         {
                             StudentID = 64,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2424),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2302),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
                             HalaqaId = 4,
                             MemorizationQuorum = "14 آية",
                             ParentId = 64,
-                            PersonId = 64
+                            PersonId = 64,
+                            StudentName = "نزار رهام"
                         },
                         new
                         {
                             StudentID = 65,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2440),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2306),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
                             HalaqaId = 5,
                             MemorizationQuorum = "15 آية",
                             ParentId = 65,
-                            PersonId = 65
+                            PersonId = 65,
+                            StudentName = "سعدي جابر"
                         },
                         new
                         {
                             StudentID = 66,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2443),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2328),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
                             HalaqaId = 6,
                             MemorizationQuorum = "16 آية",
                             ParentId = 66,
-                            PersonId = 66
+                            PersonId = 66,
+                            StudentName = "ريان عامر"
                         },
                         new
                         {
                             StudentID = 67,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2446),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2332),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
                             HalaqaId = 7,
                             MemorizationQuorum = "17 آية",
                             ParentId = 67,
-                            PersonId = 67
+                            PersonId = 67,
+                            StudentName = "ناصر كمال"
                         },
                         new
                         {
                             StudentID = 68,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2450),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2336),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
                             HalaqaId = 8,
                             MemorizationQuorum = "18 آية",
                             ParentId = 68,
-                            PersonId = 68
+                            PersonId = 68,
+                            StudentName = "ساري ثابت"
                         },
                         new
                         {
                             StudentID = 69,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2452),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2340),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
                             HalaqaId = 9,
                             MemorizationQuorum = "19 آية",
                             ParentId = 69,
-                            PersonId = 69
+                            PersonId = 69,
+                            StudentName = "مؤنس جلال"
                         },
                         new
                         {
                             StudentID = 70,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2456),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2343),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
                             HalaqaId = 10,
                             MemorizationQuorum = "20 آية",
                             ParentId = 70,
-                            PersonId = 70
+                            PersonId = 70,
+                            StudentName = "منيب ربيع"
                         },
                         new
                         {
                             StudentID = 71,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2459),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2347),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
                             HalaqaId = 1,
                             MemorizationQuorum = "21 آية",
                             ParentId = 71,
-                            PersonId = 71
+                            PersonId = 71,
+                            StudentName = "كامل وسيم"
                         },
                         new
                         {
                             StudentID = 72,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2480),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2351),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
                             HalaqaId = 2,
                             MemorizationQuorum = "22 آية",
                             ParentId = 72,
-                            PersonId = 72
+                            PersonId = 72,
+                            StudentName = "سلیم جمال"
                         },
                         new
                         {
                             StudentID = 73,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2483),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2355),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
                             HalaqaId = 3,
                             MemorizationQuorum = "23 آية",
                             ParentId = 73,
-                            PersonId = 73
+                            PersonId = 73,
+                            StudentName = "بدر علي"
                         },
                         new
                         {
                             StudentID = 74,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2486),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2359),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
                             HalaqaId = 4,
                             MemorizationQuorum = "24 آية",
                             ParentId = 74,
-                            PersonId = 74
+                            PersonId = 74,
+                            StudentName = "يوسف نديم"
                         },
                         new
                         {
                             StudentID = 75,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2489),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2363),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
                             HalaqaId = 5,
                             MemorizationQuorum = "25 آية",
                             ParentId = 75,
-                            PersonId = 75
+                            PersonId = 75,
+                            StudentName = "وائل بشار"
                         },
                         new
                         {
                             StudentID = 76,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2492),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2384),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
                             HalaqaId = 6,
                             MemorizationQuorum = "26 آية",
                             ParentId = 76,
-                            PersonId = 76
+                            PersonId = 76,
+                            StudentName = "سليم داود"
                         },
                         new
                         {
                             StudentID = 77,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2495),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2388),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
                             HalaqaId = 7,
                             MemorizationQuorum = "27 آية",
                             ParentId = 77,
-                            PersonId = 77
+                            PersonId = 77,
+                            StudentName = "يوسف ناصر"
                         },
                         new
                         {
                             StudentID = 78,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2498),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2392),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
                             HalaqaId = 8,
                             MemorizationQuorum = "28 آية",
                             ParentId = 78,
-                            PersonId = 78
+                            PersonId = 78,
+                            StudentName = "عدي رفيق"
                         },
                         new
                         {
                             StudentID = 79,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2501),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2396),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
                             HalaqaId = 9,
                             MemorizationQuorum = "29 آية",
                             ParentId = 79,
-                            PersonId = 79
+                            PersonId = 79,
+                            StudentName = "حيدر عمار"
                         },
                         new
                         {
                             StudentID = 80,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2504),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2400),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
                             HalaqaId = 10,
                             MemorizationQuorum = "10 آية",
                             ParentId = 80,
-                            PersonId = 80
+                            PersonId = 80,
+                            StudentName = "تهامي ماهر"
                         },
                         new
                         {
                             StudentID = 81,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2507),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2404),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
                             HalaqaId = 1,
                             MemorizationQuorum = "11 آية",
                             ParentId = 81,
-                            PersonId = 81
+                            PersonId = 81,
+                            StudentName = "عز الدين"
                         },
                         new
                         {
                             StudentID = 82,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2510),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2423),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
                             HalaqaId = 2,
                             MemorizationQuorum = "12 آية",
                             ParentId = 82,
-                            PersonId = 82
+                            PersonId = 82,
+                            StudentName = "صهيب محمود"
                         },
                         new
                         {
                             StudentID = 83,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2527),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2427),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
                             HalaqaId = 3,
                             MemorizationQuorum = "13 آية",
                             ParentId = 83,
-                            PersonId = 83
+                            PersonId = 83,
+                            StudentName = "قيس هاشم"
                         },
                         new
                         {
                             StudentID = 84,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2530),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2431),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
                             HalaqaId = 4,
                             MemorizationQuorum = "14 آية",
                             ParentId = 84,
-                            PersonId = 84
+                            PersonId = 84,
+                            StudentName = "عبد الرحيم"
                         },
                         new
                         {
                             StudentID = 85,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2533),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2435),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
                             HalaqaId = 5,
                             MemorizationQuorum = "15 آية",
                             ParentId = 85,
-                            PersonId = 85
+                            PersonId = 85,
+                            StudentName = "نور الدين"
                         },
                         new
                         {
                             StudentID = 86,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2536),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2455),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
                             HalaqaId = 6,
                             MemorizationQuorum = "16 آية",
                             ParentId = 86,
-                            PersonId = 86
+                            PersonId = 86,
+                            StudentName = "فتحي علي"
                         },
                         new
                         {
                             StudentID = 87,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2539),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2458),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
                             HalaqaId = 7,
                             MemorizationQuorum = "17 آية",
                             ParentId = 87,
-                            PersonId = 87
+                            PersonId = 87,
+                            StudentName = "غسان كامل"
                         },
                         new
                         {
                             StudentID = 88,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2542),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2462),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
                             HalaqaId = 8,
                             MemorizationQuorum = "18 آية",
                             ParentId = 88,
-                            PersonId = 88
+                            PersonId = 88,
+                            StudentName = "زياد ماهر"
                         },
                         new
                         {
                             StudentID = 89,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2545),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2466),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
                             HalaqaId = 9,
                             MemorizationQuorum = "19 آية",
                             ParentId = 89,
-                            PersonId = 89
+                            PersonId = 89,
+                            StudentName = "حسان فايز"
                         },
                         new
                         {
                             StudentID = 90,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2548),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2470),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
                             HalaqaId = 10,
                             MemorizationQuorum = "20 آية",
                             ParentId = 90,
-                            PersonId = 90
+                            PersonId = 90,
+                            StudentName = "أسامة رفعت"
                         },
                         new
                         {
                             StudentID = 91,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2551),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2474),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
                             HalaqaId = 1,
                             MemorizationQuorum = "21 آية",
                             ParentId = 91,
-                            PersonId = 91
+                            PersonId = 91,
+                            StudentName = "لطفي صادق"
                         },
                         new
                         {
                             StudentID = 92,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2555),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2478),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
                             HalaqaId = 2,
                             MemorizationQuorum = "22 آية",
                             ParentId = 92,
-                            PersonId = 92
+                            PersonId = 92,
+                            StudentName = "معتز وديع"
                         },
                         new
                         {
                             StudentID = 93,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2558),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2482),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
                             HalaqaId = 3,
                             MemorizationQuorum = "23 آية",
                             ParentId = 93,
-                            PersonId = 93
+                            PersonId = 93,
+                            StudentName = "مهند رعد"
                         },
                         new
                         {
                             StudentID = 94,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2575),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2486),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
                             HalaqaId = 4,
                             MemorizationQuorum = "24 آية",
                             ParentId = 94,
-                            PersonId = 94
+                            PersonId = 94,
+                            StudentName = "رامي توفيق"
                         },
                         new
                         {
                             StudentID = 95,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2578),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2489),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
                             HalaqaId = 5,
                             MemorizationQuorum = "25 آية",
                             ParentId = 95,
-                            PersonId = 95
+                            PersonId = 95,
+                            StudentName = "مؤمن صلاح"
                         },
                         new
                         {
                             StudentID = 96,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2581),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2501),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
                             HalaqaId = 6,
                             MemorizationQuorum = "26 آية",
                             ParentId = 96,
-                            PersonId = 96
+                            PersonId = 96,
+                            StudentName = "بشير رفاعي"
                         },
                         new
                         {
                             StudentID = 97,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2584),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2505),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
                             HalaqaId = 7,
                             MemorizationQuorum = "27 آية",
                             ParentId = 97,
-                            PersonId = 97
+                            PersonId = 97,
+                            StudentName = "إياد قندي"
                         },
                         new
                         {
                             StudentID = 98,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2588),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2509),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
                             HalaqaId = 8,
                             MemorizationQuorum = "28 آية",
                             ParentId = 98,
-                            PersonId = 98
+                            PersonId = 98,
+                            StudentName = "عابد نزار"
                         },
                         new
                         {
                             StudentID = 99,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2591),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2513),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
                             HalaqaId = 9,
                             MemorizationQuorum = "29 آية",
                             ParentId = 99,
-                            PersonId = 99
+                            PersonId = 99,
+                            StudentName = "نزار كريم"
                         },
                         new
                         {
                             StudentID = 100,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2594),
+                            CreatedAt = new DateTime(2025, 11, 5, 2, 50, 50, 368, DateTimeKind.Local).AddTicks(2517),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
                             HalaqaId = 10,
                             MemorizationQuorum = "10 آية",
                             ParentId = 100,
-                            PersonId = 100
-                        },
-                        new
-                        {
-                            StudentID = 101,
-                            BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2597),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 1,
-                            PersonId = 1
-                        },
-                        new
-                        {
-                            StudentID = 102,
-                            BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2600),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 2,
-                            PersonId = 2
-                        },
-                        new
-                        {
-                            StudentID = 103,
-                            BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2603),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 3,
-                            PersonId = 3
-                        },
-                        new
-                        {
-                            StudentID = 104,
-                            BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2606),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 4,
-                            PersonId = 4
-                        },
-                        new
-                        {
-                            StudentID = 105,
-                            BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2622),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 5,
-                            PersonId = 5
-                        },
-                        new
-                        {
-                            StudentID = 106,
-                            BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2634),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 6,
-                            PersonId = 6
-                        },
-                        new
-                        {
-                            StudentID = 107,
-                            BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2637),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 7,
-                            PersonId = 7
-                        },
-                        new
-                        {
-                            StudentID = 108,
-                            BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2640),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 8,
-                            PersonId = 8
-                        },
-                        new
-                        {
-                            StudentID = 109,
-                            BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2643),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 9,
-                            PersonId = 9
-                        },
-                        new
-                        {
-                            StudentID = 110,
-                            BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2646),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 10,
-                            PersonId = 10
-                        },
-                        new
-                        {
-                            StudentID = 111,
-                            BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2649),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 11,
-                            PersonId = 11
-                        },
-                        new
-                        {
-                            StudentID = 112,
-                            BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2652),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 12,
-                            PersonId = 12
-                        },
-                        new
-                        {
-                            StudentID = 113,
-                            BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2655),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 13,
-                            PersonId = 13
-                        },
-                        new
-                        {
-                            StudentID = 114,
-                            BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2658),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 14,
-                            PersonId = 14
-                        },
-                        new
-                        {
-                            StudentID = 115,
-                            BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2661),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 15,
-                            PersonId = 15
-                        },
-                        new
-                        {
-                            StudentID = 116,
-                            BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2677),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 16,
-                            PersonId = 16
-                        },
-                        new
-                        {
-                            StudentID = 117,
-                            BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2681),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 17,
-                            PersonId = 17
-                        },
-                        new
-                        {
-                            StudentID = 118,
-                            BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2684),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 18,
-                            PersonId = 18
-                        },
-                        new
-                        {
-                            StudentID = 119,
-                            BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2695),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 19,
-                            PersonId = 19
-                        },
-                        new
-                        {
-                            StudentID = 120,
-                            BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2698),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 20,
-                            PersonId = 20
-                        },
-                        new
-                        {
-                            StudentID = 121,
-                            BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2701),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 21,
-                            PersonId = 21
-                        },
-                        new
-                        {
-                            StudentID = 122,
-                            BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2704),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 22,
-                            PersonId = 22
-                        },
-                        new
-                        {
-                            StudentID = 123,
-                            BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2707),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 23,
-                            PersonId = 23
-                        },
-                        new
-                        {
-                            StudentID = 124,
-                            BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2716),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 24,
-                            PersonId = 24
-                        },
-                        new
-                        {
-                            StudentID = 125,
-                            BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2719),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 25,
-                            PersonId = 25
-                        },
-                        new
-                        {
-                            StudentID = 126,
-                            BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2722),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 26,
-                            PersonId = 26
-                        },
-                        new
-                        {
-                            StudentID = 127,
-                            BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2725),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 27,
-                            PersonId = 27
-                        },
-                        new
-                        {
-                            StudentID = 128,
-                            BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2742),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 28,
-                            PersonId = 28
-                        },
-                        new
-                        {
-                            StudentID = 129,
-                            BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2746),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 29,
-                            PersonId = 29
-                        },
-                        new
-                        {
-                            StudentID = 130,
-                            BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2749),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 30,
-                            PersonId = 30
-                        },
-                        new
-                        {
-                            StudentID = 131,
-                            BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2752),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 31,
-                            PersonId = 31
-                        },
-                        new
-                        {
-                            StudentID = 132,
-                            BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2755),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 32,
-                            PersonId = 32
-                        },
-                        new
-                        {
-                            StudentID = 133,
-                            BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2757),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 33,
-                            PersonId = 33
-                        },
-                        new
-                        {
-                            StudentID = 134,
-                            BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2760),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 34,
-                            PersonId = 34
-                        },
-                        new
-                        {
-                            StudentID = 135,
-                            BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2764),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 35,
-                            PersonId = 35
-                        },
-                        new
-                        {
-                            StudentID = 136,
-                            BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2767),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 36,
-                            PersonId = 36
-                        },
-                        new
-                        {
-                            StudentID = 137,
-                            BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2770),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 37,
-                            PersonId = 37
-                        },
-                        new
-                        {
-                            StudentID = 138,
-                            BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2773),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 38,
-                            PersonId = 38
-                        },
-                        new
-                        {
-                            StudentID = 139,
-                            BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2793),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 39,
-                            PersonId = 39
-                        },
-                        new
-                        {
-                            StudentID = 140,
-                            BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2796),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 40,
-                            PersonId = 40
-                        },
-                        new
-                        {
-                            StudentID = 141,
-                            BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2799),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 41,
-                            PersonId = 41
-                        },
-                        new
-                        {
-                            StudentID = 142,
-                            BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2802),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 42,
-                            PersonId = 42
-                        },
-                        new
-                        {
-                            StudentID = 143,
-                            BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2805),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 43,
-                            PersonId = 43
-                        },
-                        new
-                        {
-                            StudentID = 144,
-                            BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2808),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 44,
-                            PersonId = 44
-                        },
-                        new
-                        {
-                            StudentID = 145,
-                            BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2811),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 45,
-                            PersonId = 45
-                        },
-                        new
-                        {
-                            StudentID = 146,
-                            BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2814),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 46,
-                            PersonId = 46
-                        },
-                        new
-                        {
-                            StudentID = 147,
-                            BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2817),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 47,
-                            PersonId = 47
-                        },
-                        new
-                        {
-                            StudentID = 148,
-                            BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2820),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 48,
-                            PersonId = 48
-                        },
-                        new
-                        {
-                            StudentID = 149,
-                            BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2823),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 49,
-                            PersonId = 49
-                        },
-                        new
-                        {
-                            StudentID = 150,
-                            BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2839),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 50,
-                            PersonId = 50
-                        },
-                        new
-                        {
-                            StudentID = 151,
-                            BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2843),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 51,
-                            PersonId = 51
-                        },
-                        new
-                        {
-                            StudentID = 152,
-                            BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2846),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 52,
-                            PersonId = 52
-                        },
-                        new
-                        {
-                            StudentID = 153,
-                            BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2849),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 53,
-                            PersonId = 53
-                        },
-                        new
-                        {
-                            StudentID = 154,
-                            BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2852),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 54,
-                            PersonId = 54
-                        },
-                        new
-                        {
-                            StudentID = 155,
-                            BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2855),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 55,
-                            PersonId = 55
-                        },
-                        new
-                        {
-                            StudentID = 156,
-                            BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2858),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 56,
-                            PersonId = 56
-                        },
-                        new
-                        {
-                            StudentID = 157,
-                            BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2861),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 57,
-                            PersonId = 57
-                        },
-                        new
-                        {
-                            StudentID = 158,
-                            BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2864),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 58,
-                            PersonId = 58
-                        },
-                        new
-                        {
-                            StudentID = 159,
-                            BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2867),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 59,
-                            PersonId = 59
-                        },
-                        new
-                        {
-                            StudentID = 160,
-                            BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2870),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 60,
-                            PersonId = 60
-                        },
-                        new
-                        {
-                            StudentID = 161,
-                            BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2886),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 61,
-                            PersonId = 61
-                        },
-                        new
-                        {
-                            StudentID = 162,
-                            BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2889),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 62,
-                            PersonId = 62
-                        },
-                        new
-                        {
-                            StudentID = 163,
-                            BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2892),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 63,
-                            PersonId = 63
-                        },
-                        new
-                        {
-                            StudentID = 164,
-                            BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2895),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 64,
-                            PersonId = 64
-                        },
-                        new
-                        {
-                            StudentID = 165,
-                            BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2898),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 65,
-                            PersonId = 65
-                        },
-                        new
-                        {
-                            StudentID = 166,
-                            BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2901),
-                            CurrentEducationalLevel = "الابتدائية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 66,
-                            PersonId = 66
-                        },
-                        new
-                        {
-                            StudentID = 167,
-                            BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2904),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 67,
-                            PersonId = 67
-                        },
-                        new
-                        {
-                            StudentID = 168,
-                            BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2907),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 68,
-                            PersonId = 68
-                        },
-                        new
-                        {
-                            StudentID = 169,
-                            BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2910),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 69,
-                            PersonId = 69
-                        },
-                        new
-                        {
-                            StudentID = 170,
-                            BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2914),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 70,
-                            PersonId = 70
-                        },
-                        new
-                        {
-                            StudentID = 171,
-                            BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2917),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 71,
-                            PersonId = 71
-                        },
-                        new
-                        {
-                            StudentID = 172,
-                            BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2933),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 72,
-                            PersonId = 72
-                        },
-                        new
-                        {
-                            StudentID = 173,
-                            BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2953),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 73,
-                            PersonId = 73
-                        },
-                        new
-                        {
-                            StudentID = 174,
-                            BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2956),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 74,
-                            PersonId = 74
-                        },
-                        new
-                        {
-                            StudentID = 175,
-                            BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2959),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 75,
-                            PersonId = 75
-                        },
-                        new
-                        {
-                            StudentID = 176,
-                            BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2962),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 76,
-                            PersonId = 76
-                        },
-                        new
-                        {
-                            StudentID = 177,
-                            BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2965),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 77,
-                            PersonId = 77
-                        },
-                        new
-                        {
-                            StudentID = 178,
-                            BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2968),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 78,
-                            PersonId = 78
-                        },
-                        new
-                        {
-                            StudentID = 179,
-                            BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2971),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 79,
-                            PersonId = 79
-                        },
-                        new
-                        {
-                            StudentID = 180,
-                            BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2974),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 80,
-                            PersonId = 80
-                        },
-                        new
-                        {
-                            StudentID = 181,
-                            BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2977),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 81,
-                            PersonId = 81
-                        },
-                        new
-                        {
-                            StudentID = 182,
-                            BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2980),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 82,
-                            PersonId = 82
-                        },
-                        new
-                        {
-                            StudentID = 183,
-                            BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(2997),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 83,
-                            PersonId = 83
-                        },
-                        new
-                        {
-                            StudentID = 184,
-                            BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3000),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 84,
-                            PersonId = 84
-                        },
-                        new
-                        {
-                            StudentID = 185,
-                            BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3003),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 85,
-                            PersonId = 85
-                        },
-                        new
-                        {
-                            StudentID = 186,
-                            BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3006),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 86,
-                            PersonId = 86
-                        },
-                        new
-                        {
-                            StudentID = 187,
-                            BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3009),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 87,
-                            PersonId = 87
-                        },
-                        new
-                        {
-                            StudentID = 188,
-                            BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3012),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 88,
-                            PersonId = 88
-                        },
-                        new
-                        {
-                            StudentID = 189,
-                            BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3015),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 89,
-                            PersonId = 89
-                        },
-                        new
-                        {
-                            StudentID = 190,
-                            BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3018),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 90,
-                            PersonId = 90
-                        },
-                        new
-                        {
-                            StudentID = 191,
-                            BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3024),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 91,
-                            PersonId = 91
-                        },
-                        new
-                        {
-                            StudentID = 192,
-                            BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3027),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 92,
-                            PersonId = 92
-                        },
-                        new
-                        {
-                            StudentID = 193,
-                            BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3030),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 93,
-                            PersonId = 93
-                        },
-                        new
-                        {
-                            StudentID = 194,
-                            BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3047),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 94,
-                            PersonId = 94
-                        },
-                        new
-                        {
-                            StudentID = 195,
-                            BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3050),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 95,
-                            PersonId = 95
-                        },
-                        new
-                        {
-                            StudentID = 196,
-                            BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3053),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 96,
-                            PersonId = 96
-                        },
-                        new
-                        {
-                            StudentID = 197,
-                            BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3056),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 97,
-                            PersonId = 97
-                        },
-                        new
-                        {
-                            StudentID = 198,
-                            BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3059),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 98,
-                            PersonId = 98
-                        },
-                        new
-                        {
-                            StudentID = 199,
-                            BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3062),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 99,
-                            PersonId = 99
-                        },
-                        new
-                        {
-                            StudentID = 200,
-                            BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3066),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 100,
-                            PersonId = 100
-                        },
-                        new
-                        {
-                            StudentID = 201,
-                            BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3069),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 1,
-                            PersonId = 1
-                        },
-                        new
-                        {
-                            StudentID = 202,
-                            BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3072),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 2,
-                            PersonId = 2
-                        },
-                        new
-                        {
-                            StudentID = 203,
-                            BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3075),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 3,
-                            PersonId = 3
-                        },
-                        new
-                        {
-                            StudentID = 204,
-                            BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3078),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 4,
-                            PersonId = 4
-                        },
-                        new
-                        {
-                            StudentID = 205,
-                            BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3104),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 5,
-                            PersonId = 5
-                        },
-                        new
-                        {
-                            StudentID = 206,
-                            BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3107),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 6,
-                            PersonId = 6
-                        },
-                        new
-                        {
-                            StudentID = 207,
-                            BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3110),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 7,
-                            PersonId = 7
-                        },
-                        new
-                        {
-                            StudentID = 208,
-                            BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3113),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 8,
-                            PersonId = 8
-                        },
-                        new
-                        {
-                            StudentID = 209,
-                            BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3116),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 9,
-                            PersonId = 9
-                        },
-                        new
-                        {
-                            StudentID = 210,
-                            BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3119),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 10,
-                            PersonId = 10
-                        },
-                        new
-                        {
-                            StudentID = 211,
-                            BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3122),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 11,
-                            PersonId = 11
-                        },
-                        new
-                        {
-                            StudentID = 212,
-                            BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3125),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 12,
-                            PersonId = 12
-                        },
-                        new
-                        {
-                            StudentID = 213,
-                            BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3128),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 13,
-                            PersonId = 13
-                        },
-                        new
-                        {
-                            StudentID = 214,
-                            BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3132),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 14,
-                            PersonId = 14
-                        },
-                        new
-                        {
-                            StudentID = 215,
-                            BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3135),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 15,
-                            PersonId = 15
-                        },
-                        new
-                        {
-                            StudentID = 216,
-                            BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3151),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 16,
-                            PersonId = 16
-                        },
-                        new
-                        {
-                            StudentID = 217,
-                            BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3154),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 17,
-                            PersonId = 17
-                        },
-                        new
-                        {
-                            StudentID = 218,
-                            BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3157),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 18,
-                            PersonId = 18
-                        },
-                        new
-                        {
-                            StudentID = 219,
-                            BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3160),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 19,
-                            PersonId = 19
-                        },
-                        new
-                        {
-                            StudentID = 220,
-                            BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3163),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 20,
-                            PersonId = 20
-                        },
-                        new
-                        {
-                            StudentID = 221,
-                            BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3166),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 21,
-                            PersonId = 21
-                        },
-                        new
-                        {
-                            StudentID = 222,
-                            BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3169),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 22,
-                            PersonId = 22
-                        },
-                        new
-                        {
-                            StudentID = 223,
-                            BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3179),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 23,
-                            PersonId = 23
-                        },
-                        new
-                        {
-                            StudentID = 224,
-                            BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3183),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 24,
-                            PersonId = 24
-                        },
-                        new
-                        {
-                            StudentID = 225,
-                            BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3186),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 25,
-                            PersonId = 25
-                        },
-                        new
-                        {
-                            StudentID = 226,
-                            BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3189),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 26,
-                            PersonId = 26
-                        },
-                        new
-                        {
-                            StudentID = 227,
-                            BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3215),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 27,
-                            PersonId = 27
-                        },
-                        new
-                        {
-                            StudentID = 228,
-                            BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3218),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 28,
-                            PersonId = 28
-                        },
-                        new
-                        {
-                            StudentID = 229,
-                            BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3221),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 29,
-                            PersonId = 29
-                        },
-                        new
-                        {
-                            StudentID = 230,
-                            BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3224),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 30,
-                            PersonId = 30
-                        },
-                        new
-                        {
-                            StudentID = 231,
-                            BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3227),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 31,
-                            PersonId = 31
-                        },
-                        new
-                        {
-                            StudentID = 232,
-                            BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3230),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 32,
-                            PersonId = 32
-                        },
-                        new
-                        {
-                            StudentID = 233,
-                            BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3233),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 33,
-                            PersonId = 33
-                        },
-                        new
-                        {
-                            StudentID = 234,
-                            BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3236),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 34,
-                            PersonId = 34
-                        },
-                        new
-                        {
-                            StudentID = 235,
-                            BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3239),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 35,
-                            PersonId = 35
-                        },
-                        new
-                        {
-                            StudentID = 236,
-                            BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3242),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 36,
-                            PersonId = 36
-                        },
-                        new
-                        {
-                            StudentID = 237,
-                            BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3245),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 37,
-                            PersonId = 37
-                        },
-                        new
-                        {
-                            StudentID = 238,
-                            BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3259),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 38,
-                            PersonId = 38
-                        },
-                        new
-                        {
-                            StudentID = 239,
-                            BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3276),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 39,
-                            PersonId = 39
-                        },
-                        new
-                        {
-                            StudentID = 240,
-                            BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3279),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 40,
-                            PersonId = 40
-                        },
-                        new
-                        {
-                            StudentID = 241,
-                            BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3282),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 41,
-                            PersonId = 41
-                        },
-                        new
-                        {
-                            StudentID = 242,
-                            BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3285),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 42,
-                            PersonId = 42
-                        },
-                        new
-                        {
-                            StudentID = 243,
-                            BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3288),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 43,
-                            PersonId = 43
-                        },
-                        new
-                        {
-                            StudentID = 244,
-                            BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3291),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 44,
-                            PersonId = 44
-                        },
-                        new
-                        {
-                            StudentID = 245,
-                            BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3294),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 45,
-                            PersonId = 45
-                        },
-                        new
-                        {
-                            StudentID = 246,
-                            BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3297),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 46,
-                            PersonId = 46
-                        },
-                        new
-                        {
-                            StudentID = 247,
-                            BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3300),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 47,
-                            PersonId = 47
-                        },
-                        new
-                        {
-                            StudentID = 248,
-                            BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3303),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 48,
-                            PersonId = 48
-                        },
-                        new
-                        {
-                            StudentID = 249,
-                            BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3306),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 49,
-                            PersonId = 49
-                        },
-                        new
-                        {
-                            StudentID = 250,
-                            BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3337),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 50,
-                            PersonId = 50
-                        },
-                        new
-                        {
-                            StudentID = 251,
-                            BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3340),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 51,
-                            PersonId = 51
-                        },
-                        new
-                        {
-                            StudentID = 252,
-                            BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3343),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 52,
-                            PersonId = 52
-                        },
-                        new
-                        {
-                            StudentID = 253,
-                            BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3347),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 53,
-                            PersonId = 53
-                        },
-                        new
-                        {
-                            StudentID = 254,
-                            BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3350),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 54,
-                            PersonId = 54
-                        },
-                        new
-                        {
-                            StudentID = 255,
-                            BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3353),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 55,
-                            PersonId = 55
-                        },
-                        new
-                        {
-                            StudentID = 256,
-                            BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3356),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 56,
-                            PersonId = 56
-                        },
-                        new
-                        {
-                            StudentID = 257,
-                            BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3359),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 57,
-                            PersonId = 57
-                        },
-                        new
-                        {
-                            StudentID = 258,
-                            BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3362),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 58,
-                            PersonId = 58
-                        },
-                        new
-                        {
-                            StudentID = 259,
-                            BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3365),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 59,
-                            PersonId = 59
-                        },
-                        new
-                        {
-                            StudentID = 260,
-                            BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3368),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 60,
-                            PersonId = 60
-                        },
-                        new
-                        {
-                            StudentID = 261,
-                            BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3385),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 61,
-                            PersonId = 61
-                        },
-                        new
-                        {
-                            StudentID = 262,
-                            BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3388),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 62,
-                            PersonId = 62
-                        },
-                        new
-                        {
-                            StudentID = 263,
-                            BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3391),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 63,
-                            PersonId = 63
-                        },
-                        new
-                        {
-                            StudentID = 264,
-                            BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3394),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 64,
-                            PersonId = 64
-                        },
-                        new
-                        {
-                            StudentID = 265,
-                            BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3397),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 65,
-                            PersonId = 65
-                        },
-                        new
-                        {
-                            StudentID = 266,
-                            BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3400),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 66,
-                            PersonId = 66
-                        },
-                        new
-                        {
-                            StudentID = 267,
-                            BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3403),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 67,
-                            PersonId = 67
-                        },
-                        new
-                        {
-                            StudentID = 268,
-                            BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3406),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 68,
-                            PersonId = 68
-                        },
-                        new
-                        {
-                            StudentID = 269,
-                            BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3409),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 69,
-                            PersonId = 69
-                        },
-                        new
-                        {
-                            StudentID = 270,
-                            BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3412),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 70,
-                            PersonId = 70
-                        },
-                        new
-                        {
-                            StudentID = 271,
-                            BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3415),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 71,
-                            PersonId = 71
-                        },
-                        new
-                        {
-                            StudentID = 272,
-                            BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3432),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 72,
-                            PersonId = 72
-                        },
-                        new
-                        {
-                            StudentID = 273,
-                            BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3435),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 73,
-                            PersonId = 73
-                        },
-                        new
-                        {
-                            StudentID = 274,
-                            BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3438),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 74,
-                            PersonId = 74
-                        },
-                        new
-                        {
-                            StudentID = 275,
-                            BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3441),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 75,
-                            PersonId = 75
-                        },
-                        new
-                        {
-                            StudentID = 276,
-                            BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3444),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 76,
-                            PersonId = 76
-                        },
-                        new
-                        {
-                            StudentID = 277,
-                            BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3447),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 77,
-                            PersonId = 77
-                        },
-                        new
-                        {
-                            StudentID = 278,
-                            BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3450),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 78,
-                            PersonId = 78
-                        },
-                        new
-                        {
-                            StudentID = 279,
-                            BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3453),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 79,
-                            PersonId = 79
-                        },
-                        new
-                        {
-                            StudentID = 280,
-                            BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3456),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 80,
-                            PersonId = 80
-                        },
-                        new
-                        {
-                            StudentID = 281,
-                            BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3467),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 81,
-                            PersonId = 81
-                        },
-                        new
-                        {
-                            StudentID = 282,
-                            BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3470),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 82,
-                            PersonId = 82
-                        },
-                        new
-                        {
-                            StudentID = 283,
-                            BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3500),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 83,
-                            PersonId = 83
-                        },
-                        new
-                        {
-                            StudentID = 284,
-                            BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3503),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 84,
-                            PersonId = 84
-                        },
-                        new
-                        {
-                            StudentID = 285,
-                            BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3506),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 85,
-                            PersonId = 85
-                        },
-                        new
-                        {
-                            StudentID = 286,
-                            BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3509),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 86,
-                            PersonId = 86
-                        },
-                        new
-                        {
-                            StudentID = 287,
-                            BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3512),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 87,
-                            PersonId = 87
-                        },
-                        new
-                        {
-                            StudentID = 288,
-                            BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3516),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 88,
-                            PersonId = 88
-                        },
-                        new
-                        {
-                            StudentID = 289,
-                            BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3518),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 89,
-                            PersonId = 89
-                        },
-                        new
-                        {
-                            StudentID = 290,
-                            BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3522),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 90,
-                            PersonId = 90
-                        },
-                        new
-                        {
-                            StudentID = 291,
-                            BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3524),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 91,
-                            PersonId = 91
-                        },
-                        new
-                        {
-                            StudentID = 292,
-                            BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3527),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 92,
-                            PersonId = 92
-                        },
-                        new
-                        {
-                            StudentID = 293,
-                            BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3530),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 93,
-                            PersonId = 93
-                        },
-                        new
-                        {
-                            StudentID = 294,
-                            BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3547),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 94,
-                            PersonId = 94
-                        },
-                        new
-                        {
-                            StudentID = 295,
-                            BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3550),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 95,
-                            PersonId = 95
-                        },
-                        new
-                        {
-                            StudentID = 296,
-                            BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3553),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 96,
-                            PersonId = 96
-                        },
-                        new
-                        {
-                            StudentID = 297,
-                            BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3556),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 97,
-                            PersonId = 97
-                        },
-                        new
-                        {
-                            StudentID = 298,
-                            BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3559),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 98,
-                            PersonId = 98
-                        },
-                        new
-                        {
-                            StudentID = 299,
-                            BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3562),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 99,
-                            PersonId = 99
-                        },
-                        new
-                        {
-                            StudentID = 300,
-                            BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3565),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 100,
-                            PersonId = 100
-                        },
-                        new
-                        {
-                            StudentID = 301,
-                            BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3568),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 1,
-                            PersonId = 1
-                        },
-                        new
-                        {
-                            StudentID = 302,
-                            BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3571),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 2,
-                            PersonId = 2
-                        },
-                        new
-                        {
-                            StudentID = 303,
-                            BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3574),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 3,
-                            PersonId = 3
-                        },
-                        new
-                        {
-                            StudentID = 304,
-                            BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3577),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 4,
-                            PersonId = 4
-                        },
-                        new
-                        {
-                            StudentID = 305,
-                            BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3594),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 5,
-                            PersonId = 5
-                        },
-                        new
-                        {
-                            StudentID = 306,
-                            BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3597),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 6,
-                            PersonId = 6
-                        },
-                        new
-                        {
-                            StudentID = 307,
-                            BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3600),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 7,
-                            PersonId = 7
-                        },
-                        new
-                        {
-                            StudentID = 308,
-                            BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3603),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 8,
-                            PersonId = 8
-                        },
-                        new
-                        {
-                            StudentID = 309,
-                            BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3606),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 9,
-                            PersonId = 9
-                        },
-                        new
-                        {
-                            StudentID = 310,
-                            BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3609),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 10,
-                            PersonId = 10
-                        },
-                        new
-                        {
-                            StudentID = 311,
-                            BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3612),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 11,
-                            PersonId = 11
-                        },
-                        new
-                        {
-                            StudentID = 312,
-                            BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3615),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 12,
-                            PersonId = 12
-                        },
-                        new
-                        {
-                            StudentID = 313,
-                            BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3618),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 13,
-                            PersonId = 13
-                        },
-                        new
-                        {
-                            StudentID = 314,
-                            BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3621),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 14,
-                            PersonId = 14
-                        },
-                        new
-                        {
-                            StudentID = 315,
-                            BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3624),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 15,
-                            PersonId = 15
-                        },
-                        new
-                        {
-                            StudentID = 316,
-                            BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3641),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 16,
-                            PersonId = 16
-                        },
-                        new
-                        {
-                            StudentID = 317,
-                            BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3644),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 17,
-                            PersonId = 17
-                        },
-                        new
-                        {
-                            StudentID = 318,
-                            BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3647),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 18,
-                            PersonId = 18
-                        },
-                        new
-                        {
-                            StudentID = 319,
-                            BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3650),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 19,
-                            PersonId = 19
-                        },
-                        new
-                        {
-                            StudentID = 320,
-                            BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3653),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 20,
-                            PersonId = 20
-                        },
-                        new
-                        {
-                            StudentID = 321,
-                            BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3657),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 21,
-                            PersonId = 21
-                        },
-                        new
-                        {
-                            StudentID = 322,
-                            BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3660),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 22,
-                            PersonId = 22
-                        },
-                        new
-                        {
-                            StudentID = 323,
-                            BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3663),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 23,
-                            PersonId = 23
-                        },
-                        new
-                        {
-                            StudentID = 324,
-                            BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3666),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 24,
-                            PersonId = 24
-                        },
-                        new
-                        {
-                            StudentID = 325,
-                            BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3669),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 25,
-                            PersonId = 25
-                        },
-                        new
-                        {
-                            StudentID = 326,
-                            BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3672),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 26,
-                            PersonId = 26
-                        },
-                        new
-                        {
-                            StudentID = 327,
-                            BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3688),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 27,
-                            PersonId = 27
-                        },
-                        new
-                        {
-                            StudentID = 328,
-                            BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3691),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 28,
-                            PersonId = 28
-                        },
-                        new
-                        {
-                            StudentID = 329,
-                            BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3694),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 29,
-                            PersonId = 29
-                        },
-                        new
-                        {
-                            StudentID = 330,
-                            BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3697),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 30,
-                            PersonId = 30
-                        },
-                        new
-                        {
-                            StudentID = 331,
-                            BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3700),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 31,
-                            PersonId = 31
-                        },
-                        new
-                        {
-                            StudentID = 332,
-                            BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3703),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 32,
-                            PersonId = 32
-                        },
-                        new
-                        {
-                            StudentID = 333,
-                            BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3706),
-                            CurrentEducationalLevel = "الإعدادية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 33,
-                            PersonId = 33
-                        },
-                        new
-                        {
-                            StudentID = 334,
-                            BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3709),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 34,
-                            PersonId = 34
-                        },
-                        new
-                        {
-                            StudentID = 335,
-                            BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3734),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 35,
-                            PersonId = 35
-                        },
-                        new
-                        {
-                            StudentID = 336,
-                            BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3737),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 36,
-                            PersonId = 36
-                        },
-                        new
-                        {
-                            StudentID = 337,
-                            BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3740),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 37,
-                            PersonId = 37
-                        },
-                        new
-                        {
-                            StudentID = 338,
-                            BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3757),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 38,
-                            PersonId = 38
-                        },
-                        new
-                        {
-                            StudentID = 339,
-                            BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3760),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 39,
-                            PersonId = 39
-                        },
-                        new
-                        {
-                            StudentID = 340,
-                            BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3763),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 40,
-                            PersonId = 40
-                        },
-                        new
-                        {
-                            StudentID = 341,
-                            BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3766),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 41,
-                            PersonId = 41
-                        },
-                        new
-                        {
-                            StudentID = 342,
-                            BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3769),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 42,
-                            PersonId = 42
-                        },
-                        new
-                        {
-                            StudentID = 343,
-                            BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3772),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 43,
-                            PersonId = 43
-                        },
-                        new
-                        {
-                            StudentID = 344,
-                            BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3775),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 44,
-                            PersonId = 44
-                        },
-                        new
-                        {
-                            StudentID = 345,
-                            BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3778),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 45,
-                            PersonId = 45
-                        },
-                        new
-                        {
-                            StudentID = 346,
-                            BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3781),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 46,
-                            PersonId = 46
-                        },
-                        new
-                        {
-                            StudentID = 347,
-                            BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3784),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 47,
-                            PersonId = 47
-                        },
-                        new
-                        {
-                            StudentID = 348,
-                            BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3787),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 48,
-                            PersonId = 48
-                        },
-                        new
-                        {
-                            StudentID = 349,
-                            BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3790),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 49,
-                            PersonId = 49
-                        },
-                        new
-                        {
-                            StudentID = 350,
-                            BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3809),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 50,
-                            PersonId = 50
-                        },
-                        new
-                        {
-                            StudentID = 351,
-                            BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3812),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 51,
-                            PersonId = 51
-                        },
-                        new
-                        {
-                            StudentID = 352,
-                            BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3815),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 52,
-                            PersonId = 52
-                        },
-                        new
-                        {
-                            StudentID = 353,
-                            BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3818),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 53,
-                            PersonId = 53
-                        },
-                        new
-                        {
-                            StudentID = 354,
-                            BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3821),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 54,
-                            PersonId = 54
-                        },
-                        new
-                        {
-                            StudentID = 355,
-                            BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3824),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 55,
-                            PersonId = 55
-                        },
-                        new
-                        {
-                            StudentID = 356,
-                            BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3827),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 56,
-                            PersonId = 56
-                        },
-                        new
-                        {
-                            StudentID = 357,
-                            BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3830),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 57,
-                            PersonId = 57
-                        },
-                        new
-                        {
-                            StudentID = 358,
-                            BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3833),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 58,
-                            PersonId = 58
-                        },
-                        new
-                        {
-                            StudentID = 359,
-                            BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3836),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 59,
-                            PersonId = 59
-                        },
-                        new
-                        {
-                            StudentID = 360,
-                            BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3839),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 60,
-                            PersonId = 60
-                        },
-                        new
-                        {
-                            StudentID = 361,
-                            BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3856),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 61,
-                            PersonId = 61
-                        },
-                        new
-                        {
-                            StudentID = 362,
-                            BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3859),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 62,
-                            PersonId = 62
-                        },
-                        new
-                        {
-                            StudentID = 363,
-                            BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3863),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 63,
-                            PersonId = 63
-                        },
-                        new
-                        {
-                            StudentID = 364,
-                            BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3866),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 64,
-                            PersonId = 64
-                        },
-                        new
-                        {
-                            StudentID = 365,
-                            BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3869),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 65,
-                            PersonId = 65
-                        },
-                        new
-                        {
-                            StudentID = 366,
-                            BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3872),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 66,
-                            PersonId = 66
-                        },
-                        new
-                        {
-                            StudentID = 367,
-                            BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3885),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 67,
-                            PersonId = 67
-                        },
-                        new
-                        {
-                            StudentID = 368,
-                            BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3888),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 68,
-                            PersonId = 68
-                        },
-                        new
-                        {
-                            StudentID = 369,
-                            BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3891),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 69,
-                            PersonId = 69
-                        },
-                        new
-                        {
-                            StudentID = 370,
-                            BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3894),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 70,
-                            PersonId = 70
-                        },
-                        new
-                        {
-                            StudentID = 371,
-                            BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3898),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 71,
-                            PersonId = 71
-                        },
-                        new
-                        {
-                            StudentID = 372,
-                            BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3914),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 72,
-                            PersonId = 72
-                        },
-                        new
-                        {
-                            StudentID = 373,
-                            BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3917),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 73,
-                            PersonId = 73
-                        },
-                        new
-                        {
-                            StudentID = 374,
-                            BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3920),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 74,
-                            PersonId = 74
-                        },
-                        new
-                        {
-                            StudentID = 375,
-                            BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3923),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 75,
-                            PersonId = 75
-                        },
-                        new
-                        {
-                            StudentID = 376,
-                            BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3926),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 76,
-                            PersonId = 76
-                        },
-                        new
-                        {
-                            StudentID = 377,
-                            BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3929),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 77,
-                            PersonId = 77
-                        },
-                        new
-                        {
-                            StudentID = 378,
-                            BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3933),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 78,
-                            PersonId = 78
-                        },
-                        new
-                        {
-                            StudentID = 379,
-                            BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3936),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 79,
-                            PersonId = 79
-                        },
-                        new
-                        {
-                            StudentID = 380,
-                            BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3939),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 80,
-                            PersonId = 80
-                        },
-                        new
-                        {
-                            StudentID = 381,
-                            BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3942),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 81,
-                            PersonId = 81
-                        },
-                        new
-                        {
-                            StudentID = 382,
-                            BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3945),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 82,
-                            PersonId = 82
-                        },
-                        new
-                        {
-                            StudentID = 383,
-                            BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3965),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 83,
-                            PersonId = 83
-                        },
-                        new
-                        {
-                            StudentID = 384,
-                            BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3968),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 84,
-                            PersonId = 84
-                        },
-                        new
-                        {
-                            StudentID = 385,
-                            BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3971),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 85,
-                            PersonId = 85
-                        },
-                        new
-                        {
-                            StudentID = 386,
-                            BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3974),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 86,
-                            PersonId = 86
-                        },
-                        new
-                        {
-                            StudentID = 387,
-                            BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3977),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 87,
-                            PersonId = 87
-                        },
-                        new
-                        {
-                            StudentID = 388,
-                            BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3989),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 88,
-                            PersonId = 88
-                        },
-                        new
-                        {
-                            StudentID = 389,
-                            BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3992),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 89,
-                            PersonId = 89
-                        },
-                        new
-                        {
-                            StudentID = 390,
-                            BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3995),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 90,
-                            PersonId = 90
-                        },
-                        new
-                        {
-                            StudentID = 391,
-                            BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(3998),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 91,
-                            PersonId = 91
-                        },
-                        new
-                        {
-                            StudentID = 392,
-                            BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4001),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 92,
-                            PersonId = 92
-                        },
-                        new
-                        {
-                            StudentID = 393,
-                            BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4004),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 93,
-                            PersonId = 93
-                        },
-                        new
-                        {
-                            StudentID = 394,
-                            BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4021),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 94,
-                            PersonId = 94
-                        },
-                        new
-                        {
-                            StudentID = 395,
-                            BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4024),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 95,
-                            PersonId = 95
-                        },
-                        new
-                        {
-                            StudentID = 396,
-                            BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4027),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 96,
-                            PersonId = 96
-                        },
-                        new
-                        {
-                            StudentID = 397,
-                            BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4030),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 97,
-                            PersonId = 97
-                        },
-                        new
-                        {
-                            StudentID = 398,
-                            BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4033),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 98,
-                            PersonId = 98
-                        },
-                        new
-                        {
-                            StudentID = 399,
-                            BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4036),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 99,
-                            PersonId = 99
-                        },
-                        new
-                        {
-                            StudentID = 400,
-                            BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4040),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 100,
-                            PersonId = 100
-                        },
-                        new
-                        {
-                            StudentID = 401,
-                            BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4043),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 1,
-                            PersonId = 1
-                        },
-                        new
-                        {
-                            StudentID = 402,
-                            BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4047),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 2,
-                            PersonId = 2
-                        },
-                        new
-                        {
-                            StudentID = 403,
-                            BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4049),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 3,
-                            PersonId = 3
-                        },
-                        new
-                        {
-                            StudentID = 404,
-                            BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4052),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 4,
-                            PersonId = 4
-                        },
-                        new
-                        {
-                            StudentID = 405,
-                            BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4069),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 5,
-                            PersonId = 5
-                        },
-                        new
-                        {
-                            StudentID = 406,
-                            BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4072),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 6,
-                            PersonId = 6
-                        },
-                        new
-                        {
-                            StudentID = 407,
-                            BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4076),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 7,
-                            PersonId = 7
-                        },
-                        new
-                        {
-                            StudentID = 408,
-                            BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4079),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 8,
-                            PersonId = 8
-                        },
-                        new
-                        {
-                            StudentID = 409,
-                            BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4082),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 9,
-                            PersonId = 9
-                        },
-                        new
-                        {
-                            StudentID = 410,
-                            BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4085),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 10,
-                            PersonId = 10
-                        },
-                        new
-                        {
-                            StudentID = 411,
-                            BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4088),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 11,
-                            PersonId = 11
-                        },
-                        new
-                        {
-                            StudentID = 412,
-                            BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4091),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 12,
-                            PersonId = 12
-                        },
-                        new
-                        {
-                            StudentID = 413,
-                            BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4093),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 13,
-                            PersonId = 13
-                        },
-                        new
-                        {
-                            StudentID = 414,
-                            BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4096),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 14,
-                            PersonId = 14
-                        },
-                        new
-                        {
-                            StudentID = 415,
-                            BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4099),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 15,
-                            PersonId = 15
-                        },
-                        new
-                        {
-                            StudentID = 416,
-                            BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4125),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 16,
-                            PersonId = 16
-                        },
-                        new
-                        {
-                            StudentID = 417,
-                            BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4129),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 17,
-                            PersonId = 17
-                        },
-                        new
-                        {
-                            StudentID = 418,
-                            BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4132),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 18,
-                            PersonId = 18
-                        },
-                        new
-                        {
-                            StudentID = 419,
-                            BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4135),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 19,
-                            PersonId = 19
-                        },
-                        new
-                        {
-                            StudentID = 420,
-                            BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4138),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 20,
-                            PersonId = 20
-                        },
-                        new
-                        {
-                            StudentID = 421,
-                            BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4141),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 21,
-                            PersonId = 21
-                        },
-                        new
-                        {
-                            StudentID = 422,
-                            BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4144),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 22,
-                            PersonId = 22
-                        },
-                        new
-                        {
-                            StudentID = 423,
-                            BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4147),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 23,
-                            PersonId = 23
-                        },
-                        new
-                        {
-                            StudentID = 424,
-                            BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4150),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 24,
-                            PersonId = 24
-                        },
-                        new
-                        {
-                            StudentID = 425,
-                            BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4153),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 25,
-                            PersonId = 25
-                        },
-                        new
-                        {
-                            StudentID = 426,
-                            BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4156),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 26,
-                            PersonId = 26
-                        },
-                        new
-                        {
-                            StudentID = 427,
-                            BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4173),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 27,
-                            PersonId = 27
-                        },
-                        new
-                        {
-                            StudentID = 428,
-                            BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4176),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 28,
-                            PersonId = 28
-                        },
-                        new
-                        {
-                            StudentID = 429,
-                            BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4179),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 29,
-                            PersonId = 29
-                        },
-                        new
-                        {
-                            StudentID = 430,
-                            BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4182),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 30,
-                            PersonId = 30
-                        },
-                        new
-                        {
-                            StudentID = 431,
-                            BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4185),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 31,
-                            PersonId = 31
-                        },
-                        new
-                        {
-                            StudentID = 432,
-                            BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4188),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 32,
-                            PersonId = 32
-                        },
-                        new
-                        {
-                            StudentID = 433,
-                            BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4191),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 33,
-                            PersonId = 33
-                        },
-                        new
-                        {
-                            StudentID = 434,
-                            BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4197),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 34,
-                            PersonId = 34
-                        },
-                        new
-                        {
-                            StudentID = 435,
-                            BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4200),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 35,
-                            PersonId = 35
-                        },
-                        new
-                        {
-                            StudentID = 436,
-                            BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4203),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 36,
-                            PersonId = 36
-                        },
-                        new
-                        {
-                            StudentID = 437,
-                            BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4206),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 37,
-                            PersonId = 37
-                        },
-                        new
-                        {
-                            StudentID = 438,
-                            BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4223),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 38,
-                            PersonId = 38
-                        },
-                        new
-                        {
-                            StudentID = 439,
-                            BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4227),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 39,
-                            PersonId = 39
-                        },
-                        new
-                        {
-                            StudentID = 440,
-                            BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4230),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 40,
-                            PersonId = 40
-                        },
-                        new
-                        {
-                            StudentID = 441,
-                            BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4233),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 41,
-                            PersonId = 41
-                        },
-                        new
-                        {
-                            StudentID = 442,
-                            BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4244),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 42,
-                            PersonId = 42
-                        },
-                        new
-                        {
-                            StudentID = 443,
-                            BeginOfMemorize = "سورة القارعة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4247),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 43,
-                            PersonId = 43
-                        },
-                        new
-                        {
-                            StudentID = 444,
-                            BeginOfMemorize = "سورة التكاثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4250),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 44,
-                            PersonId = 44
-                        },
-                        new
-                        {
-                            StudentID = 445,
-                            BeginOfMemorize = "سورة العصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4253),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 45,
-                            PersonId = 45
-                        },
-                        new
-                        {
-                            StudentID = 446,
-                            BeginOfMemorize = "سورة الهمزة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4256),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 46,
-                            PersonId = 46
-                        },
-                        new
-                        {
-                            StudentID = 447,
-                            BeginOfMemorize = "سورة الفيل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4259),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 47,
-                            PersonId = 47
-                        },
-                        new
-                        {
-                            StudentID = 448,
-                            BeginOfMemorize = "سورة قريش",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4262),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 48,
-                            PersonId = 48
-                        },
-                        new
-                        {
-                            StudentID = 449,
-                            BeginOfMemorize = "سورة الماعون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4280),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 49,
-                            PersonId = 49
-                        },
-                        new
-                        {
-                            StudentID = 450,
-                            BeginOfMemorize = "سورة الكوثر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4284),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 50,
-                            PersonId = 50
-                        },
-                        new
-                        {
-                            StudentID = 451,
-                            BeginOfMemorize = "سورة الكافرون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4287),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 51,
-                            PersonId = 51
-                        },
-                        new
-                        {
-                            StudentID = 452,
-                            BeginOfMemorize = "سورة النصر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4290),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 52,
-                            PersonId = 52
-                        },
-                        new
-                        {
-                            StudentID = 453,
-                            BeginOfMemorize = "سورة المسد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4293),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 53,
-                            PersonId = 53
-                        },
-                        new
-                        {
-                            StudentID = 454,
-                            BeginOfMemorize = "سورة الإخلاص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4296),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 54,
-                            PersonId = 54
-                        },
-                        new
-                        {
-                            StudentID = 455,
-                            BeginOfMemorize = "سورة الفلق",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4299),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 55,
-                            PersonId = 55
-                        },
-                        new
-                        {
-                            StudentID = 456,
-                            BeginOfMemorize = "سورة الناس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4302),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 56,
-                            PersonId = 56
-                        },
-                        new
-                        {
-                            StudentID = 457,
-                            BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4305),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 57,
-                            PersonId = 57
-                        },
-                        new
-                        {
-                            StudentID = 458,
-                            BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4308),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 58,
-                            PersonId = 58
-                        },
-                        new
-                        {
-                            StudentID = 459,
-                            BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4311),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 59,
-                            PersonId = 59
-                        },
-                        new
-                        {
-                            StudentID = 460,
-                            BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4314),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 60,
-                            PersonId = 60
-                        },
-                        new
-                        {
-                            StudentID = 461,
-                            BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4331),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 61,
-                            PersonId = 61
-                        },
-                        new
-                        {
-                            StudentID = 462,
-                            BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4334),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 62,
-                            PersonId = 62
-                        },
-                        new
-                        {
-                            StudentID = 463,
-                            BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4337),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 63,
-                            PersonId = 63
-                        },
-                        new
-                        {
-                            StudentID = 464,
-                            BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4340),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 64,
-                            PersonId = 64
-                        },
-                        new
-                        {
-                            StudentID = 465,
-                            BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4356),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 65,
-                            PersonId = 65
-                        },
-                        new
-                        {
-                            StudentID = 466,
-                            BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4359),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 66,
-                            PersonId = 66
-                        },
-                        new
-                        {
-                            StudentID = 467,
-                            BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4362),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 67,
-                            PersonId = 67
-                        },
-                        new
-                        {
-                            StudentID = 468,
-                            BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4365),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 68,
-                            PersonId = 68
-                        },
-                        new
-                        {
-                            StudentID = 469,
-                            BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4368),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 69,
-                            PersonId = 69
-                        },
-                        new
-                        {
-                            StudentID = 470,
-                            BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4371),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 70,
-                            PersonId = 70
-                        },
-                        new
-                        {
-                            StudentID = 471,
-                            BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4374),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 71,
-                            PersonId = 71
-                        },
-                        new
-                        {
-                            StudentID = 472,
-                            BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4390),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 72,
-                            PersonId = 72
-                        },
-                        new
-                        {
-                            StudentID = 473,
-                            BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4393),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 73,
-                            PersonId = 73
-                        },
-                        new
-                        {
-                            StudentID = 474,
-                            BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4396),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 74,
-                            PersonId = 74
-                        },
-                        new
-                        {
-                            StudentID = 475,
-                            BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4399),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 75,
-                            PersonId = 75
-                        },
-                        new
-                        {
-                            StudentID = 476,
-                            BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4402),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 76,
-                            PersonId = 76
-                        },
-                        new
-                        {
-                            StudentID = 477,
-                            BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4405),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 77,
-                            PersonId = 77
-                        },
-                        new
-                        {
-                            StudentID = 478,
-                            BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4408),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 78,
-                            PersonId = 78
-                        },
-                        new
-                        {
-                            StudentID = 479,
-                            BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4411),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 79,
-                            PersonId = 79
-                        },
-                        new
-                        {
-                            StudentID = 480,
-                            BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4414),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 80,
-                            PersonId = 80
-                        },
-                        new
-                        {
-                            StudentID = 481,
-                            BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4417),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "11 آية",
-                            ParentId = 81,
-                            PersonId = 81
-                        },
-                        new
-                        {
-                            StudentID = 482,
-                            BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4420),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "12 آية",
-                            ParentId = 82,
-                            PersonId = 82
-                        },
-                        new
-                        {
-                            StudentID = 483,
-                            BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4439),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "13 آية",
-                            ParentId = 83,
-                            PersonId = 83
-                        },
-                        new
-                        {
-                            StudentID = 484,
-                            BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4442),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "14 آية",
-                            ParentId = 84,
-                            PersonId = 84
-                        },
-                        new
-                        {
-                            StudentID = 485,
-                            BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4446),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "15 آية",
-                            ParentId = 85,
-                            PersonId = 85
-                        },
-                        new
-                        {
-                            StudentID = 486,
-                            BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4449),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "16 آية",
-                            ParentId = 86,
-                            PersonId = 86
-                        },
-                        new
-                        {
-                            StudentID = 487,
-                            BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4452),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "17 آية",
-                            ParentId = 87,
-                            PersonId = 87
-                        },
-                        new
-                        {
-                            StudentID = 488,
-                            BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4455),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "18 آية",
-                            ParentId = 88,
-                            PersonId = 88
-                        },
-                        new
-                        {
-                            StudentID = 489,
-                            BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4458),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "19 آية",
-                            ParentId = 89,
-                            PersonId = 89
-                        },
-                        new
-                        {
-                            StudentID = 490,
-                            BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4461),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "20 آية",
-                            ParentId = 90,
-                            PersonId = 90
-                        },
-                        new
-                        {
-                            StudentID = 491,
-                            BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4464),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 1,
-                            MemorizationQuorum = "21 آية",
-                            ParentId = 91,
-                            PersonId = 91
-                        },
-                        new
-                        {
-                            StudentID = 492,
-                            BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4467),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 2,
-                            MemorizationQuorum = "22 آية",
-                            ParentId = 92,
-                            PersonId = 92
-                        },
-                        new
-                        {
-                            StudentID = 493,
-                            BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4470),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 3,
-                            MemorizationQuorum = "23 آية",
-                            ParentId = 93,
-                            PersonId = 93
-                        },
-                        new
-                        {
-                            StudentID = 494,
-                            BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4473),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 4,
-                            MemorizationQuorum = "24 آية",
-                            ParentId = 94,
-                            PersonId = 94
-                        },
-                        new
-                        {
-                            StudentID = 495,
-                            BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4476),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 4",
-                            HalaqaId = 5,
-                            MemorizationQuorum = "25 آية",
-                            ParentId = 95,
-                            PersonId = 95
-                        },
-                        new
-                        {
-                            StudentID = 496,
-                            BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4488),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 2,
-                            EducationalQualification = "صف 5",
-                            HalaqaId = 6,
-                            MemorizationQuorum = "26 آية",
-                            ParentId = 96,
-                            PersonId = 96
-                        },
-                        new
-                        {
-                            StudentID = 497,
-                            BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4491),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 3,
-                            EducationalQualification = "صف 6",
-                            HalaqaId = 7,
-                            MemorizationQuorum = "27 آية",
-                            ParentId = 97,
-                            PersonId = 97
-                        },
-                        new
-                        {
-                            StudentID = 498,
-                            BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4494),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 4,
-                            EducationalQualification = "صف 1",
-                            HalaqaId = 8,
-                            MemorizationQuorum = "28 آية",
-                            ParentId = 98,
-                            PersonId = 98
-                        },
-                        new
-                        {
-                            StudentID = 499,
-                            BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4509),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 5,
-                            EducationalQualification = "صف 2",
-                            HalaqaId = 9,
-                            MemorizationQuorum = "29 آية",
-                            ParentId = 99,
-                            PersonId = 99
-                        },
-                        new
-                        {
-                            StudentID = 500,
-                            BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 3, 5, 23, 23, 939, DateTimeKind.Local).AddTicks(4512),
-                            CurrentEducationalLevel = "الثانوية",
-                            CurrentMemorizedJuz = 1,
-                            EducationalQualification = "صف 3",
-                            HalaqaId = 10,
-                            MemorizationQuorum = "10 آية",
-                            ParentId = 100,
-                            PersonId = 100
+                            PersonId = 100,
+                            StudentName = "مختار جابر"
                         });
                 });
 
@@ -14923,201 +10672,201 @@ namespace Ratel_Api.Migrations
                         {
                             StudentAttendanceId = 1,
                             AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            HalaqaId = 3,
                             StudentId = 1,
-                            date = new DateOnly(2025, 11, 2)
+                            date = new DateOnly(2025, 11, 4)
                         },
                         new
                         {
                             StudentAttendanceId = 2,
                             AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            HalaqaId = 9,
                             StudentId = 2,
-                            date = new DateOnly(2025, 11, 1)
+                            date = new DateOnly(2025, 11, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 3,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 3,
-                            date = new DateOnly(2025, 10, 31)
+                            date = new DateOnly(2025, 11, 2)
                         },
                         new
                         {
                             StudentAttendanceId = 4,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 4,
-                            date = new DateOnly(2025, 10, 30)
+                            date = new DateOnly(2025, 11, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 5,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 5,
-                            date = new DateOnly(2025, 10, 29)
+                            date = new DateOnly(2025, 10, 31)
                         },
                         new
                         {
                             StudentAttendanceId = 6,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 6,
-                            date = new DateOnly(2025, 10, 28)
+                            date = new DateOnly(2025, 10, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 7,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
                             StudentId = 7,
-                            date = new DateOnly(2025, 10, 27)
+                            date = new DateOnly(2025, 10, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 8,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 8,
-                            date = new DateOnly(2025, 10, 26)
+                            date = new DateOnly(2025, 10, 28)
                         },
                         new
                         {
                             StudentAttendanceId = 9,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 9,
-                            date = new DateOnly(2025, 10, 25)
+                            date = new DateOnly(2025, 10, 27)
                         },
                         new
                         {
                             StudentAttendanceId = 10,
-                            AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 10,
-                            date = new DateOnly(2025, 10, 24)
+                            date = new DateOnly(2025, 10, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 11,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 11,
-                            date = new DateOnly(2025, 10, 23)
+                            date = new DateOnly(2025, 10, 25)
                         },
                         new
                         {
                             StudentAttendanceId = 12,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 12,
-                            date = new DateOnly(2025, 10, 22)
+                            date = new DateOnly(2025, 10, 24)
                         },
                         new
                         {
                             StudentAttendanceId = 13,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 13,
-                            date = new DateOnly(2025, 10, 21)
+                            date = new DateOnly(2025, 10, 23)
                         },
                         new
                         {
                             StudentAttendanceId = 14,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
                             StudentId = 14,
-                            date = new DateOnly(2025, 10, 20)
+                            date = new DateOnly(2025, 10, 22)
                         },
                         new
                         {
                             StudentAttendanceId = 15,
                             AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            HalaqaId = 3,
                             StudentId = 15,
-                            date = new DateOnly(2025, 10, 19)
+                            date = new DateOnly(2025, 10, 21)
                         },
                         new
                         {
                             StudentAttendanceId = 16,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 16,
-                            date = new DateOnly(2025, 10, 18)
+                            date = new DateOnly(2025, 10, 20)
                         },
                         new
                         {
                             StudentAttendanceId = 17,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 4,
                             StudentId = 17,
-                            date = new DateOnly(2025, 10, 17)
+                            date = new DateOnly(2025, 10, 19)
                         },
                         new
                         {
                             StudentAttendanceId = 18,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 18,
-                            date = new DateOnly(2025, 10, 16)
+                            date = new DateOnly(2025, 10, 18)
                         },
                         new
                         {
                             StudentAttendanceId = 19,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            HalaqaId = 6,
                             StudentId = 19,
-                            date = new DateOnly(2025, 10, 15)
+                            date = new DateOnly(2025, 10, 17)
                         },
                         new
                         {
                             StudentAttendanceId = 20,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 20,
-                            date = new DateOnly(2025, 10, 14)
+                            date = new DateOnly(2025, 10, 16)
                         },
                         new
                         {
                             StudentAttendanceId = 21,
                             AttendanceStatus = 2,
-                            HalaqaId = 9,
+                            HalaqaId = 10,
                             StudentId = 21,
-                            date = new DateOnly(2025, 10, 13)
+                            date = new DateOnly(2025, 10, 15)
                         },
                         new
                         {
                             StudentAttendanceId = 22,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 22,
-                            date = new DateOnly(2025, 10, 12)
+                            date = new DateOnly(2025, 10, 14)
                         },
                         new
                         {
                             StudentAttendanceId = 23,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
                             StudentId = 23,
-                            date = new DateOnly(2025, 10, 11)
+                            date = new DateOnly(2025, 10, 13)
                         },
                         new
                         {
                             StudentAttendanceId = 24,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 24,
-                            date = new DateOnly(2025, 10, 10)
+                            date = new DateOnly(2025, 10, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 25,
                             AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            HalaqaId = 7,
                             StudentId = 25,
-                            date = new DateOnly(2025, 10, 9)
+                            date = new DateOnly(2025, 10, 11)
                         },
                         new
                         {
@@ -15125,599 +10874,599 @@ namespace Ratel_Api.Migrations
                             AttendanceStatus = 3,
                             HalaqaId = 5,
                             StudentId = 26,
-                            date = new DateOnly(2025, 10, 8)
+                            date = new DateOnly(2025, 10, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 27,
                             AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            HalaqaId = 10,
                             StudentId = 27,
-                            date = new DateOnly(2025, 10, 7)
+                            date = new DateOnly(2025, 10, 9)
                         },
                         new
                         {
                             StudentAttendanceId = 28,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
                             StudentId = 28,
-                            date = new DateOnly(2025, 10, 6)
+                            date = new DateOnly(2025, 10, 8)
                         },
                         new
                         {
                             StudentAttendanceId = 29,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 29,
-                            date = new DateOnly(2025, 10, 5)
+                            date = new DateOnly(2025, 10, 7)
                         },
                         new
                         {
                             StudentAttendanceId = 30,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 30,
-                            date = new DateOnly(2025, 10, 4)
+                            date = new DateOnly(2025, 10, 6)
                         },
                         new
                         {
                             StudentAttendanceId = 31,
                             AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            HalaqaId = 10,
                             StudentId = 31,
-                            date = new DateOnly(2025, 10, 3)
+                            date = new DateOnly(2025, 10, 5)
                         },
                         new
                         {
                             StudentAttendanceId = 32,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 32,
-                            date = new DateOnly(2025, 10, 2)
+                            date = new DateOnly(2025, 10, 4)
                         },
                         new
                         {
                             StudentAttendanceId = 33,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            HalaqaId = 8,
                             StudentId = 33,
-                            date = new DateOnly(2025, 10, 1)
+                            date = new DateOnly(2025, 10, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 34,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 34,
-                            date = new DateOnly(2025, 9, 30)
+                            date = new DateOnly(2025, 10, 2)
                         },
                         new
                         {
                             StudentAttendanceId = 35,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
                             StudentId = 35,
-                            date = new DateOnly(2025, 9, 29)
+                            date = new DateOnly(2025, 10, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 36,
                             AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            HalaqaId = 9,
                             StudentId = 36,
-                            date = new DateOnly(2025, 9, 28)
+                            date = new DateOnly(2025, 9, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 37,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            HalaqaId = 4,
                             StudentId = 37,
-                            date = new DateOnly(2025, 9, 27)
+                            date = new DateOnly(2025, 9, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 38,
                             AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            HalaqaId = 1,
                             StudentId = 38,
-                            date = new DateOnly(2025, 9, 26)
+                            date = new DateOnly(2025, 9, 28)
                         },
                         new
                         {
                             StudentAttendanceId = 39,
                             AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            HalaqaId = 4,
                             StudentId = 39,
-                            date = new DateOnly(2025, 9, 25)
+                            date = new DateOnly(2025, 9, 27)
                         },
                         new
                         {
                             StudentAttendanceId = 40,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
                             StudentId = 40,
-                            date = new DateOnly(2025, 9, 24)
+                            date = new DateOnly(2025, 9, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 41,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
                             StudentId = 41,
-                            date = new DateOnly(2025, 9, 23)
+                            date = new DateOnly(2025, 9, 25)
                         },
                         new
                         {
                             StudentAttendanceId = 42,
                             AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            HalaqaId = 4,
                             StudentId = 42,
-                            date = new DateOnly(2025, 9, 22)
+                            date = new DateOnly(2025, 9, 24)
                         },
                         new
                         {
                             StudentAttendanceId = 43,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
                             StudentId = 43,
-                            date = new DateOnly(2025, 9, 21)
+                            date = new DateOnly(2025, 9, 23)
                         },
                         new
                         {
                             StudentAttendanceId = 44,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 44,
-                            date = new DateOnly(2025, 9, 20)
+                            date = new DateOnly(2025, 9, 22)
                         },
                         new
                         {
                             StudentAttendanceId = 45,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 2,
                             StudentId = 45,
-                            date = new DateOnly(2025, 9, 19)
+                            date = new DateOnly(2025, 9, 21)
                         },
                         new
                         {
                             StudentAttendanceId = 46,
                             AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            HalaqaId = 9,
                             StudentId = 46,
-                            date = new DateOnly(2025, 9, 18)
+                            date = new DateOnly(2025, 9, 20)
                         },
                         new
                         {
                             StudentAttendanceId = 47,
                             AttendanceStatus = 2,
-                            HalaqaId = 3,
+                            HalaqaId = 8,
                             StudentId = 47,
-                            date = new DateOnly(2025, 9, 17)
+                            date = new DateOnly(2025, 9, 19)
                         },
                         new
                         {
                             StudentAttendanceId = 48,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 48,
-                            date = new DateOnly(2025, 9, 16)
+                            date = new DateOnly(2025, 9, 18)
                         },
                         new
                         {
                             StudentAttendanceId = 49,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 49,
-                            date = new DateOnly(2025, 9, 15)
+                            date = new DateOnly(2025, 9, 17)
                         },
                         new
                         {
                             StudentAttendanceId = 50,
                             AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            HalaqaId = 7,
                             StudentId = 50,
-                            date = new DateOnly(2025, 9, 14)
+                            date = new DateOnly(2025, 9, 16)
                         },
                         new
                         {
                             StudentAttendanceId = 51,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 51,
-                            date = new DateOnly(2025, 9, 13)
+                            date = new DateOnly(2025, 9, 15)
                         },
                         new
                         {
                             StudentAttendanceId = 52,
-                            AttendanceStatus = 2,
-                            HalaqaId = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 52,
-                            date = new DateOnly(2025, 9, 12)
+                            date = new DateOnly(2025, 9, 14)
                         },
                         new
                         {
                             StudentAttendanceId = 53,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
                             StudentId = 53,
-                            date = new DateOnly(2025, 9, 11)
+                            date = new DateOnly(2025, 9, 13)
                         },
                         new
                         {
                             StudentAttendanceId = 54,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 54,
-                            date = new DateOnly(2025, 9, 10)
+                            date = new DateOnly(2025, 9, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 55,
                             AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            HalaqaId = 7,
                             StudentId = 55,
-                            date = new DateOnly(2025, 9, 9)
+                            date = new DateOnly(2025, 9, 11)
                         },
                         new
                         {
                             StudentAttendanceId = 56,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 56,
-                            date = new DateOnly(2025, 9, 8)
+                            date = new DateOnly(2025, 9, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 57,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 1,
                             HalaqaId = 5,
                             StudentId = 57,
-                            date = new DateOnly(2025, 9, 7)
+                            date = new DateOnly(2025, 9, 9)
                         },
                         new
                         {
                             StudentAttendanceId = 58,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            HalaqaId = 1,
                             StudentId = 58,
-                            date = new DateOnly(2025, 9, 6)
+                            date = new DateOnly(2025, 9, 8)
                         },
                         new
                         {
                             StudentAttendanceId = 59,
-                            AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 59,
-                            date = new DateOnly(2025, 9, 5)
+                            date = new DateOnly(2025, 9, 7)
                         },
                         new
                         {
                             StudentAttendanceId = 60,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
                             StudentId = 60,
-                            date = new DateOnly(2025, 9, 4)
+                            date = new DateOnly(2025, 9, 6)
                         },
                         new
                         {
                             StudentAttendanceId = 61,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 61,
-                            date = new DateOnly(2025, 9, 3)
+                            date = new DateOnly(2025, 9, 5)
                         },
                         new
                         {
                             StudentAttendanceId = 62,
-                            AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
                             StudentId = 62,
-                            date = new DateOnly(2025, 9, 2)
+                            date = new DateOnly(2025, 9, 4)
                         },
                         new
                         {
                             StudentAttendanceId = 63,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 6,
                             StudentId = 63,
-                            date = new DateOnly(2025, 9, 1)
+                            date = new DateOnly(2025, 9, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 64,
-                            AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
                             StudentId = 64,
-                            date = new DateOnly(2025, 8, 31)
+                            date = new DateOnly(2025, 9, 2)
                         },
                         new
                         {
                             StudentAttendanceId = 65,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 65,
-                            date = new DateOnly(2025, 8, 30)
+                            date = new DateOnly(2025, 9, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 66,
                             AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            HalaqaId = 9,
                             StudentId = 66,
-                            date = new DateOnly(2025, 8, 29)
+                            date = new DateOnly(2025, 8, 31)
                         },
                         new
                         {
                             StudentAttendanceId = 67,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            HalaqaId = 2,
                             StudentId = 67,
-                            date = new DateOnly(2025, 8, 28)
+                            date = new DateOnly(2025, 8, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 68,
                             AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            HalaqaId = 5,
                             StudentId = 68,
-                            date = new DateOnly(2025, 8, 27)
+                            date = new DateOnly(2025, 8, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 69,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 3,
                             HalaqaId = 2,
                             StudentId = 69,
-                            date = new DateOnly(2025, 8, 26)
+                            date = new DateOnly(2025, 8, 28)
                         },
                         new
                         {
                             StudentAttendanceId = 70,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 9,
                             StudentId = 70,
-                            date = new DateOnly(2025, 8, 25)
+                            date = new DateOnly(2025, 8, 27)
                         },
                         new
                         {
                             StudentAttendanceId = 71,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            HalaqaId = 3,
                             StudentId = 71,
-                            date = new DateOnly(2025, 8, 24)
+                            date = new DateOnly(2025, 8, 26)
                         },
                         new
                         {
                             StudentAttendanceId = 72,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            HalaqaId = 7,
                             StudentId = 72,
-                            date = new DateOnly(2025, 8, 23)
+                            date = new DateOnly(2025, 8, 25)
                         },
                         new
                         {
                             StudentAttendanceId = 73,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 73,
-                            date = new DateOnly(2025, 8, 22)
+                            date = new DateOnly(2025, 8, 24)
                         },
                         new
                         {
                             StudentAttendanceId = 74,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 74,
-                            date = new DateOnly(2025, 8, 21)
+                            date = new DateOnly(2025, 8, 23)
                         },
                         new
                         {
                             StudentAttendanceId = 75,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 1,
                             HalaqaId = 3,
                             StudentId = 75,
-                            date = new DateOnly(2025, 8, 20)
+                            date = new DateOnly(2025, 8, 22)
                         },
                         new
                         {
                             StudentAttendanceId = 76,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            HalaqaId = 1,
                             StudentId = 76,
-                            date = new DateOnly(2025, 8, 19)
+                            date = new DateOnly(2025, 8, 21)
                         },
                         new
                         {
                             StudentAttendanceId = 77,
-                            AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 77,
-                            date = new DateOnly(2025, 8, 18)
+                            date = new DateOnly(2025, 8, 20)
                         },
                         new
                         {
                             StudentAttendanceId = 78,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 78,
-                            date = new DateOnly(2025, 8, 17)
+                            date = new DateOnly(2025, 8, 19)
                         },
                         new
                         {
                             StudentAttendanceId = 79,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 79,
-                            date = new DateOnly(2025, 8, 16)
+                            date = new DateOnly(2025, 8, 18)
                         },
                         new
                         {
                             StudentAttendanceId = 80,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 80,
-                            date = new DateOnly(2025, 8, 15)
+                            date = new DateOnly(2025, 8, 17)
                         },
                         new
                         {
                             StudentAttendanceId = 81,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 81,
-                            date = new DateOnly(2025, 8, 14)
+                            date = new DateOnly(2025, 8, 16)
                         },
                         new
                         {
                             StudentAttendanceId = 82,
                             AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            HalaqaId = 4,
                             StudentId = 82,
-                            date = new DateOnly(2025, 8, 13)
+                            date = new DateOnly(2025, 8, 15)
                         },
                         new
                         {
                             StudentAttendanceId = 83,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 83,
-                            date = new DateOnly(2025, 8, 12)
+                            date = new DateOnly(2025, 8, 14)
                         },
                         new
                         {
                             StudentAttendanceId = 84,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 84,
-                            date = new DateOnly(2025, 8, 11)
+                            date = new DateOnly(2025, 8, 13)
                         },
                         new
                         {
                             StudentAttendanceId = 85,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 85,
-                            date = new DateOnly(2025, 8, 10)
+                            date = new DateOnly(2025, 8, 12)
                         },
                         new
                         {
                             StudentAttendanceId = 86,
-                            AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 86,
-                            date = new DateOnly(2025, 8, 9)
+                            date = new DateOnly(2025, 8, 11)
                         },
                         new
                         {
                             StudentAttendanceId = 87,
                             AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            HalaqaId = 10,
                             StudentId = 87,
-                            date = new DateOnly(2025, 8, 8)
+                            date = new DateOnly(2025, 8, 10)
                         },
                         new
                         {
                             StudentAttendanceId = 88,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 88,
-                            date = new DateOnly(2025, 8, 7)
+                            date = new DateOnly(2025, 8, 9)
                         },
                         new
                         {
                             StudentAttendanceId = 89,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            HalaqaId = 6,
                             StudentId = 89,
-                            date = new DateOnly(2025, 8, 6)
+                            date = new DateOnly(2025, 8, 8)
                         },
                         new
                         {
                             StudentAttendanceId = 90,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 8,
                             StudentId = 90,
-                            date = new DateOnly(2025, 8, 5)
+                            date = new DateOnly(2025, 8, 7)
                         },
                         new
                         {
                             StudentAttendanceId = 91,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 91,
-                            date = new DateOnly(2025, 8, 4)
+                            date = new DateOnly(2025, 8, 6)
                         },
                         new
                         {
                             StudentAttendanceId = 92,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
                             StudentId = 92,
-                            date = new DateOnly(2025, 8, 3)
+                            date = new DateOnly(2025, 8, 5)
                         },
                         new
                         {
                             StudentAttendanceId = 93,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 2,
                             HalaqaId = 6,
                             StudentId = 93,
-                            date = new DateOnly(2025, 8, 2)
+                            date = new DateOnly(2025, 8, 4)
                         },
                         new
                         {
                             StudentAttendanceId = 94,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 94,
-                            date = new DateOnly(2025, 8, 1)
+                            date = new DateOnly(2025, 8, 3)
                         },
                         new
                         {
                             StudentAttendanceId = 95,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 95,
-                            date = new DateOnly(2025, 7, 31)
+                            date = new DateOnly(2025, 8, 2)
                         },
                         new
                         {
                             StudentAttendanceId = 96,
                             AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            HalaqaId = 9,
                             StudentId = 96,
-                            date = new DateOnly(2025, 7, 30)
+                            date = new DateOnly(2025, 8, 1)
                         },
                         new
                         {
                             StudentAttendanceId = 97,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            HalaqaId = 4,
                             StudentId = 97,
-                            date = new DateOnly(2025, 7, 29)
+                            date = new DateOnly(2025, 7, 31)
                         },
                         new
                         {
                             StudentAttendanceId = 98,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 3,
                             StudentId = 98,
-                            date = new DateOnly(2025, 7, 28)
+                            date = new DateOnly(2025, 7, 30)
                         },
                         new
                         {
                             StudentAttendanceId = 99,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            HalaqaId = 9,
                             StudentId = 99,
-                            date = new DateOnly(2025, 7, 27)
+                            date = new DateOnly(2025, 7, 29)
                         },
                         new
                         {
                             StudentAttendanceId = 100,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
                             StudentId = 100,
-                            date = new DateOnly(2025, 7, 26)
+                            date = new DateOnly(2025, 7, 28)
                         });
                 });
 
@@ -17328,135 +13077,135 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             TeacherAttendanceId = 1,
-                            Date = new DateOnly(2025, 11, 2),
-                            RecordedBy = 9,
-                            Status = 1,
+                            Date = new DateOnly(2025, 11, 4),
+                            RecordedBy = 1,
+                            Status = 3,
                             TeacherId = 1
                         },
                         new
                         {
                             TeacherAttendanceId = 2,
-                            Date = new DateOnly(2025, 11, 1),
-                            RecordedBy = 4,
-                            Status = 3,
+                            Date = new DateOnly(2025, 11, 3),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 2
                         },
                         new
                         {
                             TeacherAttendanceId = 3,
-                            Date = new DateOnly(2025, 10, 31),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 11, 2),
+                            RecordedBy = 2,
                             Status = 3,
                             TeacherId = 3
                         },
                         new
                         {
                             TeacherAttendanceId = 4,
-                            Date = new DateOnly(2025, 10, 30),
-                            RecordedBy = 6,
+                            Date = new DateOnly(2025, 11, 1),
+                            RecordedBy = 1,
                             Status = 3,
                             TeacherId = 4
                         },
                         new
                         {
                             TeacherAttendanceId = 5,
-                            Date = new DateOnly(2025, 10, 29),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 10, 31),
+                            RecordedBy = 6,
                             Status = 3,
                             TeacherId = 5
                         },
                         new
                         {
                             TeacherAttendanceId = 6,
-                            Date = new DateOnly(2025, 10, 28),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 10, 30),
+                            RecordedBy = 7,
                             Status = 1,
                             TeacherId = 6
                         },
                         new
                         {
                             TeacherAttendanceId = 7,
-                            Date = new DateOnly(2025, 10, 27),
-                            RecordedBy = 3,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 29),
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 7
                         },
                         new
                         {
                             TeacherAttendanceId = 8,
-                            Date = new DateOnly(2025, 10, 26),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 10, 28),
+                            RecordedBy = 1,
                             Status = 3,
                             TeacherId = 8
                         },
                         new
                         {
                             TeacherAttendanceId = 9,
-                            Date = new DateOnly(2025, 10, 25),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 10, 27),
+                            RecordedBy = 1,
                             Status = 3,
                             TeacherId = 9
                         },
                         new
                         {
                             TeacherAttendanceId = 10,
-                            Date = new DateOnly(2025, 10, 24),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 10, 26),
+                            RecordedBy = 9,
                             Status = 2,
                             TeacherId = 10
                         },
                         new
                         {
                             TeacherAttendanceId = 11,
-                            Date = new DateOnly(2025, 10, 23),
-                            RecordedBy = 10,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 25),
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 11
                         },
                         new
                         {
                             TeacherAttendanceId = 12,
-                            Date = new DateOnly(2025, 10, 22),
-                            RecordedBy = 4,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 24),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 12
                         },
                         new
                         {
                             TeacherAttendanceId = 13,
-                            Date = new DateOnly(2025, 10, 21),
-                            RecordedBy = 7,
-                            Status = 3,
+                            Date = new DateOnly(2025, 10, 23),
+                            RecordedBy = 9,
+                            Status = 1,
                             TeacherId = 13
                         },
                         new
                         {
                             TeacherAttendanceId = 14,
-                            Date = new DateOnly(2025, 10, 20),
-                            RecordedBy = 4,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 22),
+                            RecordedBy = 9,
+                            Status = 3,
                             TeacherId = 14
                         },
                         new
                         {
                             TeacherAttendanceId = 15,
-                            Date = new DateOnly(2025, 10, 19),
-                            RecordedBy = 3,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 21),
+                            RecordedBy = 9,
+                            Status = 3,
                             TeacherId = 15
                         },
                         new
                         {
                             TeacherAttendanceId = 16,
-                            Date = new DateOnly(2025, 10, 18),
-                            RecordedBy = 10,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 20),
+                            RecordedBy = 8,
+                            Status = 3,
                             TeacherId = 16
                         },
                         new
                         {
                             TeacherAttendanceId = 17,
-                            Date = new DateOnly(2025, 10, 17),
+                            Date = new DateOnly(2025, 10, 19),
                             RecordedBy = 8,
                             Status = 3,
                             TeacherId = 17
@@ -17464,665 +13213,665 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             TeacherAttendanceId = 18,
-                            Date = new DateOnly(2025, 10, 16),
-                            RecordedBy = 6,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 18),
+                            RecordedBy = 5,
+                            Status = 3,
                             TeacherId = 18
                         },
                         new
                         {
                             TeacherAttendanceId = 19,
-                            Date = new DateOnly(2025, 10, 15),
-                            RecordedBy = 1,
-                            Status = 3,
+                            Date = new DateOnly(2025, 10, 17),
+                            RecordedBy = 10,
+                            Status = 2,
                             TeacherId = 19
                         },
                         new
                         {
                             TeacherAttendanceId = 20,
-                            Date = new DateOnly(2025, 10, 14),
-                            RecordedBy = 7,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 16),
+                            RecordedBy = 2,
+                            Status = 1,
                             TeacherId = 20
                         },
                         new
                         {
                             TeacherAttendanceId = 21,
-                            Date = new DateOnly(2025, 10, 13),
-                            RecordedBy = 3,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 15),
+                            RecordedBy = 8,
+                            Status = 1,
                             TeacherId = 21
                         },
                         new
                         {
                             TeacherAttendanceId = 22,
-                            Date = new DateOnly(2025, 10, 12),
-                            RecordedBy = 10,
+                            Date = new DateOnly(2025, 10, 14),
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 22
                         },
                         new
                         {
                             TeacherAttendanceId = 23,
-                            Date = new DateOnly(2025, 10, 11),
-                            RecordedBy = 5,
-                            Status = 3,
+                            Date = new DateOnly(2025, 10, 13),
+                            RecordedBy = 2,
+                            Status = 1,
                             TeacherId = 23
                         },
                         new
                         {
                             TeacherAttendanceId = 24,
-                            Date = new DateOnly(2025, 10, 10),
-                            RecordedBy = 1,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 12),
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 24
                         },
                         new
                         {
                             TeacherAttendanceId = 25,
-                            Date = new DateOnly(2025, 10, 9),
-                            RecordedBy = 10,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 11),
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 25
                         },
                         new
                         {
                             TeacherAttendanceId = 26,
-                            Date = new DateOnly(2025, 10, 8),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 10, 10),
+                            RecordedBy = 6,
                             Status = 3,
                             TeacherId = 26
                         },
                         new
                         {
                             TeacherAttendanceId = 27,
-                            Date = new DateOnly(2025, 10, 7),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 10, 9),
+                            RecordedBy = 7,
                             Status = 1,
                             TeacherId = 27
                         },
                         new
                         {
                             TeacherAttendanceId = 28,
-                            Date = new DateOnly(2025, 10, 6),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 10, 8),
+                            RecordedBy = 4,
                             Status = 3,
                             TeacherId = 28
                         },
                         new
                         {
                             TeacherAttendanceId = 29,
-                            Date = new DateOnly(2025, 10, 5),
-                            RecordedBy = 8,
-                            Status = 3,
+                            Date = new DateOnly(2025, 10, 7),
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 29
                         },
                         new
                         {
                             TeacherAttendanceId = 30,
-                            Date = new DateOnly(2025, 10, 4),
-                            RecordedBy = 9,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 6),
+                            RecordedBy = 1,
+                            Status = 2,
                             TeacherId = 30
                         },
                         new
                         {
                             TeacherAttendanceId = 31,
-                            Date = new DateOnly(2025, 10, 3),
-                            RecordedBy = 1,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 5),
+                            RecordedBy = 3,
+                            Status = 2,
                             TeacherId = 31
                         },
                         new
                         {
                             TeacherAttendanceId = 32,
-                            Date = new DateOnly(2025, 10, 2),
-                            RecordedBy = 5,
-                            Status = 1,
+                            Date = new DateOnly(2025, 10, 4),
+                            RecordedBy = 9,
+                            Status = 3,
                             TeacherId = 32
                         },
                         new
                         {
                             TeacherAttendanceId = 33,
-                            Date = new DateOnly(2025, 10, 1),
-                            RecordedBy = 4,
-                            Status = 2,
+                            Date = new DateOnly(2025, 10, 3),
+                            RecordedBy = 6,
+                            Status = 3,
                             TeacherId = 33
                         },
                         new
                         {
                             TeacherAttendanceId = 34,
-                            Date = new DateOnly(2025, 9, 30),
-                            RecordedBy = 6,
-                            Status = 3,
+                            Date = new DateOnly(2025, 10, 2),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 34
                         },
                         new
                         {
                             TeacherAttendanceId = 35,
-                            Date = new DateOnly(2025, 9, 29),
-                            RecordedBy = 8,
+                            Date = new DateOnly(2025, 10, 1),
+                            RecordedBy = 6,
                             Status = 2,
                             TeacherId = 35
                         },
                         new
                         {
                             TeacherAttendanceId = 36,
-                            Date = new DateOnly(2025, 9, 28),
-                            RecordedBy = 10,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 30),
+                            RecordedBy = 4,
+                            Status = 2,
                             TeacherId = 36
                         },
                         new
                         {
                             TeacherAttendanceId = 37,
-                            Date = new DateOnly(2025, 9, 27),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 9, 29),
+                            RecordedBy = 7,
                             Status = 2,
                             TeacherId = 37
                         },
                         new
                         {
                             TeacherAttendanceId = 38,
-                            Date = new DateOnly(2025, 9, 26),
-                            RecordedBy = 2,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 28),
+                            RecordedBy = 10,
+                            Status = 1,
                             TeacherId = 38
                         },
                         new
                         {
                             TeacherAttendanceId = 39,
-                            Date = new DateOnly(2025, 9, 25),
-                            RecordedBy = 7,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 27),
+                            RecordedBy = 4,
+                            Status = 2,
                             TeacherId = 39
                         },
                         new
                         {
                             TeacherAttendanceId = 40,
-                            Date = new DateOnly(2025, 9, 24),
-                            RecordedBy = 9,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 26),
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 40
                         },
                         new
                         {
                             TeacherAttendanceId = 41,
-                            Date = new DateOnly(2025, 9, 23),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 9, 25),
+                            RecordedBy = 8,
                             Status = 2,
                             TeacherId = 41
                         },
                         new
                         {
                             TeacherAttendanceId = 42,
-                            Date = new DateOnly(2025, 9, 22),
-                            RecordedBy = 10,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 24),
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 42
                         },
                         new
                         {
                             TeacherAttendanceId = 43,
-                            Date = new DateOnly(2025, 9, 21),
-                            RecordedBy = 3,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 23),
+                            RecordedBy = 2,
+                            Status = 1,
                             TeacherId = 43
                         },
                         new
                         {
                             TeacherAttendanceId = 44,
-                            Date = new DateOnly(2025, 9, 20),
+                            Date = new DateOnly(2025, 9, 22),
                             RecordedBy = 1,
-                            Status = 2,
+                            Status = 3,
                             TeacherId = 44
                         },
                         new
                         {
                             TeacherAttendanceId = 45,
-                            Date = new DateOnly(2025, 9, 19),
-                            RecordedBy = 3,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 21),
+                            RecordedBy = 4,
+                            Status = 2,
                             TeacherId = 45
                         },
                         new
                         {
                             TeacherAttendanceId = 46,
-                            Date = new DateOnly(2025, 9, 18),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 9, 20),
+                            RecordedBy = 10,
                             Status = 2,
                             TeacherId = 46
                         },
                         new
                         {
                             TeacherAttendanceId = 47,
-                            Date = new DateOnly(2025, 9, 17),
-                            RecordedBy = 1,
+                            Date = new DateOnly(2025, 9, 19),
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 47
                         },
                         new
                         {
                             TeacherAttendanceId = 48,
-                            Date = new DateOnly(2025, 9, 16),
-                            RecordedBy = 9,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 18),
+                            RecordedBy = 3,
+                            Status = 3,
                             TeacherId = 48
                         },
                         new
                         {
                             TeacherAttendanceId = 49,
-                            Date = new DateOnly(2025, 9, 15),
-                            RecordedBy = 3,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 17),
+                            RecordedBy = 8,
+                            Status = 1,
                             TeacherId = 49
                         },
                         new
                         {
                             TeacherAttendanceId = 50,
-                            Date = new DateOnly(2025, 9, 14),
-                            RecordedBy = 9,
+                            Date = new DateOnly(2025, 9, 16),
+                            RecordedBy = 1,
                             Status = 1,
                             TeacherId = 50
                         },
                         new
                         {
                             TeacherAttendanceId = 51,
-                            Date = new DateOnly(2025, 9, 13),
-                            RecordedBy = 5,
-                            Status = 1,
+                            Date = new DateOnly(2025, 9, 15),
+                            RecordedBy = 4,
+                            Status = 3,
                             TeacherId = 51
                         },
                         new
                         {
                             TeacherAttendanceId = 52,
-                            Date = new DateOnly(2025, 9, 12),
-                            RecordedBy = 4,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 14),
+                            RecordedBy = 1,
+                            Status = 1,
                             TeacherId = 52
                         },
                         new
                         {
                             TeacherAttendanceId = 53,
-                            Date = new DateOnly(2025, 9, 11),
-                            RecordedBy = 2,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 13),
+                            RecordedBy = 3,
+                            Status = 2,
                             TeacherId = 53
                         },
                         new
                         {
                             TeacherAttendanceId = 54,
-                            Date = new DateOnly(2025, 9, 10),
-                            RecordedBy = 1,
-                            Status = 1,
+                            Date = new DateOnly(2025, 9, 12),
+                            RecordedBy = 9,
+                            Status = 2,
                             TeacherId = 54
                         },
                         new
                         {
                             TeacherAttendanceId = 55,
-                            Date = new DateOnly(2025, 9, 9),
-                            RecordedBy = 9,
-                            Status = 1,
+                            Date = new DateOnly(2025, 9, 11),
+                            RecordedBy = 7,
+                            Status = 2,
                             TeacherId = 55
                         },
                         new
                         {
                             TeacherAttendanceId = 56,
-                            Date = new DateOnly(2025, 9, 8),
-                            RecordedBy = 9,
-                            Status = 1,
+                            Date = new DateOnly(2025, 9, 10),
+                            RecordedBy = 1,
+                            Status = 3,
                             TeacherId = 56
                         },
                         new
                         {
                             TeacherAttendanceId = 57,
-                            Date = new DateOnly(2025, 9, 7),
-                            RecordedBy = 9,
-                            Status = 1,
+                            Date = new DateOnly(2025, 9, 9),
+                            RecordedBy = 1,
+                            Status = 3,
                             TeacherId = 57
                         },
                         new
                         {
                             TeacherAttendanceId = 58,
-                            Date = new DateOnly(2025, 9, 6),
-                            RecordedBy = 1,
+                            Date = new DateOnly(2025, 9, 8),
+                            RecordedBy = 5,
                             Status = 1,
                             TeacherId = 58
                         },
                         new
                         {
                             TeacherAttendanceId = 59,
-                            Date = new DateOnly(2025, 9, 5),
-                            RecordedBy = 8,
+                            Date = new DateOnly(2025, 9, 7),
+                            RecordedBy = 1,
                             Status = 2,
                             TeacherId = 59
                         },
                         new
                         {
                             TeacherAttendanceId = 60,
-                            Date = new DateOnly(2025, 9, 4),
-                            RecordedBy = 8,
+                            Date = new DateOnly(2025, 9, 6),
+                            RecordedBy = 2,
                             Status = 3,
                             TeacherId = 60
                         },
                         new
                         {
                             TeacherAttendanceId = 61,
-                            Date = new DateOnly(2025, 9, 3),
-                            RecordedBy = 9,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 5),
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 61
                         },
                         new
                         {
                             TeacherAttendanceId = 62,
-                            Date = new DateOnly(2025, 9, 2),
-                            RecordedBy = 1,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 4),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 62
                         },
                         new
                         {
                             TeacherAttendanceId = 63,
-                            Date = new DateOnly(2025, 9, 1),
-                            RecordedBy = 6,
+                            Date = new DateOnly(2025, 9, 3),
+                            RecordedBy = 10,
                             Status = 1,
                             TeacherId = 63
                         },
                         new
                         {
                             TeacherAttendanceId = 64,
-                            Date = new DateOnly(2025, 8, 31),
-                            RecordedBy = 9,
-                            Status = 2,
+                            Date = new DateOnly(2025, 9, 2),
+                            RecordedBy = 2,
+                            Status = 3,
                             TeacherId = 64
                         },
                         new
                         {
                             TeacherAttendanceId = 65,
-                            Date = new DateOnly(2025, 8, 30),
-                            RecordedBy = 4,
-                            Status = 3,
+                            Date = new DateOnly(2025, 9, 1),
+                            RecordedBy = 1,
+                            Status = 1,
                             TeacherId = 65
                         },
                         new
                         {
                             TeacherAttendanceId = 66,
-                            Date = new DateOnly(2025, 8, 29),
-                            RecordedBy = 5,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 31),
+                            RecordedBy = 3,
+                            Status = 3,
                             TeacherId = 66
                         },
                         new
                         {
                             TeacherAttendanceId = 67,
-                            Date = new DateOnly(2025, 8, 28),
-                            RecordedBy = 2,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 30),
+                            RecordedBy = 9,
+                            Status = 3,
                             TeacherId = 67
                         },
                         new
                         {
                             TeacherAttendanceId = 68,
-                            Date = new DateOnly(2025, 8, 27),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 8, 29),
+                            RecordedBy = 8,
                             Status = 3,
                             TeacherId = 68
                         },
                         new
                         {
                             TeacherAttendanceId = 69,
-                            Date = new DateOnly(2025, 8, 26),
-                            RecordedBy = 7,
+                            Date = new DateOnly(2025, 8, 28),
+                            RecordedBy = 2,
                             Status = 3,
                             TeacherId = 69
                         },
                         new
                         {
                             TeacherAttendanceId = 70,
-                            Date = new DateOnly(2025, 8, 25),
-                            RecordedBy = 2,
-                            Status = 1,
+                            Date = new DateOnly(2025, 8, 27),
+                            RecordedBy = 6,
+                            Status = 3,
                             TeacherId = 70
                         },
                         new
                         {
                             TeacherAttendanceId = 71,
-                            Date = new DateOnly(2025, 8, 24),
-                            RecordedBy = 2,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 26),
+                            RecordedBy = 1,
+                            Status = 1,
                             TeacherId = 71
                         },
                         new
                         {
                             TeacherAttendanceId = 72,
-                            Date = new DateOnly(2025, 8, 23),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 8, 25),
+                            RecordedBy = 7,
                             Status = 2,
                             TeacherId = 72
                         },
                         new
                         {
                             TeacherAttendanceId = 73,
-                            Date = new DateOnly(2025, 8, 22),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 8, 24),
+                            RecordedBy = 10,
                             Status = 3,
                             TeacherId = 73
                         },
                         new
                         {
                             TeacherAttendanceId = 74,
-                            Date = new DateOnly(2025, 8, 21),
-                            RecordedBy = 9,
+                            Date = new DateOnly(2025, 8, 23),
+                            RecordedBy = 4,
                             Status = 1,
                             TeacherId = 74
                         },
                         new
                         {
                             TeacherAttendanceId = 75,
-                            Date = new DateOnly(2025, 8, 20),
-                            RecordedBy = 1,
-                            Status = 1,
+                            Date = new DateOnly(2025, 8, 22),
+                            RecordedBy = 9,
+                            Status = 2,
                             TeacherId = 75
                         },
                         new
                         {
                             TeacherAttendanceId = 76,
-                            Date = new DateOnly(2025, 8, 19),
-                            RecordedBy = 1,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 21),
+                            RecordedBy = 2,
+                            Status = 1,
                             TeacherId = 76
                         },
                         new
                         {
                             TeacherAttendanceId = 77,
-                            Date = new DateOnly(2025, 8, 18),
-                            RecordedBy = 8,
+                            Date = new DateOnly(2025, 8, 20),
+                            RecordedBy = 5,
                             Status = 1,
                             TeacherId = 77
                         },
                         new
                         {
                             TeacherAttendanceId = 78,
-                            Date = new DateOnly(2025, 8, 17),
-                            RecordedBy = 8,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 19),
+                            RecordedBy = 4,
+                            Status = 1,
                             TeacherId = 78
                         },
                         new
                         {
                             TeacherAttendanceId = 79,
-                            Date = new DateOnly(2025, 8, 16),
-                            RecordedBy = 5,
-                            Status = 1,
+                            Date = new DateOnly(2025, 8, 18),
+                            RecordedBy = 6,
+                            Status = 3,
                             TeacherId = 79
                         },
                         new
                         {
                             TeacherAttendanceId = 80,
-                            Date = new DateOnly(2025, 8, 15),
-                            RecordedBy = 9,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 17),
+                            RecordedBy = 7,
+                            Status = 1,
                             TeacherId = 80
                         },
                         new
                         {
                             TeacherAttendanceId = 81,
-                            Date = new DateOnly(2025, 8, 14),
-                            RecordedBy = 2,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 16),
+                            RecordedBy = 9,
+                            Status = 1,
                             TeacherId = 81
                         },
                         new
                         {
                             TeacherAttendanceId = 82,
-                            Date = new DateOnly(2025, 8, 13),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 8, 15),
+                            RecordedBy = 9,
                             Status = 2,
                             TeacherId = 82
                         },
                         new
                         {
                             TeacherAttendanceId = 83,
-                            Date = new DateOnly(2025, 8, 12),
-                            RecordedBy = 8,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 14),
+                            RecordedBy = 6,
+                            Status = 2,
                             TeacherId = 83
                         },
                         new
                         {
                             TeacherAttendanceId = 84,
-                            Date = new DateOnly(2025, 8, 11),
-                            RecordedBy = 3,
+                            Date = new DateOnly(2025, 8, 13),
+                            RecordedBy = 10,
                             Status = 1,
                             TeacherId = 84
                         },
                         new
                         {
                             TeacherAttendanceId = 85,
-                            Date = new DateOnly(2025, 8, 10),
-                            RecordedBy = 2,
+                            Date = new DateOnly(2025, 8, 12),
+                            RecordedBy = 9,
                             Status = 3,
                             TeacherId = 85
                         },
                         new
                         {
                             TeacherAttendanceId = 86,
-                            Date = new DateOnly(2025, 8, 9),
-                            RecordedBy = 1,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 11),
+                            RecordedBy = 7,
+                            Status = 2,
                             TeacherId = 86
                         },
                         new
                         {
                             TeacherAttendanceId = 87,
-                            Date = new DateOnly(2025, 8, 8),
-                            RecordedBy = 5,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 10),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 87
                         },
                         new
                         {
                             TeacherAttendanceId = 88,
-                            Date = new DateOnly(2025, 8, 7),
-                            RecordedBy = 10,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 9),
+                            RecordedBy = 5,
+                            Status = 1,
                             TeacherId = 88
                         },
                         new
                         {
                             TeacherAttendanceId = 89,
-                            Date = new DateOnly(2025, 8, 6),
-                            RecordedBy = 4,
-                            Status = 2,
+                            Date = new DateOnly(2025, 8, 8),
+                            RecordedBy = 7,
+                            Status = 3,
                             TeacherId = 89
                         },
                         new
                         {
                             TeacherAttendanceId = 90,
-                            Date = new DateOnly(2025, 8, 5),
-                            RecordedBy = 6,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 7),
+                            RecordedBy = 10,
+                            Status = 1,
                             TeacherId = 90
                         },
                         new
                         {
                             TeacherAttendanceId = 91,
-                            Date = new DateOnly(2025, 8, 4),
-                            RecordedBy = 9,
+                            Date = new DateOnly(2025, 8, 6),
+                            RecordedBy = 3,
                             Status = 3,
                             TeacherId = 91
                         },
                         new
                         {
                             TeacherAttendanceId = 92,
-                            Date = new DateOnly(2025, 8, 3),
-                            RecordedBy = 5,
+                            Date = new DateOnly(2025, 8, 5),
+                            RecordedBy = 4,
                             Status = 3,
                             TeacherId = 92
                         },
                         new
                         {
                             TeacherAttendanceId = 93,
-                            Date = new DateOnly(2025, 8, 2),
-                            RecordedBy = 4,
+                            Date = new DateOnly(2025, 8, 4),
+                            RecordedBy = 9,
                             Status = 3,
                             TeacherId = 93
                         },
                         new
                         {
                             TeacherAttendanceId = 94,
-                            Date = new DateOnly(2025, 8, 1),
-                            RecordedBy = 8,
-                            Status = 1,
+                            Date = new DateOnly(2025, 8, 3),
+                            RecordedBy = 3,
+                            Status = 2,
                             TeacherId = 94
                         },
                         new
                         {
                             TeacherAttendanceId = 95,
-                            Date = new DateOnly(2025, 7, 31),
-                            RecordedBy = 8,
-                            Status = 3,
+                            Date = new DateOnly(2025, 8, 2),
+                            RecordedBy = 3,
+                            Status = 1,
                             TeacherId = 95
                         },
                         new
                         {
                             TeacherAttendanceId = 96,
-                            Date = new DateOnly(2025, 7, 30),
-                            RecordedBy = 9,
+                            Date = new DateOnly(2025, 8, 1),
+                            RecordedBy = 8,
                             Status = 1,
                             TeacherId = 96
                         },
                         new
                         {
                             TeacherAttendanceId = 97,
-                            Date = new DateOnly(2025, 7, 29),
-                            RecordedBy = 8,
-                            Status = 3,
+                            Date = new DateOnly(2025, 7, 31),
+                            RecordedBy = 4,
+                            Status = 2,
                             TeacherId = 97
                         },
                         new
                         {
                             TeacherAttendanceId = 98,
-                            Date = new DateOnly(2025, 7, 28),
-                            RecordedBy = 4,
-                            Status = 3,
+                            Date = new DateOnly(2025, 7, 30),
+                            RecordedBy = 6,
+                            Status = 1,
                             TeacherId = 98
                         },
                         new
                         {
                             TeacherAttendanceId = 99,
-                            Date = new DateOnly(2025, 7, 27),
-                            RecordedBy = 1,
-                            Status = 1,
+                            Date = new DateOnly(2025, 7, 29),
+                            RecordedBy = 7,
+                            Status = 2,
                             TeacherId = 99
                         },
                         new
                         {
                             TeacherAttendanceId = 100,
-                            Date = new DateOnly(2025, 7, 26),
-                            RecordedBy = 10,
-                            Status = 3,
+                            Date = new DateOnly(2025, 7, 28),
+                            RecordedBy = 5,
+                            Status = 2,
                             TeacherId = 100
                         });
                 });
@@ -18208,15 +13957,11 @@ namespace Ratel_Api.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Ratel_Api.Entities.GradesType", "GradesType")
+                    b.HasOne("Ratel_Api.Entities.GradesType", null)
                         .WithMany("AppreciationAndGrades")
-                        .HasForeignKey("GradeTypeID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasForeignKey("GradesTypeID");
 
                     b.Navigation("Appreciation");
-
-                    b.Navigation("GradesType");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>

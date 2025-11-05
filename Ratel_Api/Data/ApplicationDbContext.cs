@@ -29,6 +29,8 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
   
     public virtual DbSet<CenterRequest> CenterRequests { get; set; }
 
+    public DbSet<CenterSetting> CenterSettings { get; set; }
+
     public virtual DbSet<DailyMemorizationMistakes> DailyMemorizationMistakes { get; set; }
     public virtual DbSet<DailyReviewMistakes> DailyReviewMistakes { get; set; }
     public virtual DbSet<Appreciation> Appreciations { get; set; }

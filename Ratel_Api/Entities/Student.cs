@@ -6,6 +6,7 @@ namespace Ratel_Api.Entities;
 public  class Student
 {
     public int StudentID { get; set; }
+    public string StudentName { get; set; }
 
     public string? CurrentEducationalLevel { get; set; }
 

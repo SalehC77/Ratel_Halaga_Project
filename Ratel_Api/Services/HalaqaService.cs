@@ -158,7 +158,7 @@ namespace Ratel_Api.Services
                 .Select(g => new
                 {
                     StudentID = g.Key,
-                    Pages = g.Sum(m => (m.FromPage != null && m.ToPage != null) ? (m.ToPage.Value - m.FromPage.Value + 1) : 0)
+                    Pages = g.Sum(m => (m.FromSurah != null && m.ToSurah != null) ? (m.ToSurah - m.FromSurah + 1) : 0)
                 })
                 .ToListAsync(ct);
 

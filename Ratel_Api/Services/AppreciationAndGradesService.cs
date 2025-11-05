@@ -31,8 +31,7 @@ namespace Ratel_Api.Services
                 ct.ThrowIfCancellationRequested();
 
                 var exists = await _context.AppreciationAndGrades
-                    .AnyAsync(x => x.AppreciationID == dto.AppreciationID
-                                && x.GradeTypeID == dto.GradeTypeID, ct);
+                    .AnyAsync(x => x.AppreciationID == dto.AppreciationID , ct);
 
                 if (exists)
                     return ApiResponse<AddAppreciationAndGradesDto>.Error(HttpStatusCode.Conflict, "This record already exists");
@@ -40,7 +39,7 @@ namespace Ratel_Api.Services
                 var entity = new AppreciationAndGrades
                 {
                     AppreciationID = dto.AppreciationID,
-                    GradeTypeID = dto.GradeTypeID,
+             
                     MinimumScore = dto.MinimumScore,
                     MaximumScore = dto.MaximumScore
                 };
@@ -62,12 +61,12 @@ namespace Ratel_Api.Services
             var data = await _context.AppreciationAndGrades
                 .AsNoTracking()
                 .Include(a => a.Appreciation)
-                .Include(a => a.GradesType)
+       
                 .Select(x => new GetAppreciationAndGradesDto
                 {
                     ID = x.ID,
                     AppreciationID = x.AppreciationID,
-                    GradeTypeID = x.GradeTypeID,
+          
                     MinimumScore = x.MinimumScore,
                     MaximumScore = x.MaximumScore
                 })
@@ -94,7 +93,7 @@ namespace Ratel_Api.Services
                 var entity = await _context.AppreciationAndGrades
                     .AsNoTracking()
                     .Include(a => a.Appreciation)
-                    .Include(a => a.GradesType)
+           
                     .FirstOrDefaultAsync(x => x.ID == id, ct);
 
                 if (entity == null)
@@ -104,7 +103,6 @@ namespace Ratel_Api.Services
                 {
                     ID = entity.ID,
                     AppreciationID = entity.AppreciationID,
-                    GradeTypeID = entity.GradeTypeID,
                     MinimumScore = entity.MinimumScore,
                     MaximumScore = entity.MaximumScore
                 };
@@ -128,7 +126,6 @@ namespace Ratel_Api.Services
                     return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
 
                 entity.AppreciationID = dto.AppreciationID;
-                entity.GradeTypeID = dto.GradeTypeID;
                 entity.MinimumScore = dto.MinimumScore;
                 entity.MaximumScore = dto.MaximumScore;
 

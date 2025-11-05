@@ -122,11 +122,11 @@ namespace Ratel_Api.Services
            
             exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
-            var Appreciation = await _context.AppreciationAndGrades.Include( ag => ag.Appreciation).Include(ag => ag.GradesType)
-                .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار" 
-            && exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);
+            //var Appreciation = await _context.AppreciationAndGrades.Include( ag => ag.Appreciation)
+            //    .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار" 
+            //&& exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);
 
-            exam.StudentAppreciation = Appreciation?.Appreciation?.AppreciationName;
+            //exam.StudentAppreciation = Appreciation?.Appreciation?.AppreciationName;
 
             _context.Exams.Add(exam);
             await _context.SaveChangesAsync(ct);
@@ -189,11 +189,10 @@ namespace Ratel_Api.Services
 
             exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
-            var Appreciation = await _context.AppreciationAndGrades.Include(ag => ag.Appreciation).Include(ag => ag.GradesType)
-                .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار"
-            && exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);
+            //var Appreciation = await _context.AppreciationAndGrades.Include(ag => ag.Appreciation)
+            //&& exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);
 
-            exam.StudentAppreciation = Appreciation.Appreciation.AppreciationName;
+            //exam.StudentAppreciation = Appreciation.Appreciation.AppreciationName;
 
             
             _context.Exams.Update(exam);

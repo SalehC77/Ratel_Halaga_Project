@@ -25,8 +25,8 @@ public class DailyReviewService : IDailyReviewService
     {
         var approjection = _context.AppreciationAndGrades
             .Include(x => x.Appreciation)
-            .SingleOrDefault(x => x.GradeTypeID == (int)EnTypeMistake.Review
-                                  && grade <= x.MaximumScore
+            .SingleOrDefault(x => 
+                                  grade <= x.MaximumScore
                                   && grade >= x.MinimumScore);
 
         return approjection?.Appreciation?.AppreciationName ?? "بدون تقدير";
