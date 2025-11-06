@@ -223,7 +223,6 @@ namespace Ratel_Api.Services
 
             // validate teacher 
             var teacher = await _context.Teachers
-                .Include(t => t.TeacherAttendances)
                 .Include(t => t.Halaqas)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(t => t.UserId == teacherUserId, ct);
@@ -249,12 +248,11 @@ namespace Ratel_Api.Services
             var examDate = DateOnly.FromDateTime(dto.StartDateTime.ToUniversalTime().Date);
             var todayUtc = DateOnly.FromDateTime(DateTime.UtcNow.Date);
 
-            var hasAttendanceForDate = teacher.TeacherAttendances.Any(a => a.Date == examDate);
 
-            if (!(examDate == todayUtc || hasAttendanceForDate))
+            if (!(examDate == todayUtc ))
             {
                 _logger.LogInformation("حاول المعلم إنشاء اختبار ولكن لم يُسمح له بذلك اليوم",
-                    teacher.TeacherId, examDate, todayUtc, hasAttendanceForDate);
+                    teacher.TeacherId, examDate, todayUtc);
                 return ApiResponse<ReturnExamDto>.Error(HttpStatusCode.BadRequest, "يرجى التواصل مع مشرف المركز");
             }
 

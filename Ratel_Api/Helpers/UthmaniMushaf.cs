@@ -140,6 +140,61 @@
                    toAyah <= totalAyahCount &&     
                    fromAyah <= toAyah;            
         }
+        public static int GetSurahIndex(string surahName)
+        {
+            if (string.IsNullOrWhiteSpace(surahName))
+                throw new ArgumentException("Surah name is null or empty.", nameof(surahName));
+
+           
+
+            if (SurahNameToNumber.TryGetValue(surahName.Trim(), out var number))
+                return number;
+
+            throw new ArgumentException($"Unknown surah name: '{surahName}'", nameof(surahName));
+        }
+
+        public static int GetSurahVerseCount(string surahName)
+        {
+            var surahNumber = GetSurahIndex(surahName); 
+            var entry = Surahs[surahNumber];
+            return entry.AyahCount;
+        }
+
+        public static bool IsValidDailyReviewRange(string fromSurah, int fromAyah, string toSurah, int toAyah)
+        {
+            if (string.IsNullOrWhiteSpace(fromSurah) || string.IsNullOrWhiteSpace(toSurah))
+                return false;
+
+   
+
+            if (!SurahNameToNumber.TryGetValue(fromSurah.Trim(), out var fNum) || !SurahNameToNumber.TryGetValue(toSurah.Trim(), out var tNum))
+                return false;
+
+            if (fNum == tNum)
+            {
+                var total = Surahs[fNum].AyahCount;
+                if (fromAyah < 1) 
+                    return false;
+                if (toAyah < 1) 
+                    return false;
+                if (fromAyah > toAyah)
+                    return false;
+                if (toAyah > total)
+                    return false;
+                return true;
+            }
+
+            if (fNum > tNum) 
+                return false;
+
+            if (fromAyah < 1)
+                return false;
+
+            var toTotal = Surahs[tNum].AyahCount;
+            if (toAyah < 1 || toAyah > toTotal) return false;
+
+            return true;
+        }
     }
 
 

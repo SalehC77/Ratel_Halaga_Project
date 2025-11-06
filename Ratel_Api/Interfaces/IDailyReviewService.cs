@@ -1,16 +1,27 @@
 ﻿using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.DailyReviews;
-using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Ratel_Api.Interfaces
 {
-    public interface  IDailyReviewService
+    public interface IDailyReviewService
     {
-        Task<ApiResponse<DailyReview>> AddAsync(AddDailyReviewDto dto, CancellationToken ct = default);
-        Task<ApiResponse<DailyReview>> UpdateAsync(UpdateDailyReviewDto dto, CancellationToken ct = default);
+        Task<ApiResponse<GetDailyReviewDto>> AddAsync(AddDailyReviewDto dto, CancellationToken ct = default);
+
+        Task<ApiResponse<PagedResponse<GetDailyReviewDto>>> GetAllAsync(
+            int page = 1,
+            int pageSize = 10,
+            DateOnly? from = null,
+            DateOnly? to = null,
+            CancellationToken ct = default);
+
+        Task<ApiResponse<GetDailyReviewDetailsDto>> GetByIdAsync(int id, CancellationToken ct = default);
+
+        Task<ApiResponse<string>> UpdateAsync(int id, UpdateDailyReviewDto dto, CancellationToken ct = default);
+
         Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default);
-        Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetAllAsync(int studentId, int page = 1, int pageSize = 10, CancellationToken ct = default);
-        Task<ApiResponse<PagedResponse<ShowDailyReviewDto>>> GetLastReviewAsync(int studentId, int page=1,int pageSize=10, CancellationToken ct = default);
     }
 }

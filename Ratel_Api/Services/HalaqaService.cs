@@ -153,12 +153,12 @@ namespace Ratel_Api.Services
                 })
                 .ToListAsync(ct);
 
-            var memorizationPerStudent = await _context.DailyMemorizations
+            var memorizationPerStudent = await _context.DailyMeorizations
                 .GroupBy(m => m.StudentID)
                 .Select(g => new
                 {
                     StudentID = g.Key,
-                    Pages = g.Sum(m => (m.FromSurah != null && m.ToSurah != null) ? (m.ToSurah - m.FromSurah + 1) : 0)
+                    Pages = g.Sum(m => (m.FromSurah != null && m.ToSurah != null) ? (m.FromNumber - m.ToNumber + 1) : 0)
                 })
                 .ToListAsync(ct);
 

@@ -23,16 +23,12 @@ namespace Ratel_Api.Data.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasData(
-                new AppreciationAndGrades { ID = 1, AppreciationID = 1 , MinimumScore = 95, MaximumScore = 100 },
-                new AppreciationAndGrades { ID = 2, AppreciationID = 2 , MinimumScore = 90, MaximumScore = 94 },
-                new AppreciationAndGrades { ID = 3, AppreciationID = 3 , MinimumScore = 80, MaximumScore = 89 },
-                new AppreciationAndGrades { ID = 4, AppreciationID = 4, MinimumScore = 70, MaximumScore = 79 },
-                new AppreciationAndGrades { ID = 5, AppreciationID = 5, MinimumScore = 60, MaximumScore = 69 },
-                new AppreciationAndGrades { ID = 6, AppreciationID = 6 , MinimumScore = 98, MaximumScore = 100 },
-                new AppreciationAndGrades { ID = 7, AppreciationID = 7 , MinimumScore = 75, MaximumScore = 84 },
-                new AppreciationAndGrades { ID = 8, AppreciationID = 8 , MinimumScore = 85, MaximumScore = 90 },
-                new AppreciationAndGrades { ID = 9, AppreciationID = 9, MinimumScore = 90, MaximumScore = 95 },
-                new AppreciationAndGrades { ID = 10, AppreciationID = 10,  MinimumScore = 70, MaximumScore = 79 }
+                new AppreciationAndGrades { ID = 1, AppreciationID = 1 , MinimumScore = 90, MaximumScore = 100 },
+                new AppreciationAndGrades { ID = 2, AppreciationID = 2 , MinimumScore = 80, MaximumScore = 89 },
+                new AppreciationAndGrades { ID = 3, AppreciationID = 3 , MinimumScore = 70, MaximumScore = 79 },
+                new AppreciationAndGrades { ID = 4, AppreciationID = 4, MinimumScore = 50, MaximumScore = 69 },
+                new AppreciationAndGrades { ID = 5, AppreciationID = 5, MinimumScore = 1, MaximumScore = 49 }
+
             );
         }
     }

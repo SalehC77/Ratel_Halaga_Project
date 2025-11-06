@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Ratel_Api.Entities;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.Pkcs;
 
 namespace Ratel_Api.Data;
 
@@ -31,17 +32,14 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
     public DbSet<CenterSetting> CenterSettings { get; set; }
 
-    public virtual DbSet<DailyMemorizationMistakes> DailyMemorizationMistakes { get; set; }
     public virtual DbSet<DailyReviewMistakes> DailyReviewMistakes { get; set; }
     public virtual DbSet<Appreciation> Appreciations { get; set; }
     public virtual DbSet<AppreciationAndGrades> AppreciationAndGrades { get; set; }
     public virtual DbSet<ExamMistakes> ExamMistakes { get; set; }
-    public virtual DbSet<GradesType> GradesType { get; set; }
     public virtual DbSet<Student> Students { get; set; }
     public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
-    public virtual DbSet<DailyMemorization> DailyMemorizations { get; set; }
 
-    public virtual DbSet<DailyReview> DailyReviews { get; set; }
+    public DbSet<DailyReview> DailyReviews { get; set; }
 
 
     public virtual DbSet<Exam> Exams { get; set; }
@@ -74,6 +72,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
     public virtual DbSet<PathHalaqaRelationship> PathHalaqaRelationships { get; set; }
 
     public virtual DbSet<Person> People { get; set; }
+    public  DbSet<DailyMeorization> DailyMeorizations { get; set; }
 
 
 
@@ -85,7 +84,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
     public virtual DbSet<Teacher> Teachers { get; set; }
 
-    public virtual DbSet<TeacherAttendance> TeacherAttendances { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -126,13 +124,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
 
 
-        modelBuilder.Entity<DailyMemorization>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK_DailyMemorizePlans");
-
-            entity.ToTable("DailyMemorization");
-        });
-
         modelBuilder.Entity<DailyReview>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__DailyRev__3214EC07D9BD83CA");
@@ -140,7 +131,7 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.ToTable("DailyReview");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Surah).HasMaxLength(100);
+
         });
 
 
@@ -368,21 +359,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
 
         });
 
-        modelBuilder.Entity<TeacherAttendance>(entity =>
-        {
-            entity.ToTable("TeacherAttendance");
-
-            //entity.HasIndex(e => e.RecordedByNavigationId, "IX_TeacherAttendance_RecordedByNavigationId");
-
-            entity.HasIndex(e => e.TeacherId, "IX_TeacherAttendance_TeacherID");
-
-            entity.Property(e => e.TeacherAttendanceId).HasColumnName("TeacherAttendanceID");
-            entity.Property(e => e.Status).HasMaxLength(20);
-            entity.Property(e => e.TeacherId).HasColumnName("TeacherID");
-
-
-            entity.HasOne(d => d.Teacher).WithMany(p => p.TeacherAttendances).HasForeignKey(d => d.TeacherId);
-        });
         
     }
 

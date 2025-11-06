@@ -89,14 +89,14 @@ namespace Ratel_Api.Services
                 ? Math.Round((double)presents * 100 / totalSessions, 2)
                 : 0;
 
-            var memStats = await _context.DailyMemorizations
+            var memStats = await _context.DailyMeorizations
              .Where(m => m.StudentID == id)
              .GroupBy(m => m.StudentID)
              .Select(g => new
              {
-                 AvgGrade = g.Average(m => (double?)m.StudentGrade) ?? 0,
+                 AvgGrade = g.Average(m => (double?)m.FinalScore) ?? 0,
                  TotalPages = g.Sum(m => (m.FromSurah != null && m.ToSurah != null)
-                     ? (m.ToSurah - m.FromSurah + 1)
+                     ? (m.ToNumber - m.FromNumber + 1)
                      : 0)
              })
              .FirstOrDefaultAsync(ct);
@@ -106,7 +106,7 @@ namespace Ratel_Api.Services
                 .GroupBy(r => r.StudentID)
                 .Select(g => new
                 {
-                    AvgGrade = g.Average(r => (double?)r.StudentGrade) ?? 0,
+                    AvgGrade = g.Average(r => (double?)r.FinalScore) ?? 0,
                     TotalVerses = g.Sum(r => (r.ToNumber - r.FromNumber + 1))
                 })
                 .FirstOrDefaultAsync(ct);

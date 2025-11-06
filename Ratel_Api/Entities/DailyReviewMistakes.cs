@@ -6,14 +6,15 @@ namespace Ratel_Api.Entities
     public class DailyReviewMistakes
     {
         [Key]
-        public int ID { get; set; }
-        [ForeignKey("DailyReview")]
+        public int Id { get; set; }
+
         public int DailyReviewID { get; set; }
-        [ForeignKey("MistakeType")]
+
         public int MistakeTypeID { get; set; }
+
         public int MistakeCount { get; set; }
 
-        public virtual DailyReview? DailyReview { get; set; }
-        public virtual MistakeType? MistakeType { get; set; }
+        public virtual DailyReview DailyReview { get; set; } = null!;
+        public virtual MistakeType MistakeType { get; set; } = null!;
     }
 }

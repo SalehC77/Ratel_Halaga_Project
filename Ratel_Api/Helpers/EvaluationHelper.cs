@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Ratel_Api.Data;
-using Ratel_Api.Dto.DailyMemorizations;
+using Ratel_Api.Dto.DailyReviews;
+using Ratel_Api.Interfaces;
 using System;
 
 namespace Ratel_Api.Helpers
@@ -23,7 +24,11 @@ namespace Ratel_Api.Helpers
                 return baseScoreSetting != null ? Convert.ToDecimal(baseScoreSetting.Value) : 100m;
             }
 
-            public static async Task<decimal> CalculatePenaltyAsync(ApplicationDbContext context, IEnumerable<DailyMemorizationMistakeDto> mistakes, CancellationToken ct)
+            public static async Task<decimal> CalculatePenaltyAsync<TMistakeDto>(
+                    ApplicationDbContext context,
+                    IEnumerable<TMistakeDto> mistakes,
+                    CancellationToken ct = default)
+                    where TMistakeDto : IMistakeDto
             {
                 var mistakeTypeIds = mistakes.Select(m => m.MistakeTypeId).ToHashSet();
                 var mistakeTypes = await context.MistakeTypes
@@ -31,6 +36,7 @@ namespace Ratel_Api.Helpers
                     .ToDictionaryAsync(mt => mt.Id, ct);
 
                 decimal penalty = 0m;
+
                 foreach (var m in mistakes)
                 {
                     if (!mistakeTypes.TryGetValue(m.MistakeTypeId, out var mt))
@@ -38,8 +44,10 @@ namespace Ratel_Api.Helpers
 
                     penalty += m.MistakeCount * mt.Degree;
                 }
+
                 return penalty;
             }
+    
 
             public static async Task<(int AppreciationId, string? AppreciationName)> GetAppreciationAsync(ApplicationDbContext context, decimal finalScore, CancellationToken ct)
             {

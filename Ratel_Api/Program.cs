@@ -189,7 +189,6 @@ builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
-builder.Services.AddScoped<ITeacherAttendanceService, TeacherAttendanceService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();
@@ -214,7 +213,6 @@ builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesS
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
-builder.Services.AddScoped<IDailyMemorizationService, DailyMemorizationService>();
 builder.Services.AddScoped<IDailyReviewService, DailyReviewService>();
 
 

@@ -41,6 +41,5 @@ public  class Teacher
 
     public virtual Person? Person { get; set; }
 
-    public virtual ICollection<TeacherAttendance> TeacherAttendances { get; set; } = new List<TeacherAttendance>();
 
 }
