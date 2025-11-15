@@ -120,7 +120,6 @@ namespace Ratel_Api.Services
                
             }
            
-            exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
             //var Appreciation = await _context.AppreciationAndGrades.Include( ag => ag.Appreciation)
             //    .FirstOrDefaultAsync(ag => ag.GradesType.TypeName == "اختبار" 
@@ -187,7 +186,6 @@ namespace Ratel_Api.Services
 
             }
 
-            exam.StudentGrade = examType.Degree - SumOfMistakeDegrees;
 
             //var Appreciation = await _context.AppreciationAndGrades.Include(ag => ag.Appreciation)
             //&& exam.StudentGrade < ag.MaximumScore && exam.StudentGrade > ag.MinimumScore);

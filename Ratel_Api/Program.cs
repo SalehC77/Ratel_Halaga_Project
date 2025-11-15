@@ -33,7 +33,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("RemoteConnection"),
+        builder.Configuration.GetConnectionString("DefaultConnection"),
         sqlOptions =>
         {
             sqlOptions.EnableRetryOnFailure(
@@ -76,7 +76,7 @@ builder.Services.AddApiVersioning(options =>
 #region JWT Authentication
 //you need to change in the production and also the JWT settings in appsettings.json
 builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
-builder.Services.AddIdentity<AppUser, IdentityRole>()
+builder.Services.AddIdentity<AppUser, ApplicationRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.Configure<IdentityOptions>(options =>
@@ -189,6 +189,7 @@ builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
+builder.Services.AddScoped<ITeacherAttendanceService, TeacherAttendanceService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();
@@ -213,6 +214,7 @@ builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesS
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
+builder.Services.AddScoped<IDailyMemorizationService, DailyMemorizationService>();
 builder.Services.AddScoped<IDailyReviewService, DailyReviewService>();
 
 

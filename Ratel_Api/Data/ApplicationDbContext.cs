@@ -9,12 +9,11 @@ using System.Security.Cryptography.Pkcs;
 
 namespace Ratel_Api.Data;
 
-public  class ApplicationDbContext : IdentityDbContext<AppUser>
+public class ApplicationDbContext
+    : IdentityDbContext<AppUser, ApplicationRole, int>
 {
- 
-
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-             : base(options)
+        : base(options)
     {
     }
 
@@ -143,7 +142,6 @@ public  class ApplicationDbContext : IdentityDbContext<AppUser>
             entity.ToTable("Exam");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
             entity.HasOne(e => e.Manhaj)
                   .WithMany(m => m.exams)
                   .HasForeignKey(e => e.ManhajID)
