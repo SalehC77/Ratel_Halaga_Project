@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ratel_Api.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Dto.ManahjPath
 {
@@ -18,5 +19,11 @@ namespace Ratel_Api.Dto.ManahjPath
         [Required]
         [StringLength(50)]
         public string MemorizeTo { get; set; }
+        public void ApplyTo(MemorizationPath entity)
+        {
+            entity.Name = Name;
+            entity.MemorizeFrom = MemorizeFrom;
+            entity.MemorizeTo = MemorizeTo;
+        }
     }
 }

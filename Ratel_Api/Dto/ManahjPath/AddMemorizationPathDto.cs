@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ratel_Api.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Dto.ManahjPath
 {
@@ -15,5 +16,11 @@ namespace Ratel_Api.Dto.ManahjPath
         [Required(ErrorMessage = "MemorizeTo is required")]
         [StringLength(50, ErrorMessage = "MemorizeTo cannot exceed 50 characters")]
         public string MemorizeTo { get; set; }
+        public MemorizationPath ToEntity() => new MemorizationPath
+        {
+            Name = Name,
+            MemorizeFrom = MemorizeFrom,
+            MemorizeTo = MemorizeTo
+        };
     }
 }

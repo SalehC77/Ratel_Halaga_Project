@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ratel_Api.Dto.Students;
+using System;
 using System.Collections.Generic;
 
 namespace Ratel_Api.Entities;
@@ -38,4 +39,5 @@ public  class Student
     public ICollection<Manhaj>? Manhajs { get; set; }
 
 
-}
+
+    }

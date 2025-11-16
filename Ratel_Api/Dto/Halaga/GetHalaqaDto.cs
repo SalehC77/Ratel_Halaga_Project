@@ -28,9 +28,11 @@ namespace Ratel_Api.Dto.Halaga
 
         public decimal AverageAttendancePercentage { get; set; }
         public int StudentCount { get; set; }
-        public static GetHalaqaDto Create(Halaqa halaqa)
+        public static T Create<T>(Halaqa halaqa) where T : GetHalaqaDto, new()
         {
-            return new GetHalaqaDto
+            var studentsCount = halaqa.Students?.Count ?? 0;
+
+            return new T
             {
                 HalaqaId = halaqa.HalaqaId,
                 Name = halaqa.Name ?? string.Empty,
@@ -43,13 +45,18 @@ namespace Ratel_Api.Dto.Halaga
                 Manhajs = halaqa.HalaqaManhajs?
                     .Select(m => m.Manhaj?.Name ?? "غير معروف")
                     .ToList() ?? new List<string>(),
-                StudentCount = halaqa.Students?.Count ?? 0 
+                StudentCount = studentsCount,
+                NumberOfStudents = studentsCount
             };
         }
 
+        public static GetHalaqaDto Create(Halaqa halaqa) => Create<GetHalaqaDto>(halaqa);
+
+        public static List<T> CreateList<T>(IEnumerable<Halaqa> halaqat)
+            where T : GetHalaqaDto, new()
+            => halaqat.Select(Create<T>).ToList();
+
         public static List<GetHalaqaDto> CreateList(IEnumerable<Halaqa> halaqat)
-        {
-            return halaqat.Select(Create).ToList();
-        }
+            => CreateList<GetHalaqaDto>(halaqat);
     }
 }

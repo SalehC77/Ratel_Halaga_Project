@@ -23,5 +23,20 @@
 
             return new PagedResponse<T>(data, page, pageSize, totalItems, totalPages);
         }
+        public static PagedResponse<TDest> Map<TSource, TDest>(
+        this PagedResponse<TSource> source,
+        Func<TSource, TDest> selector)
+        {
+            var mappedData = source.Data.Select(selector).ToList();
+
+            return new PagedResponse<TDest>(
+                mappedData,
+                source.Pagination.Page,
+                source.Pagination.PageSize,
+                source.Pagination.TotalItems,
+                source.Pagination.TotalPages);
+        }
+
+
     }
 }

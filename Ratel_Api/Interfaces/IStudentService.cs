@@ -1,6 +1,5 @@
 ﻿using Ratel_Api.ApiResponse;
-using Ratel_Api.Dto.Halaga;
-using Ratel_Api.Dto.Student;
+using Ratel_Api.Dto.Students;
 using Ratel_Api.Helpers;
 
 namespace Ratel_Api.Interfaces

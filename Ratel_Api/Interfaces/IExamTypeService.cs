@@ -1,5 +1,5 @@
 ﻿using Ratel_Api.ApiResponse;
-using Ratel_Api.Dto.ExamType;
+using Ratel_Api.Dto.ExamTypes;
 using Ratel_Api.Dto.MistakeType;
 using Ratel_Api.Helpers;
 

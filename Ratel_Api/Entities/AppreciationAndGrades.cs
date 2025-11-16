@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ratel_Api.Dto.AppreciationAndGradesDto;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Ratel_Api.Entities
@@ -16,5 +17,16 @@ namespace Ratel_Api.Entities
 
 
         public  Appreciation? Appreciation { get; set; }
+
+        public static AppreciationAndGrades Create(AddAppreciationAndGradesDto dto)
+        {
+            return new AppreciationAndGrades
+            {
+                AppreciationID = dto.AppreciationID,
+                MinimumScore = dto.MinimumScore,
+                MaximumScore = dto.MaximumScore
+            };
+        }
+
     }
 }

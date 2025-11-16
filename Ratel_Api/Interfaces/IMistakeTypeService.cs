@@ -1,6 +1,7 @@
 ﻿using Ratel_Api.ApiResponse;
-using Ratel_Api.Dto.MistakeType;
+using Ratel_Api.Dto.MistakeTypes;
 using Ratel_Api.Helpers;
+
 
 namespace Ratel_Api.Interfaces
 {

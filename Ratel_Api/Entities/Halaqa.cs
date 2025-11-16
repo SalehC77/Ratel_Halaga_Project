@@ -29,4 +29,15 @@ public partial class Halaqa
 
     public virtual Teacher? Teacher { get; set; }
     public virtual ICollection<StudentAttendance>? StudentAttendances { get; } = new List<StudentAttendance>();
+
+    public static Halaqa Create(AddHalaqaDto dto, int academicYearId)
+    {
+        return new Halaqa
+        {
+            Name = dto.Name,
+            Period = dto.Period,
+            TeacherId = dto.TeacherID,
+            AcademicYearId = academicYearId,     
+        };
+    }
 }

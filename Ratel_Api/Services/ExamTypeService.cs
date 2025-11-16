@@ -1,11 +1,11 @@
-﻿using Ratel_Api.ApiResponse;
+﻿using Microsoft.EntityFrameworkCore;
+using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
-using Ratel_Api.Dto.ExamType;
+using Ratel_Api.Dto.ExamTypes;
 using Ratel_Api.Entities;
-using Ratel_Api.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using System.Net;
 using Ratel_Api.Helpers;
+using Ratel_Api.Interfaces;
+using System.Net;
 
 namespace Ratel_Api.Services
 {
@@ -25,12 +25,8 @@ namespace Ratel_Api.Services
 
             var query = _context.ExamTypes
                 .AsNoTracking()
-                .Select(e => new GetExamTypeDto
-                {
-                    Id = e.Id,
-                    Name = e.Name,
-                    Degree = e.Degree
-                });
+                .Select(GetExamTypeDto.Selector);
+
 
             var totalCount = await query.CountAsync(ct);
             var examTypes = await query
@@ -54,12 +50,8 @@ namespace Ratel_Api.Services
             var examType = await _context.ExamTypes
                 .AsNoTracking()
                 .Where(e => e.Id == id)
-                .Select(e => new GetExamTypeDto
-                {
-                    Id = e.Id,
-                    Name = e.Name,
-                    Degree = e.Degree
-                })
+                .Select(GetExamTypeDto.Selector)
+
                 .FirstOrDefaultAsync(ct);
 
             if (examType == null)
@@ -78,22 +70,12 @@ namespace Ratel_Api.Services
                .OrderByDescending(m => m.Id)
                .Select(m => m.Id)
                .FirstOrDefaultAsync(ct) + 1;
-            var examType = new ExamType
-            {
-                Id = nextId,
-                Name = dto.Name,
-                Degree = dto.Degree
-            };
+            var examType = ExamType.Create(AddExamTypeDto);
 
             _context.ExamTypes.Add(examType);
             await _context.SaveChangesAsync(ct);
 
-            var result = new GetExamTypeDto
-            {
-                Id = examType.Id,
-                Name = examType.Name,
-                Degree = examType.Degree
-            };
+            var result = GetExamTypeDto.Create(examType);
 
             return ApiResponse<GetExamTypeDto>.Success(result, "تمت إضافة نوع الامتحان بنجاح");
         }

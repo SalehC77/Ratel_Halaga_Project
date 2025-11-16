@@ -36,13 +36,7 @@ namespace Ratel_Api.Services
                 if (exists)
                     return ApiResponse<AddAppreciationAndGradesDto>.Error(HttpStatusCode.Conflict, "This record already exists");
 
-                var entity = new AppreciationAndGrades
-                {
-                    AppreciationID = dto.AppreciationID,
-             
-                    MinimumScore = dto.MinimumScore,
-                    MaximumScore = dto.MaximumScore
-                };
+                var entity = AppreciationAndGrades.Create(dto);
 
                 await _context.AppreciationAndGrades.AddAsync(entity, ct);
                 await _context.SaveChangesAsync(ct);
@@ -61,15 +55,8 @@ namespace Ratel_Api.Services
             var data = await _context.AppreciationAndGrades
                 .AsNoTracking()
                 .Include(a => a.Appreciation)
-       
-                .Select(x => new GetAppreciationAndGradesDto
-                {
-                    ID = x.ID,
-                    AppreciationID = x.AppreciationID,
-          
-                    MinimumScore = x.MinimumScore,
-                    MaximumScore = x.MaximumScore
-                })
+
+                .Select(GetAppreciationAndGradesDto.Selector)
                 .ToListAsync(ct);
 
             if (data == null || !data.Any())
@@ -99,15 +86,9 @@ namespace Ratel_Api.Services
                 if (entity == null)
                     return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
 
-                var dto = new GetAppreciationAndGradesDto
-                {
-                    ID = entity.ID,
-                    AppreciationID = entity.AppreciationID,
-                    MinimumScore = entity.MinimumScore,
-                    MaximumScore = entity.MaximumScore
-                };
+                var dto = GetAppreciationAndGradesDto.Create(entity);
 
-                return ApiResponse<GetAppreciationAndGradesDto>.Success(dto, "Fetched successfully");
+            return ApiResponse<GetAppreciationAndGradesDto>.Success(dto, "Fetched successfully");
            
         }
 

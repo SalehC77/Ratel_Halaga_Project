@@ -1,4 +1,4 @@
-﻿namespace Ratel_Api.Dto.MistakeType
+﻿namespace Ratel_Api.Dto.MistakeTypes
 {
     public class UpdateMistakeTypeDto:AddMistakeTypeDto
     {

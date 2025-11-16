@@ -1,4 +1,4 @@
-﻿namespace Ratel_Api.Dto.Student
+﻿namespace Ratel_Api.Dto.Students
 {
     public class ReturnStudentDto : GetStudentDto { }
 }

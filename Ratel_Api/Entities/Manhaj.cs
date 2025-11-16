@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ratel_Api.Dto.Manahj;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -29,4 +30,17 @@ public  class Manhaj
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();
     public ICollection<Exam>? exams { get; set; }
+
+    public static Manhaj Create(AddManhajDto dto)
+    {
+        return new Manhaj
+        {
+            Name = dto.Name,
+            AuthorName = dto.AuthorName,
+            TargetAudionce = dto.TargetAudionce,
+            NumberOfLessons = dto.NumberOfLessons,
+            Goals = dto.Goals,
+
+        };
+    }
 }

@@ -1,4 +1,4 @@
-﻿namespace Ratel_Api.Dto.ExamType
+﻿namespace Ratel_Api.Dto.ExamTypes
 {
     public class UpdateExamTypeDto:AddExamTypeDto
     {

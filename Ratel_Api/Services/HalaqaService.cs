@@ -118,8 +118,8 @@ namespace Ratel_Api.Services
             if (halaqa == null)
                 return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
-            var result = _mapper.Map<GetHalaqaDto>(halaqa);
-            return ApiResponse<GetHalaqaDto>.Success(result);
+            var dto = GetHalaqaDto.Create(halaqa);
+            return ApiResponse<GetHalaqaDto>.Success(dto);
         }
         public async Task<ApiResponse<DetailsHalaqaDto>> DetailsAsync(int id, CancellationToken ct = default)
         {
@@ -239,13 +239,8 @@ namespace Ratel_Api.Services
                     if (activeAcademicYear == null)
                         return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
 
-                    var halaqa = new Halaqa
-                    {
-                        Name = dto.Name,
-                        Period = dto.Period,
-                        TeacherId = dto.TeacherID,
-                        AcademicYearId = activeAcademicYear.AcademicYearId
-                    };
+                    var halaqa = Halaqa.Create(dto, activeAcademicYear.AcademicYearId);
+
 
                     _context.Halaqas.Add(halaqa);
                     await _context.SaveChangesAsync(ct);
@@ -312,8 +307,8 @@ namespace Ratel_Api.Services
 
                     await _context.SaveChangesAsync(ct);
 
-                    var result = _mapper.Map<ReturnHalaqaDto>(halaqa);
-                    return ApiResponse<ReturnHalaqaDto>.Success(result);
+                    var returnDto = GetHalaqaDto.Create<ReturnHalaqaDto>(halaqa); 
+                    return ApiResponse<ReturnHalaqaDto>.Success(returnDto);
                 }
                 catch (Exception ex)
                 {

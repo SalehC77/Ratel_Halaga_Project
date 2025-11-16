@@ -6,6 +6,7 @@ using Ratel_Api.Dto.ManahjPath;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
+using System.Collections.Generic;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -49,7 +50,7 @@ namespace Ratel_Api.Services
                 .Take(pageSize)
                 .ToListAsync(ct);
 
-            var result = _mapper.Map<List<GetMemorizationPathDto>>(list);
+            var result = GetMemorizationPathDto.CreateList(list);
 
             var paginated = PagedResponse<GetMemorizationPathDto>.Success(result, count, page, pageSize);
 
@@ -67,7 +68,7 @@ namespace Ratel_Api.Services
                 return ApiResponse<GetMemorizationPathDto>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
             }
 
-            var result = _mapper.Map<GetMemorizationPathDto>(entity);
+            var result = GetMemorizationPathDto.Create(entity);
             return ApiResponse<GetMemorizationPathDto>.Success(result);
         }
         public async Task<ApiResponse<DetailsMemorizationPathDto>> DetailsAsync(int id, CancellationToken ct = default)
@@ -85,7 +86,7 @@ namespace Ratel_Api.Services
                 return ApiResponse<DetailsMemorizationPathDto>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
             }
 
-            var dto = _mapper.Map<DetailsMemorizationPathDto>(entity);
+            var dto = DetailsMemorizationPathDto.Create(entity);
             dto.HalaqaIds = entity.PathHalaqaRelationships.Select(p => p.HalaqaId).ToList();
 
             return ApiResponse<DetailsMemorizationPathDto>.Success(dto);
@@ -97,11 +98,11 @@ namespace Ratel_Api.Services
 
             try
             {
-                var entity = _mapper.Map<MemorizationPath>(dto);
+                var entity = MemorizationPath.Create(dto);
                 await _context.MemorizationPath.AddAsync(entity, ct);
                 await _context.SaveChangesAsync(ct);
 
-                var result = _mapper.Map<GetMemorizationPathDto>(entity);
+                var result = GetMemorizationPathDto.Create(entity);
                 return ApiResponse<GetMemorizationPathDto>.Success(result, "Memorization Path added successfully");
             }
             catch (Exception ex)

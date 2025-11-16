@@ -1,8 +1,7 @@
-﻿namespace Ratel_Api.Dto.MistakeType
+﻿namespace Ratel_Api.Dto.ExamTypes
 {
-    public class GetMistakeTypeDto
+    public class AddExamTypeDto
     {
-        public int Id { get; set; }
         public string Name { get; set; } = null!;
         public decimal Degree { get; set; }
     }

@@ -4,11 +4,12 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Dto.Manahj;
-using Ratel_Api.Dto.Student;
+using Ratel_Api.Dto.Students;
 using Ratel_Api.Entities;
 using Ratel_Api.enums;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
+using System.Linq;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -39,7 +40,7 @@ namespace Ratel_Api.Services
             if (!students.Any())
                 return ApiResponse<PagedResponse<GetStudentDto>>.Error(HttpStatusCode.NotFound, "لا توجد طالبات");
 
-            var result = _mapper.Map<PagedResponse<GetStudentDto>>(students);
+            var result = students.Map(GetStudentDto.Create);
             return ApiResponse<PagedResponse<GetStudentDto>>.Success(result, "تم جلب الطالبات بنجاح  ");
         }
 
@@ -57,7 +58,7 @@ namespace Ratel_Api.Services
             if (student == null)
                 return ApiResponse<GetStudentDto>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
 
-            var result = _mapper.Map<GetStudentDto>(student);
+            var result = GetStudentDto.Create(student);
             return ApiResponse<GetStudentDto>.Success(result, "تم جلب الطالبة بنجاح  ");
         }
         public async Task<ApiResponse<StudentDetailsDto>> GetDetailsAsync(int id, CancellationToken ct = default)
@@ -132,20 +133,7 @@ namespace Ratel_Api.Services
                 PdfFilePath = m.PdfFilePath
             });
 
-            var dto = new StudentDetailsDto
-            {
-                Id = student.StudentID,
-                Name = student.Person?.FullName ?? "غير محدد",
-                BirthDate = student.Person?.BirthDate ?? DateTime.MinValue,
-                ParentName = student.Parent?.Name ?? "غير محدد",
-                StudyPeriod = student.Halaqa?.Period ?? "غير محددة",
-                MemorizationTrack = student.CurrentEducationalLevel,
-                AttendanceRate = attendanceRate,
-                MemorizationAndReviewRating = memorizationAndReviewRating,
-                Address = student.Person?.Address ?? "غير محدد",
-                PhoneNumber = student.Person?.PhoneNumber ?? "غير محدد",
-                Manahjs = manahjs ?? new List<GetManhajDto>()
-            };
+            var dto = StudentDetailsDto.Create(student, attendanceRate, memorizationAndReviewRating);
 
             _logger.LogInformation("Student details fetched successfully for {Id}", id);
             return ApiResponse<StudentDetailsDto>.Success(dto, "تم جلب تفاصيل الطالبة بنجاح");
@@ -168,7 +156,6 @@ namespace Ratel_Api.Services
 
                 int? parentId = dto.ParentId;
 
-                // Handle new parent creation
                 if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
                 {
                     if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
@@ -191,7 +178,7 @@ namespace Ratel_Api.Services
                         return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
                 }
 
-                var student = _mapper.Map<Student>(dto);
+                var student = Student.Create(dto)
                 student.ParentId = parentId;
                 student.Halaqa = await _context.Halaqas.FindAsync(dto.HalaqaId);
                 
@@ -200,7 +187,7 @@ namespace Ratel_Api.Services
                 _context.Students.Add(student);
                 await _context.SaveChangesAsync(ct);
 
-                var result = _mapper.Map<ReturnStudentDto>(student);
+                var result = GetStudentDto.Create<ReturnStudentDto>(student);
                 return ApiResponse<ReturnStudentDto>.Success(result, "تمت إضافة الطالبة بنجاح");
 
             });
@@ -223,10 +210,8 @@ namespace Ratel_Api.Services
                 if (student == null)
                     return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
 
-                // Save reference to old parent before any changes
                 var oldParent = student.Parent;
 
-                // Check Halaqa existence
                 if (!await _context.Halaqas.AnyAsync(h => h.HalaqaId == dto.HalaqaId, ct))
                     return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
