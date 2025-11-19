@@ -13,7 +13,7 @@ namespace Ratel_Api.Dto.MistakeTypes
         {
             Id = m.Id,
             Name = m.Name ?? string.Empty,
-            Degree = m.Degree
+            Degree = m.PenaltyPerMistake
         };
 
         public static List<GetMistakeTypeDto> CreateList(IEnumerable<MistakeType> list)
@@ -24,7 +24,7 @@ namespace Ratel_Api.Dto.MistakeTypes
             {
                 Id = m.Id,
                 Name = m.Name,
-                Degree = m.Degree
+                Degree = m.PenaltyPerMistake
             };
     }
 }

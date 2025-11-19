@@ -1,18 +1,28 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ratel_Api.Entities;
 
 namespace Ratel_Api.Data.Configurations
 {
-    public class IdentityRoleSeedConfiguration : IEntityTypeConfiguration<IdentityRole>
+    public class IdentityRoleSeedConfiguration : IEntityTypeConfiguration<ApplicationRole>
     {
-        public void Configure(EntityTypeBuilder<IdentityRole> builder)
+        public void Configure(EntityTypeBuilder<ApplicationRole> builder)
         {
-            
             builder.HasData(
-                new IdentityRole { Id = "11111111-1111-1111-1111-111111111111", Name = "أداري", NormalizedName = "أداري" },
-                new IdentityRole { Id = "22222222-2222-2222-2222-222222222222", Name = "معلم", NormalizedName = "معلم" }
+                new ApplicationRole
+                {
+                    Id = 1,
+                    Name = "أداري",
+                    NormalizedName = "أداري"
+                },
+                new ApplicationRole
+                {
+                    Id = 2,
+                    Name = "معلم",
+                    NormalizedName = "معلم"
+                }
             );
         }
-    }   
+    }
 }

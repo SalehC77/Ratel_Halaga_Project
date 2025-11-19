@@ -8,7 +8,7 @@ namespace Ratel_Api.Entities;
 
 public  class Manhaj
 {
-    public int ManahjID { get; set; }
+    public int Id { get; set; }
 
     public string Name { get; set; }
 
@@ -25,7 +25,6 @@ public  class Manhaj
     public string Goals { get; set; }
 
     [MaxLength(500)]
-    public string? ImageUrl { get; set; }
 
 
     public virtual ICollection<HalaqaManhaj> HalaqaManhajs { get; set; } = new List<HalaqaManhaj>();

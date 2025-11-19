@@ -14,12 +14,12 @@ namespace Ratel_Api.Dto.Exams
         public string ExamTypeName { get; set; } = null!;
         public DateTime StartDateTime { get; set; }
         public DateTime EndDateTime { get; set; }
-        //public double? MemorizeScore { get; set; }
-        //public double? ReviewScore { get; set; }
-        //public double? TotalScore { get; set; }
+        public double? MemorizeScore { get; set; }
+        public double? ReviewScore { get; set; }
+        public double? TotalScore { get; set; }
         public string? Notes { get; set; }
         public decimal StudentGrade { get; set; }
         public string StudentAppreciation { get; set; }
-        public ICollection<ExamMistakes>? ExamMistakes { get; set; }
+        public ICollection<ExamMistake>? ExamMistakes { get; set; }
     }
 }

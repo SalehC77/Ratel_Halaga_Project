@@ -1,11 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Entities
 {
     public partial class DailyReview
     {
+        public DailyReview() 
+        {
+            Mistakes = new HashSet<DailyReviewMistake>();
+        }
         [Key]
         public int Id { get; set; }
 
@@ -29,16 +31,15 @@ namespace Ratel_Api.Entities
 
         [Required]
         public int ToNumber { get; set; }
-
         public decimal BaseScore { get; set; }
-        public decimal Penalty { get; set; }
         public decimal FinalScore { get; set; }
+        public decimal TotalPenalty { get; set; }
 
-        public int AppreciationID { get; set; }
 
+        public int AppreciationId { get; set; }
+        public Appreciation Appreciation { get; set; } = null!;
 
-        public virtual Student Student { get; set; } = null!;
-
-        public List<DailyReviewMistakes>? DailyReviewMistakes { get; set; }
+        public ICollection<DailyReviewMistake> Mistakes { get; set; }
+       
     }
 }

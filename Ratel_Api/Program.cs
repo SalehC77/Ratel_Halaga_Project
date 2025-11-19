@@ -1,39 +1,28 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
-using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Newtonsoft.Json.Linq;
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
-using Ratel_Api.Helpers.MappingProfile;
 using Ratel_Api.Interfaces;
 using Ratel_Api.Middlewars;
 using Ratel_Api.Services;
 using Serilog;
-
-using System;
-using System.Buffers.Text;
 using System.Globalization;
-using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
-using System.Text.Json.Serialization;
-
-
 var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
+        builder.Configuration.GetConnectionString("RemoteConnection"),
         sqlOptions =>
         {
             sqlOptions.EnableRetryOnFailure(
@@ -189,24 +178,16 @@ builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
-builder.Services.AddScoped<ITeacherAttendanceService, TeacherAttendanceService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<UserMappingProfile>());
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<StudentProfile>());
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<HalaqaProfile>());
 builder.Services.AddScoped<IManhajService, ManhajService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MemorizationPathProfile>());
 builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
-builder.Services.AddScoped<IExamService, ExamService>();
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ExamProfile>());
+//builder.Services.AddScoped<IExamService, ExamService>();
 
-builder.Services.AddScoped<IExamTypeService, ExamTypeService>();
-builder.Services.AddScoped<IActivitiesService, ActivitiesService>();
 builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesService>();
 
 
@@ -214,7 +195,7 @@ builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesS
 builder.Services.AddHttpContextAccessor();
 //builder.Services.AddScoped<IWhatsAppService, WhatsAppService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
-builder.Services.AddScoped<IDailyReviewService, DailyReviewService>();
+//builder.Services.AddScoped<IDailyReviewService, DailyReviewService>();
 
 
 #endregion

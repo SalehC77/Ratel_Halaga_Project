@@ -1,14 +1,13 @@
 ﻿using Ratel_Api.Entities;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq.Expressions;
 
 namespace Ratel_Api.Dto.AppreciationAndGradesDto
 {
     public class GetAppreciationAndGradesDto
     {
-        public int ID { get; set; }
-        public int AppreciationID { get; set; }
-        public int GradeTypeID { get; set; }
+        public int Id { get; set; }
+        public int AppreciationId { get; set; }
+        public int GradeTypeId { get; set; }
 
         public decimal MinimumScore { get; set; }
         public decimal MaximumScore { get; set; }
@@ -16,8 +15,8 @@ namespace Ratel_Api.Dto.AppreciationAndGradesDto
         {
             return new GetAppreciationAndGradesDto
             {
-                ID = entity.ID,
-                AppreciationID = entity.AppreciationID,
+                Id = entity.Id,
+                AppreciationId = entity.AppreciationId,
                 MinimumScore = entity.MinimumScore,
                 MaximumScore = entity.MaximumScore
             };
@@ -26,8 +25,8 @@ namespace Ratel_Api.Dto.AppreciationAndGradesDto
         public static readonly Expression<Func<AppreciationAndGrades, GetAppreciationAndGradesDto>> Selector =
             x => new GetAppreciationAndGradesDto
             {
-                ID = x.ID,
-                AppreciationID = x.AppreciationID,
+                Id = x.Id,
+                AppreciationId = x.AppreciationId,
                 MinimumScore = x.MinimumScore,
                 MaximumScore = x.MaximumScore
             };

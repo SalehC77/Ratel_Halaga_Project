@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
 using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Entities;
 
 public partial class Person
 {
-    public int PersonId { get; set; }
+    public int Id { get; set; }
 
     [MaxLength(200)]
     public string FullName { get; set; }
@@ -17,8 +16,7 @@ public partial class Person
     public string Address { get; set; }
 
     public DateTime? BirthDate { get; set; }
+    public Teacher? Teacher { get; set; }
 
-    public  List<Student> Students { get; set; }=new List<Student>();
-    public List<Teacher> Teachers { get; set; } = new List<Teacher>();
 
 }

@@ -34,7 +34,7 @@ namespace Ratel_Api.Dto.Halaga
 
             return new T
             {
-                HalaqaId = halaqa.HalaqaId,
+                HalaqaId = halaqa.Id,
                 Name = halaqa.Name ?? string.Empty,
                 Period = halaqa.Period ?? string.Empty,
                 TeacherName = halaqa.Teacher?.Person.FullName ?? "غير معروف",

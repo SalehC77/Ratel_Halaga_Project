@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Components.Routing;
-using Microsoft.AspNetCore.Mvc;
-using Ratel_Api.Dto.Student;
+﻿using Microsoft.AspNetCore.Mvc;
+using Ratel_Api.Dto.Students;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;

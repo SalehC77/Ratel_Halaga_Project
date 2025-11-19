@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Identity;
-
-using Microsoft.AspNetCore.Identity;
 using Ratel_Api.Entities;
 
 

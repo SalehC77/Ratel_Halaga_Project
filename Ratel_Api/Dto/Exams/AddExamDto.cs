@@ -1,5 +1,4 @@
-﻿using Ratel_Api.Entities;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Dto.Exams
 {

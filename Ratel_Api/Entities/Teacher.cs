@@ -1,18 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Entities;
 
 public  class Teacher
 {
-    public int TeacherId { get; set; }
+    public int Id { get; set; }
 
     public string AmountOfMemorization { get; set; } = null!;
 
-    public string? UserId { get; set; }
+    public int UserId { get; set; }
 
-    public int? PersonId { get; set; }
+    public int PersonId { get; set; }
 
     [MaxLength(100)]
     public string JobTitle { get; set; }
@@ -39,7 +37,7 @@ public  class Teacher
 
     public virtual ICollection<Halaqa> Halaqas { get; set; } = new List<Halaqa>();
 
-    public virtual Person? Person { get; set; }
+    public virtual Person Person { get; set; }
 
 
 }

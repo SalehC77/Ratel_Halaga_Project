@@ -16,12 +16,26 @@ namespace Ratel_Api.Dto.Students
 
         public string HalaqaName { get; set; }
         public string ParentName { get; set; }
+
         public static T Create<T>(Student s) where T : GetStudentDto, new()
         {
             return new T
             {
-                Name = s.Person?.FullName ?? "غير محدد",
-                HalaqaName = s.Halaqa?.Name,
+                StudentId = s.Id, 
+                Name = s.Person?.FullName ?? s.StudentName ?? "غير محدد",
+
+                BirthDate = s.Person?.BirthDate ?? default,  
+                PhoneNumber = s.Person?.PhoneNumber ?? string.Empty,
+                Address = s.Person?.Address ?? string.Empty,
+
+                CurrentEducationalLevel = s.CurrentEducationalLevel,
+                EducationalQualification = s.EducationalQualification ?? string.Empty,
+
+                HalaqaId = s.HalaqaId,
+                ParentId = s.ParentId,
+
+                HalaqaName = s.Halaqa?.Name ?? string.Empty,
+                ParentName = s.Parent?.Name ?? string.Empty
             };
         }
 
@@ -34,4 +48,5 @@ namespace Ratel_Api.Dto.Students
         public static List<GetStudentDto> CreateList(IEnumerable<Student> students)
             => CreateList<GetStudentDto>(students);
     }
+
 }

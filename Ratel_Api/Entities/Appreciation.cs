@@ -5,9 +5,9 @@ namespace Ratel_Api.Entities
     public class Appreciation
     {
         [Key]
-        public int ID { get; set; }
+        public int Id { get; set; }
         public string AppreciationName { get; set; }
+        public List<AppreciationAndGrades> Grades { get; set; }  
 
-        public ICollection<AppreciationAndGrades>? AppreciationAndGrades { get; set; }
     }
 }

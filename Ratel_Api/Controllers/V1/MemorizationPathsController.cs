@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Components.Routing;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.ManahjPath;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Ratel_Api.Controllers.V1

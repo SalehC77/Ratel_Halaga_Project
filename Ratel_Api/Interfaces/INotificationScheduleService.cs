@@ -1,6 +1,5 @@
 ﻿using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.NotificationSchedule;
-using System.Security.Claims;
 
 namespace Ratel_Api.Interfaces
 {

@@ -10,6 +10,9 @@ namespace Ratel_Api.Entities
         public int PersonId { get; set; }
         public Person Person { get; set; }
 
+        public Teacher Teacher { get; set; }
+        public int? TeacherId { get; set; }
+
         [MaxLength(10)]
         public string? EmailConfirmationCode { get; set; }
 

@@ -3,7 +3,6 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Ratel_Api.Data;
 
@@ -12,11 +11,9 @@ using Ratel_Api.Data;
 namespace Ratel_Api.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251108170927_update")]
-    partial class update
+    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -25,48 +22,7 @@ namespace Ratel_Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedName")
-                        .IsUnique()
-                        .HasDatabaseName("RoleNameIndex")
-                        .HasFilter("[NormalizedName] IS NOT NULL");
-
-                    b.ToTable("AspNetRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "11111111-1111-1111-1111-111111111111",
-                            Name = "أداري",
-                            NormalizedName = "أداري"
-                        },
-                        new
-                        {
-                            Id = "22222222-2222-2222-2222-222222222222",
-                            Name = "معلم",
-                            NormalizedName = "معلم"
-                        });
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -80,9 +36,8 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("ClaimValue")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("RoleId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -91,7 +46,7 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -105,9 +60,8 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("ClaimValue")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -116,7 +70,7 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AspNetUserClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
                     b.Property<string>("LoginProvider")
                         .HasColumnType("nvarchar(450)");
@@ -127,9 +81,8 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("LoginProvider", "ProviderKey");
 
@@ -138,13 +91,13 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AspNetUserLogins", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
                 {
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("RoleId")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
 
                     b.HasKey("UserId", "RoleId");
 
@@ -153,10 +106,10 @@ namespace Ratel_Api.Migrations
                     b.ToTable("AspNetUserRoles", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.Property<string>("LoginProvider")
                         .HasColumnType("nvarchar(450)");
@@ -174,39 +127,33 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.AcademicYear", b =>
                 {
-                    b.Property<int>("AcademicYearId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
-                        .HasColumnName("AcademicYearID");
+                        .HasColumnName("ID");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AcademicYearId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AcademicYear1")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("AcademicYear");
-
-                    b.Property<DateOnly?>("DateOfBeginYear")
+                    b.Property<DateOnly>("DateOfBeginYear")
                         .HasColumnType("date");
 
-                    b.Property<DateOnly?>("DateOfEndYear")
+                    b.Property<DateOnly>("DateOfEndYear")
                         .HasColumnType("date");
 
-                    b.Property<bool?>("IsActive")
+                    b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<DateOnly?>("StudentRegistrationSuspensionDate")
+                    b.Property<DateOnly>("StudentRegistrationSuspensionDate")
                         .HasColumnType("date");
 
-                    b.HasKey("AcademicYearId");
+                    b.HasKey("Id");
 
                     b.ToTable("AcademicYear", (string)null);
 
                     b.HasData(
                         new
                         {
-                            AcademicYearId = 1,
-                            AcademicYear1 = "1440/1441",
+                            Id = 1,
                             DateOfBeginYear = new DateOnly(2019, 9, 1),
                             DateOfEndYear = new DateOnly(2020, 6, 30),
                             IsActive = false,
@@ -214,8 +161,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 2,
-                            AcademicYear1 = "1441/1442",
+                            Id = 2,
                             DateOfBeginYear = new DateOnly(2020, 9, 1),
                             DateOfEndYear = new DateOnly(2021, 6, 30),
                             IsActive = false,
@@ -223,8 +169,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 3,
-                            AcademicYear1 = "1442/1443",
+                            Id = 3,
                             DateOfBeginYear = new DateOnly(2021, 9, 1),
                             DateOfEndYear = new DateOnly(2022, 6, 30),
                             IsActive = false,
@@ -232,8 +177,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 4,
-                            AcademicYear1 = "1443/1444",
+                            Id = 4,
                             DateOfBeginYear = new DateOnly(2022, 9, 1),
                             DateOfEndYear = new DateOnly(2023, 6, 30),
                             IsActive = false,
@@ -241,8 +185,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 5,
-                            AcademicYear1 = "1444/1445",
+                            Id = 5,
                             DateOfBeginYear = new DateOnly(2023, 9, 1),
                             DateOfEndYear = new DateOnly(2024, 6, 30),
                             IsActive = true,
@@ -250,8 +193,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 6,
-                            AcademicYear1 = "1445/1446",
+                            Id = 6,
                             DateOfBeginYear = new DateOnly(2024, 9, 1),
                             DateOfEndYear = new DateOnly(2025, 6, 30),
                             IsActive = false,
@@ -259,8 +201,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 7,
-                            AcademicYear1 = "1446/1447",
+                            Id = 7,
                             DateOfBeginYear = new DateOnly(2025, 9, 1),
                             DateOfEndYear = new DateOnly(2026, 6, 30),
                             IsActive = false,
@@ -268,8 +209,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 8,
-                            AcademicYear1 = "1447/1448",
+                            Id = 8,
                             DateOfBeginYear = new DateOnly(2026, 9, 1),
                             DateOfEndYear = new DateOnly(2027, 6, 30),
                             IsActive = false,
@@ -277,8 +217,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 9,
-                            AcademicYear1 = "1448/1449",
+                            Id = 9,
                             DateOfBeginYear = new DateOnly(2027, 9, 1),
                             DateOfEndYear = new DateOnly(2028, 6, 30),
                             IsActive = false,
@@ -286,8 +225,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 10,
-                            AcademicYear1 = "1449/1450",
+                            Id = 10,
                             DateOfBeginYear = new DateOnly(2028, 9, 1),
                             DateOfEndYear = new DateOnly(2029, 6, 30),
                             IsActive = false,
@@ -295,8 +233,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 11,
-                            AcademicYear1 = "1450/1451",
+                            Id = 11,
                             DateOfBeginYear = new DateOnly(2029, 9, 1),
                             DateOfEndYear = new DateOnly(2030, 6, 30),
                             IsActive = false,
@@ -304,8 +241,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 12,
-                            AcademicYear1 = "1451/1452",
+                            Id = 12,
                             DateOfBeginYear = new DateOnly(2030, 9, 1),
                             DateOfEndYear = new DateOnly(2031, 6, 30),
                             IsActive = false,
@@ -313,8 +249,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 13,
-                            AcademicYear1 = "1452/1453",
+                            Id = 13,
                             DateOfBeginYear = new DateOnly(2031, 9, 1),
                             DateOfEndYear = new DateOnly(2032, 6, 30),
                             IsActive = false,
@@ -322,8 +257,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 14,
-                            AcademicYear1 = "1453/1454",
+                            Id = 14,
                             DateOfBeginYear = new DateOnly(2032, 9, 1),
                             DateOfEndYear = new DateOnly(2033, 6, 30),
                             IsActive = false,
@@ -331,8 +265,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 15,
-                            AcademicYear1 = "1454/1455",
+                            Id = 15,
                             DateOfBeginYear = new DateOnly(2033, 9, 1),
                             DateOfEndYear = new DateOnly(2034, 6, 30),
                             IsActive = false,
@@ -340,8 +273,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 16,
-                            AcademicYear1 = "1455/1456",
+                            Id = 16,
                             DateOfBeginYear = new DateOnly(2034, 9, 1),
                             DateOfEndYear = new DateOnly(2035, 6, 30),
                             IsActive = false,
@@ -349,8 +281,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 17,
-                            AcademicYear1 = "1456/1457",
+                            Id = 17,
                             DateOfBeginYear = new DateOnly(2035, 9, 1),
                             DateOfEndYear = new DateOnly(2036, 6, 30),
                             IsActive = false,
@@ -358,8 +289,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 18,
-                            AcademicYear1 = "1457/1458",
+                            Id = 18,
                             DateOfBeginYear = new DateOnly(2036, 9, 1),
                             DateOfEndYear = new DateOnly(2037, 6, 30),
                             IsActive = false,
@@ -367,8 +297,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 19,
-                            AcademicYear1 = "1458/1459",
+                            Id = 19,
                             DateOfBeginYear = new DateOnly(2037, 9, 1),
                             DateOfEndYear = new DateOnly(2038, 6, 30),
                             IsActive = false,
@@ -376,8 +305,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            AcademicYearId = 20,
-                            AcademicYear1 = "1459/1460",
+                            Id = 20,
                             DateOfBeginYear = new DateOnly(2038, 9, 1),
                             DateOfEndYear = new DateOnly(2039, 6, 30),
                             IsActive = false,
@@ -471,8 +399,7 @@ namespace Ratel_Api.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("ActivityImageID");
+                        .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
@@ -483,14 +410,13 @@ namespace Ratel_Api.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(255)")
-                        .HasColumnName("ImageURL");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ActivityId");
 
-                    b.ToTable("ActivitiesImages");
+                    b.ToTable("ActivityImages");
 
                     b.HasData(
                         new
@@ -557,8 +483,11 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.AppUser", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
@@ -613,6 +542,9 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TeacherId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
@@ -632,63 +564,109 @@ namespace Ratel_Api.Migrations
 
                     b.HasIndex("PersonId");
 
+                    b.HasIndex("TeacherId");
+
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.ApplicationRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "أداري",
+                            NormalizedName = "أداري"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "معلم",
+                            NormalizedName = "معلم"
+                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AppreciationName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("ID");
+                    b.HasKey("Id");
 
                     b.ToTable("Appreciation", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ID = 1,
+                            Id = 1,
                             AppreciationName = " ممتاز"
                         },
                         new
                         {
-                            ID = 2,
+                            Id = 2,
                             AppreciationName = "جيد جدا"
                         },
                         new
                         {
-                            ID = 3,
+                            Id = 3,
                             AppreciationName = "جيد"
                         },
                         new
                         {
-                            ID = 4,
+                            Id = 4,
                             AppreciationName = "مقبول"
                         },
                         new
                         {
-                            ID = 5,
+                            Id = 5,
                             AppreciationName = "ضعيف"
                         });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AppreciationID")
+                    b.Property<int>("AppreciationId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("MaximumScore")
@@ -697,47 +675,74 @@ namespace Ratel_Api.Migrations
                     b.Property<decimal>("MinimumScore")
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("ID");
+                    b.HasKey("Id");
 
-                    b.HasIndex("AppreciationID");
+                    b.HasIndex("AppreciationId");
 
                     b.ToTable("AppreciationAndGrades", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ID = 1,
-                            AppreciationID = 1,
+                            Id = 1,
+                            AppreciationId = 1,
                             MaximumScore = 100m,
                             MinimumScore = 90m
                         },
                         new
                         {
-                            ID = 2,
-                            AppreciationID = 2,
+                            Id = 2,
+                            AppreciationId = 2,
                             MaximumScore = 89m,
                             MinimumScore = 80m
                         },
                         new
                         {
-                            ID = 3,
-                            AppreciationID = 3,
+                            Id = 3,
+                            AppreciationId = 3,
                             MaximumScore = 79m,
                             MinimumScore = 70m
                         },
                         new
                         {
-                            ID = 4,
-                            AppreciationID = 4,
+                            Id = 4,
+                            AppreciationId = 4,
                             MaximumScore = 69m,
                             MinimumScore = 50m
                         },
                         new
                         {
-                            ID = 5,
-                            AppreciationID = 5,
+                            Id = 5,
+                            AppreciationId = 5,
                             MaximumScore = 49m,
                             MinimumScore = 1m
+                        });
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.CenterMarks", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DailyMemorizationMarks")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailyReviewMarks")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CenterMarks", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DailyMemorizationMarks = 20,
+                            DailyReviewMarks = 15
                         });
                 });
 
@@ -787,49 +792,7 @@ namespace Ratel_Api.Migrations
                     b.ToTable("CenterRequests");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.CenterSetting", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("ID");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("SettingName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<decimal>("Value")
-                        .HasColumnType("decimal(10,2)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CenterSetting", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            SettingName = "DailyMemorization.BaseScore",
-                            Value = 10.0m
-                        },
-                        new
-                        {
-                            Id = 2,
-                            SettingName = "DailyReview.BaseScore",
-                            Value = 5.0m
-                        },
-                        new
-                        {
-                            Id = 3,
-                            SettingName = "Exam.BaseScore",
-                            Value = 20.0m
-                        });
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMeorization", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -837,14 +800,14 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AppreciationID")
+                    b.Property<int>("AppreciationId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("BaseScore")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("FinalScore")
                         .HasColumnType("decimal(18,2)");
@@ -857,10 +820,7 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<decimal>("Penalty")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("StudentID")
+                    b.Property<int>("StudentId")
                         .HasColumnType("int");
 
                     b.Property<int>("ToNumber")
@@ -871,11 +831,42 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<decimal>("TotalPenalty")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("StudentID");
+                    b.HasIndex("AppreciationId");
 
-                    b.ToTable("DailyMeorizations");
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("DailyMemorizations");
+                });
+
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistake", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailyMemorizationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MistakeTypeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DailyMemorizationId");
+
+                    b.HasIndex("MistakeTypeId");
+
+                    b.ToTable("DailyMemorizationMistake");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
@@ -883,7 +874,7 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
-                    b.Property<int>("AppreciationID")
+                    b.Property<int>("AppreciationId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("BaseScore")
@@ -903,9 +894,6 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<decimal>("Penalty")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<int>("StudentID")
                         .HasColumnType("int");
 
@@ -917,2103 +905,20 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<decimal>("TotalPenalty")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id")
                         .HasName("PK__DailyRev__3214EC07D9BD83CA");
+
+                    b.HasIndex("AppreciationId");
 
                     b.HasIndex("StudentID");
 
                     b.ToTable("DailyReview", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 11, 1),
-                            FinalScore = 81m,
-                            FromNumber = 16,
-                            FromSurah = "الأعلى",
-                            Penalty = 19m,
-                            StudentID = 16,
-                            ToNumber = 18,
-                            ToSurah = "الأعلى"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 31),
-                            FinalScore = 65m,
-                            FromNumber = 5,
-                            FromSurah = "الطور",
-                            Penalty = 35m,
-                            StudentID = 26,
-                            ToNumber = 14,
-                            ToSurah = "البروج"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 30),
-                            FinalScore = 96m,
-                            FromNumber = 1,
-                            FromSurah = "الجن",
-                            Penalty = 4m,
-                            StudentID = 69,
-                            ToNumber = 1,
-                            ToSurah = "الجن"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 29),
-                            FinalScore = 77m,
-                            FromNumber = 10,
-                            FromSurah = "الليل",
-                            Penalty = 23m,
-                            StudentID = 46,
-                            ToNumber = 17,
-                            ToSurah = "الليل"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 28),
-                            FinalScore = 60m,
-                            FromNumber = 7,
-                            FromSurah = "العنكبوت",
-                            Penalty = 40m,
-                            StudentID = 63,
-                            ToNumber = 42,
-                            ToSurah = "فاطر"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 27),
-                            FinalScore = 91m,
-                            FromNumber = 4,
-                            FromSurah = "النبأ",
-                            Penalty = 9m,
-                            StudentID = 1,
-                            ToNumber = 28,
-                            ToSurah = "التكوير"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 26),
-                            FinalScore = 69m,
-                            FromNumber = 7,
-                            FromSurah = "الحجرات",
-                            Penalty = 31m,
-                            StudentID = 67,
-                            ToNumber = 17,
-                            ToSurah = "الحجرات"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 25),
-                            FinalScore = 98m,
-                            FromNumber = 45,
-                            FromSurah = "النحل",
-                            Penalty = 2m,
-                            StudentID = 82,
-                            ToNumber = 61,
-                            ToSurah = "النحل"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 24),
-                            FinalScore = 73m,
-                            FromNumber = 48,
-                            FromSurah = "فصلت",
-                            Penalty = 27m,
-                            StudentID = 46,
-                            ToNumber = 48,
-                            ToSurah = "فصلت"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 23),
-                            FinalScore = 90m,
-                            FromNumber = 39,
-                            FromSurah = "المائدة",
-                            Penalty = 10m,
-                            StudentID = 71,
-                            ToNumber = 96,
-                            ToSurah = "المائدة"
-                        },
-                        new
-                        {
-                            Id = 11,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 22),
-                            FinalScore = 78m,
-                            FromNumber = 5,
-                            FromSurah = "مريم",
-                            Penalty = 22m,
-                            StudentID = 95,
-                            ToNumber = 5,
-                            ToSurah = "الناس"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 21),
-                            FinalScore = 60m,
-                            FromNumber = 97,
-                            FromSurah = "يونس",
-                            Penalty = 40m,
-                            StudentID = 94,
-                            ToNumber = 103,
-                            ToSurah = "يونس"
-                        },
-                        new
-                        {
-                            Id = 13,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 20),
-                            FinalScore = 73m,
-                            FromNumber = 1,
-                            FromSurah = "الإخلاص",
-                            Penalty = 27m,
-                            StudentID = 1,
-                            ToNumber = 2,
-                            ToSurah = "الإخلاص"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 19),
-                            FinalScore = 87m,
-                            FromNumber = 35,
-                            FromSurah = "الحج",
-                            Penalty = 13m,
-                            StudentID = 8,
-                            ToNumber = 63,
-                            ToSurah = "الحج"
-                        },
-                        new
-                        {
-                            Id = 15,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 18),
-                            FinalScore = 67m,
-                            FromNumber = 7,
-                            FromSurah = "السجدة",
-                            Penalty = 33m,
-                            StudentID = 99,
-                            ToNumber = 18,
-                            ToSurah = "السجدة"
-                        },
-                        new
-                        {
-                            Id = 16,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 17),
-                            FinalScore = 93m,
-                            FromNumber = 5,
-                            FromSurah = "البقرة",
-                            Penalty = 7m,
-                            StudentID = 3,
-                            ToNumber = 3,
-                            ToSurah = "الحجرات"
-                        },
-                        new
-                        {
-                            Id = 17,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 16),
-                            FinalScore = 83m,
-                            FromNumber = 7,
-                            FromSurah = "الحديد",
-                            Penalty = 17m,
-                            StudentID = 53,
-                            ToNumber = 6,
-                            ToSurah = "الشرح"
-                        },
-                        new
-                        {
-                            Id = 18,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 15),
-                            FinalScore = 92m,
-                            FromNumber = 6,
-                            FromSurah = "سبأ",
-                            Penalty = 8m,
-                            StudentID = 38,
-                            ToNumber = 6,
-                            ToSurah = "الكافرون"
-                        },
-                        new
-                        {
-                            Id = 19,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 14),
-                            FinalScore = 100m,
-                            FromNumber = 3,
-                            FromSurah = "الفيل",
-                            Penalty = 0m,
-                            StudentID = 46,
-                            ToNumber = 1,
-                            ToSurah = "الناس"
-                        },
-                        new
-                        {
-                            Id = 20,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 13),
-                            FinalScore = 72m,
-                            FromNumber = 6,
-                            FromSurah = "الرعد",
-                            Penalty = 28m,
-                            StudentID = 25,
-                            ToNumber = 34,
-                            ToSurah = "الدخان"
-                        },
-                        new
-                        {
-                            Id = 21,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 12),
-                            FinalScore = 77m,
-                            FromNumber = 5,
-                            FromSurah = "التين",
-                            Penalty = 23m,
-                            StudentID = 43,
-                            ToNumber = 2,
-                            ToSurah = "الكافرون"
-                        },
-                        new
-                        {
-                            Id = 22,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 11),
-                            FinalScore = 67m,
-                            FromNumber = 6,
-                            FromSurah = "سبأ",
-                            Penalty = 33m,
-                            StudentID = 71,
-                            ToNumber = 52,
-                            ToSurah = "سبأ"
-                        },
-                        new
-                        {
-                            Id = 23,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 10),
-                            FinalScore = 96m,
-                            FromNumber = 8,
-                            FromSurah = "المدثر",
-                            Penalty = 4m,
-                            StudentID = 28,
-                            ToNumber = 21,
-                            ToSurah = "المرسلات"
-                        },
-                        new
-                        {
-                            Id = 24,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 9),
-                            FinalScore = 91m,
-                            FromNumber = 3,
-                            FromSurah = "العلق",
-                            Penalty = 9m,
-                            StudentID = 86,
-                            ToNumber = 10,
-                            ToSurah = "العلق"
-                        },
-                        new
-                        {
-                            Id = 25,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 8),
-                            FinalScore = 63m,
-                            FromNumber = 10,
-                            FromSurah = "البروج",
-                            Penalty = 37m,
-                            StudentID = 18,
-                            ToNumber = 9,
-                            ToSurah = "البلد"
-                        },
-                        new
-                        {
-                            Id = 26,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 7),
-                            FinalScore = 95m,
-                            FromNumber = 3,
-                            FromSurah = "الروم",
-                            Penalty = 5m,
-                            StudentID = 54,
-                            ToNumber = 4,
-                            ToSurah = "الماعون"
-                        },
-                        new
-                        {
-                            Id = 27,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 6),
-                            FinalScore = 78m,
-                            FromNumber = 4,
-                            FromSurah = "الأنعام",
-                            Penalty = 22m,
-                            StudentID = 47,
-                            ToNumber = 10,
-                            ToSurah = "المزمل"
-                        },
-                        new
-                        {
-                            Id = 28,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 5),
-                            FinalScore = 98m,
-                            FromNumber = 6,
-                            FromSurah = "الماعون",
-                            Penalty = 2m,
-                            StudentID = 94,
-                            ToNumber = 4,
-                            ToSurah = "الكافرون"
-                        },
-                        new
-                        {
-                            Id = 29,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 4),
-                            FinalScore = 92m,
-                            FromNumber = 14,
-                            FromSurah = "الغاشية",
-                            Penalty = 8m,
-                            StudentID = 50,
-                            ToNumber = 14,
-                            ToSurah = "الغاشية"
-                        },
-                        new
-                        {
-                            Id = 30,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 3),
-                            FinalScore = 79m,
-                            FromNumber = 37,
-                            FromSurah = "الشورى",
-                            Penalty = 21m,
-                            StudentID = 26,
-                            ToNumber = 42,
-                            ToSurah = "الشورى"
-                        },
-                        new
-                        {
-                            Id = 31,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 2),
-                            FinalScore = 69m,
-                            FromNumber = 17,
-                            FromSurah = "البلد",
-                            Penalty = 31m,
-                            StudentID = 66,
-                            ToNumber = 18,
-                            ToSurah = "البلد"
-                        },
-                        new
-                        {
-                            Id = 32,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 10, 1),
-                            FinalScore = 97m,
-                            FromNumber = 7,
-                            FromSurah = "الطارق",
-                            Penalty = 3m,
-                            StudentID = 62,
-                            ToNumber = 16,
-                            ToSurah = "الطارق"
-                        },
-                        new
-                        {
-                            Id = 33,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 30),
-                            FinalScore = 95m,
-                            FromNumber = 23,
-                            FromSurah = "يس",
-                            Penalty = 5m,
-                            StudentID = 2,
-                            ToNumber = 27,
-                            ToSurah = "يس"
-                        },
-                        new
-                        {
-                            Id = 35,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 28),
-                            FinalScore = 70m,
-                            FromNumber = 5,
-                            FromSurah = "الأحقاف",
-                            Penalty = 30m,
-                            StudentID = 62,
-                            ToNumber = 8,
-                            ToSurah = "البينة"
-                        },
-                        new
-                        {
-                            Id = 36,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 27),
-                            FinalScore = 77m,
-                            FromNumber = 7,
-                            FromSurah = "سبأ",
-                            Penalty = 23m,
-                            StudentID = 21,
-                            ToNumber = 11,
-                            ToSurah = "العاديات"
-                        },
-                        new
-                        {
-                            Id = 37,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 26),
-                            FinalScore = 76m,
-                            FromNumber = 9,
-                            FromSurah = "الطارق",
-                            Penalty = 24m,
-                            StudentID = 33,
-                            ToNumber = 12,
-                            ToSurah = "الفجر"
-                        },
-                        new
-                        {
-                            Id = 38,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 25),
-                            FinalScore = 62m,
-                            FromNumber = 1,
-                            FromSurah = "الفرقان",
-                            Penalty = 38m,
-                            StudentID = 10,
-                            ToNumber = 5,
-                            ToSurah = "الناس"
-                        },
-                        new
-                        {
-                            Id = 39,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 24),
-                            FinalScore = 84m,
-                            FromNumber = 16,
-                            FromSurah = "الرحمن",
-                            Penalty = 16m,
-                            StudentID = 64,
-                            ToNumber = 58,
-                            ToSurah = "الرحمن"
-                        },
-                        new
-                        {
-                            Id = 40,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 23),
-                            FinalScore = 93m,
-                            FromNumber = 1,
-                            FromSurah = "الكافرون",
-                            Penalty = 7m,
-                            StudentID = 34,
-                            ToNumber = 1,
-                            ToSurah = "الناس"
-                        },
-                        new
-                        {
-                            Id = 41,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 22),
-                            FinalScore = 60m,
-                            FromNumber = 3,
-                            FromSurah = "التكاثر",
-                            Penalty = 40m,
-                            StudentID = 20,
-                            ToNumber = 5,
-                            ToSurah = "الماعون"
-                        },
-                        new
-                        {
-                            Id = 42,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 21),
-                            FinalScore = 84m,
-                            FromNumber = 29,
-                            FromSurah = "المطففين",
-                            Penalty = 16m,
-                            StudentID = 28,
-                            ToNumber = 30,
-                            ToSurah = "المطففين"
-                        },
-                        new
-                        {
-                            Id = 43,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 20),
-                            FinalScore = 66m,
-                            FromNumber = 105,
-                            FromSurah = "الإسراء",
-                            Penalty = 34m,
-                            StudentID = 35,
-                            ToNumber = 108,
-                            ToSurah = "الإسراء"
-                        },
-                        new
-                        {
-                            Id = 44,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 19),
-                            FinalScore = 95m,
-                            FromNumber = 3,
-                            FromSurah = "النصر",
-                            Penalty = 5m,
-                            StudentID = 59,
-                            ToNumber = 5,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 45,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 18),
-                            FinalScore = 83m,
-                            FromNumber = 2,
-                            FromSurah = "البينة",
-                            Penalty = 17m,
-                            StudentID = 61,
-                            ToNumber = 2,
-                            ToSurah = "المسد"
-                        },
-                        new
-                        {
-                            Id = 46,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 17),
-                            FinalScore = 79m,
-                            FromNumber = 8,
-                            FromSurah = "القمر",
-                            Penalty = 21m,
-                            StudentID = 49,
-                            ToNumber = 9,
-                            ToSurah = "البلد"
-                        },
-                        new
-                        {
-                            Id = 47,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 16),
-                            FinalScore = 99m,
-                            FromNumber = 7,
-                            FromSurah = "التغابن",
-                            Penalty = 1m,
-                            StudentID = 99,
-                            ToNumber = 13,
-                            ToSurah = "التغابن"
-                        },
-                        new
-                        {
-                            Id = 48,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 15),
-                            FinalScore = 85m,
-                            FromNumber = 3,
-                            FromSurah = "البقرة",
-                            Penalty = 15m,
-                            StudentID = 39,
-                            ToNumber = 135,
-                            ToSurah = "طه"
-                        },
-                        new
-                        {
-                            Id = 49,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 14),
-                            FinalScore = 87m,
-                            FromNumber = 1,
-                            FromSurah = "الأنعام",
-                            Penalty = 13m,
-                            StudentID = 5,
-                            ToNumber = 1,
-                            ToSurah = "قريش"
-                        },
-                        new
-                        {
-                            Id = 50,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 13),
-                            FinalScore = 86m,
-                            FromNumber = 3,
-                            FromSurah = "الكافرون",
-                            Penalty = 14m,
-                            StudentID = 14,
-                            ToNumber = 2,
-                            ToSurah = "النصر"
-                        },
-                        new
-                        {
-                            Id = 51,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 12),
-                            FinalScore = 74m,
-                            FromNumber = 1,
-                            FromSurah = "الحشر",
-                            Penalty = 26m,
-                            StudentID = 80,
-                            ToNumber = 13,
-                            ToSurah = "الممتحنة"
-                        },
-                        new
-                        {
-                            Id = 52,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 11),
-                            FinalScore = 78m,
-                            FromNumber = 1,
-                            FromSurah = "الكافرون",
-                            Penalty = 22m,
-                            StudentID = 58,
-                            ToNumber = 4,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 53,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 10),
-                            FinalScore = 64m,
-                            FromNumber = 7,
-                            FromSurah = "البروج",
-                            Penalty = 36m,
-                            StudentID = 30,
-                            ToNumber = 11,
-                            ToSurah = "البروج"
-                        },
-                        new
-                        {
-                            Id = 54,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 9),
-                            FinalScore = 70m,
-                            FromNumber = 35,
-                            FromSurah = "القمر",
-                            Penalty = 30m,
-                            StudentID = 75,
-                            ToNumber = 40,
-                            ToSurah = "القمر"
-                        },
-                        new
-                        {
-                            Id = 55,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 8),
-                            FinalScore = 85m,
-                            FromNumber = 41,
-                            FromSurah = "غافر",
-                            Penalty = 15m,
-                            StudentID = 17,
-                            ToNumber = 62,
-                            ToSurah = "غافر"
-                        },
-                        new
-                        {
-                            Id = 56,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 7),
-                            FinalScore = 85m,
-                            FromNumber = 2,
-                            FromSurah = "الجمعة",
-                            Penalty = 15m,
-                            StudentID = 64,
-                            ToNumber = 10,
-                            ToSurah = "التغابن"
-                        },
-                        new
-                        {
-                            Id = 57,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 6),
-                            FinalScore = 75m,
-                            FromNumber = 24,
-                            FromSurah = "إبراهيم",
-                            Penalty = 25m,
-                            StudentID = 57,
-                            ToNumber = 50,
-                            ToSurah = "إبراهيم"
-                        },
-                        new
-                        {
-                            Id = 58,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 5),
-                            FinalScore = 71m,
-                            FromNumber = 8,
-                            FromSurah = "التحريم",
-                            Penalty = 29m,
-                            StudentID = 20,
-                            ToNumber = 13,
-                            ToSurah = "العلق"
-                        },
-                        new
-                        {
-                            Id = 59,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 4),
-                            FinalScore = 89m,
-                            FromNumber = 9,
-                            FromSurah = "الروم",
-                            Penalty = 11m,
-                            StudentID = 94,
-                            ToNumber = 19,
-                            ToSurah = "النازعات"
-                        },
-                        new
-                        {
-                            Id = 60,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 3),
-                            FinalScore = 63m,
-                            FromNumber = 5,
-                            FromSurah = "التكاثر",
-                            Penalty = 37m,
-                            StudentID = 89,
-                            ToNumber = 5,
-                            ToSurah = "التكاثر"
-                        },
-                        new
-                        {
-                            Id = 61,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 2),
-                            FinalScore = 72m,
-                            FromNumber = 3,
-                            FromSurah = "النصر",
-                            Penalty = 28m,
-                            StudentID = 10,
-                            ToNumber = 5,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 62,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 9, 1),
-                            FinalScore = 93m,
-                            FromNumber = 2,
-                            FromSurah = "الجاثية",
-                            Penalty = 7m,
-                            StudentID = 7,
-                            ToNumber = 25,
-                            ToSurah = "نوح"
-                        },
-                        new
-                        {
-                            Id = 63,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 31),
-                            FinalScore = 87m,
-                            FromNumber = 3,
-                            FromSurah = "النبأ",
-                            Penalty = 13m,
-                            StudentID = 88,
-                            ToNumber = 4,
-                            ToSurah = "الفيل"
-                        },
-                        new
-                        {
-                            Id = 64,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 30),
-                            FinalScore = 64m,
-                            FromNumber = 26,
-                            FromSurah = "الرعد",
-                            Penalty = 36m,
-                            StudentID = 78,
-                            ToNumber = 42,
-                            ToSurah = "الرعد"
-                        },
-                        new
-                        {
-                            Id = 65,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 29),
-                            FinalScore = 97m,
-                            FromNumber = 10,
-                            FromSurah = "نوح",
-                            Penalty = 3m,
-                            StudentID = 25,
-                            ToNumber = 19,
-                            ToSurah = "المزمل"
-                        },
-                        new
-                        {
-                            Id = 66,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 28),
-                            FinalScore = 85m,
-                            FromNumber = 3,
-                            FromSurah = "التغابن",
-                            Penalty = 15m,
-                            StudentID = 37,
-                            ToNumber = 18,
-                            ToSurah = "التغابن"
-                        },
-                        new
-                        {
-                            Id = 67,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 27),
-                            FinalScore = 64m,
-                            FromNumber = 10,
-                            FromSurah = "الرعد",
-                            Penalty = 36m,
-                            StudentID = 57,
-                            ToNumber = 54,
-                            ToSurah = "الذاريات"
-                        },
-                        new
-                        {
-                            Id = 68,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 26),
-                            FinalScore = 94m,
-                            FromNumber = 7,
-                            FromSurah = "المعارج",
-                            Penalty = 6m,
-                            StudentID = 82,
-                            ToNumber = 27,
-                            ToSurah = "نوح"
-                        },
-                        new
-                        {
-                            Id = 69,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 25),
-                            FinalScore = 87m,
-                            FromNumber = 3,
-                            FromSurah = "المدثر",
-                            Penalty = 13m,
-                            StudentID = 78,
-                            ToNumber = 4,
-                            ToSurah = "الطارق"
-                        },
-                        new
-                        {
-                            Id = 70,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 24),
-                            FinalScore = 61m,
-                            FromNumber = 1,
-                            FromSurah = "غافر",
-                            Penalty = 39m,
-                            StudentID = 20,
-                            ToNumber = 25,
-                            ToSurah = "الملك"
-                        },
-                        new
-                        {
-                            Id = 71,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 23),
-                            FinalScore = 90m,
-                            FromNumber = 6,
-                            FromSurah = "الحجرات",
-                            Penalty = 10m,
-                            StudentID = 32,
-                            ToNumber = 7,
-                            ToSurah = "الضحى"
-                        },
-                        new
-                        {
-                            Id = 72,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 22),
-                            FinalScore = 77m,
-                            FromNumber = 60,
-                            FromSurah = "يوسف",
-                            Penalty = 23m,
-                            StudentID = 62,
-                            ToNumber = 86,
-                            ToSurah = "يوسف"
-                        },
-                        new
-                        {
-                            Id = 73,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 21),
-                            FinalScore = 85m,
-                            FromNumber = 2,
-                            FromSurah = "المعارج",
-                            Penalty = 15m,
-                            StudentID = 35,
-                            ToNumber = 8,
-                            ToSurah = "الهمزة"
-                        },
-                        new
-                        {
-                            Id = 74,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 20),
-                            FinalScore = 68m,
-                            FromNumber = 9,
-                            FromSurah = "الجمعة",
-                            Penalty = 32m,
-                            StudentID = 62,
-                            ToNumber = 3,
-                            ToSurah = "الطلاق"
-                        },
-                        new
-                        {
-                            Id = 75,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 19),
-                            FinalScore = 86m,
-                            FromNumber = 6,
-                            FromSurah = "الفاتحة",
-                            Penalty = 14m,
-                            StudentID = 12,
-                            ToNumber = 7,
-                            ToSurah = "الفاتحة"
-                        },
-                        new
-                        {
-                            Id = 76,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 18),
-                            FinalScore = 76m,
-                            FromNumber = 109,
-                            FromSurah = "الأنعام",
-                            Penalty = 24m,
-                            StudentID = 68,
-                            ToNumber = 126,
-                            ToSurah = "الأنعام"
-                        },
-                        new
-                        {
-                            Id = 77,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 17),
-                            FinalScore = 94m,
-                            FromNumber = 5,
-                            FromSurah = "المنافقون",
-                            Penalty = 6m,
-                            StudentID = 84,
-                            ToNumber = 27,
-                            ToSurah = "الجن"
-                        },
-                        new
-                        {
-                            Id = 78,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 16),
-                            FinalScore = 94m,
-                            FromNumber = 1,
-                            FromSurah = "الفيل",
-                            Penalty = 6m,
-                            StudentID = 92,
-                            ToNumber = 5,
-                            ToSurah = "الفيل"
-                        },
-                        new
-                        {
-                            Id = 79,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 15),
-                            FinalScore = 63m,
-                            FromNumber = 5,
-                            FromSurah = "العاديات",
-                            Penalty = 37m,
-                            StudentID = 94,
-                            ToNumber = 2,
-                            ToSurah = "الفيل"
-                        },
-                        new
-                        {
-                            Id = 80,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 14),
-                            FinalScore = 88m,
-                            FromNumber = 4,
-                            FromSurah = "المجادلة",
-                            Penalty = 12m,
-                            StudentID = 62,
-                            ToNumber = 4,
-                            ToSurah = "التين"
-                        },
-                        new
-                        {
-                            Id = 81,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 13),
-                            FinalScore = 82m,
-                            FromNumber = 57,
-                            FromSurah = "الزمر",
-                            Penalty = 18m,
-                            StudentID = 86,
-                            ToNumber = 64,
-                            ToSurah = "الزمر"
-                        },
-                        new
-                        {
-                            Id = 82,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 12),
-                            FinalScore = 72m,
-                            FromNumber = 10,
-                            FromSurah = "ص",
-                            Penalty = 28m,
-                            StudentID = 67,
-                            ToNumber = 9,
-                            ToSurah = "النبأ"
-                        },
-                        new
-                        {
-                            Id = 83,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 11),
-                            FinalScore = 70m,
-                            FromNumber = 5,
-                            FromSurah = "النساء",
-                            Penalty = 30m,
-                            StudentID = 65,
-                            ToNumber = 53,
-                            ToSurah = "القمر"
-                        },
-                        new
-                        {
-                            Id = 84,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 10),
-                            FinalScore = 76m,
-                            FromNumber = 4,
-                            FromSurah = "الذاريات",
-                            Penalty = 24m,
-                            StudentID = 33,
-                            ToNumber = 44,
-                            ToSurah = "الذاريات"
-                        },
-                        new
-                        {
-                            Id = 85,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 9),
-                            FinalScore = 65m,
-                            FromNumber = 4,
-                            FromSurah = "المجادلة",
-                            Penalty = 35m,
-                            StudentID = 64,
-                            ToNumber = 4,
-                            ToSurah = "الطلاق"
-                        },
-                        new
-                        {
-                            Id = 86,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 8),
-                            FinalScore = 80m,
-                            FromNumber = 10,
-                            FromSurah = "الإنشقاق",
-                            Penalty = 20m,
-                            StudentID = 100,
-                            ToNumber = 6,
-                            ToSurah = "الضحى"
-                        },
-                        new
-                        {
-                            Id = 87,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 7),
-                            FinalScore = 74m,
-                            FromNumber = 4,
-                            FromSurah = "القلم",
-                            Penalty = 26m,
-                            StudentID = 92,
-                            ToNumber = 19,
-                            ToSurah = "القلم"
-                        },
-                        new
-                        {
-                            Id = 88,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 6),
-                            FinalScore = 78m,
-                            FromNumber = 8,
-                            FromSurah = "القصص",
-                            Penalty = 22m,
-                            StudentID = 25,
-                            ToNumber = 28,
-                            ToSurah = "الذاريات"
-                        },
-                        new
-                        {
-                            Id = 89,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 5),
-                            FinalScore = 78m,
-                            FromNumber = 7,
-                            FromSurah = "التحريم",
-                            Penalty = 22m,
-                            StudentID = 6,
-                            ToNumber = 12,
-                            ToSurah = "التحريم"
-                        },
-                        new
-                        {
-                            Id = 90,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 4),
-                            FinalScore = 97m,
-                            FromNumber = 19,
-                            FromSurah = "السجدة",
-                            Penalty = 3m,
-                            StudentID = 1,
-                            ToNumber = 19,
-                            ToSurah = "السجدة"
-                        },
-                        new
-                        {
-                            Id = 91,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 3),
-                            FinalScore = 84m,
-                            FromNumber = 4,
-                            FromSurah = "القدر",
-                            Penalty = 16m,
-                            StudentID = 4,
-                            ToNumber = 5,
-                            ToSurah = "القدر"
-                        },
-                        new
-                        {
-                            Id = 92,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 2),
-                            FinalScore = 73m,
-                            FromNumber = 4,
-                            FromSurah = "إبراهيم",
-                            Penalty = 27m,
-                            StudentID = 2,
-                            ToNumber = 2,
-                            ToSurah = "المزمل"
-                        },
-                        new
-                        {
-                            Id = 93,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 8, 1),
-                            FinalScore = 81m,
-                            FromNumber = 1,
-                            FromSurah = "الإخلاص",
-                            Penalty = 19m,
-                            StudentID = 78,
-                            ToNumber = 3,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 94,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 31),
-                            FinalScore = 72m,
-                            FromNumber = 8,
-                            FromSurah = "المرسلات",
-                            Penalty = 28m,
-                            StudentID = 41,
-                            ToNumber = 18,
-                            ToSurah = "الغاشية"
-                        },
-                        new
-                        {
-                            Id = 95,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 30),
-                            FinalScore = 87m,
-                            FromNumber = 3,
-                            FromSurah = "القدر",
-                            Penalty = 13m,
-                            StudentID = 64,
-                            ToNumber = 2,
-                            ToSurah = "قريش"
-                        },
-                        new
-                        {
-                            Id = 96,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 29),
-                            FinalScore = 83m,
-                            FromNumber = 5,
-                            FromSurah = "يس",
-                            Penalty = 17m,
-                            StudentID = 26,
-                            ToNumber = 51,
-                            ToSurah = "غافر"
-                        },
-                        new
-                        {
-                            Id = 97,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 28),
-                            FinalScore = 83m,
-                            FromNumber = 9,
-                            FromSurah = "القارعة",
-                            Penalty = 17m,
-                            StudentID = 46,
-                            ToNumber = 10,
-                            ToSurah = "القارعة"
-                        },
-                        new
-                        {
-                            Id = 98,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 27),
-                            FinalScore = 76m,
-                            FromNumber = 3,
-                            FromSurah = "القمر",
-                            Penalty = 24m,
-                            StudentID = 88,
-                            ToNumber = 18,
-                            ToSurah = "المزمل"
-                        },
-                        new
-                        {
-                            Id = 99,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 26),
-                            FinalScore = 84m,
-                            FromNumber = 3,
-                            FromSurah = "الكوثر",
-                            Penalty = 16m,
-                            StudentID = 16,
-                            ToNumber = 2,
-                            ToSurah = "الإخلاص"
-                        },
-                        new
-                        {
-                            Id = 100,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 25),
-                            FinalScore = 61m,
-                            FromNumber = 1,
-                            FromSurah = "الإخلاص",
-                            Penalty = 39m,
-                            StudentID = 6,
-                            ToNumber = 5,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 101,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 24),
-                            FinalScore = 77m,
-                            FromNumber = 9,
-                            FromSurah = "الزمر",
-                            Penalty = 23m,
-                            StudentID = 54,
-                            ToNumber = 5,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 102,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 23),
-                            FinalScore = 63m,
-                            FromNumber = 1,
-                            FromSurah = "التحريم",
-                            Penalty = 37m,
-                            StudentID = 83,
-                            ToNumber = 6,
-                            ToSurah = "النبأ"
-                        },
-                        new
-                        {
-                            Id = 103,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 22),
-                            FinalScore = 60m,
-                            FromNumber = 1,
-                            FromSurah = "الأعلى",
-                            Penalty = 40m,
-                            StudentID = 90,
-                            ToNumber = 3,
-                            ToSurah = "الكوثر"
-                        },
-                        new
-                        {
-                            Id = 104,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 21),
-                            FinalScore = 91m,
-                            FromNumber = 9,
-                            FromSurah = "الحشر",
-                            Penalty = 9m,
-                            StudentID = 82,
-                            ToNumber = 4,
-                            ToSurah = "الشرح"
-                        },
-                        new
-                        {
-                            Id = 105,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 20),
-                            FinalScore = 86m,
-                            FromNumber = 4,
-                            FromSurah = "البقرة",
-                            Penalty = 14m,
-                            StudentID = 85,
-                            ToNumber = 24,
-                            ToSurah = "الشورى"
-                        },
-                        new
-                        {
-                            Id = 106,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 19),
-                            FinalScore = 77m,
-                            FromNumber = 5,
-                            FromSurah = "الأنفال",
-                            Penalty = 23m,
-                            StudentID = 19,
-                            ToNumber = 5,
-                            ToSurah = "الروم"
-                        },
-                        new
-                        {
-                            Id = 107,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 18),
-                            FinalScore = 72m,
-                            FromNumber = 1,
-                            FromSurah = "الأحقاف",
-                            Penalty = 28m,
-                            StudentID = 3,
-                            ToNumber = 24,
-                            ToSurah = "الأحقاف"
-                        },
-                        new
-                        {
-                            Id = 108,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 17),
-                            FinalScore = 78m,
-                            FromNumber = 7,
-                            FromSurah = "يونس",
-                            Penalty = 22m,
-                            StudentID = 54,
-                            ToNumber = 43,
-                            ToSurah = "يونس"
-                        },
-                        new
-                        {
-                            Id = 109,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 16),
-                            FinalScore = 69m,
-                            FromNumber = 2,
-                            FromSurah = "النازعات",
-                            Penalty = 31m,
-                            StudentID = 76,
-                            ToNumber = 8,
-                            ToSurah = "العاديات"
-                        },
-                        new
-                        {
-                            Id = 110,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 15),
-                            FinalScore = 91m,
-                            FromNumber = 16,
-                            FromSurah = "الإنسان",
-                            Penalty = 9m,
-                            StudentID = 63,
-                            ToNumber = 29,
-                            ToSurah = "الإنسان"
-                        },
-                        new
-                        {
-                            Id = 111,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 14),
-                            FinalScore = 61m,
-                            FromNumber = 14,
-                            FromSurah = "نوح",
-                            Penalty = 39m,
-                            StudentID = 31,
-                            ToNumber = 21,
-                            ToSurah = "نوح"
-                        },
-                        new
-                        {
-                            Id = 112,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 13),
-                            FinalScore = 61m,
-                            FromNumber = 16,
-                            FromSurah = "يس",
-                            Penalty = 39m,
-                            StudentID = 23,
-                            ToNumber = 76,
-                            ToSurah = "يس"
-                        },
-                        new
-                        {
-                            Id = 113,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 12),
-                            FinalScore = 75m,
-                            FromNumber = 6,
-                            FromSurah = "المنافقون",
-                            Penalty = 25m,
-                            StudentID = 59,
-                            ToNumber = 1,
-                            ToSurah = "العلق"
-                        },
-                        new
-                        {
-                            Id = 114,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 11),
-                            FinalScore = 93m,
-                            FromNumber = 6,
-                            FromSurah = "الذاريات",
-                            Penalty = 7m,
-                            StudentID = 20,
-                            ToNumber = 2,
-                            ToSurah = "الليل"
-                        },
-                        new
-                        {
-                            Id = 115,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 10),
-                            FinalScore = 73m,
-                            FromNumber = 19,
-                            FromSurah = "يونس",
-                            Penalty = 27m,
-                            StudentID = 52,
-                            ToNumber = 53,
-                            ToSurah = "يونس"
-                        },
-                        new
-                        {
-                            Id = 116,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 9),
-                            FinalScore = 89m,
-                            FromNumber = 4,
-                            FromSurah = "العاديات",
-                            Penalty = 11m,
-                            StudentID = 22,
-                            ToNumber = 9,
-                            ToSurah = "العاديات"
-                        },
-                        new
-                        {
-                            Id = 117,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 8),
-                            FinalScore = 87m,
-                            FromNumber = 5,
-                            FromSurah = "الدخان",
-                            Penalty = 13m,
-                            StudentID = 40,
-                            ToNumber = 25,
-                            ToSurah = "الدخان"
-                        },
-                        new
-                        {
-                            Id = 118,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 7),
-                            FinalScore = 81m,
-                            FromNumber = 5,
-                            FromSurah = "عبس",
-                            Penalty = 19m,
-                            StudentID = 16,
-                            ToNumber = 2,
-                            ToSurah = "العصر"
-                        },
-                        new
-                        {
-                            Id = 119,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 6),
-                            FinalScore = 93m,
-                            FromNumber = 9,
-                            FromSurah = "الإنشقاق",
-                            Penalty = 7m,
-                            StudentID = 99,
-                            ToNumber = 2,
-                            ToSurah = "الماعون"
-                        },
-                        new
-                        {
-                            Id = 120,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 5),
-                            FinalScore = 63m,
-                            FromNumber = 8,
-                            FromSurah = "الطور",
-                            Penalty = 37m,
-                            StudentID = 31,
-                            ToNumber = 40,
-                            ToSurah = "النازعات"
-                        },
-                        new
-                        {
-                            Id = 121,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 4),
-                            FinalScore = 85m,
-                            FromNumber = 10,
-                            FromSurah = "الرعد",
-                            Penalty = 15m,
-                            StudentID = 74,
-                            ToNumber = 76,
-                            ToSurah = "الحجر"
-                        },
-                        new
-                        {
-                            Id = 122,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 3),
-                            FinalScore = 80m,
-                            FromNumber = 7,
-                            FromSurah = "التغابن",
-                            Penalty = 20m,
-                            StudentID = 88,
-                            ToNumber = 10,
-                            ToSurah = "الطلاق"
-                        },
-                        new
-                        {
-                            Id = 123,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 2),
-                            FinalScore = 65m,
-                            FromNumber = 9,
-                            FromSurah = "المنافقون",
-                            Penalty = 35m,
-                            StudentID = 82,
-                            ToNumber = 2,
-                            ToSurah = "النصر"
-                        },
-                        new
-                        {
-                            Id = 124,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 7, 1),
-                            FinalScore = 100m,
-                            FromNumber = 2,
-                            FromSurah = "يس",
-                            Penalty = 0m,
-                            StudentID = 17,
-                            ToNumber = 2,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 125,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 30),
-                            FinalScore = 94m,
-                            FromNumber = 1,
-                            FromSurah = "المسد",
-                            Penalty = 6m,
-                            StudentID = 24,
-                            ToNumber = 2,
-                            ToSurah = "المسد"
-                        },
-                        new
-                        {
-                            Id = 126,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 29),
-                            FinalScore = 84m,
-                            FromNumber = 7,
-                            FromSurah = "الشمس",
-                            Penalty = 16m,
-                            StudentID = 15,
-                            ToNumber = 4,
-                            ToSurah = "الفيل"
-                        },
-                        new
-                        {
-                            Id = 127,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 28),
-                            FinalScore = 66m,
-                            FromNumber = 6,
-                            FromSurah = "الصف",
-                            Penalty = 34m,
-                            StudentID = 12,
-                            ToNumber = 5,
-                            ToSurah = "الكافرون"
-                        },
-                        new
-                        {
-                            Id = 128,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 27),
-                            FinalScore = 67m,
-                            FromNumber = 6,
-                            FromSurah = "الشرح",
-                            Penalty = 33m,
-                            StudentID = 49,
-                            ToNumber = 8,
-                            ToSurah = "الشرح"
-                        },
-                        new
-                        {
-                            Id = 129,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 26),
-                            FinalScore = 97m,
-                            FromNumber = 7,
-                            FromSurah = "ق",
-                            Penalty = 3m,
-                            StudentID = 99,
-                            ToNumber = 17,
-                            ToSurah = "الذاريات"
-                        },
-                        new
-                        {
-                            Id = 130,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 25),
-                            FinalScore = 98m,
-                            FromNumber = 2,
-                            FromSurah = "العاديات",
-                            Penalty = 2m,
-                            StudentID = 40,
-                            ToNumber = 3,
-                            ToSurah = "العصر"
-                        },
-                        new
-                        {
-                            Id = 131,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 24),
-                            FinalScore = 88m,
-                            FromNumber = 3,
-                            FromSurah = "الزمر",
-                            Penalty = 12m,
-                            StudentID = 53,
-                            ToNumber = 1,
-                            ToSurah = "الزلزلة"
-                        },
-                        new
-                        {
-                            Id = 132,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 23),
-                            FinalScore = 64m,
-                            FromNumber = 74,
-                            FromSurah = "المؤمنون",
-                            Penalty = 36m,
-                            StudentID = 46,
-                            ToNumber = 99,
-                            ToSurah = "المؤمنون"
-                        },
-                        new
-                        {
-                            Id = 133,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 22),
-                            FinalScore = 90m,
-                            FromNumber = 76,
-                            FromSurah = "مريم",
-                            Penalty = 10m,
-                            StudentID = 16,
-                            ToNumber = 93,
-                            ToSurah = "مريم"
-                        },
-                        new
-                        {
-                            Id = 134,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 21),
-                            FinalScore = 82m,
-                            FromNumber = 38,
-                            FromSurah = "ق",
-                            Penalty = 18m,
-                            StudentID = 22,
-                            ToNumber = 41,
-                            ToSurah = "ق"
-                        },
-                        new
-                        {
-                            Id = 135,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 20),
-                            FinalScore = 68m,
-                            FromNumber = 1,
-                            FromSurah = "الفلق",
-                            Penalty = 32m,
-                            StudentID = 67,
-                            ToNumber = 6,
-                            ToSurah = "الناس"
-                        },
-                        new
-                        {
-                            Id = 136,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 19),
-                            FinalScore = 68m,
-                            FromNumber = 3,
-                            FromSurah = "الطلاق",
-                            Penalty = 32m,
-                            StudentID = 98,
-                            ToNumber = 2,
-                            ToSurah = "قريش"
-                        },
-                        new
-                        {
-                            Id = 137,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 18),
-                            FinalScore = 61m,
-                            FromNumber = 7,
-                            FromSurah = "الغاشية",
-                            Penalty = 39m,
-                            StudentID = 82,
-                            ToNumber = 4,
-                            ToSurah = "الهمزة"
-                        },
-                        new
-                        {
-                            Id = 138,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 17),
-                            FinalScore = 81m,
-                            FromNumber = 4,
-                            FromSurah = "الماعون",
-                            Penalty = 19m,
-                            StudentID = 16,
-                            ToNumber = 7,
-                            ToSurah = "الماعون"
-                        },
-                        new
-                        {
-                            Id = 139,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 16),
-                            FinalScore = 94m,
-                            FromNumber = 6,
-                            FromSurah = "التكوير",
-                            Penalty = 6m,
-                            StudentID = 91,
-                            ToNumber = 22,
-                            ToSurah = "التكوير"
-                        },
-                        new
-                        {
-                            Id = 140,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 15),
-                            FinalScore = 93m,
-                            FromNumber = 117,
-                            FromSurah = "النساء",
-                            Penalty = 7m,
-                            StudentID = 32,
-                            ToNumber = 123,
-                            ToSurah = "النساء"
-                        },
-                        new
-                        {
-                            Id = 141,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 14),
-                            FinalScore = 93m,
-                            FromNumber = 3,
-                            FromSurah = "الصافات",
-                            Penalty = 7m,
-                            StudentID = 18,
-                            ToNumber = 3,
-                            ToSurah = "الفيل"
-                        },
-                        new
-                        {
-                            Id = 142,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 13),
-                            FinalScore = 85m,
-                            FromNumber = 203,
-                            FromSurah = "البقرة",
-                            Penalty = 15m,
-                            StudentID = 55,
-                            ToNumber = 255,
-                            ToSurah = "البقرة"
-                        },
-                        new
-                        {
-                            Id = 143,
-                            AppreciationID = 2,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 12),
-                            FinalScore = 87m,
-                            FromNumber = 3,
-                            FromSurah = "قريش",
-                            Penalty = 13m,
-                            StudentID = 24,
-                            ToNumber = 3,
-                            ToSurah = "قريش"
-                        },
-                        new
-                        {
-                            Id = 144,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 11),
-                            FinalScore = 66m,
-                            FromNumber = 10,
-                            FromSurah = "الشمس",
-                            Penalty = 34m,
-                            StudentID = 51,
-                            ToNumber = 6,
-                            ToSurah = "البينة"
-                        },
-                        new
-                        {
-                            Id = 145,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 10),
-                            FinalScore = 71m,
-                            FromNumber = 6,
-                            FromSurah = "التكوير",
-                            Penalty = 29m,
-                            StudentID = 80,
-                            ToNumber = 15,
-                            ToSurah = "الغاشية"
-                        },
-                        new
-                        {
-                            Id = 146,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 9),
-                            FinalScore = 73m,
-                            FromNumber = 6,
-                            FromSurah = "الليل",
-                            Penalty = 27m,
-                            StudentID = 53,
-                            ToNumber = 2,
-                            ToSurah = "العصر"
-                        },
-                        new
-                        {
-                            Id = 147,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 8),
-                            FinalScore = 90m,
-                            FromNumber = 3,
-                            FromSurah = "الحج",
-                            Penalty = 10m,
-                            StudentID = 3,
-                            ToNumber = 4,
-                            ToSurah = "الفلق"
-                        },
-                        new
-                        {
-                            Id = 148,
-                            AppreciationID = 1,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 7),
-                            FinalScore = 98m,
-                            FromNumber = 5,
-                            FromSurah = "الملك",
-                            Penalty = 2m,
-                            StudentID = 98,
-                            ToNumber = 4,
-                            ToSurah = "الشمس"
-                        },
-                        new
-                        {
-                            Id = 149,
-                            AppreciationID = 4,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 6),
-                            FinalScore = 63m,
-                            FromNumber = 5,
-                            FromSurah = "الرحمن",
-                            Penalty = 37m,
-                            StudentID = 76,
-                            ToNumber = 11,
-                            ToSurah = "الصف"
-                        },
-                        new
-                        {
-                            Id = 150,
-                            AppreciationID = 3,
-                            BaseScore = 100m,
-                            Date = new DateOnly(2025, 6, 5),
-                            FinalScore = 72m,
-                            FromNumber = 4,
-                            FromSurah = "الفلق",
-                            Penalty = 28m,
-                            StudentID = 18,
-                            ToNumber = 5,
-                            ToSurah = "الفلق"
-                        });
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistake", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -3021,25 +926,20 @@ namespace Ratel_Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("DailyMeorizationId")
+                    b.Property<int>("Count")
                         .HasColumnType("int");
 
-                    b.Property<int>("DailyReviewID")
+                    b.Property<int>("DailyReviewId")
                         .HasColumnType("int");
 
-                    b.Property<int>("MistakeCount")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MistakeTypeID")
+                    b.Property<int>("MistakeTypeId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DailyMeorizationId");
+                    b.HasIndex("DailyReviewId");
 
-                    b.HasIndex("DailyReviewID");
-
-                    b.HasIndex("MistakeTypeID");
+                    b.HasIndex("MistakeTypeId");
 
                     b.ToTable("DailyReviewMistakes");
                 });
@@ -3047,16 +947,25 @@ namespace Ratel_Api.Migrations
             modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("AppreciationID")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AppreciationId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("BaseScore")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("EndDateTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("ExamDegree")
+                        .HasColumnType("int");
 
                     b.Property<int>("ExamTypeId")
                         .HasColumnType("int");
@@ -3064,39 +973,26 @@ namespace Ratel_Api.Migrations
                     b.Property<decimal>("FinalScore")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("FromNumber")
+                    b.Property<int>("HalaqaId")
                         .HasColumnType("int");
 
-                    b.Property<string>("FromSurah")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<int?>("ManhajID")
+                    b.Property<int?>("ManhajId")
                         .HasColumnType("int");
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Penalty")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<DateTime>("StartDateTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("StudentID")
+                    b.Property<int?>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("StudentID1")
-                        .HasColumnType("int");
+                    b.Property<decimal>("TotalPenalty")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("ToNumber")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ToSurah")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -3105,39 +1001,41 @@ namespace Ratel_Api.Migrations
                     b.HasKey("Id")
                         .HasName("PK__Exam__3214EC078DE95576");
 
+                    b.HasIndex("AppreciationId");
+
                     b.HasIndex("ExamTypeId");
 
-                    b.HasIndex("ManhajID");
+                    b.HasIndex("HalaqaId");
 
-                    b.HasIndex("StudentID");
+                    b.HasIndex("ManhajId");
 
-                    b.HasIndex("StudentID1");
+                    b.HasIndex("StudentId");
 
                     b.ToTable("Exam", (string)null);
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.ExamMistake", b =>
                 {
-                    b.Property<int>("ID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ExamID")
+                    b.Property<int>("Count")
                         .HasColumnType("int");
 
-                    b.Property<int>("MistakeCount")
+                    b.Property<int>("ExamId")
                         .HasColumnType("int");
 
-                    b.Property<int>("MistakeTypeID")
+                    b.Property<int>("MistakeTypeId")
                         .HasColumnType("int");
 
-                    b.HasKey("ID");
+                    b.HasKey("Id");
 
-                    b.HasIndex("ExamID");
+                    b.HasIndex("ExamId");
 
-                    b.HasIndex("MistakeTypeID");
+                    b.HasIndex("MistakeTypeId");
 
                     b.ToTable("ExamMistakes");
                 });
@@ -3145,10 +1043,10 @@ namespace Ratel_Api.Migrations
             modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Degree")
-                        .HasColumnType("decimal(5,2)");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -3159,82 +1057,18 @@ namespace Ratel_Api.Migrations
                         .HasName("PK__ExamType__3214EC07DA73FC26");
 
                     b.ToTable("ExamType", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Degree = 50m,
-                            Name = "اختبار منتصف الفصل"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Degree = 100m,
-                            Name = "الاختبار النهائي"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Degree = 10m,
-                            Name = "اختبار أسبوعي"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Degree = 25m,
-                            Name = "اختبار شهري"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Degree = 40m,
-                            Name = "اختبار ربع سنوي"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Degree = 15m,
-                            Name = "اختبار شفهي"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Degree = 20m,
-                            Name = "اختبار عملي"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Degree = 30m,
-                            Name = "اختبار مراجعة"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Degree = 5m,
-                            Name = "اختبار مفاجئ"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Degree = 50m,
-                            Name = "اختبار تعويضي"
-                        });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Halaqa", b =>
                 {
-                    b.Property<int>("HalaqaId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("HalaqaID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("HalaqaId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AcademicYearId")
-                        .HasColumnType("int")
-                        .HasColumnName("AcademicYearID");
+                        .HasColumnType("int");
 
                     b.Property<int>("Capacity")
                         .HasColumnType("int");
@@ -3254,20 +1088,20 @@ namespace Ratel_Api.Migrations
 
                     b.Property<int>("TeacherId")
                         .HasColumnType("int")
-                        .HasColumnName("TeacherID");
+                        .HasColumnName("TeacherId");
 
-                    b.HasKey("HalaqaId");
+                    b.HasKey("Id");
 
-                    b.HasIndex(new[] { "AcademicYearId" }, "IX_Halaqa_AcademicYearID");
+                    b.HasIndex("AcademicYearId");
 
-                    b.HasIndex(new[] { "TeacherId" }, "IX_Halaqa_TeacherID");
+                    b.HasIndex("TeacherId");
 
                     b.ToTable("Halaqa", (string)null);
 
                     b.HasData(
                         new
                         {
-                            HalaqaId = 1,
+                            Id = 1,
                             AcademicYearId = 1,
                             Capacity = 0,
                             Name = "حلقة النور",
@@ -3277,7 +1111,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 2,
+                            Id = 2,
                             AcademicYearId = 2,
                             Capacity = 0,
                             Name = "حلقة الفرقان",
@@ -3287,7 +1121,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 3,
+                            Id = 3,
                             AcademicYearId = 3,
                             Capacity = 0,
                             Name = "حلقة الإيمان",
@@ -3297,7 +1131,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 4,
+                            Id = 4,
                             AcademicYearId = 4,
                             Capacity = 0,
                             Name = "حلقة الهدى",
@@ -3307,7 +1141,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 5,
+                            Id = 5,
                             AcademicYearId = 5,
                             Capacity = 0,
                             Name = "حلقة الفلاح",
@@ -3317,7 +1151,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 6,
+                            Id = 6,
                             AcademicYearId = 7,
                             Capacity = 0,
                             Name = "حلقة التقوى",
@@ -3327,7 +1161,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 7,
+                            Id = 7,
                             AcademicYearId = 8,
                             Capacity = 0,
                             Name = "حلقة البر",
@@ -3337,7 +1171,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 8,
+                            Id = 8,
                             AcademicYearId = 1,
                             Capacity = 0,
                             Name = "حلقة الإحسان",
@@ -3347,7 +1181,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 9,
+                            Id = 9,
                             AcademicYearId = 1,
                             Capacity = 0,
                             Name = "حلقة الصديق",
@@ -3357,7 +1191,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            HalaqaId = 10,
+                            Id = 10,
                             AcademicYearId = 1,
                             Capacity = 0,
                             Name = "حلقة الفاروق",
@@ -3369,129 +1203,96 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.HalaqaManhaj", b =>
                 {
-                    b.Property<int>("HalaqaManhajId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("HalaqaManhajID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("HalaqaManhajId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("HalaqaId")
-                        .HasColumnType("int")
-                        .HasColumnName("HalaqaID");
+                    b.Property<int>("HalaqaId")
+                        .HasColumnType("int");
 
-                    b.Property<int?>("ManahjID")
-                        .HasColumnType("int")
-                        .HasColumnName("ManhajID");
+                    b.Property<int>("ManahjId")
+                        .HasColumnType("int");
 
-                    b.HasKey("HalaqaManhajId");
+                    b.HasKey("Id");
 
-                    b.HasIndex(new[] { "HalaqaId" }, "IX_HalaqaManhaj_HalaqaID");
+                    b.HasIndex(new[] { "HalaqaId" }, "IX_HalaqaManhaj_HalaqaId");
 
-                    b.HasIndex(new[] { "ManahjID" }, "IX_HalaqaManhaj_ManhajID");
+                    b.HasIndex(new[] { "ManahjId" }, "IX_HalaqaManhaj_ManhajId");
 
                     b.ToTable("HalaqaManhaj", (string)null);
 
                     b.HasData(
                         new
                         {
-                            HalaqaManhajId = 1,
+                            Id = 1,
                             HalaqaId = 1,
-                            ManahjID = 1
+                            ManahjId = 1
                         },
                         new
                         {
-                            HalaqaManhajId = 2,
+                            Id = 2,
                             HalaqaId = 2,
-                            ManahjID = 2
+                            ManahjId = 2
                         },
                         new
                         {
-                            HalaqaManhajId = 3,
+                            Id = 3,
                             HalaqaId = 3,
-                            ManahjID = 3
+                            ManahjId = 3
                         },
                         new
                         {
-                            HalaqaManhajId = 4,
+                            Id = 4,
                             HalaqaId = 4,
-                            ManahjID = 4
+                            ManahjId = 4
                         },
                         new
                         {
-                            HalaqaManhajId = 5,
+                            Id = 5,
                             HalaqaId = 5,
-                            ManahjID = 5
+                            ManahjId = 5
                         },
                         new
                         {
-                            HalaqaManhajId = 6,
+                            Id = 6,
                             HalaqaId = 6,
-                            ManahjID = 6
+                            ManahjId = 6
                         },
                         new
                         {
-                            HalaqaManhajId = 7,
+                            Id = 7,
                             HalaqaId = 7,
-                            ManahjID = 7
+                            ManahjId = 7
                         },
                         new
                         {
-                            HalaqaManhajId = 8,
+                            Id = 8,
                             HalaqaId = 8,
-                            ManahjID = 8
+                            ManahjId = 8
                         },
                         new
                         {
-                            HalaqaManhajId = 9,
+                            Id = 9,
                             HalaqaId = 9,
-                            ManahjID = 9
+                            ManahjId = 9
                         },
                         new
                         {
-                            HalaqaManhajId = 10,
+                            Id = 10,
                             HalaqaId = 10,
-                            ManahjID = 10
+                            ManahjId = 10
                         });
-                });
-
-            modelBuilder.Entity("Ratel_Api.Entities.LeaderboardCriterion", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Metric")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("RoleType")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<decimal>("Weight")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("decimal(5, 2)")
-                        .HasDefaultValue(1.0m);
-
-                    b.HasKey("Id")
-                        .HasName("PK__Leaderbo__3214EC07D3FE0728");
-
-                    b.HasIndex(new[] { "RoleType", "Metric" }, "UQ_Center_Role_Metric")
-                        .IsUnique();
-
-                    b.ToTable("LeaderboardCriteria");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Manhaj", b =>
                 {
-                    b.Property<int>("ManahjID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("ManhajID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ManahjID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AuthorName")
                         .IsRequired()
@@ -3500,10 +1301,6 @@ namespace Ratel_Api.Migrations
                     b.Property<string>("Goals")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImageUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -3522,23 +1319,23 @@ namespace Ratel_Api.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(255)");
 
-                    b.Property<int?>("StudentID")
+                    b.Property<int?>("StudentId")
                         .HasColumnType("int");
 
                     b.Property<string>("TargetAudionce")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ManahjID");
+                    b.HasKey("Id");
 
-                    b.HasIndex("StudentID");
+                    b.HasIndex("StudentId");
 
                     b.ToTable("Manhaj", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ManahjID = 1,
+                            Id = 1,
                             AuthorName = "محمد نور",
                             Goals = "تعليم قراءة القرآن",
                             Name = "القاعدة النورانية",
@@ -3548,7 +1345,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 2,
+                            Id = 2,
                             AuthorName = "أحمد خليل",
                             Goals = "إتقان أحكام التجويد",
                             Name = "التجويد الميسر",
@@ -3558,7 +1355,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 3,
+                            Id = 3,
                             AuthorName = "سعيد العمري",
                             Goals = "حفظ جزء عم مع التفسير",
                             Name = "حفظ جزء عم",
@@ -3568,7 +1365,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 4,
+                            Id = 4,
                             AuthorName = "عبدالرحمن السعدي",
                             Goals = "توسيع الفهم القرآني",
                             Name = "دروس التفسير",
@@ -3578,7 +1375,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 5,
+                            Id = 5,
                             AuthorName = "سالم الحربي",
                             Goals = "تنظيم عملية الحفظ",
                             Name = "أساسيات الحفظ",
@@ -3588,7 +1385,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 6,
+                            Id = 6,
                             AuthorName = "خالد العتيبي",
                             Goals = "إتقان التلاوة الصحيحة",
                             Name = "منهج التلاوة الصحيحة",
@@ -3598,7 +1395,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 7,
+                            Id = 7,
                             AuthorName = "محمد البراهيم",
                             Goals = "حفظ جزء تبارك بسهولة",
                             Name = "حفظ جزء تبارك",
@@ -3608,7 +1405,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 8,
+                            Id = 8,
                             AuthorName = "عبدالله السلمي",
                             Goals = "إتقان قواعد التجويد",
                             Name = "منهج التجويد الكامل",
@@ -3618,7 +1415,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 9,
+                            Id = 9,
                             AuthorName = "سلمان القحطاني",
                             Goals = "تقسيم الجزء إلى دروس سهلة",
                             Name = "حفظ جزء الربع",
@@ -3628,7 +1425,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 10,
+                            Id = 10,
                             AuthorName = "أحمد الشمري",
                             Goals = "تقنيات الحفظ الفعّال",
                             Name = "التحفيظ العملي",
@@ -3638,7 +1435,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 11,
+                            Id = 11,
                             AuthorName = "محمد الزهراني",
                             Goals = "حفظ القرآن خطوة خطوة",
                             Name = "منهج الحفظ المتدرج",
@@ -3648,7 +1445,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 12,
+                            Id = 12,
                             AuthorName = "سعيد العسيري",
                             Goals = "تعليم التجويد للأطفال",
                             Name = "تجويد الأطفال",
@@ -3658,7 +1455,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 13,
+                            Id = 13,
                             AuthorName = "خالد الحمادي",
                             Goals = "تقسيم الحفظ بطريقة ممتعة",
                             Name = "حفظ جزء تبارك للأطفال",
@@ -3668,7 +1465,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 14,
+                            Id = 14,
                             AuthorName = "عبدالرحمن المطيري",
                             Goals = "فهم القرآن بسهولة",
                             Name = "التفسير المبسط",
@@ -3678,7 +1475,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 15,
+                            Id = 15,
                             AuthorName = "سلمان العتيبي",
                             Goals = "تحفيظ جزء عم بطريقة مبسطة",
                             Name = "حفظ جزء عم للأطفال",
@@ -3688,7 +1485,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 16,
+                            Id = 16,
                             AuthorName = "أحمد البلوشي",
                             Goals = "تصحيح القراءة وتحسينها",
                             Name = "منهج القراءة الصحيحة",
@@ -3698,7 +1495,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 17,
+                            Id = 17,
                             AuthorName = "خالد الغامدي",
                             Goals = "إتقان أحكام التجويد للشباب",
                             Name = "تجويد الشباب",
@@ -3708,7 +1505,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 18,
+                            Id = 18,
                             AuthorName = "سعيد القرشي",
                             Goals = "حفظ أجزاء قصيرة بسهولة",
                             Name = "حفظ جزء الربع للأطفال",
@@ -3718,7 +1515,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 19,
+                            Id = 19,
                             AuthorName = "محمد السالمي",
                             Goals = "حفظ القرآن بطريقة ممتعة",
                             Name = "التحفيظ المرح",
@@ -3728,7 +1525,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 20,
+                            Id = 20,
                             AuthorName = "عبدالله الفيفي",
                             Goals = "تقوية الحفظ للطلاب الكبار",
                             Name = "منهج الحفظ المتقدم",
@@ -3738,7 +1535,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 21,
+                            Id = 21,
                             AuthorName = "سالم العتيبي",
                             Goals = "حفظ جزء عم للمبتدئين",
                             Name = "حفظ جزء عم للمبتدئين",
@@ -3748,7 +1545,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 22,
+                            Id = 22,
                             AuthorName = "أحمد الغامدي",
                             Goals = "فهم الآيات بطريقة سهلة",
                             Name = "التفسير للأطفال",
@@ -3758,7 +1555,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 23,
+                            Id = 23,
                             AuthorName = "محمد العمري",
                             Goals = "تعليم التجويد بطريقة ممتعة",
                             Name = "التجويد للأطفال",
@@ -3768,7 +1565,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 24,
+                            Id = 24,
                             AuthorName = "خالد الزهراني",
                             Goals = "تقنيات الحفظ السريع",
                             Name = "منهج الحفظ السريع",
@@ -3778,7 +1575,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 25,
+                            Id = 25,
                             AuthorName = "سعيد الحربي",
                             Goals = "تنظيم حفظ يومي فعال",
                             Name = "دروس الحفظ اليومية",
@@ -3788,7 +1585,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 26,
+                            Id = 26,
                             AuthorName = "عبدالله العسيري",
                             Goals = "تحسين القراءة للأطفال",
                             Name = "منهج التجويد للأطفال",
@@ -3798,7 +1595,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 27,
+                            Id = 27,
                             AuthorName = "أحمد السالمي",
                             Goals = "تقسيم الحفظ بطريقة سهلة",
                             Name = "حفظ جزء تبارك للمبتدئين",
@@ -3808,7 +1605,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 28,
+                            Id = 28,
                             AuthorName = "سلمان القحطاني",
                             Goals = "فهم معاني القرآن بسهولة",
                             Name = "التفسير المبسط للشباب",
@@ -3818,7 +1615,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 29,
+                            Id = 29,
                             AuthorName = "محمد الحمادي",
                             Goals = "تحسين مخارج الحروف",
                             Name = "منهج القراءة المتقنة",
@@ -3828,7 +1625,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 30,
+                            Id = 30,
                             AuthorName = "سعيد البلوشي",
                             Goals = "تعليم الحفظ بطريقة ممتعة",
                             Name = "الحفظ المرح للأطفال",
@@ -3838,7 +1635,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 31,
+                            Id = 31,
                             AuthorName = "خالد العتيبي",
                             Goals = "إتقان أحكام التجويد",
                             Name = "منهج التجويد المتقدم",
@@ -3848,7 +1645,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 32,
+                            Id = 32,
                             AuthorName = "أحمد الزهراني",
                             Goals = "تقسيم الجزء لسهولة الحفظ",
                             Name = "حفظ جزء الربع المتدرج",
@@ -3858,7 +1655,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 33,
+                            Id = 33,
                             AuthorName = "سعيد الحربي",
                             Goals = "تنظيم الحفظ يومياً",
                             Name = "منهج الحفظ اليومي",
@@ -3868,7 +1665,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 34,
+                            Id = 34,
                             AuthorName = "عبدالله القحطاني",
                             Goals = "فهم الآيات بسهولة",
                             Name = "التفسير السهل للأطفال",
@@ -3878,7 +1675,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 35,
+                            Id = 35,
                             AuthorName = "محمد السالمي",
                             Goals = "حفظ جزء عم بسرعة",
                             Name = "حفظ جزء عم السريع",
@@ -3888,7 +1685,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 36,
+                            Id = 36,
                             AuthorName = "خالد العمري",
                             Goals = "تجويد الأطفال بشكل متقن",
                             Name = "منهج التجويد للأطفال المتقدمين",
@@ -3898,7 +1695,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 37,
+                            Id = 37,
                             AuthorName = "أحمد البلوشي",
                             Goals = "تقسيم الحفظ اليومي",
                             Name = "حفظ جزء تبارك اليومي",
@@ -3908,7 +1705,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 38,
+                            Id = 38,
                             AuthorName = "سعيد القرشي",
                             Goals = "تقنيات الحفظ للشباب",
                             Name = "التحفيظ العملي للشباب",
@@ -3918,7 +1715,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 39,
+                            Id = 39,
                             AuthorName = "محمد الغامدي",
                             Goals = "حفظ القرآن بطريقة تفاعلية",
                             Name = "منهج الحفظ التفاعلي",
@@ -3928,7 +1725,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 40,
+                            Id = 40,
                             AuthorName = "خالد السلمي",
                             Goals = "تعليم الأطفال الصغار حفظ جزء عم",
                             Name = "حفظ جزء عم للأطفال الصغار",
@@ -3938,7 +1735,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 41,
+                            Id = 41,
                             AuthorName = "سالم القحطاني",
                             Goals = "تفسير الآيات بطريقة سهلة للصغار",
                             Name = "التفسير المبسط للصغار",
@@ -3948,7 +1745,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 42,
+                            Id = 42,
                             AuthorName = "أحمد العمري",
                             Goals = "تقسيم الحفظ بطريقة مبسطة للصغار",
                             Name = "حفظ جزء تبارك للصغار",
@@ -3958,7 +1755,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 43,
+                            Id = 43,
                             AuthorName = "سعيد الزهراني",
                             Goals = "إتقان التجويد عملياً",
                             Name = "التجويد العملي",
@@ -3968,7 +1765,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 44,
+                            Id = 44,
                             AuthorName = "محمد البلوشي",
                             Goals = "تقسيم الجزء لتسهيل الحفظ",
                             Name = "حفظ جزء الربع للصغار",
@@ -3978,7 +1775,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 45,
+                            Id = 45,
                             AuthorName = "خالد العتيبي",
                             Goals = "الحفظ بطريقة ممتعة",
                             Name = "منهج الحفظ المرح",
@@ -3988,7 +1785,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 46,
+                            Id = 46,
                             AuthorName = "سعيد القرشي",
                             Goals = "تحسين القراءة للصغار",
                             Name = "منهج القراءة الصحيحة للصغار",
@@ -3998,7 +1795,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 47,
+                            Id = 47,
                             AuthorName = "محمد السالمي",
                             Goals = "تقسيم الحفظ تدريجياً",
                             Name = "حفظ جزء عم المتدرج",
@@ -4008,7 +1805,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 48,
+                            Id = 48,
                             AuthorName = "خالد العمري",
                             Goals = "إتقان أحكام التجويد",
                             Name = "منهج التجويد المتقن",
@@ -4018,7 +1815,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 49,
+                            Id = 49,
                             AuthorName = "أحمد البلوشي",
                             Goals = "الحفظ اليومي بطريقة ممتعة",
                             Name = "الحفظ اليومي التفاعلي",
@@ -4028,7 +1825,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            ManahjID = 50,
+                            Id = 50,
                             AuthorName = "سعيد الحربي",
                             Goals = "تحفيظ القرآن كاملاً",
                             Name = "منهج الحفظ النهائي",
@@ -4040,64 +1837,66 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.MemorizationPath", b =>
                 {
-                    b.Property<int>("PathId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("PathID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PathId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("MemorizeFrom")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("MemorizeTo")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("PathId");
+                    b.HasKey("Id");
 
                     b.ToTable("MemorizationPath", (string)null);
 
                     b.HasData(
                         new
                         {
-                            PathId = 1,
+                            Id = 1,
                             MemorizeFrom = "الناس",
                             MemorizeTo = "الذاريات",
                             Name = "المستوى الأول"
                         },
                         new
                         {
-                            PathId = 2,
+                            Id = 2,
                             MemorizeFrom = "ق",
                             MemorizeTo = "الشعراء",
                             Name = "المستوى الثاني"
                         },
                         new
                         {
-                            PathId = 3,
+                            Id = 3,
                             MemorizeFrom = "الفرقان",
                             MemorizeTo = "الرعد",
                             Name = "المستوى الثالث"
                         },
                         new
                         {
-                            PathId = 4,
+                            Id = 4,
                             MemorizeFrom = "يوسف",
                             MemorizeTo = "الأنعام",
                             Name = "المستوى الرابع"
                         },
                         new
                         {
-                            PathId = 5,
+                            Id = 5,
                             MemorizeFrom = "المائدة",
                             MemorizeTo = "الفاتحة",
                             Name = "المستوى الخامس"
@@ -4109,13 +1908,13 @@ namespace Ratel_Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Degree")
-                        .HasColumnType("decimal(5,2)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("PenaltyPerMistake")
+                        .HasColumnType("decimal(5,2)");
 
                     b.HasKey("Id")
                         .HasName("PK__MistakeT__3214EC07AFBE361D");
@@ -4129,62 +1928,62 @@ namespace Ratel_Api.Migrations
                         new
                         {
                             Id = 1,
-                            Degree = 1.0m,
-                            Name = "خطأ في النطق"
+                            Name = "خطأ في النطق",
+                            PenaltyPerMistake = 1.0m
                         },
                         new
                         {
                             Id = 2,
-                            Degree = 2.0m,
-                            Name = "كلمة ناقصة"
+                            Name = "كلمة ناقصة",
+                            PenaltyPerMistake = 2.0m
                         },
                         new
                         {
                             Id = 3,
-                            Degree = 1.5m,
-                            Name = "كلمة زائدة"
+                            Name = "كلمة زائدة",
+                            PenaltyPerMistake = 1.5m
                         },
                         new
                         {
                             Id = 4,
-                            Degree = 3.0m,
-                            Name = "تجاوز آية"
+                            Name = "تجاوز آية",
+                            PenaltyPerMistake = 3.0m
                         },
                         new
                         {
                             Id = 5,
-                            Degree = 1.0m,
-                            Name = "خطأ في أحكام التجويد"
+                            Name = "خطأ في أحكام التجويد",
+                            PenaltyPerMistake = 1.0m
                         },
                         new
                         {
                             Id = 6,
-                            Degree = 2.5m,
-                            Name = "نقص في الحفظ"
+                            Name = "نقص في الحفظ",
+                            PenaltyPerMistake = 2.5m
                         },
                         new
                         {
                             Id = 7,
-                            Degree = 1.5m,
-                            Name = "ضعف في الاسترجاع"
+                            Name = "ضعف في الاسترجاع",
+                            PenaltyPerMistake = 1.5m
                         },
                         new
                         {
                             Id = 8,
-                            Degree = 2.0m,
-                            Name = "خطأ في المعنى"
+                            Name = "خطأ في المعنى",
+                            PenaltyPerMistake = 2.0m
                         },
                         new
                         {
                             Id = 9,
-                            Degree = 0.5m,
-                            Name = "بطء في التلاوة"
+                            Name = "بطء في التلاوة",
+                            PenaltyPerMistake = 0.5m
                         },
                         new
                         {
                             Id = 10,
-                            Degree = 1.0m,
-                            Name = "قلة التركيز"
+                            Name = "قلة التركيز",
+                            PenaltyPerMistake = 1.0m
                         });
                 });
 
@@ -4254,9 +2053,8 @@ namespace Ratel_Api.Migrations
                     b.Property<TimeOnly>("TimeOfDay")
                         .HasColumnType("time");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id")
                         .HasName("PK__Notifica__3214EC07B4B02B7A");
@@ -4266,14 +2064,14 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Parent", b =>
                 {
-                    b.Property<int>("ParentId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("ParentID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ParentId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .IsUnicode(true)
                         .HasColumnType("nvarchar(100)");
@@ -4284,709 +2082,710 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.Property<string>("WhatsUpNumber")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ParentId");
+                    b.HasKey("Id");
 
                     b.ToTable("Parents", (string)null);
 
                     b.HasData(
                         new
                         {
-                            ParentId = 1,
+                            Id = 1,
                             Name = "أحمد علي محمد",
                             PhoneNumber = "310111",
                             WhatsUpNumber = "0531123456"
                         },
                         new
                         {
-                            ParentId = 2,
+                            Id = 2,
                             Name = "محمد عمر عبدالله",
                             PhoneNumber = "310222",
                             WhatsUpNumber = "0531135801"
                         },
                         new
                         {
-                            ParentId = 3,
+                            Id = 3,
                             Name = "يوسف خالد يوسف",
                             PhoneNumber = "310333",
                             WhatsUpNumber = "0531148146"
                         },
                         new
                         {
-                            ParentId = 4,
+                            Id = 4,
                             Name = "عبدالله سعيد إبراهيم",
                             PhoneNumber = "310444",
                             WhatsUpNumber = "0531160491"
                         },
                         new
                         {
-                            ParentId = 5,
+                            Id = 5,
                             Name = "عمر حسن إسماعيل",
                             PhoneNumber = "310555",
                             WhatsUpNumber = "0531172836"
                         },
                         new
                         {
-                            ParentId = 6,
+                            Id = 6,
                             Name = "علي حسين أحمد",
                             PhoneNumber = "310666",
                             WhatsUpNumber = "0531185181"
                         },
                         new
                         {
-                            ParentId = 7,
+                            Id = 7,
                             Name = "خالد محمود محمد",
                             PhoneNumber = "310777",
                             WhatsUpNumber = "0531197526"
                         },
                         new
                         {
-                            ParentId = 8,
+                            Id = 8,
                             Name = "سعيد سامي عمر",
                             PhoneNumber = "310888",
                             WhatsUpNumber = "0531209871"
                         },
                         new
                         {
-                            ParentId = 9,
+                            Id = 9,
                             Name = "إبراهيم أنور عبدالله",
                             PhoneNumber = "310999",
                             WhatsUpNumber = "0531222216"
                         },
                         new
                         {
-                            ParentId = 10,
+                            Id = 10,
                             Name = "إسماعيل ياسر يوسف",
                             PhoneNumber = "311110",
                             WhatsUpNumber = "0531234561"
                         },
                         new
                         {
-                            ParentId = 11,
+                            Id = 11,
                             Name = "أبو ليلى خالد إبراهيم",
                             PhoneNumber = "311221",
                             WhatsUpNumber = "0531246906"
                         },
                         new
                         {
-                            ParentId = 12,
+                            Id = 12,
                             Name = "أبو نور سعيد إسماعيل",
                             PhoneNumber = "311332",
                             WhatsUpNumber = "0531259251"
                         },
                         new
                         {
-                            ParentId = 13,
+                            Id = 13,
                             Name = "أبو هدى حسن أحمد",
                             PhoneNumber = "311443",
                             WhatsUpNumber = "0531271596"
                         },
                         new
                         {
-                            ParentId = 14,
+                            Id = 14,
                             Name = "أبو منى حسين محمد",
                             PhoneNumber = "311554",
                             WhatsUpNumber = "0531283941"
                         },
                         new
                         {
-                            ParentId = 15,
+                            Id = 15,
                             Name = "أبو سارة محمود عمر",
                             PhoneNumber = "311665",
                             WhatsUpNumber = "0531296286"
                         },
                         new
                         {
-                            ParentId = 16,
+                            Id = 16,
                             Name = "أبو ريم سامي عبدالله",
                             PhoneNumber = "311776",
                             WhatsUpNumber = "0531308631"
                         },
                         new
                         {
-                            ParentId = 17,
+                            Id = 17,
                             Name = "أبو آية أنور يوسف",
                             PhoneNumber = "311887",
                             WhatsUpNumber = "0531320976"
                         },
                         new
                         {
-                            ParentId = 18,
+                            Id = 18,
                             Name = "أبو فاطمة ياسر إبراهيم",
                             PhoneNumber = "311998",
                             WhatsUpNumber = "0531333321"
                         },
                         new
                         {
-                            ParentId = 19,
+                            Id = 19,
                             Name = "أبو زينب كريم إسماعيل",
                             PhoneNumber = "312109",
                             WhatsUpNumber = "0531345666"
                         },
                         new
                         {
-                            ParentId = 20,
+                            Id = 20,
                             Name = "أبو مريم نبيل أحمد",
                             PhoneNumber = "312220",
                             WhatsUpNumber = "0531358011"
                         },
                         new
                         {
-                            ParentId = 21,
+                            Id = 21,
                             Name = "أحمد علي محمد",
                             PhoneNumber = "312331",
                             WhatsUpNumber = "0531370356"
                         },
                         new
                         {
-                            ParentId = 22,
+                            Id = 22,
                             Name = "محمد عمر عبدالله",
                             PhoneNumber = "312442",
                             WhatsUpNumber = "0531382701"
                         },
                         new
                         {
-                            ParentId = 23,
+                            Id = 23,
                             Name = "يوسف خالد يوسف",
                             PhoneNumber = "312553",
                             WhatsUpNumber = "0531395046"
                         },
                         new
                         {
-                            ParentId = 24,
+                            Id = 24,
                             Name = "عبدالله سعيد إبراهيم",
                             PhoneNumber = "312664",
                             WhatsUpNumber = "0531407391"
                         },
                         new
                         {
-                            ParentId = 25,
+                            Id = 25,
                             Name = "عمر حسن إسماعيل",
                             PhoneNumber = "312775",
                             WhatsUpNumber = "0531419736"
                         },
                         new
                         {
-                            ParentId = 26,
+                            Id = 26,
                             Name = "علي حسين أحمد",
                             PhoneNumber = "312886",
                             WhatsUpNumber = "0531432081"
                         },
                         new
                         {
-                            ParentId = 27,
+                            Id = 27,
                             Name = "خالد محمود محمد",
                             PhoneNumber = "312997",
                             WhatsUpNumber = "0531444426"
                         },
                         new
                         {
-                            ParentId = 28,
+                            Id = 28,
                             Name = "سعيد سامي عمر",
                             PhoneNumber = "313108",
                             WhatsUpNumber = "0531456771"
                         },
                         new
                         {
-                            ParentId = 29,
+                            Id = 29,
                             Name = "إبراهيم أنور عبدالله",
                             PhoneNumber = "313219",
                             WhatsUpNumber = "0531469116"
                         },
                         new
                         {
-                            ParentId = 30,
+                            Id = 30,
                             Name = "إسماعيل ياسر يوسف",
                             PhoneNumber = "313330",
                             WhatsUpNumber = "0531481461"
                         },
                         new
                         {
-                            ParentId = 31,
+                            Id = 31,
                             Name = "أبو ليلى خالد إبراهيم",
                             PhoneNumber = "313441",
                             WhatsUpNumber = "0531493806"
                         },
                         new
                         {
-                            ParentId = 32,
+                            Id = 32,
                             Name = "أبو نور سعيد إسماعيل",
                             PhoneNumber = "313552",
                             WhatsUpNumber = "0531506151"
                         },
                         new
                         {
-                            ParentId = 33,
+                            Id = 33,
                             Name = "أبو هدى حسن أحمد",
                             PhoneNumber = "313663",
                             WhatsUpNumber = "0531518496"
                         },
                         new
                         {
-                            ParentId = 34,
+                            Id = 34,
                             Name = "أبو منى حسين محمد",
                             PhoneNumber = "313774",
                             WhatsUpNumber = "0531530841"
                         },
                         new
                         {
-                            ParentId = 35,
+                            Id = 35,
                             Name = "أبو سارة محمود عمر",
                             PhoneNumber = "313885",
                             WhatsUpNumber = "0531543186"
                         },
                         new
                         {
-                            ParentId = 36,
+                            Id = 36,
                             Name = "أبو ريم سامي عبدالله",
                             PhoneNumber = "313996",
                             WhatsUpNumber = "0531555531"
                         },
                         new
                         {
-                            ParentId = 37,
+                            Id = 37,
                             Name = "أبو آية أنور يوسف",
                             PhoneNumber = "314107",
                             WhatsUpNumber = "0531567876"
                         },
                         new
                         {
-                            ParentId = 38,
+                            Id = 38,
                             Name = "أبو فاطمة ياسر إبراهيم",
                             PhoneNumber = "314218",
                             WhatsUpNumber = "0531580221"
                         },
                         new
                         {
-                            ParentId = 39,
+                            Id = 39,
                             Name = "أبو زينب كريم إسماعيل",
                             PhoneNumber = "314329",
                             WhatsUpNumber = "0531592566"
                         },
                         new
                         {
-                            ParentId = 40,
+                            Id = 40,
                             Name = "أبو مريم نبيل أحمد",
                             PhoneNumber = "314440",
                             WhatsUpNumber = "0531604911"
                         },
                         new
                         {
-                            ParentId = 41,
+                            Id = 41,
                             Name = "أحمد علي محمد",
                             PhoneNumber = "314551",
                             WhatsUpNumber = "0531617256"
                         },
                         new
                         {
-                            ParentId = 42,
+                            Id = 42,
                             Name = "محمد عمر عبدالله",
                             PhoneNumber = "314662",
                             WhatsUpNumber = "0531629601"
                         },
                         new
                         {
-                            ParentId = 43,
+                            Id = 43,
                             Name = "يوسف خالد يوسف",
                             PhoneNumber = "314773",
                             WhatsUpNumber = "0531641946"
                         },
                         new
                         {
-                            ParentId = 44,
+                            Id = 44,
                             Name = "عبدالله سعيد إبراهيم",
                             PhoneNumber = "314884",
                             WhatsUpNumber = "0531654291"
                         },
                         new
                         {
-                            ParentId = 45,
+                            Id = 45,
                             Name = "عمر حسن إسماعيل",
                             PhoneNumber = "314995",
                             WhatsUpNumber = "0531666636"
                         },
                         new
                         {
-                            ParentId = 46,
+                            Id = 46,
                             Name = "علي حسين أحمد",
                             PhoneNumber = "315106",
                             WhatsUpNumber = "0531678981"
                         },
                         new
                         {
-                            ParentId = 47,
+                            Id = 47,
                             Name = "خالد محمود محمد",
                             PhoneNumber = "315217",
                             WhatsUpNumber = "0531691326"
                         },
                         new
                         {
-                            ParentId = 48,
+                            Id = 48,
                             Name = "سعيد سامي عمر",
                             PhoneNumber = "315328",
                             WhatsUpNumber = "0531703671"
                         },
                         new
                         {
-                            ParentId = 49,
+                            Id = 49,
                             Name = "إبراهيم أنور عبدالله",
                             PhoneNumber = "315439",
                             WhatsUpNumber = "0531716016"
                         },
                         new
                         {
-                            ParentId = 50,
+                            Id = 50,
                             Name = "إسماعيل ياسر يوسف",
                             PhoneNumber = "315550",
                             WhatsUpNumber = "0531728361"
                         },
                         new
                         {
-                            ParentId = 51,
+                            Id = 51,
                             Name = "أبو ليلى خالد إبراهيم",
                             PhoneNumber = "315661",
                             WhatsUpNumber = "0531740706"
                         },
                         new
                         {
-                            ParentId = 52,
+                            Id = 52,
                             Name = "أبو نور سعيد إسماعيل",
                             PhoneNumber = "315772",
                             WhatsUpNumber = "0531753051"
                         },
                         new
                         {
-                            ParentId = 53,
+                            Id = 53,
                             Name = "أبو هدى حسن أحمد",
                             PhoneNumber = "315883",
                             WhatsUpNumber = "0531765396"
                         },
                         new
                         {
-                            ParentId = 54,
+                            Id = 54,
                             Name = "أبو منى حسين محمد",
                             PhoneNumber = "315994",
                             WhatsUpNumber = "0531777741"
                         },
                         new
                         {
-                            ParentId = 55,
+                            Id = 55,
                             Name = "أبو سارة محمود عمر",
                             PhoneNumber = "316105",
                             WhatsUpNumber = "0531790086"
                         },
                         new
                         {
-                            ParentId = 56,
+                            Id = 56,
                             Name = "أبو ريم سامي عبدالله",
                             PhoneNumber = "316216",
                             WhatsUpNumber = "0531802431"
                         },
                         new
                         {
-                            ParentId = 57,
+                            Id = 57,
                             Name = "أبو آية أنور يوسف",
                             PhoneNumber = "316327",
                             WhatsUpNumber = "0531814776"
                         },
                         new
                         {
-                            ParentId = 58,
+                            Id = 58,
                             Name = "أبو فاطمة ياسر إبراهيم",
                             PhoneNumber = "316438",
                             WhatsUpNumber = "0531827121"
                         },
                         new
                         {
-                            ParentId = 59,
+                            Id = 59,
                             Name = "أبو زينب كريم إسماعيل",
                             PhoneNumber = "316549",
                             WhatsUpNumber = "0531839466"
                         },
                         new
                         {
-                            ParentId = 60,
+                            Id = 60,
                             Name = "أبو مريم نبيل أحمد",
                             PhoneNumber = "316660",
                             WhatsUpNumber = "0531851811"
                         },
                         new
                         {
-                            ParentId = 61,
+                            Id = 61,
                             Name = "أحمد علي محمد",
                             PhoneNumber = "316771",
                             WhatsUpNumber = "0531864156"
                         },
                         new
                         {
-                            ParentId = 62,
+                            Id = 62,
                             Name = "محمد عمر عبدالله",
                             PhoneNumber = "316882",
                             WhatsUpNumber = "0531876501"
                         },
                         new
                         {
-                            ParentId = 63,
+                            Id = 63,
                             Name = "يوسف خالد يوسف",
                             PhoneNumber = "316993",
                             WhatsUpNumber = "0531888846"
                         },
                         new
                         {
-                            ParentId = 64,
+                            Id = 64,
                             Name = "عبدالله سعيد إبراهيم",
                             PhoneNumber = "317104",
                             WhatsUpNumber = "0531901191"
                         },
                         new
                         {
-                            ParentId = 65,
+                            Id = 65,
                             Name = "عمر حسن إسماعيل",
                             PhoneNumber = "317215",
                             WhatsUpNumber = "0531913536"
                         },
                         new
                         {
-                            ParentId = 66,
+                            Id = 66,
                             Name = "علي حسين أحمد",
                             PhoneNumber = "317326",
                             WhatsUpNumber = "0531925881"
                         },
                         new
                         {
-                            ParentId = 67,
+                            Id = 67,
                             Name = "خالد محمود محمد",
                             PhoneNumber = "317437",
                             WhatsUpNumber = "0531938226"
                         },
                         new
                         {
-                            ParentId = 68,
+                            Id = 68,
                             Name = "سعيد سامي عمر",
                             PhoneNumber = "317548",
                             WhatsUpNumber = "0531950571"
                         },
                         new
                         {
-                            ParentId = 69,
+                            Id = 69,
                             Name = "إبراهيم أنور عبدالله",
                             PhoneNumber = "317659",
                             WhatsUpNumber = "0531962916"
                         },
                         new
                         {
-                            ParentId = 70,
+                            Id = 70,
                             Name = "إسماعيل ياسر يوسف",
                             PhoneNumber = "317770",
                             WhatsUpNumber = "0531975261"
                         },
                         new
                         {
-                            ParentId = 71,
+                            Id = 71,
                             Name = "أبو ليلى خالد إبراهيم",
                             PhoneNumber = "317881",
                             WhatsUpNumber = "0531987606"
                         },
                         new
                         {
-                            ParentId = 72,
+                            Id = 72,
                             Name = "أبو نور سعيد إسماعيل",
                             PhoneNumber = "317992",
                             WhatsUpNumber = "0531999951"
                         },
                         new
                         {
-                            ParentId = 73,
+                            Id = 73,
                             Name = "أبو هدى حسن أحمد",
                             PhoneNumber = "318103",
                             WhatsUpNumber = "0532012296"
                         },
                         new
                         {
-                            ParentId = 74,
+                            Id = 74,
                             Name = "أبو منى حسين محمد",
                             PhoneNumber = "318214",
                             WhatsUpNumber = "0532024641"
                         },
                         new
                         {
-                            ParentId = 75,
+                            Id = 75,
                             Name = "أبو سارة محمود عمر",
                             PhoneNumber = "318325",
                             WhatsUpNumber = "0532036986"
                         },
                         new
                         {
-                            ParentId = 76,
+                            Id = 76,
                             Name = "أبو ريم سامي عبدالله",
                             PhoneNumber = "318436",
                             WhatsUpNumber = "0532049331"
                         },
                         new
                         {
-                            ParentId = 77,
+                            Id = 77,
                             Name = "أبو آية أنور يوسف",
                             PhoneNumber = "318547",
                             WhatsUpNumber = "0532061676"
                         },
                         new
                         {
-                            ParentId = 78,
+                            Id = 78,
                             Name = "أبو فاطمة ياسر إبراهيم",
                             PhoneNumber = "318658",
                             WhatsUpNumber = "0532074021"
                         },
                         new
                         {
-                            ParentId = 79,
+                            Id = 79,
                             Name = "أبو زينب كريم إسماعيل",
                             PhoneNumber = "318769",
                             WhatsUpNumber = "0532086366"
                         },
                         new
                         {
-                            ParentId = 80,
+                            Id = 80,
                             Name = "أبو مريم نبيل أحمد",
                             PhoneNumber = "318880",
                             WhatsUpNumber = "0532098711"
                         },
                         new
                         {
-                            ParentId = 81,
+                            Id = 81,
                             Name = "أحمد علي محمد",
                             PhoneNumber = "318991",
                             WhatsUpNumber = "0532111056"
                         },
                         new
                         {
-                            ParentId = 82,
+                            Id = 82,
                             Name = "محمد عمر عبدالله",
                             PhoneNumber = "319102",
                             WhatsUpNumber = "0532123401"
                         },
                         new
                         {
-                            ParentId = 83,
+                            Id = 83,
                             Name = "يوسف خالد يوسف",
                             PhoneNumber = "319213",
                             WhatsUpNumber = "0532135746"
                         },
                         new
                         {
-                            ParentId = 84,
+                            Id = 84,
                             Name = "عبدالله سعيد إبراهيم",
                             PhoneNumber = "319324",
                             WhatsUpNumber = "0532148091"
                         },
                         new
                         {
-                            ParentId = 85,
+                            Id = 85,
                             Name = "عمر حسن إسماعيل",
                             PhoneNumber = "319435",
                             WhatsUpNumber = "0532160436"
                         },
                         new
                         {
-                            ParentId = 86,
+                            Id = 86,
                             Name = "علي حسين أحمد",
                             PhoneNumber = "319546",
                             WhatsUpNumber = "0532172781"
                         },
                         new
                         {
-                            ParentId = 87,
+                            Id = 87,
                             Name = "خالد محمود محمد",
                             PhoneNumber = "319657",
                             WhatsUpNumber = "0532185126"
                         },
                         new
                         {
-                            ParentId = 88,
+                            Id = 88,
                             Name = "سعيد سامي عمر",
                             PhoneNumber = "319768",
                             WhatsUpNumber = "0532197471"
                         },
                         new
                         {
-                            ParentId = 89,
+                            Id = 89,
                             Name = "إبراهيم أنور عبدالله",
                             PhoneNumber = "319879",
                             WhatsUpNumber = "0532209816"
                         },
                         new
                         {
-                            ParentId = 90,
+                            Id = 90,
                             Name = "إسماعيل ياسر يوسف",
                             PhoneNumber = "319990",
                             WhatsUpNumber = "0532222161"
                         },
                         new
                         {
-                            ParentId = 91,
+                            Id = 91,
                             Name = "أبو ليلى خالد إبراهيم",
                             PhoneNumber = "320101",
                             WhatsUpNumber = "0532234506"
                         },
                         new
                         {
-                            ParentId = 92,
+                            Id = 92,
                             Name = "أبو نور سعيد إسماعيل",
                             PhoneNumber = "320212",
                             WhatsUpNumber = "0532246851"
                         },
                         new
                         {
-                            ParentId = 93,
+                            Id = 93,
                             Name = "أبو هدى حسن أحمد",
                             PhoneNumber = "320323",
                             WhatsUpNumber = "0532259196"
                         },
                         new
                         {
-                            ParentId = 94,
+                            Id = 94,
                             Name = "أبو منى حسين محمد",
                             PhoneNumber = "320434",
                             WhatsUpNumber = "0532271541"
                         },
                         new
                         {
-                            ParentId = 95,
+                            Id = 95,
                             Name = "أبو سارة محمود عمر",
                             PhoneNumber = "320545",
                             WhatsUpNumber = "0532283886"
                         },
                         new
                         {
-                            ParentId = 96,
+                            Id = 96,
                             Name = "أبو ريم سامي عبدالله",
                             PhoneNumber = "320656",
                             WhatsUpNumber = "0532296231"
                         },
                         new
                         {
-                            ParentId = 97,
+                            Id = 97,
                             Name = "أبو آية أنور يوسف",
                             PhoneNumber = "320767",
                             WhatsUpNumber = "0532308576"
                         },
                         new
                         {
-                            ParentId = 98,
+                            Id = 98,
                             Name = "أبو فاطمة ياسر إبراهيم",
                             PhoneNumber = "320878",
                             WhatsUpNumber = "0532320921"
                         },
                         new
                         {
-                            ParentId = 99,
+                            Id = 99,
                             Name = "أبو زينب كريم إسماعيل",
                             PhoneNumber = "320989",
                             WhatsUpNumber = "0532333266"
                         },
                         new
                         {
-                            ParentId = 100,
+                            Id = 100,
                             Name = "أبو مريم نبيل أحمد",
                             PhoneNumber = "321100",
                             WhatsUpNumber = "0532345611"
@@ -4995,25 +2794,22 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.PathHalaqaRelationship", b =>
                 {
-                    b.Property<int>("PathHalaqaId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("PathHalaqaID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PathHalaqaId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("HalaqaId")
-                        .HasColumnType("int")
-                        .HasColumnName("HalaqaID");
+                        .HasColumnType("int");
 
                     b.Property<int>("MemorizationPathPathId")
                         .HasColumnType("int");
 
                     b.Property<int>("PathId")
-                        .HasColumnType("int")
-                        .HasColumnName("PathID");
+                        .HasColumnType("int");
 
-                    b.HasKey("PathHalaqaId");
+                    b.HasKey("Id");
 
                     b.HasIndex(new[] { "HalaqaId" }, "IX_Path_Halaqa_Relationship_HalaqaID");
 
@@ -5024,70 +2820,70 @@ namespace Ratel_Api.Migrations
                     b.HasData(
                         new
                         {
-                            PathHalaqaId = 1,
+                            Id = 1,
                             HalaqaId = 1,
                             MemorizationPathPathId = 1,
                             PathId = 1
                         },
                         new
                         {
-                            PathHalaqaId = 2,
+                            Id = 2,
                             HalaqaId = 2,
                             MemorizationPathPathId = 2,
                             PathId = 2
                         },
                         new
                         {
-                            PathHalaqaId = 3,
+                            Id = 3,
                             HalaqaId = 3,
                             MemorizationPathPathId = 3,
                             PathId = 3
                         },
                         new
                         {
-                            PathHalaqaId = 4,
+                            Id = 4,
                             HalaqaId = 4,
                             MemorizationPathPathId = 4,
                             PathId = 4
                         },
                         new
                         {
-                            PathHalaqaId = 5,
+                            Id = 5,
                             HalaqaId = 5,
                             MemorizationPathPathId = 5,
                             PathId = 5
                         },
                         new
                         {
-                            PathHalaqaId = 6,
+                            Id = 6,
                             HalaqaId = 6,
                             MemorizationPathPathId = 1,
                             PathId = 1
                         },
                         new
                         {
-                            PathHalaqaId = 7,
+                            Id = 7,
                             HalaqaId = 7,
                             MemorizationPathPathId = 2,
                             PathId = 2
                         },
                         new
                         {
-                            PathHalaqaId = 8,
+                            Id = 8,
                             HalaqaId = 8,
                             MemorizationPathPathId = 3,
                             PathId = 3
                         },
                         new
                         {
-                            PathHalaqaId = 9,
+                            Id = 9,
                             HalaqaId = 9,
                             MemorizationPathPathId = 4,
                             PathId = 4
                         },
                         new
                         {
-                            PathHalaqaId = 10,
+                            Id = 10,
                             HalaqaId = 10,
                             MemorizationPathPathId = 5,
                             PathId = 5
@@ -5096,11 +2892,11 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Person", b =>
                 {
-                    b.Property<int>("PersonId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PersonId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -5118,14 +2914,14 @@ namespace Ratel_Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("PersonId");
+                    b.HasKey("Id");
 
                     b.ToTable("People");
 
                     b.HasData(
                         new
                         {
-                            PersonId = 1,
+                            Id = 1,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2005, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد محمد",
@@ -5133,7 +2929,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 2,
+                            Id = 2,
                             Address = "تعز",
                             BirthDate = new DateTime(2004, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم علي",
@@ -5141,7 +2937,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 3,
+                            Id = 3,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد خالد",
@@ -5149,7 +2945,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 4,
+                            Id = 4,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سعيد",
@@ -5157,7 +2953,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 5,
+                            Id = 5,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد سالم",
@@ -5165,7 +2961,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 6,
+                            Id = 6,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبدالله علي",
@@ -5173,7 +2969,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 7,
+                            Id = 7,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سعيد",
@@ -5181,7 +2977,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 8,
+                            Id = 8,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 4, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد محمد",
@@ -5189,7 +2985,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 9,
+                            Id = 9,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم خالد",
@@ -5197,7 +2993,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 10,
+                            Id = 10,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سعيد",
@@ -5205,7 +3001,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 11,
+                            Id = 11,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبدالرحمن علي",
@@ -5213,7 +3009,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 12,
+                            Id = 12,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 3, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان محمد",
@@ -5221,7 +3017,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 13,
+                            Id = 13,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد خالد",
@@ -5229,7 +3025,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 14,
+                            Id = 14,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 10, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الله",
@@ -5237,7 +3033,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 15,
+                            Id = 15,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد علي",
@@ -5245,7 +3041,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 16,
+                            Id = 16,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم محمد",
@@ -5253,7 +3049,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 17,
+                            Id = 17,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد عبد الله",
@@ -5261,7 +3057,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 18,
+                            Id = 18,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سعيد",
@@ -5269,7 +3065,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 19,
+                            Id = 19,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 11, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد علي",
@@ -5277,7 +3073,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 20,
+                            Id = 20,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد خالد",
@@ -5285,7 +3081,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 21,
+                            Id = 21,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 4, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبدالله سالم",
@@ -5293,7 +3089,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 22,
+                            Id = 22,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان علي",
@@ -5301,7 +3097,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 23,
+                            Id = 23,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد محمد",
@@ -5309,7 +3105,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 24,
+                            Id = 24,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 7, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5317,7 +3113,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 25,
+                            Id = 25,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سعيد",
@@ -5325,7 +3121,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 26,
+                            Id = 26,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الله",
@@ -5333,7 +3129,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 27,
+                            Id = 27,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 2, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سالم",
@@ -5341,7 +3137,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 28,
+                            Id = 28,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 5, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سلمان",
@@ -5349,7 +3145,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 29,
+                            Id = 29,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5357,7 +3153,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 30,
+                            Id = 30,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الرحمن",
@@ -5365,7 +3161,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 31,
+                            Id = 31,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبد الرحمن خالد",
@@ -5373,7 +3169,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 32,
+                            Id = 32,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان سعيد",
@@ -5381,7 +3177,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 33,
+                            Id = 33,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5389,7 +3185,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 34,
+                            Id = 34,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الرحمن",
@@ -5397,7 +3193,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 35,
+                            Id = 35,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سلمان",
@@ -5405,7 +3201,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 36,
+                            Id = 36,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الرحمن",
@@ -5413,7 +3209,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 37,
+                            Id = 37,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد خالد",
@@ -5421,7 +3217,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 38,
+                            Id = 38,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 2, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5429,7 +3225,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 39,
+                            Id = 39,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد سلمان",
@@ -5437,7 +3233,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 40,
+                            Id = 40,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 7, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الله",
@@ -5445,7 +3241,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 41,
+                            Id = 41,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم محمد",
@@ -5453,7 +3249,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 42,
+                            Id = 42,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 5, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سعيد",
@@ -5461,7 +3257,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 43,
+                            Id = 43,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 3, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سلمان",
@@ -5469,7 +3265,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 44,
+                            Id = 44,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 7, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5477,7 +3273,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 45,
+                            Id = 45,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد خالد",
@@ -5485,7 +3281,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 46,
+                            Id = 46,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبدالله محمد",
@@ -5493,7 +3289,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 47,
+                            Id = 47,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 2, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان سعيد",
@@ -5501,7 +3297,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 48,
+                            Id = 48,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد خالد",
@@ -5509,7 +3305,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 49,
+                            Id = 49,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5517,7 +3313,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 50,
+                            Id = 50,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سعيد",
@@ -5525,7 +3321,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 51,
+                            Id = 51,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 12, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الله",
@@ -5533,7 +3329,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 52,
+                            Id = 52,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 3, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سلمان",
@@ -5541,7 +3337,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 53,
+                            Id = 53,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 5, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سعيد",
@@ -5549,7 +3345,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 54,
+                            Id = 54,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 8, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5557,7 +3353,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 55,
+                            Id = 55,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 7, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الرحمن",
@@ -5565,7 +3361,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 56,
+                            Id = 56,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 9, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبد الرحمن خالد",
@@ -5573,7 +3369,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 57,
+                            Id = 57,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان سعيد",
@@ -5581,7 +3377,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 58,
+                            Id = 58,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5589,7 +3385,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 59,
+                            Id = 59,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 10, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الرحمن",
@@ -5597,7 +3393,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 60,
+                            Id = 60,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سلمان",
@@ -5605,7 +3401,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 61,
+                            Id = 61,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الرحمن",
@@ -5613,7 +3409,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 62,
+                            Id = 62,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد خالد",
@@ -5621,7 +3417,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 63,
+                            Id = 63,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5629,7 +3425,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 64,
+                            Id = 64,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 5, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد سلمان",
@@ -5637,7 +3433,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 65,
+                            Id = 65,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 9, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الله",
@@ -5645,7 +3441,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 66,
+                            Id = 66,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبد الله سالم",
@@ -5653,7 +3449,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 67,
+                            Id = 67,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان محمد",
@@ -5661,7 +3457,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 68,
+                            Id = 68,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد خالد",
@@ -5669,7 +3465,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 69,
+                            Id = 69,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 7, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الله",
@@ -5677,7 +3473,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 70,
+                            Id = 70,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 8, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد علي",
@@ -5685,7 +3481,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 71,
+                            Id = 71,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 4, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم محمد",
@@ -5693,7 +3489,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 72,
+                            Id = 72,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سعيد",
@@ -5701,7 +3497,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 73,
+                            Id = 73,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 2, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سلمان",
@@ -5709,7 +3505,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 74,
+                            Id = 74,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 9, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5717,7 +3513,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 75,
+                            Id = 75,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد خالد",
@@ -5725,7 +3521,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 76,
+                            Id = 76,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 1, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبدالله محمد",
@@ -5733,7 +3529,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 77,
+                            Id = 77,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 6, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان سعيد",
@@ -5741,7 +3537,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 78,
+                            Id = 78,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 3, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد خالد",
@@ -5749,7 +3545,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 79,
+                            Id = 79,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 10, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5757,7 +3553,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 80,
+                            Id = 80,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سعيد",
@@ -5765,7 +3561,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 81,
+                            Id = 81,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 8, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الله",
@@ -5773,7 +3569,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 82,
+                            Id = 82,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد سلمان",
@@ -5781,7 +3577,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 83,
+                            Id = 83,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد سعيد",
@@ -5789,7 +3585,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 84,
+                            Id = 84,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5797,7 +3593,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 85,
+                            Id = 85,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الرحمن",
@@ -5805,7 +3601,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 86,
+                            Id = 86,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 3, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبد الرحمن خالد",
@@ -5813,7 +3609,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 87,
+                            Id = 87,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان سعيد",
@@ -5821,7 +3617,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 88,
+                            Id = 88,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد أحمد",
@@ -5829,7 +3625,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 89,
+                            Id = 89,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الرحمن",
@@ -5837,7 +3633,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 90,
+                            Id = 90,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 8, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد سلمان",
@@ -5845,7 +3641,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 91,
+                            Id = 91,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سالم عبد الرحمن",
@@ -5853,7 +3649,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 92,
+                            Id = 92,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "محمد خالد",
@@ -5861,7 +3657,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 93,
+                            Id = 93,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 2, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد أحمد",
@@ -5869,7 +3665,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 94,
+                            Id = 94,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 5, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد سلمان",
@@ -5877,7 +3673,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 95,
+                            Id = 95,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 7, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد عبد الله",
@@ -5885,7 +3681,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 96,
+                            Id = 96,
                             Address = "صنعاء",
                             BirthDate = new DateTime(2004, 9, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "عبد الله سالم",
@@ -5893,7 +3689,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 97,
+                            Id = 97,
                             Address = "تعز",
                             BirthDate = new DateTime(2005, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سلمان محمد",
@@ -5901,7 +3697,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 98,
+                            Id = 98,
                             Address = "عدن",
                             BirthDate = new DateTime(2006, 3, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "سعيد خالد",
@@ -5909,7 +3705,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 99,
+                            Id = 99,
                             Address = "إب",
                             BirthDate = new DateTime(2005, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "خالد عبد الله",
@@ -5917,7 +3713,7 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            PersonId = 100,
+                            Id = 100,
                             Address = "الحديدة",
                             BirthDate = new DateTime(2003, 6, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "أحمد علي",
@@ -5927,14 +3723,15 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>
                 {
-                    b.Property<int>("StudentID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
-                        .HasColumnName("StudentID");
+                        .HasColumnName("Id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("BeginOfMemorize")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -5942,6 +3739,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CurrentEducationalLevel")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -5949,6 +3747,7 @@ namespace Ratel_Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("EducationalQualification")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -5957,36 +3756,37 @@ namespace Ratel_Api.Migrations
                         .HasColumnName("HalaqaID");
 
                     b.Property<string>("MemorizationQuorum")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int?>("ParentId")
+                    b.Property<int>("ParentId")
                         .HasColumnType("int")
                         .HasColumnName("ParentID");
 
-                    b.Property<int?>("PersonId")
+                    b.Property<int>("PersonId")
                         .HasColumnType("int");
 
                     b.Property<string>("StudentName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("StudentID");
+                    b.HasKey("Id");
 
                     b.HasIndex("PersonId");
 
-                    b.HasIndex(new[] { "HalaqaId" }, "IX_Student_HalaqaID");
+                    b.HasIndex(new[] { "HalaqaId" }, "IX_Student_HalaqaId");
 
-                    b.HasIndex(new[] { "ParentId" }, "IX_Student_ParentID");
+                    b.HasIndex(new[] { "ParentId" }, "IX_Student_ParentId");
 
                     b.ToTable("Student", (string)null);
 
                     b.HasData(
                         new
                         {
-                            StudentID = 1,
+                            Id = 1,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(6493),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6378),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -5998,9 +3798,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 2,
+                            Id = 2,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7002),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6825),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -6012,9 +3812,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 3,
+                            Id = 3,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7019),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6840),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -6026,9 +3826,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 4,
+                            Id = 4,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7025),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6845),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -6040,9 +3840,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 5,
+                            Id = 5,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7030),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6849),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -6054,9 +3854,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 6,
+                            Id = 6,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7034),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6904),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -6068,9 +3868,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 7,
+                            Id = 7,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7039),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6909),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -6082,9 +3882,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 8,
+                            Id = 8,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7084),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6913),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -6096,9 +3896,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 9,
+                            Id = 9,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7090),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6917),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -6110,9 +3910,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 10,
+                            Id = 10,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7094),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6921),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -6124,9 +3924,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 11,
+                            Id = 11,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7116),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6925),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -6138,9 +3938,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 12,
+                            Id = 12,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7120),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6930),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -6152,9 +3952,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 13,
+                            Id = 13,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7125),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6934),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -6166,9 +3966,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 14,
+                            Id = 14,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7129),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6938),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -6180,9 +3980,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 15,
+                            Id = 15,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7134),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6942),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -6194,9 +3994,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 16,
+                            Id = 16,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7138),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6947),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -6208,9 +4008,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 17,
+                            Id = 17,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7147),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6951),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -6222,9 +4022,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 18,
+                            Id = 18,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7174),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6975),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -6236,9 +4036,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 19,
+                            Id = 19,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7178),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6980),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -6250,9 +4050,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 20,
+                            Id = 20,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7183),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6984),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -6264,9 +4064,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 21,
+                            Id = 21,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7187),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6988),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -6278,9 +4078,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 22,
+                            Id = 22,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7192),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6992),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -6292,9 +4092,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 23,
+                            Id = 23,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7197),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(6997),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -6306,9 +4106,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 24,
+                            Id = 24,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7201),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7001),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -6320,9 +4120,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 25,
+                            Id = 25,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7206),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7005),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -6334,9 +4134,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 26,
+                            Id = 26,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7210),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7009),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -6348,9 +4148,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 27,
+                            Id = 27,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7218),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7013),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -6362,9 +4162,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 28,
+                            Id = 28,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7244),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7017),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -6376,9 +4176,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 29,
+                            Id = 29,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7248),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7041),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -6390,9 +4190,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 30,
+                            Id = 30,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7253),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7045),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -6404,9 +4204,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 31,
+                            Id = 31,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7257),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7049),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -6418,9 +4218,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 32,
+                            Id = 32,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7262),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7053),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -6432,9 +4232,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 33,
+                            Id = 33,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7266),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7057),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -6446,9 +4246,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 34,
+                            Id = 34,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7271),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7062),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -6460,9 +4260,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 35,
+                            Id = 35,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7275),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7066),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -6474,9 +4274,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 36,
+                            Id = 36,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7280),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7070),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -6488,9 +4288,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 37,
+                            Id = 37,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7284),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7084),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -6502,9 +4302,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 38,
+                            Id = 38,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7309),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7088),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -6516,9 +4316,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 39,
+                            Id = 39,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7314),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7092),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -6530,9 +4330,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 40,
+                            Id = 40,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7318),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7096),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -6544,9 +4344,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 41,
+                            Id = 41,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7322),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7118),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -6558,9 +4358,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 42,
+                            Id = 42,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7327),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7122),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -6572,9 +4372,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 43,
+                            Id = 43,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7331),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7126),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -6586,9 +4386,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 44,
+                            Id = 44,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7336),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7130),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -6600,9 +4400,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 45,
+                            Id = 45,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7340),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7134),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -6614,9 +4414,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 46,
+                            Id = 46,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7344),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7138),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -6628,9 +4428,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 47,
+                            Id = 47,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7349),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7143),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -6642,9 +4442,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 48,
+                            Id = 48,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7353),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7147),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -6656,9 +4456,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 49,
+                            Id = 49,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7385),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7162),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -6670,9 +4470,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 50,
+                            Id = 50,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7389),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7166),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -6684,9 +4484,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 51,
+                            Id = 51,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7393),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7170),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -6698,9 +4498,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 52,
+                            Id = 52,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7398),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7174),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -6712,9 +4512,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 53,
+                            Id = 53,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7402),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7197),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -6726,9 +4526,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 54,
+                            Id = 54,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7407),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7201),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -6740,9 +4540,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 55,
+                            Id = 55,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7412),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7206),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -6754,9 +4554,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 56,
+                            Id = 56,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7416),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7210),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -6768,9 +4568,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 57,
+                            Id = 57,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7421),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7214),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -6782,9 +4582,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 58,
+                            Id = 58,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7425),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7218),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -6796,9 +4596,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 59,
+                            Id = 59,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7452),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7222),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -6810,9 +4610,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 60,
+                            Id = 60,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7457),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7226),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -6824,9 +4624,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 61,
+                            Id = 61,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7462),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7230),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -6838,9 +4638,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 62,
+                            Id = 62,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7466),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7241),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -6852,9 +4652,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 63,
+                            Id = 63,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7471),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7259),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -6866,9 +4666,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 64,
+                            Id = 64,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7475),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7263),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -6880,9 +4680,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 65,
+                            Id = 65,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7488),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7285),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -6894,9 +4694,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 66,
+                            Id = 66,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7493),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7290),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -6908,9 +4708,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 67,
+                            Id = 67,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7497),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7294),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -6922,9 +4722,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 68,
+                            Id = 68,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7502),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7298),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -6936,9 +4736,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 69,
+                            Id = 69,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7530),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7302),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -6950,9 +4750,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 70,
+                            Id = 70,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7535),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7306),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -6964,9 +4764,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 71,
+                            Id = 71,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7539),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7320),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -6978,9 +4778,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 72,
+                            Id = 72,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7544),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7324),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -6992,9 +4792,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 73,
+                            Id = 73,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7548),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7328),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -7006,9 +4806,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 74,
+                            Id = 74,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7553),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7332),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -7020,9 +4820,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 75,
+                            Id = 75,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7557),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7336),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -7034,9 +4834,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 76,
+                            Id = 76,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7562),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7341),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -7048,9 +4848,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 77,
+                            Id = 77,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7566),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7364),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -7062,9 +4862,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 78,
+                            Id = 78,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7571),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7368),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -7076,9 +4876,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 79,
+                            Id = 79,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7595),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7372),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -7090,9 +4890,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 80,
+                            Id = 80,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7600),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7376),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -7104,9 +4904,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 81,
+                            Id = 81,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7606),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7380),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -7118,9 +4918,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 82,
+                            Id = 82,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7610),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7384),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -7132,9 +4932,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 83,
+                            Id = 83,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7615),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7388),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -7146,9 +4946,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 84,
+                            Id = 84,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7619),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7392),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -7160,9 +4960,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 85,
+                            Id = 85,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7624),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7396),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -7174,9 +4974,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 86,
+                            Id = 86,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7628),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7400),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -7188,9 +4988,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 87,
+                            Id = 87,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7632),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7404),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -7202,9 +5002,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 88,
+                            Id = 88,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7637),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7408),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -7216,9 +5016,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 89,
+                            Id = 89,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7806),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7431),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -7230,9 +5030,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 90,
+                            Id = 90,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7812),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7435),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -7244,9 +5044,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 91,
+                            Id = 91,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7817),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7439),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -7258,9 +5058,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 92,
+                            Id = 92,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7822),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7443),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -7272,9 +5072,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 93,
+                            Id = 93,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7827),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7447),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -7286,9 +5086,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 94,
+                            Id = 94,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7831),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7451),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -7300,9 +5100,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 95,
+                            Id = 95,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7836),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7455),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -7314,9 +5114,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 96,
+                            Id = 96,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7842),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7459),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -7328,9 +5128,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 97,
+                            Id = 97,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7847),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7463),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -7342,9 +5142,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 98,
+                            Id = 98,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7851),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7467),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -7356,9 +5156,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 99,
+                            Id = 99,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7856),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7471),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -7370,9 +5170,9 @@ namespace Ratel_Api.Migrations
                         },
                         new
                         {
-                            StudentID = 100,
+                            Id = 100,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 8, 9, 9, 24, 41, DateTimeKind.Local).AddTicks(7861),
+                            CreatedAt = new DateTime(2025, 11, 18, 21, 39, 27, 258, DateTimeKind.Local).AddTicks(7476),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -7386,11 +5186,11 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.StudentAttendance", b =>
                 {
-                    b.Property<int>("StudentAttendanceId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentAttendanceId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AttendanceStatus")
                         .HasColumnType("int");
@@ -7410,7 +5210,7 @@ namespace Ratel_Api.Migrations
                     b.Property<DateOnly>("date")
                         .HasColumnType("date");
 
-                    b.HasKey("StudentAttendanceId");
+                    b.HasKey("Id");
 
                     b.HasIndex("StudentId");
 
@@ -7423,814 +5223,813 @@ namespace Ratel_Api.Migrations
                     b.HasData(
                         new
                         {
-                            StudentAttendanceId = 1,
+                            Id = 1,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            HalaqaId = 7,
                             StudentId = 1,
+                            date = new DateOnly(2025, 11, 17)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 2,
+                            date = new DateOnly(2025, 11, 16)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 3,
+                            date = new DateOnly(2025, 11, 15)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
+                            StudentId = 4,
+                            date = new DateOnly(2025, 11, 14)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
+                            StudentId = 5,
+                            date = new DateOnly(2025, 11, 13)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 6,
+                            date = new DateOnly(2025, 11, 12)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 7,
+                            date = new DateOnly(2025, 11, 11)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 8,
+                            date = new DateOnly(2025, 11, 10)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 9,
+                            date = new DateOnly(2025, 11, 9)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 10,
+                            date = new DateOnly(2025, 11, 8)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 11,
                             date = new DateOnly(2025, 11, 7)
                         },
                         new
                         {
-                            StudentAttendanceId = 2,
+                            Id = 12,
                             AttendanceStatus = 1,
-                            HalaqaId = 3,
-                            StudentId = 2,
+                            HalaqaId = 4,
+                            StudentId = 12,
                             date = new DateOnly(2025, 11, 6)
                         },
                         new
                         {
-                            StudentAttendanceId = 3,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
-                            StudentId = 3,
+                            Id = 13,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
+                            StudentId = 13,
                             date = new DateOnly(2025, 11, 5)
                         },
                         new
                         {
-                            StudentAttendanceId = 4,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
-                            StudentId = 4,
+                            Id = 14,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 14,
                             date = new DateOnly(2025, 11, 4)
                         },
                         new
                         {
-                            StudentAttendanceId = 5,
+                            Id = 15,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 5,
+                            HalaqaId = 2,
+                            StudentId = 15,
                             date = new DateOnly(2025, 11, 3)
                         },
                         new
                         {
-                            StudentAttendanceId = 6,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
-                            StudentId = 6,
+                            Id = 16,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 16,
                             date = new DateOnly(2025, 11, 2)
                         },
                         new
                         {
-                            StudentAttendanceId = 7,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 7,
+                            Id = 17,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 17,
                             date = new DateOnly(2025, 11, 1)
                         },
                         new
                         {
-                            StudentAttendanceId = 8,
-                            AttendanceStatus = 2,
+                            Id = 18,
+                            AttendanceStatus = 1,
                             HalaqaId = 3,
-                            StudentId = 8,
+                            StudentId = 18,
                             date = new DateOnly(2025, 10, 31)
                         },
                         new
                         {
-                            StudentAttendanceId = 9,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 9,
+                            Id = 19,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 19,
                             date = new DateOnly(2025, 10, 30)
                         },
                         new
                         {
-                            StudentAttendanceId = 10,
+                            Id = 20,
                             AttendanceStatus = 3,
-                            HalaqaId = 6,
-                            StudentId = 10,
+                            HalaqaId = 4,
+                            StudentId = 20,
                             date = new DateOnly(2025, 10, 29)
                         },
                         new
                         {
-                            StudentAttendanceId = 11,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
-                            StudentId = 11,
+                            Id = 21,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 21,
                             date = new DateOnly(2025, 10, 28)
                         },
                         new
                         {
-                            StudentAttendanceId = 12,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
-                            StudentId = 12,
+                            Id = 22,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 22,
                             date = new DateOnly(2025, 10, 27)
                         },
                         new
                         {
-                            StudentAttendanceId = 13,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 13,
+                            Id = 23,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 23,
                             date = new DateOnly(2025, 10, 26)
                         },
                         new
                         {
-                            StudentAttendanceId = 14,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 14,
+                            Id = 24,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 24,
                             date = new DateOnly(2025, 10, 25)
                         },
                         new
                         {
-                            StudentAttendanceId = 15,
+                            Id = 25,
                             AttendanceStatus = 1,
                             HalaqaId = 8,
-                            StudentId = 15,
+                            StudentId = 25,
                             date = new DateOnly(2025, 10, 24)
                         },
                         new
                         {
-                            StudentAttendanceId = 16,
-                            AttendanceStatus = 1,
+                            Id = 26,
+                            AttendanceStatus = 2,
                             HalaqaId = 2,
-                            StudentId = 16,
+                            StudentId = 26,
                             date = new DateOnly(2025, 10, 23)
                         },
                         new
                         {
-                            StudentAttendanceId = 17,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
-                            StudentId = 17,
+                            Id = 27,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 27,
                             date = new DateOnly(2025, 10, 22)
                         },
                         new
                         {
-                            StudentAttendanceId = 18,
-                            AttendanceStatus = 3,
+                            Id = 28,
+                            AttendanceStatus = 2,
                             HalaqaId = 8,
-                            StudentId = 18,
+                            StudentId = 28,
                             date = new DateOnly(2025, 10, 21)
                         },
                         new
                         {
-                            StudentAttendanceId = 19,
+                            Id = 29,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
-                            StudentId = 19,
+                            HalaqaId = 8,
+                            StudentId = 29,
                             date = new DateOnly(2025, 10, 20)
                         },
                         new
                         {
-                            StudentAttendanceId = 20,
+                            Id = 30,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
-                            StudentId = 20,
+                            HalaqaId = 9,
+                            StudentId = 30,
                             date = new DateOnly(2025, 10, 19)
                         },
                         new
                         {
-                            StudentAttendanceId = 21,
+                            Id = 31,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
-                            StudentId = 21,
+                            HalaqaId = 3,
+                            StudentId = 31,
                             date = new DateOnly(2025, 10, 18)
                         },
                         new
                         {
-                            StudentAttendanceId = 22,
+                            Id = 32,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 22,
+                            HalaqaId = 6,
+                            StudentId = 32,
                             date = new DateOnly(2025, 10, 17)
                         },
                         new
                         {
-                            StudentAttendanceId = 23,
+                            Id = 33,
                             AttendanceStatus = 3,
                             HalaqaId = 9,
-                            StudentId = 23,
+                            StudentId = 33,
                             date = new DateOnly(2025, 10, 16)
                         },
                         new
                         {
-                            StudentAttendanceId = 24,
+                            Id = 34,
                             AttendanceStatus = 1,
                             HalaqaId = 4,
-                            StudentId = 24,
+                            StudentId = 34,
                             date = new DateOnly(2025, 10, 15)
                         },
                         new
                         {
-                            StudentAttendanceId = 25,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
-                            StudentId = 25,
+                            Id = 35,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 35,
                             date = new DateOnly(2025, 10, 14)
                         },
                         new
                         {
-                            StudentAttendanceId = 26,
-                            AttendanceStatus = 2,
+                            Id = 36,
+                            AttendanceStatus = 1,
                             HalaqaId = 3,
-                            StudentId = 26,
+                            StudentId = 36,
                             date = new DateOnly(2025, 10, 13)
                         },
                         new
                         {
-                            StudentAttendanceId = 27,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
-                            StudentId = 27,
+                            Id = 37,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 37,
                             date = new DateOnly(2025, 10, 12)
                         },
                         new
                         {
-                            StudentAttendanceId = 28,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
-                            StudentId = 28,
+                            Id = 38,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 38,
                             date = new DateOnly(2025, 10, 11)
                         },
                         new
                         {
-                            StudentAttendanceId = 29,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
-                            StudentId = 29,
+                            Id = 39,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 39,
                             date = new DateOnly(2025, 10, 10)
                         },
                         new
                         {
-                            StudentAttendanceId = 30,
-                            AttendanceStatus = 3,
-                            HalaqaId = 10,
-                            StudentId = 30,
+                            Id = 40,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
+                            StudentId = 40,
                             date = new DateOnly(2025, 10, 9)
                         },
                         new
                         {
-                            StudentAttendanceId = 31,
+                            Id = 41,
                             AttendanceStatus = 2,
-                            HalaqaId = 2,
-                            StudentId = 31,
+                            HalaqaId = 6,
+                            StudentId = 41,
                             date = new DateOnly(2025, 10, 8)
                         },
                         new
                         {
-                            StudentAttendanceId = 32,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
-                            StudentId = 32,
+                            Id = 42,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 42,
                             date = new DateOnly(2025, 10, 7)
                         },
                         new
                         {
-                            StudentAttendanceId = 33,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
-                            StudentId = 33,
+                            Id = 43,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 43,
                             date = new DateOnly(2025, 10, 6)
                         },
                         new
                         {
-                            StudentAttendanceId = 34,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
-                            StudentId = 34,
+                            Id = 44,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 44,
                             date = new DateOnly(2025, 10, 5)
                         },
                         new
                         {
-                            StudentAttendanceId = 35,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
-                            StudentId = 35,
+                            Id = 45,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
+                            StudentId = 45,
                             date = new DateOnly(2025, 10, 4)
                         },
                         new
                         {
-                            StudentAttendanceId = 36,
+                            Id = 46,
                             AttendanceStatus = 1,
                             HalaqaId = 5,
-                            StudentId = 36,
+                            StudentId = 46,
                             date = new DateOnly(2025, 10, 3)
                         },
                         new
                         {
-                            StudentAttendanceId = 37,
+                            Id = 47,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
-                            StudentId = 37,
+                            HalaqaId = 8,
+                            StudentId = 47,
                             date = new DateOnly(2025, 10, 2)
                         },
                         new
                         {
-                            StudentAttendanceId = 38,
+                            Id = 48,
                             AttendanceStatus = 2,
-                            HalaqaId = 1,
-                            StudentId = 38,
+                            HalaqaId = 6,
+                            StudentId = 48,
                             date = new DateOnly(2025, 10, 1)
                         },
                         new
                         {
-                            StudentAttendanceId = 39,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
-                            StudentId = 39,
+                            Id = 49,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
+                            StudentId = 49,
                             date = new DateOnly(2025, 9, 30)
                         },
                         new
                         {
-                            StudentAttendanceId = 40,
-                            AttendanceStatus = 3,
-                            HalaqaId = 4,
-                            StudentId = 40,
+                            Id = 50,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 50,
                             date = new DateOnly(2025, 9, 29)
                         },
                         new
                         {
-                            StudentAttendanceId = 41,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
-                            StudentId = 41,
+                            Id = 51,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 51,
                             date = new DateOnly(2025, 9, 28)
                         },
                         new
                         {
-                            StudentAttendanceId = 42,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
-                            StudentId = 42,
+                            Id = 52,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 52,
                             date = new DateOnly(2025, 9, 27)
                         },
                         new
                         {
-                            StudentAttendanceId = 43,
-                            AttendanceStatus = 3,
-                            HalaqaId = 4,
-                            StudentId = 43,
+                            Id = 53,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 53,
                             date = new DateOnly(2025, 9, 26)
                         },
                         new
                         {
-                            StudentAttendanceId = 44,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
-                            StudentId = 44,
+                            Id = 54,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 54,
                             date = new DateOnly(2025, 9, 25)
                         },
                         new
                         {
-                            StudentAttendanceId = 45,
+                            Id = 55,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
-                            StudentId = 45,
+                            HalaqaId = 3,
+                            StudentId = 55,
                             date = new DateOnly(2025, 9, 24)
                         },
                         new
                         {
-                            StudentAttendanceId = 46,
+                            Id = 56,
                             AttendanceStatus = 3,
-                            HalaqaId = 8,
-                            StudentId = 46,
+                            HalaqaId = 10,
+                            StudentId = 56,
                             date = new DateOnly(2025, 9, 23)
                         },
                         new
                         {
-                            StudentAttendanceId = 47,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
-                            StudentId = 47,
+                            Id = 57,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
+                            StudentId = 57,
                             date = new DateOnly(2025, 9, 22)
                         },
                         new
                         {
-                            StudentAttendanceId = 48,
-                            AttendanceStatus = 3,
+                            Id = 58,
+                            AttendanceStatus = 2,
                             HalaqaId = 4,
-                            StudentId = 48,
+                            StudentId = 58,
                             date = new DateOnly(2025, 9, 21)
                         },
                         new
                         {
-                            StudentAttendanceId = 49,
+                            Id = 59,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
-                            StudentId = 49,
+                            HalaqaId = 7,
+                            StudentId = 59,
                             date = new DateOnly(2025, 9, 20)
                         },
                         new
                         {
-                            StudentAttendanceId = 50,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
-                            StudentId = 50,
+                            Id = 60,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 60,
                             date = new DateOnly(2025, 9, 19)
                         },
                         new
                         {
-                            StudentAttendanceId = 51,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
-                            StudentId = 51,
+                            Id = 61,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 61,
                             date = new DateOnly(2025, 9, 18)
                         },
                         new
                         {
-                            StudentAttendanceId = 52,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
-                            StudentId = 52,
+                            Id = 62,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
+                            StudentId = 62,
                             date = new DateOnly(2025, 9, 17)
                         },
                         new
                         {
-                            StudentAttendanceId = 53,
+                            Id = 63,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 53,
+                            HalaqaId = 2,
+                            StudentId = 63,
                             date = new DateOnly(2025, 9, 16)
                         },
                         new
                         {
-                            StudentAttendanceId = 54,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
-                            StudentId = 54,
+                            Id = 64,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 64,
                             date = new DateOnly(2025, 9, 15)
                         },
                         new
                         {
-                            StudentAttendanceId = 55,
+                            Id = 65,
                             AttendanceStatus = 2,
-                            HalaqaId = 8,
-                            StudentId = 55,
+                            HalaqaId = 5,
+                            StudentId = 65,
                             date = new DateOnly(2025, 9, 14)
                         },
                         new
                         {
-                            StudentAttendanceId = 56,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 56,
+                            Id = 66,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 66,
                             date = new DateOnly(2025, 9, 13)
                         },
                         new
                         {
-                            StudentAttendanceId = 57,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
-                            StudentId = 57,
+                            Id = 67,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 67,
                             date = new DateOnly(2025, 9, 12)
                         },
                         new
                         {
-                            StudentAttendanceId = 58,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 58,
+                            Id = 68,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 68,
                             date = new DateOnly(2025, 9, 11)
                         },
                         new
                         {
-                            StudentAttendanceId = 59,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
-                            StudentId = 59,
+                            Id = 69,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 69,
                             date = new DateOnly(2025, 9, 10)
                         },
                         new
                         {
-                            StudentAttendanceId = 60,
+                            Id = 70,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
-                            StudentId = 60,
+                            HalaqaId = 6,
+                            StudentId = 70,
                             date = new DateOnly(2025, 9, 9)
                         },
                         new
                         {
-                            StudentAttendanceId = 61,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
-                            StudentId = 61,
+                            Id = 71,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 71,
                             date = new DateOnly(2025, 9, 8)
                         },
                         new
                         {
-                            StudentAttendanceId = 62,
+                            Id = 72,
                             AttendanceStatus = 3,
-                            HalaqaId = 3,
-                            StudentId = 62,
+                            HalaqaId = 8,
+                            StudentId = 72,
                             date = new DateOnly(2025, 9, 7)
                         },
                         new
                         {
-                            StudentAttendanceId = 63,
-                            AttendanceStatus = 3,
+                            Id = 73,
+                            AttendanceStatus = 1,
                             HalaqaId = 9,
-                            StudentId = 63,
+                            StudentId = 73,
                             date = new DateOnly(2025, 9, 6)
                         },
                         new
                         {
-                            StudentAttendanceId = 64,
-                            AttendanceStatus = 3,
+                            Id = 74,
+                            AttendanceStatus = 2,
                             HalaqaId = 9,
-                            StudentId = 64,
+                            StudentId = 74,
                             date = new DateOnly(2025, 9, 5)
                         },
                         new
                         {
-                            StudentAttendanceId = 65,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 65,
+                            Id = 75,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
+                            StudentId = 75,
                             date = new DateOnly(2025, 9, 4)
                         },
                         new
                         {
-                            StudentAttendanceId = 66,
-                            AttendanceStatus = 2,
-                            HalaqaId = 9,
-                            StudentId = 66,
+                            Id = 76,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 76,
                             date = new DateOnly(2025, 9, 3)
                         },
                         new
                         {
-                            StudentAttendanceId = 67,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
-                            StudentId = 67,
+                            Id = 77,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 77,
                             date = new DateOnly(2025, 9, 2)
                         },
                         new
                         {
-                            StudentAttendanceId = 68,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
-                            StudentId = 68,
+                            Id = 78,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 78,
                             date = new DateOnly(2025, 9, 1)
                         },
                         new
                         {
-                            StudentAttendanceId = 69,
+                            Id = 79,
                             AttendanceStatus = 1,
                             HalaqaId = 10,
-                            StudentId = 69,
+                            StudentId = 79,
                             date = new DateOnly(2025, 8, 31)
                         },
                         new
                         {
-                            StudentAttendanceId = 70,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
-                            StudentId = 70,
+                            Id = 80,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
+                            StudentId = 80,
                             date = new DateOnly(2025, 8, 30)
                         },
                         new
                         {
-                            StudentAttendanceId = 71,
+                            Id = 81,
                             AttendanceStatus = 3,
                             HalaqaId = 6,
-                            StudentId = 71,
+                            StudentId = 81,
                             date = new DateOnly(2025, 8, 29)
                         },
                         new
                         {
-                            StudentAttendanceId = 72,
-                            AttendanceStatus = 2,
-                            HalaqaId = 6,
-                            StudentId = 72,
+                            Id = 82,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 82,
                             date = new DateOnly(2025, 8, 28)
                         },
                         new
                         {
-                            StudentAttendanceId = 73,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
-                            StudentId = 73,
+                            Id = 83,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 83,
                             date = new DateOnly(2025, 8, 27)
                         },
                         new
                         {
-                            StudentAttendanceId = 74,
-                            AttendanceStatus = 3,
+                            Id = 84,
+                            AttendanceStatus = 2,
                             HalaqaId = 1,
-                            StudentId = 74,
+                            StudentId = 84,
                             date = new DateOnly(2025, 8, 26)
                         },
                         new
                         {
-                            StudentAttendanceId = 75,
+                            Id = 85,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
-                            StudentId = 75,
+                            HalaqaId = 3,
+                            StudentId = 85,
                             date = new DateOnly(2025, 8, 25)
                         },
                         new
                         {
-                            StudentAttendanceId = 76,
-                            AttendanceStatus = 1,
-                            HalaqaId = 8,
-                            StudentId = 76,
+                            Id = 86,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 86,
                             date = new DateOnly(2025, 8, 24)
                         },
                         new
                         {
-                            StudentAttendanceId = 77,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
-                            StudentId = 77,
+                            Id = 87,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 87,
                             date = new DateOnly(2025, 8, 23)
                         },
                         new
                         {
-                            StudentAttendanceId = 78,
-                            AttendanceStatus = 2,
-                            HalaqaId = 5,
-                            StudentId = 78,
+                            Id = 88,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
+                            StudentId = 88,
                             date = new DateOnly(2025, 8, 22)
                         },
                         new
                         {
-                            StudentAttendanceId = 79,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
-                            StudentId = 79,
+                            Id = 89,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 89,
                             date = new DateOnly(2025, 8, 21)
                         },
                         new
                         {
-                            StudentAttendanceId = 80,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
-                            StudentId = 80,
+                            Id = 90,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 90,
                             date = new DateOnly(2025, 8, 20)
                         },
                         new
                         {
-                            StudentAttendanceId = 81,
-                            AttendanceStatus = 3,
-                            HalaqaId = 3,
-                            StudentId = 81,
+                            Id = 91,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
+                            StudentId = 91,
                             date = new DateOnly(2025, 8, 19)
                         },
                         new
                         {
-                            StudentAttendanceId = 82,
+                            Id = 92,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
-                            StudentId = 82,
+                            HalaqaId = 7,
+                            StudentId = 92,
                             date = new DateOnly(2025, 8, 18)
                         },
                         new
                         {
-                            StudentAttendanceId = 83,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
-                            StudentId = 83,
+                            Id = 93,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 93,
                             date = new DateOnly(2025, 8, 17)
                         },
                         new
                         {
-                            StudentAttendanceId = 84,
-                            AttendanceStatus = 2,
-                            HalaqaId = 9,
-                            StudentId = 84,
+                            Id = 94,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 94,
                             date = new DateOnly(2025, 8, 16)
                         },
                         new
                         {
-                            StudentAttendanceId = 85,
-                            AttendanceStatus = 1,
-                            HalaqaId = 3,
-                            StudentId = 85,
+                            Id = 95,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 95,
                             date = new DateOnly(2025, 8, 15)
                         },
                         new
                         {
-                            StudentAttendanceId = 86,
+                            Id = 96,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
-                            StudentId = 86,
+                            HalaqaId = 5,
+                            StudentId = 96,
                             date = new DateOnly(2025, 8, 14)
                         },
                         new
                         {
-                            StudentAttendanceId = 87,
+                            Id = 97,
                             AttendanceStatus = 3,
-                            HalaqaId = 6,
-                            StudentId = 87,
+                            HalaqaId = 8,
+                            StudentId = 97,
                             date = new DateOnly(2025, 8, 13)
                         },
                         new
                         {
-                            StudentAttendanceId = 88,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
-                            StudentId = 88,
+                            Id = 98,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 98,
                             date = new DateOnly(2025, 8, 12)
                         },
                         new
                         {
-                            StudentAttendanceId = 89,
+                            Id = 99,
                             AttendanceStatus = 1,
-                            HalaqaId = 5,
-                            StudentId = 89,
+                            HalaqaId = 1,
+                            StudentId = 99,
                             date = new DateOnly(2025, 8, 11)
                         },
                         new
                         {
-                            StudentAttendanceId = 90,
+                            Id = 100,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
-                            StudentId = 90,
-                            date = new DateOnly(2025, 8, 10)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 91,
-                            AttendanceStatus = 3,
-                            HalaqaId = 6,
-                            StudentId = 91,
-                            date = new DateOnly(2025, 8, 9)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 92,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
-                            StudentId = 92,
-                            date = new DateOnly(2025, 8, 8)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 93,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
-                            StudentId = 93,
-                            date = new DateOnly(2025, 8, 7)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 94,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
-                            StudentId = 94,
-                            date = new DateOnly(2025, 8, 6)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 95,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
-                            StudentId = 95,
-                            date = new DateOnly(2025, 8, 5)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 96,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
-                            StudentId = 96,
-                            date = new DateOnly(2025, 8, 4)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 97,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
-                            StudentId = 97,
-                            date = new DateOnly(2025, 8, 3)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 98,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
-                            StudentId = 98,
-                            date = new DateOnly(2025, 8, 2)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 99,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
-                            StudentId = 99,
-                            date = new DateOnly(2025, 8, 1)
-                        },
-                        new
-                        {
-                            StudentAttendanceId = 100,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 7,
                             StudentId = 100,
-                            date = new DateOnly(2025, 7, 31)
+                            date = new DateOnly(2025, 8, 10)
                         });
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
                 {
-                    b.Property<int>("TeacherId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("TeacherID");
+                        .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TeacherId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AmountOfMemorization")
                         .IsRequired()
@@ -8277,16 +6076,17 @@ namespace Ratel_Api.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<int?>("PersonId")
+                    b.Property<int>("PersonId")
                         .HasColumnType("int")
                         .HasColumnName("PersonID");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
-                    b.HasKey("TeacherId");
+                    b.HasKey("Id");
 
-                    b.HasIndex("PersonId");
+                    b.HasIndex("PersonId")
+                        .IsUnique();
 
                     b.HasIndex(new[] { "UserId" }, "IX_Teacher_UserId");
 
@@ -8295,7 +6095,7 @@ namespace Ratel_Api.Migrations
                     b.HasData(
                         new
                         {
-                            TeacherId = 1,
+                            Id = 1,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8306,11 +6106,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000001",
                             PassportNumber = "P100001",
-                            PersonId = 1
+                            PersonId = 1,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 2,
+                            Id = 2,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -8321,11 +6122,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000002",
                             PassportNumber = "P100002",
-                            PersonId = 2
+                            PersonId = 2,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 3,
+                            Id = 3,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8336,11 +6138,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000003",
                             PassportNumber = "P100003",
-                            PersonId = 3
+                            PersonId = 3,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 4,
+                            Id = 4,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8351,11 +6154,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000004",
                             PassportNumber = "P100004",
-                            PersonId = 4
+                            PersonId = 4,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 5,
+                            Id = 5,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8366,11 +6170,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000005",
                             PassportNumber = "P100005",
-                            PersonId = 5
+                            PersonId = 5,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 6,
+                            Id = 6,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8381,11 +6186,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000006",
                             PassportNumber = "P100006",
-                            PersonId = 6
+                            PersonId = 6,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 7,
+                            Id = 7,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8396,11 +6202,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000007",
                             PassportNumber = "P100007",
-                            PersonId = 7
+                            PersonId = 7,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 8,
+                            Id = 8,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -8411,11 +6218,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000008",
                             PassportNumber = "P100008",
-                            PersonId = 8
+                            PersonId = 8,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 9,
+                            Id = 9,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8426,11 +6234,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000009",
                             PassportNumber = "P100009",
-                            PersonId = 9
+                            PersonId = 9,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 10,
+                            Id = 10,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8441,11 +6250,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000010",
                             PassportNumber = "P100010",
-                            PersonId = 10
+                            PersonId = 10,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 11,
+                            Id = 11,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8456,11 +6266,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000011",
                             PassportNumber = "P100011",
-                            PersonId = 11
+                            PersonId = 11,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 12,
+                            Id = 12,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -8471,11 +6282,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000012",
                             PassportNumber = "P100012",
-                            PersonId = 12
+                            PersonId = 12,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 13,
+                            Id = 13,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8486,11 +6298,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000013",
                             PassportNumber = "P100013",
-                            PersonId = 13
+                            PersonId = 13,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 14,
+                            Id = 14,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8501,11 +6314,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000014",
                             PassportNumber = "P100014",
-                            PersonId = 14
+                            PersonId = 14,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 15,
+                            Id = 15,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8516,11 +6330,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000015",
                             PassportNumber = "P100015",
-                            PersonId = 15
+                            PersonId = 15,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 16,
+                            Id = 16,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8531,11 +6346,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000016",
                             PassportNumber = "P100016",
-                            PersonId = 16
+                            PersonId = 16,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 17,
+                            Id = 17,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8546,11 +6362,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000017",
                             PassportNumber = "P100017",
-                            PersonId = 17
+                            PersonId = 17,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 18,
+                            Id = 18,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -8561,11 +6378,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000018",
                             PassportNumber = "P100018",
-                            PersonId = 18
+                            PersonId = 18,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 19,
+                            Id = 19,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8576,11 +6394,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000019",
                             PassportNumber = "P100019",
-                            PersonId = 19
+                            PersonId = 19,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 20,
+                            Id = 20,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8591,11 +6410,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000020",
                             PassportNumber = "P100020",
-                            PersonId = 20
+                            PersonId = 20,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 21,
+                            Id = 21,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8606,11 +6426,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000100",
                             PassportNumber = "P100100",
-                            PersonId = 100
+                            PersonId = 100,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 22,
+                            Id = 22,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -8621,11 +6442,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000022",
                             PassportNumber = "P100022",
-                            PersonId = 22
+                            PersonId = 22,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 23,
+                            Id = 23,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -8636,11 +6458,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000023",
                             PassportNumber = "P100023",
-                            PersonId = 23
+                            PersonId = 23,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 24,
+                            Id = 24,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -8651,11 +6474,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000024",
                             PassportNumber = "P100024",
-                            PersonId = 24
+                            PersonId = 24,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 25,
+                            Id = 25,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -8666,11 +6490,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000025",
                             PassportNumber = "P100025",
-                            PersonId = 25
+                            PersonId = 25,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 26,
+                            Id = 26,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "الحفظ",
                             Education = "ماجستير",
@@ -8681,11 +6506,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000026",
                             PassportNumber = "P100026",
-                            PersonId = 26
+                            PersonId = 26,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 27,
+                            Id = 27,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "النحو",
                             Education = "بكالوريوس",
@@ -8696,11 +6522,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000027",
                             PassportNumber = "P100027",
-                            PersonId = 27
+                            PersonId = 27,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 28,
+                            Id = 28,
                             AmountOfMemorization = "جزء عم",
                             Courses = "القراءات",
                             Education = "دبلوم",
@@ -8711,11 +6538,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000028",
                             PassportNumber = "P100028",
-                            PersonId = 28
+                            PersonId = 28,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 29,
+                            Id = 29,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الأداء القرآني",
                             Education = "ماجستير",
@@ -8726,11 +6554,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000029",
                             PassportNumber = "P100029",
-                            PersonId = 29
+                            PersonId = 29,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 30,
+                            Id = 30,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8741,11 +6570,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000030",
                             PassportNumber = "P100030",
-                            PersonId = 30
+                            PersonId = 30,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 31,
+                            Id = 31,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8756,11 +6586,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000031",
                             PassportNumber = "P100031",
-                            PersonId = 31
+                            PersonId = 31,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 32,
+                            Id = 32,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "النحو",
                             Education = "ماجستير",
@@ -8771,11 +6602,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000032",
                             PassportNumber = "P100032",
-                            PersonId = 32
+                            PersonId = 32,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 33,
+                            Id = 33,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "القراءات",
                             Education = "بكالوريوس",
@@ -8786,11 +6618,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000033",
                             PassportNumber = "P100033",
-                            PersonId = 33
+                            PersonId = 33,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 34,
+                            Id = 34,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "دبلوم",
@@ -8801,11 +6634,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000034",
                             PassportNumber = "P100034",
-                            PersonId = 34
+                            PersonId = 34,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 35,
+                            Id = 35,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "ماجستير",
@@ -8816,11 +6650,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000035",
                             PassportNumber = "P100035",
-                            PersonId = 35
+                            PersonId = 35,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 36,
+                            Id = 36,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -8831,11 +6666,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000036",
                             PassportNumber = "P100036",
-                            PersonId = 36
+                            PersonId = 36,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 37,
+                            Id = 37,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -8846,11 +6682,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000037",
                             PassportNumber = "P100037",
-                            PersonId = 37
+                            PersonId = 37,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 38,
+                            Id = 38,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -8861,11 +6698,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000038",
                             PassportNumber = "P100038",
-                            PersonId = 38
+                            PersonId = 38,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 39,
+                            Id = 39,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -8876,11 +6714,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000039",
                             PassportNumber = "P100039",
-                            PersonId = 39
+                            PersonId = 39,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 40,
+                            Id = 40,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -8891,11 +6730,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000040",
                             PassportNumber = "P100040",
-                            PersonId = 40
+                            PersonId = 40,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 41,
+                            Id = 41,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "الحفظ",
                             Education = "ماجستير",
@@ -8906,11 +6746,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000041",
                             PassportNumber = "P100041",
-                            PersonId = 41
+                            PersonId = 41,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 42,
+                            Id = 42,
                             AmountOfMemorization = "جزء عم",
                             Courses = "النحو",
                             Education = "بكالوريوس",
@@ -8921,11 +6762,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000042",
                             PassportNumber = "P100042",
-                            PersonId = 42
+                            PersonId = 42,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 43,
+                            Id = 43,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "القراءات",
                             Education = "دبلوم",
@@ -8936,11 +6778,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000043",
                             PassportNumber = "P100043",
-                            PersonId = 43
+                            PersonId = 43,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 44,
+                            Id = 44,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "الأداء القرآني",
                             Education = "ماجستير",
@@ -8951,11 +6794,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000044",
                             PassportNumber = "P100044",
-                            PersonId = 44
+                            PersonId = 44,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 45,
+                            Id = 45,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -8966,11 +6810,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000045",
                             PassportNumber = "P100045",
-                            PersonId = 45
+                            PersonId = 45,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 46,
+                            Id = 46,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -8981,11 +6826,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000046",
                             PassportNumber = "P100046",
-                            PersonId = 46
+                            PersonId = 46,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 47,
+                            Id = 47,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "النحو",
                             Education = "ماجستير",
@@ -8996,11 +6842,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000047",
                             PassportNumber = "P100047",
-                            PersonId = 47
+                            PersonId = 47,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 48,
+                            Id = 48,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "القراءات",
                             Education = "بكالوريوس",
@@ -9011,11 +6858,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000048",
                             PassportNumber = "P100048",
-                            PersonId = 48
+                            PersonId = 48,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 49,
+                            Id = 49,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الأداء القرآني",
                             Education = "دبلوم",
@@ -9026,11 +6874,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000049",
                             PassportNumber = "P100049",
-                            PersonId = 49
+                            PersonId = 49,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 50,
+                            Id = 50,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "التجويد",
                             Education = "ماجستير",
@@ -9041,11 +6890,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000050",
                             PassportNumber = "P100050",
-                            PersonId = 50
+                            PersonId = 50,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 51,
+                            Id = 51,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -9056,11 +6906,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000051",
                             PassportNumber = "P100051",
-                            PersonId = 51
+                            PersonId = 51,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 52,
+                            Id = 52,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -9071,11 +6922,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000052",
                             PassportNumber = "P100052",
-                            PersonId = 52
+                            PersonId = 52,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 53,
+                            Id = 53,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -9086,11 +6938,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000053",
                             PassportNumber = "P100053",
-                            PersonId = 53
+                            PersonId = 53,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 54,
+                            Id = 54,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -9101,11 +6954,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000054",
                             PassportNumber = "P100054",
-                            PersonId = 54
+                            PersonId = 54,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 55,
+                            Id = 55,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -9116,11 +6970,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000055",
                             PassportNumber = "P100055",
-                            PersonId = 55
+                            PersonId = 55,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 56,
+                            Id = 56,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "ماجستير",
@@ -9131,11 +6986,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000056",
                             PassportNumber = "P100056",
-                            PersonId = 56
+                            PersonId = 56,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 57,
+                            Id = 57,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "النحو",
                             Education = "بكالوريوس",
@@ -9146,11 +7002,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000057",
                             PassportNumber = "P100057",
-                            PersonId = 57
+                            PersonId = 57,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 58,
+                            Id = 58,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "القراءات",
                             Education = "دبلوم",
@@ -9161,11 +7018,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000058",
                             PassportNumber = "P100058",
-                            PersonId = 58
+                            PersonId = 58,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 59,
+                            Id = 59,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "الأداء القرآني",
                             Education = "ماجستير",
@@ -9176,11 +7034,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000059",
                             PassportNumber = "P100059",
-                            PersonId = 59
+                            PersonId = 59,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 60,
+                            Id = 60,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -9191,11 +7050,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000060",
                             PassportNumber = "P100060",
-                            PersonId = 60
+                            PersonId = 60,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 61,
+                            Id = 61,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -9206,11 +7066,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000061",
                             PassportNumber = "P100061",
-                            PersonId = 61
+                            PersonId = 61,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 62,
+                            Id = 62,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "النحو",
                             Education = "ماجستير",
@@ -9221,11 +7082,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000062",
                             PassportNumber = "P100062",
-                            PersonId = 62
+                            PersonId = 62,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 63,
+                            Id = 63,
                             AmountOfMemorization = "جزء عم",
                             Courses = "القراءات",
                             Education = "بكالوريوس",
@@ -9236,11 +7098,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000063",
                             PassportNumber = "P100063",
-                            PersonId = 63
+                            PersonId = 63,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 64,
+                            Id = 64,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الأداء القرآني",
                             Education = "دبلوم",
@@ -9251,11 +7114,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000064",
                             PassportNumber = "P100064",
-                            PersonId = 64
+                            PersonId = 64,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 65,
+                            Id = 65,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "التجويد",
                             Education = "ماجستير",
@@ -9266,11 +7130,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000065",
                             PassportNumber = "P100065",
-                            PersonId = 65
+                            PersonId = 65,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 66,
+                            Id = 66,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -9281,11 +7146,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000066",
                             PassportNumber = "P100066",
-                            PersonId = 66
+                            PersonId = 66,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 67,
+                            Id = 67,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -9296,11 +7162,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000067",
                             PassportNumber = "P100067",
-                            PersonId = 67
+                            PersonId = 67,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 68,
+                            Id = 68,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -9311,11 +7178,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000068",
                             PassportNumber = "P100068",
-                            PersonId = 68
+                            PersonId = 68,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 69,
+                            Id = 69,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -9326,11 +7194,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000069",
                             PassportNumber = "P100069",
-                            PersonId = 69
+                            PersonId = 69,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 70,
+                            Id = 70,
                             AmountOfMemorization = "جزء عم",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -9341,11 +7210,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000070",
                             PassportNumber = "P100070",
-                            PersonId = 70
+                            PersonId = 70,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 71,
+                            Id = 71,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الحفظ",
                             Education = "ماجستير",
@@ -9356,11 +7226,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000071",
                             PassportNumber = "P100071",
-                            PersonId = 71
+                            PersonId = 71,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 72,
+                            Id = 72,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "النحو",
                             Education = "بكالوريوس",
@@ -9371,11 +7242,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000072",
                             PassportNumber = "P100072",
-                            PersonId = 72
+                            PersonId = 72,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 73,
+                            Id = 73,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "القراءات",
                             Education = "دبلوم",
@@ -9386,11 +7258,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000073",
                             PassportNumber = "P100073",
-                            PersonId = 73
+                            PersonId = 73,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 74,
+                            Id = 74,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "ماجستير",
@@ -9401,11 +7274,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000074",
                             PassportNumber = "P100074",
-                            PersonId = 74
+                            PersonId = 74,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 75,
+                            Id = 75,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -9416,11 +7290,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000075",
                             PassportNumber = "P100075",
-                            PersonId = 75
+                            PersonId = 75,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 76,
+                            Id = 76,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -9431,11 +7306,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000076",
                             PassportNumber = "P100076",
-                            PersonId = 76
+                            PersonId = 76,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 77,
+                            Id = 77,
                             AmountOfMemorization = "جزء عم",
                             Courses = "النحو",
                             Education = "ماجستير",
@@ -9446,11 +7322,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000077",
                             PassportNumber = "P100077",
-                            PersonId = 77
+                            PersonId = 77,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 78,
+                            Id = 78,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "القراءات",
                             Education = "بكالوريوس",
@@ -9461,11 +7338,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000078",
                             PassportNumber = "P100078",
-                            PersonId = 78
+                            PersonId = 78,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 79,
+                            Id = 79,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "الأداء القرآني",
                             Education = "دبلوم",
@@ -9476,11 +7354,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000079",
                             PassportNumber = "P100079",
-                            PersonId = 79
+                            PersonId = 79,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 80,
+                            Id = 80,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "التجويد",
                             Education = "ماجستير",
@@ -9491,11 +7370,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000080",
                             PassportNumber = "P100080",
-                            PersonId = 80
+                            PersonId = 80,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 81,
+                            Id = 81,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -9506,11 +7386,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000081",
                             PassportNumber = "P100081",
-                            PersonId = 81
+                            PersonId = 81,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 82,
+                            Id = 82,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -9521,11 +7402,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000082",
                             PassportNumber = "P100082",
-                            PersonId = 82
+                            PersonId = 82,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 83,
+                            Id = 83,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -9536,11 +7418,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000083",
                             PassportNumber = "P100083",
-                            PersonId = 83
+                            PersonId = 83,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 84,
+                            Id = 84,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -9551,11 +7434,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000084",
                             PassportNumber = "P100084",
-                            PersonId = 84
+                            PersonId = 84,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 85,
+                            Id = 85,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -9566,11 +7450,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000085",
                             PassportNumber = "P100085",
-                            PersonId = 85
+                            PersonId = 85,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 86,
+                            Id = 86,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "الحفظ",
                             Education = "ماجستير",
@@ -9581,11 +7466,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000086",
                             PassportNumber = "P100086",
-                            PersonId = 86
+                            PersonId = 86,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 87,
+                            Id = 87,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "النحو",
                             Education = "بكالوريوس",
@@ -9596,11 +7482,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000087",
                             PassportNumber = "P100087",
-                            PersonId = 87
+                            PersonId = 87,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 88,
+                            Id = 88,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "القراءات",
                             Education = "دبلوم",
@@ -9611,11 +7498,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000088",
                             PassportNumber = "P100088",
-                            PersonId = 88
+                            PersonId = 88,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 89,
+                            Id = 89,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "الأداء القرآني",
                             Education = "ماجستير",
@@ -9626,11 +7514,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000089",
                             PassportNumber = "P100089",
-                            PersonId = 89
+                            PersonId = 89,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 90,
+                            Id = 90,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "التجويد",
                             Education = "بكالوريوس",
@@ -9641,11 +7530,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000090",
                             PassportNumber = "P100090",
-                            PersonId = 90
+                            PersonId = 90,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 91,
+                            Id = 91,
                             AmountOfMemorization = "جزء عم",
                             Courses = "الحفظ",
                             Education = "دبلوم",
@@ -9656,11 +7546,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000091",
                             PassportNumber = "P100091",
-                            PersonId = 91
+                            PersonId = 91,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 92,
+                            Id = 92,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "النحو",
                             Education = "ماجستير",
@@ -9671,11 +7562,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000092",
                             PassportNumber = "P100092",
-                            PersonId = 92
+                            PersonId = 92,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 93,
+                            Id = 93,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "القراءات",
                             Education = "بكالوريوس",
@@ -9686,11 +7578,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000093",
                             PassportNumber = "P100093",
-                            PersonId = 93
+                            PersonId = 93,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 94,
+                            Id = 94,
                             AmountOfMemorization = "عشرة أجزاء",
                             Courses = "الأداء القرآني",
                             Education = "دبلوم",
@@ -9701,11 +7594,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000094",
                             PassportNumber = "P100094",
-                            PersonId = 94
+                            PersonId = 94,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 95,
+                            Id = 95,
                             AmountOfMemorization = "خمسة عشر جزءًا",
                             Courses = "التجويد",
                             Education = "ماجستير",
@@ -9716,11 +7610,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000095",
                             PassportNumber = "P100095",
-                            PersonId = 95
+                            PersonId = 95,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 96,
+                            Id = 96,
                             AmountOfMemorization = "عشرون جزءًا",
                             Courses = "الحفظ",
                             Education = "بكالوريوس",
@@ -9731,11 +7626,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000096",
                             PassportNumber = "P100096",
-                            PersonId = 96
+                            PersonId = 96,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 97,
+                            Id = 97,
                             AmountOfMemorization = "ثلاثون جزءًا",
                             Courses = "النحو",
                             Education = "دبلوم",
@@ -9746,11 +7642,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "100000097",
                             PassportNumber = "P100097",
-                            PersonId = 97
+                            PersonId = 97,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 98,
+                            Id = 98,
                             AmountOfMemorization = "جزء عم",
                             Courses = "القراءات",
                             Education = "ماجستير",
@@ -9761,11 +7658,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "عالي",
                             NationalId = "100000098",
                             PassportNumber = "P100098",
-                            PersonId = 98
+                            PersonId = 98,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 99,
+                            Id = 99,
                             AmountOfMemorization = "جزء تبارك",
                             Courses = "الأداء القرآني",
                             Education = "بكالوريوس",
@@ -9776,11 +7674,12 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متوسط",
                             NationalId = "100000099",
                             PassportNumber = "P100099",
-                            PersonId = 99
+                            PersonId = 99,
+                            UserId = 0
                         },
                         new
                         {
-                            TeacherId = 100,
+                            Id = 100,
                             AmountOfMemorization = "خمسة أجزاء",
                             Courses = "التجويد",
                             Education = "دبلوم",
@@ -9791,20 +7690,21 @@ namespace Ratel_Api.Migrations
                             MemorizationLevel = "متقدم",
                             NationalId = "1000000100",
                             PassportNumber = "P1000100",
-                            PersonId = 100
+                            PersonId = 100,
+                            UserId = 0
                         });
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("Ratel_Api.Entities.ApplicationRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.AppUser", null)
                         .WithMany()
@@ -9813,7 +7713,7 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.AppUser", null)
                         .WithMany()
@@ -9822,9 +7722,9 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                    b.HasOne("Ratel_Api.Entities.ApplicationRole", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -9837,7 +7737,7 @@ namespace Ratel_Api.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.AppUser", null)
                         .WithMany()
@@ -9865,57 +7765,92 @@ namespace Ratel_Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId");
+
                     b.Navigation("Person");
+
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.AppreciationAndGrades", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
-                        .WithMany("AppreciationAndGrades")
-                        .HasForeignKey("AppreciationID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .WithMany("Grades")
+                        .HasForeignKey("AppreciationId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Appreciation");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMeorization", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                    b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
                         .WithMany()
-                        .HasForeignKey("StudentID")
+                        .HasForeignKey("AppreciationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Appreciation");
 
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorizationMistake", b =>
+                {
+                    b.HasOne("Ratel_Api.Entities.DailyMemorization", "DailyMemorization")
+                        .WithMany("Mistakes")
+                        .HasForeignKey("DailyMemorizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
+                        .WithMany("DailyMemorizationMistakes")
+                        .HasForeignKey("MistakeTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DailyMemorization");
+
+                    b.Navigation("MistakeType");
+                });
+
             modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
                 {
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
+                    b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
+                        .WithMany()
+                        .HasForeignKey("AppreciationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Ratel_Api.Entities.Student", null)
                         .WithMany("dailyReviews")
                         .HasForeignKey("StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Student");
+                    b.Navigation("Appreciation");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistakes", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.DailyReviewMistake", b =>
                 {
-                    b.HasOne("Ratel_Api.Entities.DailyMeorization", null)
-                        .WithMany("DailyReviewMistakes")
-                        .HasForeignKey("DailyMeorizationId");
-
                     b.HasOne("Ratel_Api.Entities.DailyReview", "DailyReview")
-                        .WithMany("DailyReviewMistakes")
-                        .HasForeignKey("DailyReviewID")
+                        .WithMany("Mistakes")
+                        .HasForeignKey("DailyReviewId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
                         .WithMany("DailyReviewMistakes")
-                        .HasForeignKey("MistakeTypeID")
+                        .HasForeignKey("MistakeTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -9926,45 +7861,53 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
                 {
+                    b.HasOne("Ratel_Api.Entities.Appreciation", "Appreciation")
+                        .WithMany()
+                        .HasForeignKey("AppreciationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Ratel_Api.Entities.ExamType", "ExamType")
                         .WithMany("exams")
                         .HasForeignKey("ExamTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Ratel_Api.Entities.Halaqa", "halagas")
+                        .WithMany()
+                        .HasForeignKey("HalaqaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("exams")
-                        .HasForeignKey("ManhajID")
+                        .HasForeignKey("ManhajId")
                         .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Ratel_Api.Entities.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.Student", null)
                         .WithMany("exams")
-                        .HasForeignKey("StudentID1");
+                        .HasForeignKey("StudentId");
+
+                    b.Navigation("Appreciation");
 
                     b.Navigation("ExamType");
 
                     b.Navigation("Manhaj");
 
-                    b.Navigation("Student");
+                    b.Navigation("halagas");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.ExamMistakes", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.ExamMistake", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Exam", "Exam")
-                        .WithMany("ExamMistakes")
-                        .HasForeignKey("ExamID")
+                        .WithMany("Mistakes")
+                        .HasForeignKey("ExamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.MistakeType", "MistakeType")
                         .WithMany("ExamMistakes")
-                        .HasForeignKey("MistakeTypeID")
+                        .HasForeignKey("MistakeTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -9978,13 +7921,13 @@ namespace Ratel_Api.Migrations
                     b.HasOne("Ratel_Api.Entities.AcademicYear", "AcademicYear")
                         .WithMany("Halaqas")
                         .HasForeignKey("AcademicYearId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.Teacher", "Teacher")
                         .WithMany("Halaqas")
                         .HasForeignKey("TeacherId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("AcademicYear");
@@ -9997,12 +7940,14 @@ namespace Ratel_Api.Migrations
                     b.HasOne("Ratel_Api.Entities.Halaqa", "Halaqa")
                         .WithMany("HalaqaManhajs")
                         .HasForeignKey("HalaqaId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Ratel_Api.Entities.Manhaj", "Manhaj")
                         .WithMany("HalaqaManhajs")
-                        .HasForeignKey("ManahjID")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("ManahjId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Halaqa");
 
@@ -10013,7 +7958,7 @@ namespace Ratel_Api.Migrations
                 {
                     b.HasOne("Ratel_Api.Entities.Student", null)
                         .WithMany("Manhajs")
-                        .HasForeignKey("StudentID");
+                        .HasForeignKey("StudentId");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.PathHalaqaRelationship", b =>
@@ -10048,12 +7993,14 @@ namespace Ratel_Api.Migrations
                         .WithMany("Students")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired()
                         .HasConstraintName("FK__Student__ParentI__74AE54BC");
 
                     b.HasOne("Ratel_Api.Entities.Person", "Person")
-                        .WithMany("Students")
+                        .WithMany()
                         .HasForeignKey("PersonId")
-                        .HasConstraintName("FK_Student_Person");
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Halaqa");
 
@@ -10084,9 +8031,10 @@ namespace Ratel_Api.Migrations
             modelBuilder.Entity("Ratel_Api.Entities.Teacher", b =>
                 {
                     b.HasOne("Ratel_Api.Entities.Person", "Person")
-                        .WithMany("Teachers")
-                        .HasForeignKey("PersonId")
-                        .HasConstraintName("FK_Teacher_Person");
+                        .WithOne("Teacher")
+                        .HasForeignKey("Ratel_Api.Entities.Teacher", "PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Person");
                 });
@@ -10103,22 +8051,22 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Appreciation", b =>
                 {
-                    b.Navigation("AppreciationAndGrades");
+                    b.Navigation("Grades");
                 });
 
-            modelBuilder.Entity("Ratel_Api.Entities.DailyMeorization", b =>
+            modelBuilder.Entity("Ratel_Api.Entities.DailyMemorization", b =>
                 {
-                    b.Navigation("DailyReviewMistakes");
+                    b.Navigation("Mistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.DailyReview", b =>
                 {
-                    b.Navigation("DailyReviewMistakes");
+                    b.Navigation("Mistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Exam", b =>
                 {
-                    b.Navigation("ExamMistakes");
+                    b.Navigation("Mistakes");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.ExamType", b =>
@@ -10151,6 +8099,8 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.MistakeType", b =>
                 {
+                    b.Navigation("DailyMemorizationMistakes");
+
                     b.Navigation("DailyReviewMistakes");
 
                     b.Navigation("ExamMistakes");
@@ -10163,9 +8113,7 @@ namespace Ratel_Api.Migrations
 
             modelBuilder.Entity("Ratel_Api.Entities.Person", b =>
                 {
-                    b.Navigation("Students");
-
-                    b.Navigation("Teachers");
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("Ratel_Api.Entities.Student", b =>

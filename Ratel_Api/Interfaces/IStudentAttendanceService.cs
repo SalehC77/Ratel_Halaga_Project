@@ -1,5 +1,4 @@
 ﻿using Ratel_Api.ApiResponse;
-using Ratel_Api.Dto.Attendance;
 using Ratel_Api.Dto.StudentAttendanceDto;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
@@ -10,7 +9,6 @@ namespace Ratel_Api.Interfaces
     {
         Task<ApiResponse<List<GetStudentAttendanceDto>>> AddStudentAttendanceAsync(List<AddStudentAttendanceDto> dtoList, CancellationToken ct = default);
         Task<ApiResponse<List<GetStudentAttendanceDto>>> UpdateStudentAttendanceAsync(List<GetStudentAttendanceDto> dtoList, CancellationToken ct = default);
-        //Task<ApiResponse<List<AttendanceDailyCountsDto>>> GetDailyAttendanceStatisticsAsync(int halaqaId, DateOnly? startDate, DateOnly? endDate, CancellationToken ct);
 
         Task<ApiResponse<List<HalaqaOverallStatisticsDto>>> GetOverallHalaqasAttendanceStatisticsAsync(CancellationToken ct);
 

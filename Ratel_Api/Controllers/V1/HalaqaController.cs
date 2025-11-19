@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Components.Routing;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 using static Ratel_Api.Helpers.Routing;
 

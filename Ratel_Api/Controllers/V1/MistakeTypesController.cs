@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Ratel_Api.Dto.MistakeType;
-using Ratel_Api.Entities;
-using Ratel_Api.Helpers;
+using Ratel_Api.Dto.MistakeTypes;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
 using static Ratel_Api.Helpers.Routing;

@@ -12,7 +12,7 @@ namespace Ratel_Api.Dto.ManahjPath
         public static GetMemorizationPathDto Create(MemorizationPath entity)
         => new GetMemorizationPathDto
         {
-            PathId = entity.PathId,
+            PathId = entity.Id,
             MemorizeFrom = entity.MemorizeFrom,
             MemorizeTo = entity.MemorizeTo,
             Name = entity.Name
@@ -24,7 +24,7 @@ namespace Ratel_Api.Dto.ManahjPath
         public static readonly Expression<Func<MemorizationPath, GetMemorizationPathDto>> Selector =
             e => new GetMemorizationPathDto
             {
-                PathId = e.PathId,
+                PathId = e.Id,
                 MemorizeFrom = e.MemorizeFrom,
                 MemorizeTo = e.MemorizeTo,
                 Name = e.Name

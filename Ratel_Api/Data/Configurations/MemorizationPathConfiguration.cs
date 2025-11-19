@@ -10,8 +10,7 @@ namespace Ratel_Api.Data.Configurations
         {
             builder.ToTable("MemorizationPath");
 
-            builder.HasKey(e => e.PathId);
-            builder.Property(e => e.PathId).HasColumnName("PathID");
+
 
             builder.Property(e => e.MemorizeFrom)
                 .HasMaxLength(50)
@@ -25,13 +24,12 @@ namespace Ratel_Api.Data.Configurations
                 .HasMaxLength(100)
                 .IsUnicode(true);
 
-            // Seed data
             builder.HasData(
-                new MemorizationPath { PathId = 1, MemorizeFrom = "«·‰«”", MemorizeTo = "«·–«—Ì« ", Name = "«·„” ÊÏ «·√Ê·" },
-                new MemorizationPath { PathId = 2, MemorizeFrom = "ﬁ", MemorizeTo = "«·‘⁄—«¡", Name = "«·„” ÊÏ «·À«‰Ì" },
-                new MemorizationPath { PathId = 3, MemorizeFrom = "«·›—ﬁ«‰", MemorizeTo = "«·—⁄œ", Name = "«·„” ÊÏ «·À«·À" },
-                new MemorizationPath { PathId = 4, MemorizeFrom = "ÌÊ”›", MemorizeTo = "«·√‰⁄«„", Name = "«·„” ÊÏ «·—«»⁄" },
-                new MemorizationPath { PathId = 5, MemorizeFrom = "«·„«∆œ…", MemorizeTo = "«·›« Õ…", Name = "«·„” ÊÏ «·Œ«„”" }
+                new MemorizationPath { Id = 1, MemorizeFrom = "«·‰«”", MemorizeTo = "«·–«—Ì« ", Name = "«·„” ÊÏ «·√Ê·" },
+                new MemorizationPath { Id = 2, MemorizeFrom = "ﬁ", MemorizeTo = "«·‘⁄—«¡", Name = "«·„” ÊÏ «·À«‰Ì" },
+                new MemorizationPath { Id = 3, MemorizeFrom = "«·›—ﬁ«‰", MemorizeTo = "«·—⁄œ", Name = "«·„” ÊÏ «·À«·À" },
+                new MemorizationPath { Id = 4, MemorizeFrom = "ÌÊ”›", MemorizeTo = "«·√‰⁄«„", Name = "«·„” ÊÏ «·—«»⁄" },
+                new MemorizationPath { Id = 5, MemorizeFrom = "«·„«∆œ…", MemorizeTo = "«·›« Õ…", Name = "«·„” ÊÏ «·Œ«„”" }
             );
         }
     }

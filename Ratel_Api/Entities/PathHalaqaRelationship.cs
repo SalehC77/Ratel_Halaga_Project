@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-
+﻿
 namespace Ratel_Api.Entities;
 
 public partial class PathHalaqaRelationship
 {
-    public int PathHalaqaId { get; set; }
+    public int Id { get; set; }
 
     public int PathId { get; set; }
 

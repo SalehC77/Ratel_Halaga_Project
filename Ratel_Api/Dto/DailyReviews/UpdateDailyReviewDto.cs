@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
+﻿
 namespace Ratel_Api.Dto.DailyReviews
 {
     public class UpdateDailyReviewDto

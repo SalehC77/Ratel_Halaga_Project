@@ -1,11 +1,8 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Ratel_Api.Entities;
-using System;
-using System.Collections.Generic;
-using System.Security.Cryptography.Pkcs;
+
 
 namespace Ratel_Api.Data;
 
@@ -26,15 +23,15 @@ public class ApplicationDbContext
 
 
 
-  
+   public virtual DbSet<DailyMemorization> DailyMemorizations { get; set; }
     public virtual DbSet<CenterRequest> CenterRequests { get; set; }
 
-    public DbSet<CenterSetting> CenterSettings { get; set; }
+    public DbSet<CenterMarks> Centers { get; set; }
 
-    public virtual DbSet<DailyReviewMistakes> DailyReviewMistakes { get; set; }
+    public virtual DbSet<DailyReviewMistake> DailyReviewMistakes { get; set; }
     public virtual DbSet<Appreciation> Appreciations { get; set; }
     public virtual DbSet<AppreciationAndGrades> AppreciationAndGrades { get; set; }
-    public virtual DbSet<ExamMistakes> ExamMistakes { get; set; }
+    public virtual DbSet<ExamMistake> ExamMistakes { get; set; }
     public virtual DbSet<Student> Students { get; set; }
     public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
 
@@ -51,7 +48,6 @@ public class ApplicationDbContext
 
     public virtual DbSet<HalaqaManhaj> HalaqaManhajs { get; set; }
 
-    public virtual DbSet<LeaderboardCriterion> LeaderboardCriteria { get; set; }
 
 
 
@@ -71,15 +67,14 @@ public class ApplicationDbContext
     public virtual DbSet<PathHalaqaRelationship> PathHalaqaRelationships { get; set; }
 
     public virtual DbSet<Person> People { get; set; }
-    public  DbSet<DailyMeorization> DailyMeorizations { get; set; }
 
-
+    public virtual DbSet<CenterMarks> CenterMarks { get; set; }
+    public virtual DbSet<ActivityImage> ActivityImages { get; set; }
 
 
 
     public virtual DbSet<Activity> Activities { get; set; }
 
-    public virtual DbSet<ActivityImage> ActivitiesImages { get; set; }
 
     public virtual DbSet<Teacher> Teachers { get; set; }
 
@@ -101,10 +96,7 @@ public class ApplicationDbContext
         {
             entity.ToTable("AcademicYear");
 
-            entity.Property(e => e.AcademicYearId).HasColumnName("AcademicYearID");
-            entity.Property(e => e.AcademicYear1)
-                .HasMaxLength(50)
-                .HasColumnName("AcademicYear");
+
         });
 
 
@@ -113,11 +105,9 @@ public class ApplicationDbContext
         entity.HasKey(e => e.Id);
 
 
-        entity.Property(e => e.Id).HasColumnName("ActivityImageID");
         entity.Property(e => e.ImageUrl)
             .HasMaxLength(255)
-            .IsUnicode(false)
-            .HasColumnName("ImageURL");
+            .IsUnicode(false);
 
     });
 
@@ -141,16 +131,12 @@ public class ApplicationDbContext
 
             entity.ToTable("Exam");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.HasOne(e => e.Manhaj)
                   .WithMany(m => m.exams)
-                  .HasForeignKey(e => e.ManhajID)
+                  .HasForeignKey(e => e.ManhajId)
                   .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(e => e.Student)
-                  .WithMany() 
-                  .HasForeignKey(e => e.StudentID)
-                  .OnDelete(DeleteBehavior.Restrict);
+
         });
 
         modelBuilder.Entity<ExamType>(entity =>
@@ -158,60 +144,22 @@ public class ApplicationDbContext
             entity.HasKey(e => e.Id).HasName("PK__ExamType__3214EC07DA73FC26");
 
             entity.ToTable("ExamType");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Name).HasMaxLength(100);
         });
 
 
-        modelBuilder.Entity<Halaqa>(entity =>
-        {
-            entity.ToTable("Halaqa");
-
-            entity.HasIndex(e => e.AcademicYearId, "IX_Halaqa_AcademicYearID");
-
-            entity.HasIndex(e => e.TeacherId, "IX_Halaqa_TeacherID");
-
-            entity.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            entity.Property(e => e.AcademicYearId).HasColumnName("AcademicYearID");
-            entity.Property(e => e.Name).HasMaxLength(100);
-            entity.Property(e => e.Period).HasMaxLength(50);
-            entity.Property(e => e.TeacherId).HasColumnName("TeacherID");
-
-            entity.HasOne(d => d.AcademicYear).WithMany(p => p.Halaqas).HasForeignKey(d => d.AcademicYearId);
-
-            entity.HasOne(d => d.Teacher).WithMany(p => p.Halaqas).HasForeignKey(d => d.TeacherId);
-        });
 
         modelBuilder.Entity<HalaqaManhaj>(entity =>
         {
             entity.ToTable("HalaqaManhaj");
 
-            entity.HasIndex(e => e.HalaqaId, "IX_HalaqaManhaj_HalaqaID");
+            entity.HasIndex(e => e.HalaqaId, "IX_HalaqaManhaj_HalaqaId");
 
-            entity.HasIndex(e => e.ManahjID, "IX_HalaqaManhaj_ManhajID");
-
-            entity.Property(e => e.HalaqaManhajId).HasColumnName("HalaqaManhajID");
-            entity.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            entity.Property(e => e.ManahjID).HasColumnName("ManhajID");
+            entity.HasIndex(e => e.ManahjId, "IX_HalaqaManhaj_ManhajId");
 
             entity.HasOne(d => d.Halaqa).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.HalaqaId);
 
-            entity.HasOne(d => d.Manhaj).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.ManahjID);
-        });
-
-        modelBuilder.Entity<LeaderboardCriterion>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__Leaderbo__3214EC07D3FE0728");
-
-            entity.HasIndex(e => new { e.RoleType, e.Metric }, "UQ_Center_Role_Metric").IsUnique();
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.Metric).HasMaxLength(50);
-            entity.Property(e => e.RoleType).HasMaxLength(20);
-            entity.Property(e => e.Weight)
-                .HasDefaultValue(1.0m)
-                .HasColumnType("decimal(5, 2)");
+            entity.HasOne(d => d.Manhaj).WithMany(p => p.HalaqaManhajs).HasForeignKey(d => d.ManahjId);
         });
 
 
@@ -220,7 +168,6 @@ public class ApplicationDbContext
         {
             entity.ToTable("Manhaj");
 
-            entity.Property(e => e.ManahjID).HasColumnName("ManhajID");
             entity.Property(e => e.Name).HasMaxLength(100);
             entity.Property(e => e.Picture)
                 .HasMaxLength(255)
@@ -229,11 +176,10 @@ public class ApplicationDbContext
 
         modelBuilder.Entity<MemorizationPath>(entity =>
         {
-            entity.HasKey(e => e.PathId);
+
 
             entity.ToTable("MemorizationPath");
 
-            entity.Property(e => e.PathId).HasColumnName("PathID");
             entity.Property(e => e.MemorizeFrom).HasMaxLength(50);
             entity.Property(e => e.MemorizeTo).HasMaxLength(50);
             entity.Property(e => e.Name).HasMaxLength(100);
@@ -284,7 +230,6 @@ public class ApplicationDbContext
 
         modelBuilder.Entity<PathHalaqaRelationship>(entity =>
         {
-            entity.HasKey(e => e.PathHalaqaId);
 
             entity.ToTable("Path_Halaqa_Relationship");
 
@@ -292,9 +237,7 @@ public class ApplicationDbContext
 
             entity.HasIndex(e => e.MemorizationPathPathId, "IX_Path_Halaqa_Relationship_MemorizationPathPathId");
 
-            entity.Property(e => e.PathHalaqaId).HasColumnName("PathHalaqaID");
-            entity.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            entity.Property(e => e.PathId).HasColumnName("PathID");
+
 
             entity.HasOne(d => d.Halaqa).WithMany(p => p.PathHalaqaRelationships).HasForeignKey(d => d.HalaqaId);
 
@@ -307,31 +250,20 @@ public class ApplicationDbContext
         {
             entity.ToTable("Student");
 
-            entity.HasIndex(e => e.HalaqaId, "IX_Student_HalaqaID");
+            entity.HasIndex(e => e.HalaqaId, "IX_Student_HalaqaId");
 
-            entity.HasIndex(e => e.ParentId, "IX_Student_ParentID");
+            entity.HasIndex(e => e.ParentId, "IX_Student_ParentId");
 
-            entity.Property(e => e.StudentID).HasColumnName("StudentID");
-            entity.Property(e => e.BeginOfMemorize).HasMaxLength(50);
-            entity.Property(e => e.CurrentEducationalLevel).HasMaxLength(100);
-            entity.Property(e => e.EducationalQualification).HasMaxLength(100);
-            entity.Property(e => e.HalaqaId).HasColumnName("HalaqaID");
-            entity.Property(e => e.MemorizationQuorum).HasMaxLength(50);
-            entity.Property(e => e.ParentId).HasColumnName("ParentID");
+
 
             entity.HasOne(d => d.Halaqa).WithMany(p => p.Students)
                 .HasForeignKey(d => d.HalaqaId)
                 .HasConstraintName("FK__Student__HalaqaI__73BA3083");
             
 
-            entity.HasOne(d => d.Parent).WithMany(p => p.Students)
-                .HasForeignKey(d => d.ParentId)
-                .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK__Student__ParentI__74AE54BC");
 
-            entity.HasOne(d => d.Person).WithMany(p => p.Students)
-                .HasForeignKey(d => d.PersonId)
-                .HasConstraintName("FK_Student_Person");
+
+
         });
 
 
@@ -345,15 +277,14 @@ public class ApplicationDbContext
 
             entity.HasIndex(e => e.UserId, "IX_Teacher_UserId");
 
-            entity.Property(e => e.TeacherId).HasColumnName("TeacherID");
+
             entity.Property(e => e.AmountOfMemorization).HasMaxLength(20);
 
 
 
 
-            entity.HasOne(d => d.Person).WithMany(p => p.Teachers)
-                .HasForeignKey(d => d.PersonId)
-                .HasConstraintName("FK_Teacher_Person");
+
+
 
         });
 

@@ -1,17 +1,17 @@
 ﻿using Ratel_Api.Dto.Halaga;
-using System;
-using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace Ratel_Api.Entities;
 
 public partial class Halaqa
 {
-    public int HalaqaId { get; set; }
+    public int Id { get; set; }
 
     public string Name { get; set; } = null!;
 
     public string Period { get; set; } = null!;
-
+    [Column("TeacherId")]
     public int TeacherId { get; set; }
 
     public int AcademicYearId { get; set; }
@@ -37,7 +37,8 @@ public partial class Halaqa
             Name = dto.Name,
             Period = dto.Period,
             TeacherId = dto.TeacherID,
-            AcademicYearId = academicYearId,     
+            AcademicYearId = academicYearId,
+            Status = (HalaqaStatus)dto.Status,
         };
     }
 }

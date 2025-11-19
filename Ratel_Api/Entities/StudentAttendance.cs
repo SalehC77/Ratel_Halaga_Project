@@ -5,7 +5,7 @@ namespace Ratel_Api.Entities
 {
     public class StudentAttendance
     {
-        public int StudentAttendanceId { get; set; }
+        public int Id { get; set; }
         public int StudentId { get; set; }
         public int HalaqaId { get; set; }
         public DateOnly date { get; set; }

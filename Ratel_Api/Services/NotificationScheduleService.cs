@@ -5,8 +5,6 @@ using Ratel_Api.Dto.NotificationSchedule;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using System.Net;
-using System.Security.Claims;
-using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Services
 {

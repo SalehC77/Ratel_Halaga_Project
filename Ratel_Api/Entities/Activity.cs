@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using static Ratel_Api.Helpers.Routing;
-
+﻿
 namespace Ratel_Api.Entities
 {
     public class Activity

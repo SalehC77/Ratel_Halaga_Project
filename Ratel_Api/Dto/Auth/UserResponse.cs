@@ -4,7 +4,7 @@ namespace Ratel_Api.Dto.Auth
 {
     public class UserResponse
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Email { get; set; }
 
         

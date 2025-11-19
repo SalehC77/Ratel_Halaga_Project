@@ -8,7 +8,7 @@ namespace Ratel_Api.Dto.ManahjPath
         public static DetailsMemorizationPathDto Create(MemorizationPath entity)
         => new DetailsMemorizationPathDto
         {
-            PathId = entity.PathId,
+            PathId = entity.Id,
             MemorizeFrom = entity.MemorizeFrom,
             MemorizeTo = entity.MemorizeTo,
             Name = entity.Name,

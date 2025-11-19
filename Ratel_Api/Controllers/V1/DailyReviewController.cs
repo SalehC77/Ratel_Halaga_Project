@@ -1,12 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.DailyReviews;
-using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
+
 using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Controllers.V1

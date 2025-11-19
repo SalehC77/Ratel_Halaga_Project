@@ -10,18 +10,18 @@ namespace Ratel_Api.Data.Configurations
         {
             builder.ToTable("Appreciation");
 
-            builder.HasKey(e => e.ID);
+            builder.HasKey(e => e.Id);
 
             builder.Property(e => e.AppreciationName)
                 .HasMaxLength(100)
                 .IsRequired();
 
             builder.HasData(
-                new Appreciation { ID = 1, AppreciationName = " ممتاز" },
-                new Appreciation { ID = 2, AppreciationName = "جيد جدا" },
-                new Appreciation { ID = 3, AppreciationName = "جيد" },
-                new Appreciation { ID = 4, AppreciationName = "مقبول" },
-                new Appreciation { ID = 5, AppreciationName = "ضعيف" }
+                new Appreciation { Id = 1, AppreciationName = " ممتاز" },
+                new Appreciation { Id = 2, AppreciationName = "جيد جدا" },
+                new Appreciation { Id = 3, AppreciationName = "جيد" },
+                new Appreciation { Id = 4, AppreciationName = "مقبول" },
+                new Appreciation { Id = 5, AppreciationName = "ضعيف" }
 
             );
         }

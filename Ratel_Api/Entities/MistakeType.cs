@@ -1,23 +1,40 @@
 ﻿using Ratel_Api.Dto.MistakeTypes;
-using System;
-using System.Collections.Generic;
+
+using System.ComponentModel.DataAnnotations;
 
 namespace Ratel_Api.Entities;
 
-public partial class MistakeType
+public class MistakeType
 {
+    public MistakeType()
+    {
+        DailyMemorizationMistakes = new List<DailyMemorizationMistake>();
+        DailyReviewMistakes = new List<DailyReviewMistake>();
+        ExamMistakes = new List<ExamMistake>();
+    }
+    [Key]
     public int Id { get; set; }
 
-    public string Name { get; set; } = null!;
-    public decimal Degree { get; set; } 
+    [Required]
+    [MaxLength(100)]
 
-    public ICollection<DailyReviewMistakes>? DailyReviewMistakes { get; set; }
-    public ICollection<ExamMistakes>? ExamMistakes { get; set; }
+    public string Name { get; set; } = null!;  
+
+    public decimal PenaltyPerMistake { get; set; }
+
+    public ICollection<DailyMemorizationMistake> DailyMemorizationMistakes { get; set; }
+ 
+
+    public ICollection<DailyReviewMistake> DailyReviewMistakes { get; set; }
+
+
+    public ICollection<ExamMistake> ExamMistakes { get; set; }
+
+
     public static MistakeType Create(AddMistakeTypeDto dto)
-    => new MistakeType
-    { 
-        Name = dto.Name,
-        Degree = dto.Degree
-    };
-
+        => new MistakeType
+        {
+            Name = dto.Name,
+            PenaltyPerMistake = dto.PenaltyPerMistake
+        };
 }

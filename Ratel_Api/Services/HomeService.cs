@@ -3,7 +3,6 @@ using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.Home;
 using Ratel_Api.Interfaces;
-using System.Net;
 
 namespace Ratel_Api.Services
 {

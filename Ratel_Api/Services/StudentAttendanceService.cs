@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.StudentAttendanceDto;
@@ -8,7 +7,7 @@ using Ratel_Api.enums;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using System.Net;
-using static Ratel_Api.Helpers.Routing;
+
 
 namespace Ratel_Api.Services
 {
@@ -73,7 +72,7 @@ namespace Ratel_Api.Services
                         .Where(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate && studentIds.Contains(sa.StudentId))
                         .Select(sa => new GetStudentAttendanceDto
                         {
-                            StudentAttendanceId = sa.StudentAttendanceId,
+                            StudentAttendanceId = sa.Id,
                             StudentName = sa.Student != null ? (sa.Student.Person != null ? sa.Student.Person.FullName : "غير معروف") : "غير معروف",
                             StudentId = sa.StudentId,
                             HalaqaId = sa.HalaqaId,
@@ -127,7 +126,7 @@ namespace Ratel_Api.Services
                     var updateMap = dtoList.ToDictionary(d => d.StudentAttendanceId, d => d.AttendanceStatus);
 
                     var existingAttendances = await _context.StudentAttendances
-                        .Where(sa => attendanceIds.Contains(sa.StudentAttendanceId)
+                        .Where(sa => attendanceIds.Contains(sa.Id)
                                      && sa.HalaqaId == halaqaId
                                      && sa.date == targetDate)
                         .ToListAsync(ct);
@@ -144,7 +143,7 @@ namespace Ratel_Api.Services
 
                     foreach (var existing in existingAttendances)
                     {
-                        if (updateMap.TryGetValue(existing.StudentAttendanceId, out var newStatus))
+                        if (updateMap.TryGetValue(existing.Id, out var newStatus))
                             existing.AttendanceStatus = newStatus;
                     }
 
@@ -153,7 +152,7 @@ namespace Ratel_Api.Services
 
                     var updatedRecords = existingAttendances.Select(sa => new GetStudentAttendanceDto
                     {
-                        StudentAttendanceId = sa.StudentAttendanceId,
+                        StudentAttendanceId = sa.Id,
                         StudentName = sa.Student?.Person?.FullName ?? "غير معروف",
                         StudentId = sa.StudentId,
                         HalaqaId = sa.HalaqaId,
@@ -195,12 +194,12 @@ namespace Ratel_Api.Services
 
             var result = await (
                 from h in _context.Halaqas
-                let totalStudents = _context.Students.Count(s => s.HalaqaId == h.HalaqaId)
-                let totalAttendances = _context.StudentAttendances.Count(a => a.HalaqaId == h.HalaqaId)
-                let presentCount = _context.StudentAttendances.Count(a => a.HalaqaId == h.HalaqaId && a.AttendanceStatus == AttendanceStatus.Present)
+                let totalStudents = _context.Students.Count(s => s.HalaqaId == h.Id)
+                let totalAttendances = _context.StudentAttendances.Count(a => a.HalaqaId == h.Id)
+                let presentCount = _context.StudentAttendances.Count(a => a.HalaqaId == h.Id && a.AttendanceStatus == AttendanceStatus.Present)
                 select new HalaqaOverallStatisticsDto
                 {
-                    HalaqaId = h.HalaqaId,
+                    HalaqaId = h.Id,
                     HalaqaName = h.Name,
                     TotalStudentsCount = totalStudents,
                     OverallAttendanceRate = totalAttendances == 0 ? 0m : (decimal)presentCount / totalAttendances * 100
@@ -265,7 +264,7 @@ namespace Ratel_Api.Services
         {
             _logger.LogInformation("Getting all Halaqa attendance statistics for HalaqaId: {HalaqaId}", halaqaId);
 
-            var halaqaExists = await _context.Halaqas.AnyAsync(h => h.HalaqaId == halaqaId, ct);
+            var halaqaExists = await _context.Halaqas.AnyAsync(h => h.Id == halaqaId, ct);
             if (!halaqaExists)
             {
                 _logger.LogWarning("Halaqa with ID {HalaqaId} not found", halaqaId);
@@ -275,7 +274,7 @@ namespace Ratel_Api.Services
 
             var query = _context.StudentAttendances
                 .AsNoTracking()
-                .Where(x => x.HalaqaId == halaqaId);
+                .Where(x => x.Id == halaqaId);
 
             if (filters.Year.HasValue)
             {
@@ -332,10 +331,10 @@ namespace Ratel_Api.Services
 
           
             var existingAttendance = await _context.StudentAttendances
-                .Where(sa => sa.HalaqaId == halaqaId && sa.date == targetDate)
+                .Where(sa => sa.Id == halaqaId && sa.date == targetDate)
                 .Select(sa => new GetStudentAttendanceDto
                 {
-                    StudentAttendanceId = sa.StudentAttendanceId,
+                    StudentAttendanceId = sa.Id,
                     StudentName = sa.Student != null ? (sa.Student.Person != null ? sa.Student.Person.FullName : "غير معروف") : "غير معروف",
                     StudentId = sa.StudentId,
                     HalaqaId = sa.HalaqaId,
@@ -370,7 +369,7 @@ namespace Ratel_Api.Services
 
            
             var halaqaExists = await _context.Halaqas
-                .AnyAsync(h => h.HalaqaId == halaqaId, ct);
+                .AnyAsync(h => h.Id == halaqaId, ct);
 
             if (!halaqaExists)
             {
@@ -395,7 +394,7 @@ namespace Ratel_Api.Services
                 .OrderByDescending(a => a.date)
                 .Select(a => new GetStudentAttendanceDto
                 {
-                    StudentAttendanceId = a.StudentAttendanceId,
+                    StudentAttendanceId = a.Id,
                     StudentId = a.StudentId,
                     StudentName = a.Student != null ? (a.Student.Person != null ? a.Student.Person.FullName : "غير معروف") : "غير معروف",
                     HalaqaId = a.HalaqaId,

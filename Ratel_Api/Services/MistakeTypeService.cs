@@ -2,7 +2,6 @@
 using Ratel_Api.Data;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
-
 using System.Net;
 using Ratel_Api.Helpers;
 using Ratel_Api.Dto.MistakeTypes;

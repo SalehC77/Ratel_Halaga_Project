@@ -1,5 +1,4 @@
 ﻿using Ratel_Api.Entities;
-using System.Security.Cryptography.Pkcs;
 
 namespace Ratel_Api.Dto.Manahj
 {
@@ -18,12 +17,12 @@ namespace Ratel_Api.Dto.Manahj
         {
             return new T
             {
-                ManhajId = manhaj.ManahjID,
+                ManhajId = manhaj.Id,
                 Name = manhaj.Name,
                 AuthorName = manhaj.AuthorName,
                 NumberOfLessons = manhaj.NumberOfLessons,
                 PdfFilePath = manhaj.PdfFilePath,
-                ImageUrl = manhaj.ImageUrl,
+                ImageUrl = manhaj.Picture,
                 TargetAudionce = manhaj.TargetAudionce,
                 Goals = manhaj.Goals
             };

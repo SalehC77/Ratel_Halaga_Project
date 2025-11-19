@@ -43,7 +43,7 @@ namespace Ratel_Api.Services
 
             var query = _userManager.Users
                 .Include(u => u.Person)
-                    .ThenInclude(p => p.Teachers) 
+                    .ThenInclude(p => p.Teacher) 
                 .AsNoTracking()
                 .AsQueryable();
 
@@ -68,14 +68,14 @@ namespace Ratel_Api.Services
             {
                 var roles = await _userManager.GetRolesAsync(user);
 
-                var teacher = user.Person?.Teachers?.FirstOrDefault();
+                var teacher = user.Person?.Teacher;
                 TeacherDto? teacherDto = null;
 
                 if (teacher != null)
                 {
                     teacherDto = new TeacherDto
                     {
-                        TeacherId = teacher.TeacherId,
+                        TeacherId = teacher.Id,
                         AmountOfMemorization = teacher.AmountOfMemorization,
                         JobTitle = teacher.JobTitle,
                         Education = teacher.Education,
@@ -121,14 +121,12 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<GetUserDto>> GetByIdAsync(string id, CancellationToken ct = default)
+        public async Task<ApiResponse<GetUserDto>> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            if (string.IsNullOrWhiteSpace(id))
-                return ApiResponse<GetUserDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
             var user = await _userManager.Users
                 .Include(u => u.Person)
-                    .ThenInclude(p => p.Teachers) 
+                    .ThenInclude(p => p.Teacher) 
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id, ct);
 
@@ -137,14 +135,14 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teachers?.FirstOrDefault();
+            var teacher = user.Person?.Teacher;
             TeacherDto? teacherDto = null;
 
             if (teacher != null)
             {
                 teacherDto = new TeacherDto
                 {
-                    TeacherId = teacher.TeacherId,
+                    TeacherId = teacher.Id,
                     AmountOfMemorization = teacher.AmountOfMemorization,
                     JobTitle = teacher.JobTitle,
                     Education = teacher.Education,
@@ -182,14 +180,12 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(string id, CancellationToken ct = default)
+        public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(int id, CancellationToken ct = default)
         {
-            if (string.IsNullOrWhiteSpace(id))
-                return ApiResponse<UserDetailsDto>.Error(HttpStatusCode.BadRequest, "Invalid user ID.");
 
             var user = await _userManager.Users
                 .Include(u => u.Person)
-                    .ThenInclude(p => p.Teachers)
+                    .ThenInclude(p => p.Id)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id, ct);
 
@@ -198,14 +194,14 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teachers?.FirstOrDefault();
+            var teacher = user.Person?.Teacher;
             TeacherDto? teacherDto = null;
 
             if (teacher != null)
             {
                 teacherDto = new TeacherDto
                 {
-                    TeacherId = teacher.TeacherId,
+                    TeacherId = teacher.Id,
                     AmountOfMemorization = teacher.AmountOfMemorization,
                     JobTitle = teacher.JobTitle,
                     Education = teacher.Education,
@@ -354,7 +350,7 @@ namespace Ratel_Api.Services
                         var teacher = await _dbContext.Teachers.FirstOrDefaultAsync(t => t.UserId == user.Id, ct);
                         if (teacher != null)
                         {
-                            returnDto.TeacherId = teacher.TeacherId;
+                            returnDto.TeacherId = teacher.Id;
                             returnDto.AmountOfMemorization = teacher.AmountOfMemorization;
                         }
                     }
@@ -372,7 +368,7 @@ namespace Ratel_Api.Services
 
 
 
-        public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(string id, UpdateUserDto dto, CancellationToken ct = default)
+        public async Task<ApiResponse<ReturnUserDto>> UpdateAsync(int id, UpdateUserDto dto, CancellationToken ct = default)
         {
             var strategy = _dbContext.Database.CreateExecutionStrategy();
 
@@ -380,7 +376,7 @@ namespace Ratel_Api.Services
             {
                 var user = await _userManager.Users
                     .Include(u => u.Person)
-                        .ThenInclude(p => p.Teachers)
+                        .ThenInclude(p => p.Teacher)
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
@@ -457,7 +453,7 @@ namespace Ratel_Api.Services
                                 PassportNumber = dto.PassportNumber,
                                 IsMojaz = dto.IsMojaz,
                                 UserId = user.Id,
-                                PersonId = user.Person?.PersonId
+                                PersonId = (int)(user.Person?.Id)
                             };
                             _dbContext.Teachers.Add(teacher);
                         }
@@ -473,7 +469,7 @@ namespace Ratel_Api.Services
                             teacher.MemorizationLevel = dto.MemorizationLevel ?? teacher.MemorizationLevel;
                             teacher.PassportNumber = dto.PassportNumber ?? teacher.PassportNumber;
                             teacher.IsMojaz = dto.IsMojaz;
-                            teacher.PersonId = user.Person?.PersonId;
+                            teacher.PersonId = (int)(user.Person?.Id);
                         }
 
                         await _dbContext.SaveChangesAsync(ct);
@@ -498,7 +494,7 @@ namespace Ratel_Api.Services
 
                     if (teacher != null)
                     {
-                        returnDto.TeacherId = teacher.TeacherId;
+                        returnDto.TeacherId = teacher.Id;
                         returnDto.AmountOfMemorization = teacher.AmountOfMemorization;
                     }
 
@@ -513,7 +509,7 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<bool>> DeleteAsync(string id, CancellationToken ct = default)
+        public async Task<ApiResponse<bool>> DeleteAsync(int id, CancellationToken ct = default)
         {
             var strategy = _dbContext.Database.CreateExecutionStrategy();
 
@@ -521,7 +517,7 @@ namespace Ratel_Api.Services
             {
                 var user = await _userManager.Users
                     .Include(u => u.Person)
-                        .ThenInclude(p => p.Teachers)
+                        .ThenInclude(p => p.Teacher)
                     .FirstOrDefaultAsync(u => u.Id == id, ct);
 
                 if (user == null)
@@ -531,8 +527,8 @@ namespace Ratel_Api.Services
 
                 try
                 {
-                    if (user.Person?.Teachers != null && user.Person.Teachers.Any())
-                        _dbContext.Teachers.RemoveRange(user.Person.Teachers);
+                    if (user.Person?.Teacher != null) 
+                        _dbContext.Teachers.Remove(user.Person.Teacher);
 
                     if (user.Person != null)
                         _dbContext.People.Remove(user.Person);

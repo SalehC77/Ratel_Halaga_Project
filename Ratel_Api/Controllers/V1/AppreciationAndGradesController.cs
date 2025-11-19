@@ -1,9 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.AppreciationAndGradesDto;
 using Ratel_Api.Interfaces;
-using Ratel_Api.Migrations;
 using Swashbuckle.AspNetCore.Annotations;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 using static Ratel_Api.Helpers.Routing;
 
 namespace Ratel_Api.Controllers.V1
@@ -60,12 +58,9 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> UpdateAsync(
-            [FromRoute, SwaggerParameter("AppreciationAndGrades ID to update", Required = true)] int id,
             [FromBody, SwaggerParameter("Updated AppreciationAndGrades data", Required = true)] GetAppreciationAndGradesDto dto,
             CancellationToken ct = default)
         {
-            _logger.LogInformation("Updating AppreciationAndGrades record with ID {Id}", id);
-            dto.ID = id; // ensure ID consistency
             return Response(await _service.UpdateAppreciationAndGradesByIdAsync(dto, ct));
         }
 

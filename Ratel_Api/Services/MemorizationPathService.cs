@@ -6,7 +6,6 @@ using Ratel_Api.Dto.ManahjPath;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-using System.Collections.Generic;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -45,7 +44,7 @@ namespace Ratel_Api.Services
             }
 
             var list = await query
-                .OrderBy(m => m.PathId)
+                .OrderBy(m => m.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync(ct);
@@ -61,7 +60,7 @@ namespace Ratel_Api.Services
         {
             _logger.LogInformation("Fetching Memorization Path {Id}", id);
 
-            var entity = await _context.MemorizationPath.AsNoTracking().FirstOrDefaultAsync(m => m.PathId == id, ct);
+            var entity = await _context.MemorizationPath.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id, ct);
             if (entity == null)
             {
                 _logger.LogWarning("Memorization Path {Id} not found", id);
@@ -78,7 +77,7 @@ namespace Ratel_Api.Services
             var entity = await _context.MemorizationPath
                 .Include(p => p.PathHalaqaRelationships)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(m => m.PathId == id, ct);
+                .FirstOrDefaultAsync(m => m.Id == id, ct);
 
             if (entity == null)
             {
@@ -118,7 +117,7 @@ namespace Ratel_Api.Services
         {
             _logger.LogInformation("Updating Memorization Path {Id}", dto.PathId);
 
-            var entity = await _context.MemorizationPath.FindAsync(new object[] { dto.PathId }, ct);
+            var entity = await _context.MemorizationPath.FindAsync(new object[] { dto.PathId}, ct);
             if (entity == null)
             {
                 _logger.LogWarning("Memorization Path {Id} not found", dto.PathId);

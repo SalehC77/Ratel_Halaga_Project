@@ -22,13 +22,13 @@ namespace Ratel_Api.Dto.Students
         double memorizationAndReviewRating)
         {
             var manahjs = student.Manhajs?
-                .Select(GetManhajDto.Create)  
+                .Select(GetManhajDto.Create)
                 .ToList()
                 ?? new List<GetManhajDto>();
 
             return new StudentDetailsDto
             {
-                Id = student.StudentID,
+                Id = student.Id,
                 Name = student.Person?.FullName ?? "غير محدد",
                 BirthDate = student.Person?.BirthDate ?? DateTime.MinValue,
                 ParentName = student.Parent?.Name ?? "غير محدد",
@@ -41,4 +41,5 @@ namespace Ratel_Api.Dto.Students
                 Manahjs = manahjs
             };
         }
+    }
 }

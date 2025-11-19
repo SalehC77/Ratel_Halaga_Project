@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Ratel_Api.Entities;
 using Ratel_Api.enums;
-using System.Reflection.Emit;
 
 namespace Ratel_Api.Data.Configurations
 {
@@ -12,7 +11,6 @@ namespace Ratel_Api.Data.Configurations
         {
             builder.ToTable("StudentAttendance");
 
-            builder.HasKey(e => e.StudentAttendanceId);
 
             builder.HasOne(x => x.Student)
                 .WithMany(x => x.StudentAttendance)
@@ -37,7 +35,7 @@ namespace Ratel_Api.Data.Configurations
             {
                 attendanceList.Add(new StudentAttendance
                 {
-                    StudentAttendanceId = i,
+                    Id = i,
                     StudentId = i,
                     HalaqaId = random.Next(1, 11), // 1–10
                     date = DateOnly.FromDateTime(DateTime.Today.AddDays(-i)),

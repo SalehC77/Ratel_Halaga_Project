@@ -1,5 +1,4 @@
-﻿using System;
-
+﻿
 namespace Ratel_Api.Dto.DailyReviews
 {
     public class GetDailyReviewDto

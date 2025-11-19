@@ -14,6 +14,7 @@ using System.Net;
 using System.Security.Claims;
 using System.Text;
 
+
 namespace Ratel_Api.Services
 {
     public class AuthService : IAuthService
@@ -67,7 +68,7 @@ namespace Ratel_Api.Services
                     .FirstOrDefaultAsync(t => t.UserId == user.Id);
 
                 if (teacher != null)
-                    userResponse.TeacherId = teacher.TeacherId;
+                    userResponse.Id = teacher.Id;
             }
 
             return ApiResponse<UserResponse>.Success(userResponse, "تم تسجيل الدخول بنجاح.");
@@ -87,7 +88,7 @@ namespace Ratel_Api.Services
 
             var claims = new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Sub, user.UserName),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email),

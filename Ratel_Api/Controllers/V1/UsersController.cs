@@ -33,7 +33,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(GetUserDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetByIdAsync(
-            [FromRoute, SwaggerParameter("ID of the user (string GUID)", Required = true)] string id)
+            [FromRoute, SwaggerParameter("ID of the user (string GUID)", Required = true)] int id)
         {
             var result = await _userService.GetByIdAsync(id);
             return Response(result);
@@ -63,7 +63,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdateAsync(
-            [FromRoute, SwaggerParameter("ID of the user to update (string GUID)", Required = true)] string id,
+            [FromRoute, SwaggerParameter("ID of the user to update (string GUID)", Required = true)] int id,
             [FromBody, SwaggerParameter("Updated user data", Required = true)] UpdateUserDto dto)
         {
             var result = await _userService.UpdateAsync(id, dto);
@@ -75,7 +75,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteAsync(
-            [FromRoute, SwaggerParameter("ID of the user to Delete (string GUID)", Required = true)] string id)
+            [FromRoute, SwaggerParameter("ID of the user to Delete (string GUID)", Required = true)] int id)
         {
             var result = await _userService.DeleteAsync(id);
             return Response(result);

@@ -4,7 +4,6 @@ using Ratel_Api.Data;
 using Ratel_Api.Dto.AppreciationAndGradesDto;
 using Ratel_Api.Entities;
 using Ratel_Api.Interfaces;
-using Ratel_Api.Helpers;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -31,7 +30,7 @@ namespace Ratel_Api.Services
                 ct.ThrowIfCancellationRequested();
 
                 var exists = await _context.AppreciationAndGrades
-                    .AnyAsync(x => x.AppreciationID == dto.AppreciationID , ct);
+                    .AnyAsync(x => x.AppreciationId == dto.AppreciationId , ct);
 
                 if (exists)
                     return ApiResponse<AddAppreciationAndGradesDto>.Error(HttpStatusCode.Conflict, "This record already exists");
@@ -81,7 +80,7 @@ namespace Ratel_Api.Services
                     .AsNoTracking()
                     .Include(a => a.Appreciation)
            
-                    .FirstOrDefaultAsync(x => x.ID == id, ct);
+                    .FirstOrDefaultAsync(x => x.Id == id, ct);
 
                 if (entity == null)
                     return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
@@ -94,19 +93,19 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<GetAppreciationAndGradesDto>> UpdateAppreciationAndGradesByIdAsync(GetAppreciationAndGradesDto dto, CancellationToken ct = default)
         {
-            _logger.LogInformation("Updating AppreciationAndGrades record {Id}", dto.ID);
+            _logger.LogInformation("Updating AppreciationAndGrades record {Id}", dto.Id);
 
-            if (dto == null || dto.ID <= 0)
+            if (dto == null || dto.Id <= 0)
                 return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.BadRequest, "Invalid data");
 
            
                 ct.ThrowIfCancellationRequested();
 
-                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.ID == dto.ID, ct);
+                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.Id == dto.Id, ct);
                 if (entity == null)
                     return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
 
-                entity.AppreciationID = dto.AppreciationID;
+                entity.AppreciationId= dto.AppreciationId;
                 entity.MinimumScore = dto.MinimumScore;
                 entity.MaximumScore = dto.MaximumScore;
 
@@ -126,7 +125,7 @@ namespace Ratel_Api.Services
          
                 ct.ThrowIfCancellationRequested();
 
-                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.ID == id, ct);
+                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.Id == id, ct);
                 if (entity == null)
                     return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Record not found");
 

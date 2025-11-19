@@ -7,7 +7,6 @@ using Ratel_Api.Entities;
 using Ratel_Api.enums;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
-using System.Linq;
 using System.Net;
 
 namespace Ratel_Api.Services
@@ -68,7 +67,7 @@ namespace Ratel_Api.Services
             foreach (var halaqa in halaqat)
             {
                 var totalSessions = await _context.StudentAttendances
-                    .Where(a => a.HalaqaId == halaqa.HalaqaId)
+                    .Where(a => a.Id == halaqa.Id)
                     .Select(a => a.date)
                     .Distinct()
                     .CountAsync(ct);
@@ -77,11 +76,11 @@ namespace Ratel_Api.Services
                     continue;
 
                 var attendancePerStudent = await _context.StudentAttendances
-                    .Where(a => a.HalaqaId == halaqa.HalaqaId)
-                    .GroupBy(a => a.StudentId)
+                    .Where(a => a.Id == halaqa.Id)
+                    .GroupBy(a => a.Id)
                     .Select(g => new
                     {
-                        StudentId = g.Key,
+                        Id = g.Key,
                         Presents = g.Count(x => x.AttendanceStatus == AttendanceStatus.Present)
                     })
                     .ToListAsync(ct);
@@ -94,7 +93,7 @@ namespace Ratel_Api.Services
                     ? Math.Round(percentages.Average(), 2)
                     : 0m;
 
-                var dto = result.FirstOrDefault(r => r.HalaqaId == halaqa.HalaqaId);
+                var dto = result.FirstOrDefault(r => r.HalaqaId == halaqa.Id);
                 if (dto != null)
                     dto.AverageAttendancePercentage = avgAttendance;
             }
@@ -113,7 +112,7 @@ namespace Ratel_Api.Services
                 .Include(h => h.HalaqaManhajs).ThenInclude(hm => hm.Manhaj)
                 .Include(h => h.PathHalaqaRelationships).ThenInclude(hr => hr.MemorizationPath)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+                .FirstOrDefaultAsync(h => h.Id == id, ct);
 
             if (halaqa == null)
                 return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
@@ -132,44 +131,44 @@ namespace Ratel_Api.Services
                 .Include(h => h.PathHalaqaRelationships).ThenInclude(hp => hp.MemorizationPath)
                 .Include(h => h.Students).ThenInclude(s => s.Person)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+                .FirstOrDefaultAsync(h => h.Id == id, ct);
 
             if (halaqa == null)
                 return ApiResponse<DetailsHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
             var totalSessions = await _context.Set<StudentAttendance>()
-                .Where(a => a.HalaqaId == id)
+                .Where(a => a.Id == id)
                 .Select(a => a.date)
                 .Distinct()
                 .CountAsync(ct);
 
             var attendancePerStudent = await _context.StudentAttendances
-                .Where(a => a.HalaqaId == id)
-                .GroupBy(a => a.StudentId)
+                .Where(a => a.Id == id)
+                .GroupBy(a => a.Id)
                 .Select(g => new
                 {
-                    StudentId = g.Key,
+                    Id = g.Key,
                     Presents = g.Count(x => x.AttendanceStatus == AttendanceStatus.Present)
                 })
                 .ToListAsync(ct);
 
-            var memorizationPerStudent = await _context.DailyMeorizations
-                .GroupBy(m => m.StudentID)
+            var memorizationPerStudent = await _context.DailyMemorizations
+                .GroupBy(m => m.Id)
                 .Select(g => new
                 {
-                    StudentID = g.Key,
+                    Id = g.Key,
                     Pages = g.Sum(m => (m.FromSurah != null && m.ToSurah != null) ? (m.FromNumber - m.ToNumber + 1) : 0)
                 })
                 .ToListAsync(ct);
 
-            var attendanceDict = attendancePerStudent.ToDictionary(x => x.StudentId, x => x.Presents);
-            var memorizationDict = memorizationPerStudent.ToDictionary(x => x.StudentID, x => x.Pages);
+            var attendanceDict = attendancePerStudent.ToDictionary(x => x.Id, x => x.Presents);
+            var memorizationDict = memorizationPerStudent.ToDictionary(x => x.Id, x => x.Pages);
 
             var studentDtos = new List<StudentDto>();
             foreach (var st in halaqa.Students)
             {
-                var presents = attendanceDict.TryGetValue(st.StudentID, out var p) ? p : 0;
-                var memPages = memorizationDict.TryGetValue(st.StudentID, out var m) ? m : 0;
+                var presents = attendanceDict.TryGetValue(st.Id, out var p) ? p : 0;
+                var memPages = memorizationDict.TryGetValue(st.Id, out var m) ? m : 0;
 
                 var attendancePercent = totalSessions > 0
                     ? Math.Round((decimal)presents * 100m / totalSessions, 2)
@@ -177,7 +176,7 @@ namespace Ratel_Api.Services
 
                 studentDtos.Add(new StudentDto
                 {
-                    StudentId = st.StudentID,
+                    StudentId = st.Id,
                     Name = st.Person?.FullName ?? "غير محدد",
                     SessionsAttended = presents,
                     AttendancePercentage = attendancePercent,
@@ -193,17 +192,16 @@ namespace Ratel_Api.Services
 
             var result = new DetailsHalaqaDto
             {
-                HalaqaId = halaqa.HalaqaId,
+                Id = halaqa.Id,
                 Name = halaqa.Name,
                 Period = halaqa.Period,
 
                 TeacherName = halaqa.Teacher?.Person?.FullName ?? "غير محدد",
-                AcademicYearName = halaqa.AcademicYear?.AcademicYear1 ?? "غير محدد",
 
                 Manhajs = halaqa.HalaqaManhajs
                     .Select(hm => new ManhajDto
                     {
-                        ManhajId = hm.HalaqaManhajId,
+                        ManhajId = hm.Id,
                         Name = hm.Manhaj.Name
                     }).ToList(),
 
@@ -239,7 +237,7 @@ namespace Ratel_Api.Services
                     if (activeAcademicYear == null)
                         return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
 
-                    var halaqa = Halaqa.Create(dto, activeAcademicYear.AcademicYearId);
+                    var halaqa = Halaqa.Create(dto, activeAcademicYear.Id);
 
 
                     _context.Halaqas.Add(halaqa);
@@ -253,7 +251,7 @@ namespace Ratel_Api.Services
                             .ToList();
 
                         var validManhajIds = await _context.Manhajs
-                            .Select(m => m.ManahjID)
+                            .Select(m => m.Id)
                             .ToListAsync(ct);
 
                         var invalidManhajIds = cleanedManhajIds.Except(validManhajIds).ToList();
@@ -269,8 +267,8 @@ namespace Ratel_Api.Services
                         {
                             _context.HalaqaManhajs.Add(new HalaqaManhaj
                             {
-                                HalaqaId = halaqa.HalaqaId,
-                                ManahjID = manhajId
+                                HalaqaId = halaqa.Id,
+                                ManahjId = manhajId
                             });
                         }
                     }
@@ -283,7 +281,7 @@ namespace Ratel_Api.Services
                             .ToList();
 
                         var validPathIds = await _context.MemorizationPath
-                            .Select(p => p.PathId)
+                            .Select(p => p.Id)
                             .ToListAsync(ct);
 
                         var invalidPathIds = cleanedPathIds.Except(validPathIds).ToList();
@@ -299,7 +297,7 @@ namespace Ratel_Api.Services
                         {
                             _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
                             {
-                                HalaqaId = halaqa.HalaqaId,
+                                Id = halaqa.Id,
                                 PathId = pathId
                             });
                         }
@@ -326,7 +324,7 @@ namespace Ratel_Api.Services
             _logger.LogInformation("Updating Halaqa {Id}", id);
 
             var halaqa = await _context.Halaqas
-                .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+                .FirstOrDefaultAsync(h => h.Id == id, ct);
 
             if (halaqa == null)
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
@@ -342,12 +340,12 @@ namespace Ratel_Api.Services
                 halaqa.Name = dto.Name;
                 halaqa.Period = dto.Period;
                 halaqa.TeacherId = dto.TeacherID;
-                halaqa.AcademicYearId = activeAcademicYear.AcademicYearId;
+                halaqa.AcademicYearId = activeAcademicYear.Id;
 
                 await _context.SaveChangesAsync(ct); 
 
                 var existingManhajs = await _context.HalaqaManhajs
-                    .Where(hm => hm.HalaqaId == halaqa.HalaqaId)
+                    .Where(hm => hm.Id == halaqa.Id)
                     .ToListAsync(ct);
                 if (existingManhajs.Any())
                     _context.HalaqaManhajs.RemoveRange(existingManhajs);
@@ -357,8 +355,8 @@ namespace Ratel_Api.Services
                     var cleanedManhajIds = dto.SelectedManhajIds.Where(id => id > 0).Distinct().ToList();
 
                     var validManhajIds = await _context.Manhajs
-                        .Where(m => cleanedManhajIds.Contains(m.ManahjID))
-                        .Select(m => m.ManahjID)
+                        .Where(m => cleanedManhajIds.Contains(m.Id))
+                        .Select(m => m.Id)
                         .ToListAsync(ct);
 
                     var invalidManhajIds = cleanedManhajIds.Except(validManhajIds).ToList();
@@ -374,14 +372,14 @@ namespace Ratel_Api.Services
                     {
                         _context.HalaqaManhajs.Add(new HalaqaManhaj
                         {
-                            HalaqaId = halaqa.HalaqaId,
-                            ManahjID = manhajId
+                            HalaqaId = halaqa.Id,
+                            ManahjId = manhajId
                         });
                     }
                 }
 
                 var existingPaths = await _context.PathHalaqaRelationships
-                    .Where(ph => ph.HalaqaId == halaqa.HalaqaId)
+                    .Where(ph => ph.Id == halaqa.Id)
                     .ToListAsync(ct);
                 if (existingPaths.Any())
                     _context.PathHalaqaRelationships.RemoveRange(existingPaths);
@@ -391,8 +389,8 @@ namespace Ratel_Api.Services
                     var cleanedPathIds = dto.SelectedPathIds.Where(id => id > 0).Distinct().ToList();
 
                     var validPathIds = await _context.MemorizationPath
-                        .Where(p => cleanedPathIds.Contains(p.PathId))
-                        .Select(p => p.PathId)
+                        .Where(p => cleanedPathIds.Contains(p.Id))
+                        .Select(p => p.Id)
                         .ToListAsync(ct);
 
                     var invalidPathIds = cleanedPathIds.Except(validPathIds).ToList();
@@ -408,7 +406,7 @@ namespace Ratel_Api.Services
                     {
                         _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
                         {
-                            HalaqaId = halaqa.HalaqaId,
+                            Id = halaqa.Id,
                             PathId = pathId
                         });
                     }
@@ -437,7 +435,7 @@ namespace Ratel_Api.Services
                     .Include(h => h.HalaqaManhajs)
                     .Include(h => h.PathHalaqaRelationships)
                     .Include(h => h.Students)
-                    .FirstOrDefaultAsync(h => h.HalaqaId == id, ct);
+                    .FirstOrDefaultAsync(h => h.Id == id, ct);
 
                 if (halaqa == null)
                     return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");

@@ -1,6 +1,5 @@
 ﻿using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.AppreciationAndGradesDto;
-using Ratel_Api.Dto.Attendance;
 
 namespace Ratel_Api.Interfaces
 {
