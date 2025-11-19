@@ -14,7 +14,6 @@ namespace Ratel_Api.Services
     public class StudentAttendanceService : IStudentAttendanceService
     {
         private readonly ApplicationDbContext _context;
-        //private readonly IMapper _mapper;
         private readonly ILogger<StudentAttendanceService> _logger;
 
         public StudentAttendanceService(ApplicationDbContext context, ILogger<StudentAttendanceService> logger)

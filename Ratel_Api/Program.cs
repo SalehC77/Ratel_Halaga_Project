@@ -178,7 +178,6 @@ builder.Services.Configure<JWT>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStudentAttendanceService, StudentAttendanceService>();
-builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IHalaqaService, HalaqaService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddScoped<IManhajService, ManhajService>();
@@ -244,20 +243,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    try
-    {
-        var dbInitializer = services.GetRequiredService<DbInitializer>();
-        await dbInitializer.SeedAdminUser();
-    }
-    catch (Exception ex)
-    {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while seeding the database.");
-    }
-}
-
 
 app.Run();

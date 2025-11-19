@@ -14,21 +14,19 @@ namespace Ratel_Api.Services
     public class UserService : IUserService
     {
         private readonly UserManager<AppUser> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly RoleManager<ApplicationRole> _roleManager;
         private readonly ILogger<UserService> _logger;
-        private readonly IMapper _mapper;
         private readonly ApplicationDbContext _dbContext;
 
         public UserService(
             UserManager<AppUser> userManager,
-            RoleManager<IdentityRole> roleManager,
+            RoleManager<ApplicationRole> roleManager,
             ILogger<UserService> logger,
-            IMapper mapper, ApplicationDbContext dbContext)
+            ApplicationDbContext dbContext)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _logger = logger;
-            _mapper = mapper;
             _dbContext = dbContext;
         }
 

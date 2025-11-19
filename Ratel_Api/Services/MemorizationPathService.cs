@@ -14,13 +14,11 @@ namespace Ratel_Api.Services
     {
         private readonly ApplicationDbContext _context;
         private readonly ILogger<MemorizationPathService> _logger;
-        private readonly IMapper _mapper;
 
-        public MemorizationPathService(ApplicationDbContext context, ILogger<MemorizationPathService> logger, IMapper mapper)
+        public MemorizationPathService(ApplicationDbContext context, ILogger<MemorizationPathService> logger)
         {
             _context = context;
             _logger = logger;
-            _mapper = mapper;
         }
         public async Task<ApiResponse<PagedResponse<GetMemorizationPathDto>>> GetAllAsync(string? nameFilter, int page = 1, int pageSize = 10, CancellationToken ct = default)
         {
@@ -124,7 +122,6 @@ namespace Ratel_Api.Services
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
             }
 
-            _mapper.Map(dto, entity);
             await _context.SaveChangesAsync(ct);
 
             _logger.LogInformation("Memorization Path {Id} updated successfully", dto.PathId);

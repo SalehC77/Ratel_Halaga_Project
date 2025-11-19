@@ -15,13 +15,11 @@
 //    {
 //        private readonly ApplicationDbContext _context;
 //        private readonly ILogger<ExamService> _logger;
-//        private readonly IMapper _mapper;
 
-//        public ExamService(ApplicationDbContext context, ILogger<ExamService> logger, IMapper mapper)
+//        public ExamService(ApplicationDbContext context, ILogger<ExamService> logger
 //        {
 //            _context = context;
 //            _logger = logger;
-//            _mapper = mapper;
 //        }
 //        public async Task<ApiResponse<PagedResponse<ReturnExamDto>>> GetAllAsync(CancellationToken ct = default)
 //        {

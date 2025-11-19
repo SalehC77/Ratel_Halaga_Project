@@ -15,13 +15,11 @@ namespace Ratel_Api.Services
     public class HalaqaService : IHalaqaService
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly ILogger<HalaqaService> _logger;
 
-        public HalaqaService(ApplicationDbContext context, IMapper mapper, ILogger<HalaqaService> logger)
+        public HalaqaService(ApplicationDbContext context, ILogger<HalaqaService> logger)
         {
             _context = context;
-            _mapper = mapper;
             _logger = logger;
         }
         public async Task<ApiResponse<PagedResponse<GetHalaqaDto>>> GetAllAsync(

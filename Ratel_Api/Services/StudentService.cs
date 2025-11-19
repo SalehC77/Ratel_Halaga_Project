@@ -15,13 +15,11 @@ namespace Ratel_Api.Services
     public class StudentService : IStudentService
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly ILogger<StudentService> _logger;
 
-        public StudentService(ApplicationDbContext context, IMapper mapper, ILogger<StudentService> logger)
+        public StudentService(ApplicationDbContext context, ILogger<StudentService> logger)
         {
             _context = context;
-            _mapper = mapper;
             _logger = logger;
         }
         public async Task<ApiResponse<PagedResponse<GetStudentDto>>> GetAllAsync(
