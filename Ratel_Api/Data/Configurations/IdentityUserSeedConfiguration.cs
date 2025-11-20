@@ -25,7 +25,23 @@ namespace Ratel_Api.Data.Configurations
 
             adminUser.PasswordHash = hasher.HashPassword(adminUser, "Admin@123");
 
-            builder.HasData(adminUser);
+
+            var normalUser = new AppUser
+            {
+                Id = 2,
+                UserName = "user",
+                NormalizedUserName = "USER1",
+                Email = "user@example.com",
+                NormalizedEmail = "USER1@EXAMPLE.COM",
+                EmailConfirmed = true,
+                SecurityStamp = "SECURITY_STAMP_USER1",
+                PersonId = 11
+            };
+
+            normalUser.PasswordHash = hasher.HashPassword(normalUser, "User@123");
+
+
+            builder.HasData(adminUser, normalUser);
         }
     }
 }

@@ -1,10 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Ratel_Api.Dto.Exams
+﻿namespace Ratel_Api.Dto.Exams
 {
-    public class UpdateExamDto: AddExamDto
+    public class UpdateExamDto : AddExamDto
     {
-        [Required]
-        public int ExamId { get; set; }
+        public int Id { get; set; }
     }
 }

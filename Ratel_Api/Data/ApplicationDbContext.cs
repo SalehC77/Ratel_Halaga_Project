@@ -25,6 +25,8 @@ public class ApplicationDbContext
 
 
    public virtual DbSet<DailyMemorization> DailyMemorizations { get; set; }
+    public virtual DbSet<DailyMemorizationMistake> DailyMemorizationMistakes { get; set; }
+
     public virtual DbSet<CenterRequest> CenterRequests { get; set; }
 
     public DbSet<CenterMarks> Centers { get; set; }
@@ -91,6 +93,11 @@ public class ApplicationDbContext
          {
              UserId = 1, 
              RoleId = 1  
+         },
+         new IdentityUserRole<int>
+         {
+             UserId = 2,
+             RoleId = 2
          }
      );
 

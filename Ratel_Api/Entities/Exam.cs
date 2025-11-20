@@ -8,7 +8,7 @@ public class Exam
     [Key]
     public int Id { get; set; }
 
-    public int ExamDegree { get; set; }
+    public decimal ExamDegree { get; set; }
 
     public int? ManhajId { get; set; }
     public Manhaj? Manhaj { get; set; }
@@ -31,7 +31,7 @@ public class Exam
     public DateTime? UpdatedAt { get; set; }
 
     [Required]
-    public int ExamTypeId { get; set; }   // monthly / final
+    public int ExamTypeId { get; set; }   
     public ExamType ExamType { get; set; } = null!;
 
     public int AppreciationId { get; set; }
@@ -39,7 +39,6 @@ public class Exam
 
     public ExamCategory ExamCategory { get; set; }
 
-    // 👇 navigation to memorization details
     public MemorizationExam? MemorizationExam { get; set; }
 
   
