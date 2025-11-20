@@ -37,8 +37,17 @@ namespace Ratel_Api.Services
             if (count == 0)
             {
                 _logger.LogWarning("No Memorization Paths found");
+
                 return ApiResponse<PagedResponse<GetMemorizationPathDto>>
-                    .Error(HttpStatusCode.NotFound, "No Memorization Paths found");
+                    .Success(
+                        PagedResponse<GetMemorizationPathDto>.Success(
+                            new List<GetMemorizationPathDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "No Memorization Paths found"
+                    );
             }
 
             var list = await query

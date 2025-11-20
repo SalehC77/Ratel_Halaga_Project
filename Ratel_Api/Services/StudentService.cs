@@ -40,7 +40,15 @@ namespace Ratel_Api.Services
             if (totalItems == 0)
             {
                 return ApiResponse<PagedResponse<GetStudentDto>>
-                    .Error(HttpStatusCode.NotFound, "لا توجد طالبات");
+                    .Success(
+                        PagedResponse<GetStudentDto>.Success(
+                            new List<GetStudentDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "لا توجد طالبات"
+                    );
             }
 
             var students = await query

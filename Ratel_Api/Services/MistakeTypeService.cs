@@ -34,9 +34,19 @@ namespace Ratel_Api.Services
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync(ct);
-
             if (!mistakeTypes.Any())
-                return ApiResponse<PagedResponse<GetMistakeTypeDto>>.Error(HttpStatusCode.NotFound, "لم يتم العثور على أنواع الأخطاء");
+            {
+                return ApiResponse<PagedResponse<GetMistakeTypeDto>>
+                    .Success(
+                        PagedResponse<GetMistakeTypeDto>.Success(
+                            new List<GetMistakeTypeDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "لم يتم العثور على أنواع الأخطاء"
+                    );
+            }
 
             var response = PagedResponse<GetMistakeTypeDto>.Success(mistakeTypes, totalCount, page, pageSize);
 

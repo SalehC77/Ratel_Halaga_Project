@@ -49,11 +49,19 @@ namespace Ratel_Api.Services
                 query = query.Where(u => u.Person.FullName.Contains(name));
 
             var totalCount = await query.CountAsync(ct);
-
             if (totalCount == 0)
+            {
                 return ApiResponse<PagedResponse<GetUserDto>>
-                    .Error(HttpStatusCode.NotFound, "No users found.");
-
+                    .Success(
+                        PagedResponse<GetUserDto>.Success(
+                            new List<GetUserDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "No users found."
+                    );
+            }
             var users = await query
                 .OrderBy(u => u.Person.FullName)
                 .Skip((page - 1) * pageSize)
@@ -136,7 +144,7 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teacher;
+            var teacher = user.Teacher;
             TeacherDto? teacherDto = null;
 
             if (teacher != null)
@@ -195,7 +203,7 @@ namespace Ratel_Api.Services
 
             var roles = await _userManager.GetRolesAsync(user);
 
-            var teacher = user.Person?.Teacher;
+            var teacher = user.Teacher;
             TeacherDto? teacherDto = null;
 
             if (teacher != null)

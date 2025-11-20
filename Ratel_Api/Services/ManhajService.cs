@@ -51,7 +51,18 @@ namespace Ratel_Api.Services
             var totalCount = await query.CountAsync(ct);
 
             if (totalCount == 0)
-                return ApiResponse<PagedResponse<GetAllManhajDto>>.Error(HttpStatusCode.NotFound, "لا توجد مناهج");
+            {
+                return ApiResponse<PagedResponse<GetAllManhajDto>>
+                    .Success(
+                        PagedResponse<GetAllManhajDto>.Success(
+                            new List<GetAllManhajDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "لا توجد مناهج"
+                    );
+            }
 
             var manahjs = await query
                 .OrderBy(m => m.Name)

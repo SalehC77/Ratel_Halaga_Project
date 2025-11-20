@@ -50,9 +50,19 @@ namespace Ratel_Api.Services
                 query = query.Where(h => h.TeacherId == teacherId);
 
             var totalCount = await query.CountAsync(ct);
-
             if (totalCount == 0)
-                return ApiResponse<PagedResponse<GetHalaqaDto>>.Error(HttpStatusCode.NotFound, "لا توجد حلقات");
+            {
+                return ApiResponse<PagedResponse<GetHalaqaDto>>
+                    .Success(
+                        PagedResponse<GetHalaqaDto>.Success(
+                            new List<GetHalaqaDto>(),
+                            0,
+                            page,
+                            pageSize
+                        ),
+                        "لا توجد حلقات"
+                    );
+            }
 
             var halaqat = await query
                 .OrderBy(h => h.Name)
