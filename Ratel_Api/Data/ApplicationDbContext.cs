@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Ratel_Api.Entities;
@@ -84,7 +85,13 @@ public class ApplicationDbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
-
+        modelBuilder.Entity<IdentityUserRole<int>>().HasData(
+         new IdentityUserRole<int>
+         {
+             UserId = 1, 
+             RoleId = 1  
+         }
+     );
 
 
         modelBuilder.Entity<StudentAttendance>()

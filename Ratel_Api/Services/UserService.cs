@@ -66,7 +66,7 @@ namespace Ratel_Api.Services
             {
                 var roles = await _userManager.GetRolesAsync(user);
 
-                var teacher = user.Person?.Teacher;
+                var teacher = user.Teacher;
                 TeacherDto? teacherDto = null;
 
                 if (teacher != null)
@@ -107,7 +107,10 @@ namespace Ratel_Api.Services
                     IsMojaz = teacher?.IsMojaz ?? false,
                     Roles = roles.ToList(),
                     Teacher = teacherDto,
-                    UserName=user.UserName
+                    UserName=user.UserName,
+                    Email=user.Email,
+                   
+
                 };
 
                 dtos.Add(dto);

@@ -14,15 +14,18 @@ namespace Ratel_Api.Data.Configurations
                 {
                     Id = 1,
                     Name = "أداري",
-                    NormalizedName = "أداري"
+                    NormalizedName = "أداري".ToUpper(),
+                    ConcurrencyStamp = "1"
                 },
                 new ApplicationRole
                 {
-                    Id = 2,
-                    Name = "معلم",
-                    NormalizedName = "معلم"
-                }
-            );
+                     Id = 2,
+                     Name = "معلم",
+                     NormalizedName = "معلم".ToUpper(),
+                     ConcurrencyStamp = "2"
+                });
+
+
         }
     }
 }
