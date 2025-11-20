@@ -99,17 +99,7 @@ namespace Ratel_Api.Helpers
             public const string Delete = Prefix + "/{id:int}";
            
         }
-        public static class ExamsTypes
-        {
-            public const string Prefix = Rule + "examstypes";
-            public const string GetAll = Prefix;
-            public const string GetById = Prefix + "/{id:int}";
-            public const string Add = Prefix;
 
-            public const string Update = Prefix + "/{id:int}";
-            public const string Delete = Prefix + "/{id:int}";
-           
-        }
         public static class Auth
         {
             public const string Prefix = Rule + "auth";
@@ -223,12 +213,13 @@ namespace Ratel_Api.Helpers
             public const string GetLogs = Prefix + "/logs/{teacherId:int}";
         }
 
-        public static class AppreciationAndGrades
+        public static class AppreciationGrades
         {
-            public const string Prefix = Rule + "AppreciationAndGrades";
+            public const string Prefix = Rule + "appreciation-grades";
+
+            public const string GetAll = Prefix;
+            public const string GetById = Prefix + "/{id:int}";
             public const string Add = Prefix;
-            public const string Get = Prefix;
-            public const string GetById = Prefix + "{id:int}";
             public const string Update = Prefix + "/{id:int}";
             public const string Delete = Prefix + "/{id:int}";
         }

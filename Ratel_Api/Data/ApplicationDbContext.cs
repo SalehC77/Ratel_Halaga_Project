@@ -31,7 +31,7 @@ public class ApplicationDbContext
 
     public virtual DbSet<DailyReviewMistake> DailyReviewMistakes { get; set; }
     public virtual DbSet<Appreciation> Appreciations { get; set; }
-    public virtual DbSet<AppreciationAndGrades> AppreciationAndGrades { get; set; }
+    public virtual DbSet<AppreciationAndGrade> AppreciationAndGrades { get; set; }
     public virtual DbSet<ExamMistake> ExamMistakes { get; set; }
     public virtual DbSet<Student> Students { get; set; }
     public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
@@ -78,6 +78,7 @@ public class ApplicationDbContext
 
 
     public virtual DbSet<Teacher> Teachers { get; set; }
+    public virtual DbSet<MemorizationExam> MemorizationExams { get; set; } = null!;
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -93,6 +94,10 @@ public class ApplicationDbContext
          }
      );
 
+        modelBuilder.Entity<MemorizationExam>()
+            .HasOne(m => m.Exam)
+            .WithOne(e => e.MemorizationExam)
+            .HasForeignKey<MemorizationExam>(m => m.ExamId);
 
         modelBuilder.Entity<StudentAttendance>()
             .HasOne(sa => sa.halaqa)
@@ -190,18 +195,6 @@ public class ApplicationDbContext
 
             entity.Property(e => e.MemorizeFrom).HasMaxLength(50);
             entity.Property(e => e.MemorizeTo).HasMaxLength(50);
-            entity.Property(e => e.Name).HasMaxLength(100);
-        });
-
-        modelBuilder.Entity<MistakeType>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__MistakeT__3214EC07AFBE361D");
-
-            entity.ToTable("MistakeType");
-
-            entity.HasIndex(e => e.Name, "UQ__MistakeT__737584F657A52FEA").IsUnique();
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Name).HasMaxLength(100);
         });
 

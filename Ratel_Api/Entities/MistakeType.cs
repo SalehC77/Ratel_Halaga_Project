@@ -6,13 +6,7 @@ namespace Ratel_Api.Entities;
 
 public class MistakeType
 {
-    public MistakeType()
-    {
-        DailyMemorizationMistakes = new List<DailyMemorizationMistake>();
-        DailyReviewMistakes = new List<DailyReviewMistake>();
-        ExamMistakes = new List<ExamMistake>();
-    }
-    [Key]
+
     public int Id { get; set; }
 
     [Required]
@@ -22,14 +16,14 @@ public class MistakeType
 
     public decimal PenaltyPerMistake { get; set; }
 
-    public ICollection<DailyMemorizationMistake> DailyMemorizationMistakes { get; set; }
+    public ICollection<DailyMemorizationMistake> DailyMemorizationMistakes { get; set; } = new List<DailyMemorizationMistake>();
  
 
-    public ICollection<DailyReviewMistake> DailyReviewMistakes { get; set; }
+    public ICollection<DailyReviewMistake> DailyReviewMistakes { get; set; }= new List<DailyReviewMistake>();
 
 
-    public ICollection<ExamMistake> ExamMistakes { get; set; }
-
+    public ICollection<ExamMistake> ExamMistakes { get; set; }= new List<ExamMistake>();
+    
 
     public static MistakeType Create(AddMistakeTypeDto dto)
         => new MistakeType

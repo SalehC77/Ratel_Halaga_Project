@@ -1,79 +1,89 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Ratel_Api.Dto.AppreciationAndGradesDto;
+using Ratel_Api.Dto.AppreciationAndGrades;
+using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
-using static Ratel_Api.Helpers.Routing;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Ratel_Api.Controllers.V1
 {
-    [SwaggerTag("Appreciation and Grades management endpoints")]
-    public class AppreciationAndGradesController : AppControllerBase
+    [SwaggerTag("Appreciation grade ranges (percentage) management endpoints")]
+    public class AppreciationGradesController : AppControllerBase
     {
-        private readonly IAppreciationAndGradesService _service;
-        private readonly ILogger<AppreciationAndGradesController> _logger;
+        private readonly IAppreciationGradeService _gradeService;
 
-        public AppreciationAndGradesController(IAppreciationAndGradesService service, ILogger<AppreciationAndGradesController> logger)
+        public AppreciationGradesController(IAppreciationGradeService gradeService)
         {
-            _service = service;
-            _logger = logger;
+            _gradeService = gradeService;
         }
 
-        [HttpGet(AppreciationAndGrades.Get)]
-        [SwaggerOperation(Summary = "Retrieve all Appreciation and Grades", Description = "Retrieves all Appreciation and Grades records.")]
-        [ProducesResponseType(typeof(IEnumerable<GetAppreciationAndGradesDto>), 200)]
+        [HttpGet(Routing.AppreciationGrades.GetAll)]
+        [SwaggerOperation(
+            Summary = "Retrieve all appreciation grade ranges",
+            Description = "Retrieves all appreciation grade ranges (global percentage scale used by memorization, review, and exams).")]
+        [ProducesResponseType(typeof(IEnumerable<GetAppreciationGradeDto>), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
-        public async Task<IActionResult> GetAllAsync(CancellationToken ct = default)
+        public async Task<IActionResult> GetAllAsync(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10,
+            CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching all AppreciationAndGrades records");
-            var result = await _service.GetAppreciationAndGradesAsync(ct);
+            var result = await _gradeService.GetAllAsync(page, pageSize, ct);
             return Response(result);
         }
 
-        [HttpGet(AppreciationAndGrades.GetById)]
-        [SwaggerOperation(Summary = "Get Appreciation and Grades by ID", Description = "Retrieve a specific Appreciation and Grades record by its ID.")]
-        [ProducesResponseType(typeof(GetAppreciationAndGradesDto), 200)]
+        [HttpGet(Routing.AppreciationGrades.GetById)]
+        [SwaggerOperation(
+            Summary = "Get appreciation grade range by ID",
+            Description = "Retrieve a single appreciation grade range (percentage interval) by its ID.")]
+        [ProducesResponseType(typeof(GetAppreciationGradeDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> GetByIdAsync(
-            [FromRoute, SwaggerParameter("AppreciationAndGrades ID", Required = true)] int id,
+            [FromRoute, SwaggerParameter("Appreciation grade ID", Required = true)] int id,
             CancellationToken ct = default)
         {
-            _logger.LogInformation("Fetching AppreciationAndGrades record with ID {Id}", id);
-            return Response(await _service.GetAppreciationAndGradesByIdAsync(id, ct));
+            return Response(await _gradeService.GetByIdAsync(id, ct));
         }
 
-        [HttpPost(AppreciationAndGrades.Add)]
-        [SwaggerOperation(Summary = "Add new Appreciation and Grades", Description = "Creates a new Appreciation and Grades record.")]
-        [ProducesResponseType(typeof(AddAppreciationAndGradesDto), 201)]
+        [HttpPost(Routing.AppreciationGrades.Add)]
+        [SwaggerOperation(
+            Summary = "Add a new appreciation grade range",
+            Description = "Adds a new percentage range (0–100) mapped to a specific Appreciation (Excellent, VeryGood, etc.).")]
+        [ProducesResponseType(typeof(GetAppreciationGradeDto), 201)]
         [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<IActionResult> AddAsync(
-            [FromBody, SwaggerParameter("AppreciationAndGrades data", Required = true)] AddAppreciationAndGradesDto dto,
+            [FromBody, SwaggerParameter("Appreciation grade range data", Required = true)] AddAppreciationAndGradesDto dto,
             CancellationToken ct = default)
         {
-            _logger.LogInformation("Adding new AppreciationAndGrades record");
-            return Response(await _service.AddAppreciationAndGradesAsync(dto, ct));
+            return Response(await _gradeService.AddAsync(dto, ct));
         }
 
-        [HttpPut(AppreciationAndGrades.Update)]
-        [SwaggerOperation(Summary = "Update Appreciation and Grades", Description = "Updates an existing Appreciation and Grades record.")]
+        [HttpPut(Routing.AppreciationGrades.Update)]
+        [SwaggerOperation(
+            Summary = "Update appreciation grade range",
+            Description = "Updates an existing appreciation grade range (percentage interval).")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
+        [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<IActionResult> UpdateAsync(
-            [FromBody, SwaggerParameter("Updated AppreciationAndGrades data", Required = true)] GetAppreciationAndGradesDto dto,
+            [FromRoute, SwaggerParameter("Appreciation grade ID to update", Required = true)] int id,
+            [FromBody, SwaggerParameter("Updated appreciation grade range data", Required = true)] UpdateAppreciationAndGradesDto dto,
             CancellationToken ct = default)
         {
-            return Response(await _service.UpdateAppreciationAndGradesByIdAsync(dto, ct));
+            return Response(await _gradeService.UpdateAsync(id, dto, ct));
         }
 
-        [HttpDelete(AppreciationAndGrades.Delete)]
-        [SwaggerOperation(Summary = "Delete Appreciation and Grades", Description = "Deletes a specific Appreciation and Grades record by ID.")]
+        [HttpDelete(Routing.AppreciationGrades.Delete)]
+        [SwaggerOperation(
+            Summary = "Delete appreciation grade range",
+            Description = "Deletes a specific appreciation grade range by ID.")]
         [ProducesResponseType(204)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> DeleteAsync(
-            [FromRoute, SwaggerParameter("AppreciationAndGrades ID", Required = true)] int id,
+            [FromRoute, SwaggerParameter("Appreciation grade ID", Required = true)] int id,
             CancellationToken ct = default)
         {
-            _logger.LogInformation("Deleting AppreciationAndGrades record with ID {Id}", id);
-            return Response(await _service.DeleteAppreciationAndGradesByIdAsync(id, ct));
+            return Response(await _gradeService.DeleteAsync(id, ct));
         }
     }
 }

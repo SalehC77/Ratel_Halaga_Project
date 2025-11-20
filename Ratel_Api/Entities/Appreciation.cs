@@ -7,7 +7,7 @@ namespace Ratel_Api.Entities
         [Key]
         public int Id { get; set; }
         public string AppreciationName { get; set; }
-        public List<AppreciationAndGrades> Grades { get; set; }  
+        public List<AppreciationAndGrade> Grades { get; set; }  
 
     }
 }

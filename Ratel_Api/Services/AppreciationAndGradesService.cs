@@ -1,138 +1,172 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
-using Ratel_Api.Dto.AppreciationAndGradesDto;
+using Ratel_Api.Dto.AppreciationAndGrades;
 using Ratel_Api.Entities;
-using Ratel_Api.Interfaces;
+using Ratel_Api.Helpers;
 using System.Net;
+using static Ratel_Api.Helpers.Routing;
 
-namespace Ratel_Api.Services
+public class AppreciationGradeService : IAppreciationGradeService
 {
-    public class AppreciationAndGradesService : IAppreciationAndGradesService
+    private readonly ApplicationDbContext _context;
+    private readonly ILogger<AppreciationGradeService> _logger;
+
+    public AppreciationGradeService(ApplicationDbContext context, ILogger<AppreciationGradeService> logger)
     {
-        private readonly ApplicationDbContext _context;
-        private readonly ILogger<AppreciationAndGradesService> _logger;
+        _context = context;
+        _logger = logger;
+    }
 
-        public AppreciationAndGradesService(ApplicationDbContext context, ILogger<AppreciationAndGradesService> logger)
-        {
-            _context = context;
-            _logger = logger;
-        }
+    public async Task<ApiResponse<PagedResponse<GetAppreciationGradeDto>>> GetAllAsync(
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken ct = default)
+    {
+        _logger.LogInformation("جلب كل مستويات التقدير (النسب المئوية)");
 
-        public async Task<ApiResponse<AddAppreciationAndGradesDto>> AddAppreciationAndGradesAsync(AddAppreciationAndGradesDto dto, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Adding new AppreciationAndGrades record");
+        var query = _context.AppreciationAndGrades
+            .AsNoTracking()
+            .Select(GetAppreciationGradeDto.Selector);
 
-            if (dto == null)
-                return ApiResponse<AddAppreciationAndGradesDto>.Error(HttpStatusCode.BadRequest, "Invalid data");
+        var totalCount = await query.CountAsync(ct);
+        var items = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
 
-            
-                ct.ThrowIfCancellationRequested();
+        var response = PagedResponse<GetAppreciationGradeDto>.Success(items, totalCount, page, pageSize);
 
-                var exists = await _context.AppreciationAndGrades
-                    .AnyAsync(x => x.AppreciationId == dto.AppreciationId , ct);
+        return ApiResponse<PagedResponse<GetAppreciationGradeDto>>.Success(
+            response,
+            $"تم جلب مستويات التقدير بنجاح. الصفحة {page} من {response.Pagination.TotalPages}.");
+    }
 
-                if (exists)
-                    return ApiResponse<AddAppreciationAndGradesDto>.Error(HttpStatusCode.Conflict, "This record already exists");
+    public async Task<ApiResponse<GetAppreciationGradeDto>> GetByIdAsync(int id, CancellationToken ct = default)
+    {
+        _logger.LogInformation("جلب مستوى تقدير حسب الرقم");
 
-                var entity = AppreciationAndGrades.Create(dto);
+        var grade = await _context.AppreciationAndGrades
+            .AsNoTracking()
+            .Where(g => g.Id == id)
+            .Select(GetAppreciationGradeDto.Selector)
+            .FirstOrDefaultAsync(ct);
 
-                await _context.AppreciationAndGrades.AddAsync(entity, ct);
-                await _context.SaveChangesAsync(ct);
+        if (grade == null)
+            return ApiResponse<GetAppreciationGradeDto>.Error(HttpStatusCode.NotFound, "Appreciation grade not found");
 
-                return ApiResponse<AddAppreciationAndGradesDto>.Success(dto, "AppreciationAndGrades added successfully");
-           
-        }
+        return ApiResponse<GetAppreciationGradeDto>.Success(grade);
+    }
 
-        public async Task<ApiResponse<IEnumerable<GetAppreciationAndGradesDto>>> GetAppreciationAndGradesAsync(CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching all AppreciationAndGrades records");
+    public async Task<ApiResponse<GetAppreciationGradeDto>> AddAsync(AddAppreciationAndGradesDto dto, CancellationToken ct = default)
+    {
+        _logger.LogInformation("إضافة مستوى تقدير جديد");
 
-           
-            ct.ThrowIfCancellationRequested();
+        if (dto.MinimumScore < 0 || dto.MaximumScore > 100 || dto.MinimumScore > dto.MaximumScore)
+            return ApiResponse<GetAppreciationGradeDto>.Error(HttpStatusCode.BadRequest,
+                "Invalid score range (0–100 and Min <= Max).");
 
-            var data = await _context.AppreciationAndGrades
-                .AsNoTracking()
-                .Include(a => a.Appreciation)
+        var appreciationExists = await _context.Appreciations
+            .AnyAsync(a => a.Id == dto.AppreciationId, ct);
 
-                .Select(GetAppreciationAndGradesDto.Selector)
-                .ToListAsync(ct);
+        if (!appreciationExists)
+            return ApiResponse<GetAppreciationGradeDto>.Error(HttpStatusCode.BadRequest, "Appreciation not found.");
 
-            if (data == null || !data.Any())
-                return ApiResponse<IEnumerable<GetAppreciationAndGradesDto>>.Error(HttpStatusCode.NotFound, "No records found");
+        // prevent overlapping ranges globally (since scale is shared)
+        var overlaps = await _context.AppreciationAndGrades.AnyAsync(g =>
+                (dto.MinimumScore >= g.MinimumScore && dto.MinimumScore <= g.MaximumScore) ||
+                (dto.MaximumScore >= g.MinimumScore && dto.MaximumScore <= g.MaximumScore) ||
+                (dto.MinimumScore <= g.MinimumScore && dto.MaximumScore >= g.MaximumScore),
+            ct);
 
-           
-            return ApiResponse<IEnumerable<GetAppreciationAndGradesDto>>.Success(data, "Fetched successfully");
-        
-        }
+        if (overlaps)
+            return ApiResponse<GetAppreciationGradeDto>.Error(HttpStatusCode.BadRequest,
+                "Score range overlaps with an existing range.");
 
-        public async Task<ApiResponse<GetAppreciationAndGradesDto>> GetAppreciationAndGradesByIdAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Fetching AppreciationAndGrades by ID {Id}", id);
+        var entity = AppreciationAndGrade.Create(dto);
+        _context.AppreciationAndGrades.Add(entity);
+        await _context.SaveChangesAsync(ct);
 
-            if (id <= 0)
-                return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.BadRequest, "Invalid ID");
+        return ApiResponse<GetAppreciationGradeDto>.Success(GetAppreciationGradeDto.Create(entity));
+    }
 
-           
-                ct.ThrowIfCancellationRequested();
+    public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateAppreciationAndGradesDto dto, CancellationToken ct = default)
+    {
+        _logger.LogInformation("تحديث مستوى تقدير");
 
-                var entity = await _context.AppreciationAndGrades
-                    .AsNoTracking()
-                    .Include(a => a.Appreciation)
-           
-                    .FirstOrDefaultAsync(x => x.Id == id, ct);
+        var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(g => g.Id == id, ct);
+        if (entity == null)
+            return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Appreciation grade not found");
 
-                if (entity == null)
-                    return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
+        if (dto.MinimumScore < 0 || dto.MaximumScore > 100 || dto.MinimumScore > dto.MaximumScore)
+            return ApiResponse<string>.Error(HttpStatusCode.BadRequest,
+                "Invalid score range (0–100 and Min <= Max).");
 
-                var dto = GetAppreciationAndGradesDto.Create(entity);
+        var appreciationExists = await _context.Appreciations
+            .AnyAsync(a => a.Id == dto.AppreciationId, ct);
 
-            return ApiResponse<GetAppreciationAndGradesDto>.Success(dto, "Fetched successfully");
-           
-        }
+        if (!appreciationExists)
+            return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "Appreciation not found.");
 
-        public async Task<ApiResponse<GetAppreciationAndGradesDto>> UpdateAppreciationAndGradesByIdAsync(GetAppreciationAndGradesDto dto, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Updating AppreciationAndGrades record {Id}", dto.Id);
+        var overlaps = await _context.AppreciationAndGrades.AnyAsync(g =>
+                g.Id != id &&
+                (
+                    (dto.MinimumScore >= g.MinimumScore && dto.MinimumScore <= g.MaximumScore) ||
+                    (dto.MaximumScore >= g.MinimumScore && dto.MaximumScore <= g.MaximumScore) ||
+                    (dto.MinimumScore <= g.MinimumScore && dto.MaximumScore >= g.MaximumScore)
+                ),
+            ct);
 
-            if (dto == null || dto.Id <= 0)
-                return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.BadRequest, "Invalid data");
+        if (overlaps)
+            return ApiResponse<string>.Error(HttpStatusCode.BadRequest,
+                "Score range overlaps with an existing range.");
 
-           
-                ct.ThrowIfCancellationRequested();
+        entity.AppreciationId = dto.AppreciationId;
+        entity.MinimumScore = dto.MinimumScore;
+        entity.MaximumScore = dto.MaximumScore;
 
-                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.Id == dto.Id, ct);
-                if (entity == null)
-                    return ApiResponse<GetAppreciationAndGradesDto>.Error(HttpStatusCode.NotFound, "Record not found");
+        _context.AppreciationAndGrades.Update(entity);
+        await _context.SaveChangesAsync(ct);
 
-                entity.AppreciationId= dto.AppreciationId;
-                entity.MinimumScore = dto.MinimumScore;
-                entity.MaximumScore = dto.MaximumScore;
+        return ApiResponse<string>.Success("Appreciation grade updated successfully");
+    }
 
-                await _context.SaveChangesAsync(ct);
+    public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
+    {
+        _logger.LogInformation("حذف مستوى تقدير");
 
-                return ApiResponse<GetAppreciationAndGradesDto>.Success(dto, "Record updated successfully");
-           
-        }
+        var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(g => g.Id == id, ct);
+        if (entity == null)
+            return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Appreciation grade not found");
 
-        public async Task<ApiResponse<string>> DeleteAppreciationAndGradesByIdAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("Deleting AppreciationAndGrades record {Id}", id);
+        _context.AppreciationAndGrades.Remove(entity);
+        await _context.SaveChangesAsync(ct);
 
-            if (id <= 0)
-                return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "Invalid ID");
+        return ApiResponse<string>.Success("Appreciation grade deleted successfully");
+    }
 
-         
-                ct.ThrowIfCancellationRequested();
+    public async Task<Appreciation?> ResolveAppreciationAsync(
+        decimal finalScore,
+        decimal baseScore,
+        CancellationToken ct = default)
+    {
+        if (baseScore <= 0)
+            throw new ArgumentException("Base score must be greater than zero.", nameof(baseScore));
 
-                var entity = await _context.AppreciationAndGrades.FirstOrDefaultAsync(x => x.Id == id, ct);
-                if (entity == null)
-                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Record not found");
+        // convert to percentage
+        var percentage = (finalScore / baseScore) * 100m;
+        if (percentage < 0) 
+            percentage = 0;
+        if (percentage > 100) 
+            percentage = 100;
 
-                _context.AppreciationAndGrades.Remove(entity);
-                await _context.SaveChangesAsync(ct);
+        var gradeRange = await _context.AppreciationAndGrades
+            .Include(g => g.Appreciation)
+            .FirstOrDefaultAsync(g =>
+                percentage >= g.MinimumScore &&
+                percentage <= g.MaximumScore,
+                ct);
 
-                return ApiResponse<string>.Success("Record deleted successfully");
-        }
+        return gradeRange?.Appreciation;
     }
 }

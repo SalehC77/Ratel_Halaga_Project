@@ -10,7 +10,7 @@ namespace Ratel_Api.Data.Configurations
         {
             builder.ToTable("MistakeType");
 
-            builder.HasKey(e => e.Id);
+
 
             builder.Property(e => e.Name)
                 .HasMaxLength(100)

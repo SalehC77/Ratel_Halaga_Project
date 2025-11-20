@@ -187,7 +187,7 @@ builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleSer
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
 //builder.Services.AddScoped<IExamService, ExamService>();
 
-builder.Services.AddScoped<IAppreciationAndGradesService, AppreciationAndGradesService>();
+builder.Services.AddScoped<IAppreciationGradeService, AppreciationGradeService>();
 
 
 
