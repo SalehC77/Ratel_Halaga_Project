@@ -17,7 +17,6 @@ public  class Student
 
     public string BeginOfMemorize { get; set; }
 
-    public string MemorizationQuorum { get; set; }
 
     public int CurrentMemorizedJuz { get; set; }
 
@@ -45,6 +44,7 @@ public  class Student
             HalaqaId = dto.HalaqaId,
             ParentId = parentId ?? 0, 
             CreatedAt = DateTime.UtcNow,
+            BeginOfMemorize=dto.BeginOfMemorize,
 
             Person = new Person
             {
@@ -59,18 +59,18 @@ public  class Student
     }
     public void Update(UpdateStudentDto dto, int? parentId)
     {
-        StudentName = dto.Name;
-        CurrentEducationalLevel = dto.CurrentEducationalLevel;
+         StudentName = dto.Name ?? StudentName;
+        CurrentEducationalLevel = dto.CurrentEducationalLevel ?? CurrentEducationalLevel;
         EducationalQualification = dto.EducationalQualification ?? string.Empty;
         HalaqaId = dto.HalaqaId;
         ParentId = parentId ?? ParentId;
 
         if (Person != null)
         {
-            Person.FullName = dto.Name;
-            Person.BirthDate = dto.BirthDate;
-            Person.PhoneNumber = dto.PhoneNumber;
-            Person.Address = dto.Address;
+            Person.FullName = dto.Name ?? StudentName;
+            Person.BirthDate = dto.BirthDate ?? Person.BirthDate;
+            Person.PhoneNumber = dto.PhoneNumber ?? Person.PhoneNumber;
+            Person.Address = dto.Address?? Person.Address;
         }
     }
 

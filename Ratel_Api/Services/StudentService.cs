@@ -170,154 +170,224 @@ namespace Ratel_Api.Services
 
             return await strategy.ExecuteAsync(async () =>
             {
-                _logger.LogInformation("إضافة طالب جديد");
+                await using var transaction = await _context.Database.BeginTransactionAsync(ct);
 
-                var halaqa = await _context.Halaqas
-                    .FirstOrDefaultAsync(h => h.Id == dto.HalaqaId, ct);
-
-                if (halaqa == null)
-                    return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-                int? Id = dto.ParentId;
-                Parent? newParent = null;
-
-                if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
+                try
                 {
-                    bool parentNameExists = await _context.Parents
-                        .AnyAsync(p => p.Name == dto.NewParent.Name, ct);
+                    _logger.LogInformation("إضافة طالب جديد");
 
-                    if (parentNameExists)
-                        return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+                    var halaqa = await _context.Halaqas
+                        .FirstOrDefaultAsync(h => h.Id == dto.HalaqaId, ct);
 
-                     newParent = Parent.Create(dto.NewParent);
-                    _context.Parents.Add(newParent);
-                    await _context.SaveChangesAsync(ct); 
+                    if (halaqa == null)
+                        return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
-                    Id = newParent.Id;
+                    int? Id = dto.ParentId;
+                    Parent? newParent = null;
+
+                    // Add new parent
+                    if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
+                    {
+                        bool parentNameExists = await _context.Parents
+                            .AnyAsync(p => p.Name == dto.NewParent.Name, ct);
+
+                        if (parentNameExists)
+                            return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+
+                        newParent = Parent.Create(dto.NewParent);
+                        _context.Parents.Add(newParent);
+                        await _context.SaveChangesAsync(ct);
+
+                        Id = newParent.Id;
+                    }
+                    else if (Id.HasValue)
+                    {
+                        bool parentExists = await _context.Parents
+                            .AnyAsync(p => p.Id == Id.Value, ct);
+
+                        if (!parentExists)
+                            return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
+                    }
+
+                    var student = Student.Create(dto, Id);
+                    student.Halaqa = halaqa;
+
+                    _context.People.Add(student.Person);
+                    _context.Students.Add(student);
+
+                    await _context.SaveChangesAsync(ct);
+
+                    var result = GetStudentDto.Create<ReturnStudentDto>(student);
+
+                    await transaction.CommitAsync(ct);
+
+                    return ApiResponse<ReturnStudentDto>.Success(result, "تمت إضافة الطالبة بنجاح");
                 }
-                else if (Id.HasValue)
+                catch (Exception ex)
                 {
-                    bool parentExists = await _context.Parents
-                        .AnyAsync(p => p.Id == Id.Value, ct);
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogError(ex, "Error adding new student");
 
-                    if (!parentExists)
-                        return ApiResponse<ReturnStudentDto>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
+                    return ApiResponse<ReturnStudentDto>.Error(
+                        HttpStatusCode.InternalServerError,
+                        "حدث خطأ أثناء إضافة الطالبة"
+                    );
                 }
-                var student = Student.Create(dto, Id);
-
-                student.Halaqa = halaqa;
-
-                _context.People.Add(student.Person);
-                _context.Students.Add(student);
-
-                await _context.SaveChangesAsync(ct);
-
-                var result = GetStudentDto.Create<ReturnStudentDto>(student);
-                return ApiResponse<ReturnStudentDto>.Success(result, "تمت إضافة الطالبة بنجاح");
             });
         }
 
 
+
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateStudentDto dto, CancellationToken ct = default)
+        {
+
+
+            var strategy = _context.Database.CreateExecutionStrategy();
+
+            return await strategy.ExecuteAsync(async () =>
+            {
+                await using var transaction = await _context.Database.BeginTransactionAsync(ct);
+
+                try
+                {
+                    _logger.LogInformation("تحديث الطالب {Id}", id);
+
+                    var student = await _context.Students
+                        .Include(s => s.Parent)
+                        .Include(s => s.Person)
+                        .Include(s => s.Halaqa)
+                        .FirstOrDefaultAsync(s => s.Id == id, ct);
+
+                    if (student == null)
+                        return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+                    var oldParent = student.Parent;
+
+                    if (!await _context.Halaqas.AnyAsync(h => h.Id == dto.HalaqaId, ct))
+                        return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
+
+                    int? Id = dto.ParentId;
+
+                    if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
+                    {
+                        if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
+                            return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+
+                        var newParent = new Parent
+                        {
+                            Name = dto.NewParent.Name,
+                            PhoneNumber = dto.NewParent.PhoneNumber
+                        };
+
+                        _context.Parents.Add(newParent);
+                        await _context.SaveChangesAsync(ct);
+
+                        Id = newParent.Id;
+                    }
+                    else if (Id.HasValue)
+                    {
+                        if (!await _context.Parents.AnyAsync(p => p.Id == Id.Value, ct))
+                            return ApiResponse<string>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
+                    }
+
+                    student.Update(dto, Id);
+
+                    await _context.SaveChangesAsync(ct);
+
+                    if (oldParent != null)
+                    {
+                        bool oldParentHasOtherStudents =
+                            await _context.Students.AnyAsync(s => s.ParentId == oldParent.Id, ct);
+
+                        if (!oldParentHasOtherStudents)
+                        {
+                            _context.Parents.Remove(oldParent);
+                            await _context.SaveChangesAsync(ct);
+                        }
+                    }
+
+                    await transaction.CommitAsync(ct);
+
+                    return ApiResponse<string>.Success("تم تحديث بيانات الطالبة بنجاح");
+                }
+                catch (Exception ex)
+                {
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogError(ex, "Error updating student {Id}", id);
+
+                    return ApiResponse<string>.Error(
+                        HttpStatusCode.InternalServerError,
+                        "حدث خطأ أثناء تحديث بيانات الطالبة"
+                    );
+                }
+            });
+
+        }
+
+        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
         {
             var strategy = _context.Database.CreateExecutionStrategy();
 
             return await strategy.ExecuteAsync(async () =>
             {
-                _logger.LogInformation("تحديث الطالب {Id}", id);
+                await using var transaction = await _context.Database.BeginTransactionAsync(ct);
 
-                var student = await _context.Students
-                    .Include(s => s.Parent).Include(s => s.Person).Include(s => s.Halaqa)
-                    .FirstOrDefaultAsync(s => s.Id == id, ct);
-
-                if (student == null)
-                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-                var oldParent = student.Parent;
-
-                if (!await _context.Halaqas.AnyAsync(h => h.Id == dto.HalaqaId, ct))
-                    return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
-
-
-
-                int? Id = dto.ParentId;
-
-                // Handle new parent creation
-                if (dto.AddNewParent && dto.NewParent != null && !string.IsNullOrWhiteSpace(dto.NewParent.Name))
+                try
                 {
-                    if (await _context.Parents.AnyAsync(p => p.Name == dto.NewParent.Name, ct))
-                        return ApiResponse<string>.Error(HttpStatusCode.BadRequest, "اسم ولي الأمر موجود مسبقًا");
+                    _logger.LogInformation("حذف الطالب {Id}، وربما ولي الأمر", id);
 
-                    var newParent = new Parent
-                    {
-                        Name = dto.NewParent.Name,
-                        PhoneNumber = dto.NewParent.PhoneNumber
-                    };
+                    var student = await _context.Students
+                        .Include(s => s.Halaqa)
+                        .Include(s => s.Person)
+                        .Include(s => s.Parent)
+                        .FirstOrDefaultAsync(s => s.Id == id, ct);
 
-                    _context.Parents.Add(newParent);
+                    if (student == null)
+                        return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
+
+                  
+
+                    var parent = student.Parent;
+
+                    _context.Students.Remove(student);
                     await _context.SaveChangesAsync(ct);
 
-                    Id = newParent.Id;
-                }
-                else if (Id.HasValue)
-                {
-                    if (!await _context.Parents.AnyAsync(p => p.Id == Id.Value, ct))
-                        return ApiResponse<string>.Error(HttpStatusCode.NotFound, "ولي الأمر غير موجود");
-                }
-
-                student.Update(dto, Id);
-                student.Id = (int)Id;
-
-                await _context.SaveChangesAsync(ct);
-                if (oldParent != null)
-                {
-                    bool oldParentHasOtherStudents = await _context.Students.AnyAsync(s => s.Id == oldParent.Id, ct);
-                    if (!oldParentHasOtherStudents)
+                    if (parent != null)
                     {
-                        _context.Parents.Remove(oldParent);
-                        await _context.SaveChangesAsync(ct);
+                        bool parentHasOtherStudents = await _context.Students
+                            .AnyAsync(s => s.ParentId == parent.Id, ct);
+
+                        if (!parentHasOtherStudents)
+                        {
+                            _context.Parents.Remove(parent);
+                            await _context.SaveChangesAsync(ct);
+
+                            await transaction.CommitAsync(ct);
+
+                            return ApiResponse<string>.Success("تم حذف الطالبة وولي الأمر بنجاح");
+                        }
                     }
+
+                    await transaction.CommitAsync(ct);
+
+                    return ApiResponse<string>.Success("تم حذف الطالبة فقط بنجاح");
                 }
-                return ApiResponse<string>.Success("تم تحديث بيانات الطالبة بنجاح"); 
-            });
-            
-        }
-
-        public async Task<ApiResponse<string>> DeleteAsync(int id, CancellationToken ct = default)
-        {
-            _logger.LogInformation("حذف الطالب {Id}، وربما ولي الأمر", id);
-
-            var student = await _context.Students
-                .Include(s => s.Halaqa)
-                .Include(s => s.Person)
-                .Include(s => s.Parent)
-                .FirstOrDefaultAsync(s => s.Id   == id, ct);
-
-            if (student == null)
-                return ApiResponse<string>.Error(HttpStatusCode.NotFound, "الطالبة غير موجودة");
-
-            var parent = student.Parent;
-
-            _context.Students.Remove(student);
-            await _context.SaveChangesAsync(ct);
-
-            if (parent != null)
-            {
-                bool parentHasOtherStudents = await _context.Students.AnyAsync(s => s.Id == parent.Id, ct);
-                if (!parentHasOtherStudents)
+                catch (Exception ex)
                 {
-                    _context.Parents.Remove(parent);
-                    await _context.SaveChangesAsync(ct);
-                    return ApiResponse<string>.Success("تم حذف الطالبة وولي الأمر بنجاح");
-                }
-            }
+                    await transaction.RollbackAsync(ct);
+                    _logger.LogError(ex, "Error while deleting student {Id}", id);
 
-            return ApiResponse<string>.Success("تم حذف الطالبة فقط بنجاح");
+                    return ApiResponse<string>.Error(
+                        HttpStatusCode.InternalServerError,
+                        "حدث خطأ أثناء عملية الحذف"
+                    );
+                }
+            });
         }
 
 
 
-       
+
 
 
 

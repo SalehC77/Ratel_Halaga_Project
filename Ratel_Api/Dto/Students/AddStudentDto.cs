@@ -16,6 +16,7 @@ namespace Ratel_Api.Dto.Students
         [Required]
         [StringLength(30)]
         public string Address { get; set; }
+        public string BeginOfMemorize { get; set; }
 
         [Required]
         [StringLength(30)]

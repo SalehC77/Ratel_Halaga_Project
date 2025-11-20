@@ -38,12 +38,12 @@ namespace Ratel_Api.Controllers.V1
             var result = await _userService.GetByIdAsync(id);
             return Response(result);
         }
-        //[HttpGet(Routing.Users.Details)]
-        //public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the user to Details (string GUID)", Required = true)] string id)
-        //{
-        //    var result = await _userService.DetailsAsync(id);
-        //    return Response(result);
-        //}
+        [HttpGet(Routing.Users.Details)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("ID of the user to Details (string GUID)", Required = true)] int id)
+        {
+            var result = await _userService.DetailsAsync(id);
+            return Response(result);
+        }
 
 
         [HttpPost(Routing.Users.Add)]

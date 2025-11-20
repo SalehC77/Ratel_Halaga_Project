@@ -107,6 +107,7 @@ public class ApplicationDbContext
         });
 
 
+
         modelBuilder.Entity<ActivityImage>(entity =>
     {
         entity.HasKey(e => e.Id);

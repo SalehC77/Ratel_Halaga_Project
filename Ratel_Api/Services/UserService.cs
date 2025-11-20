@@ -178,9 +178,11 @@ namespace Ratel_Api.Services
                 Id = user.Id,
                 FullName = user.Person?.FullName,
                 UserName = user.UserName,
-                PhoneNumber = user.PhoneNumber,
+                PhoneNumber = user.Person.PhoneNumber,
                 Address = user.Person?.Address,
                 IsMojaz = teacher?.IsMojaz ?? false, 
+                Email=user.Email,
+
                 Roles = roles.ToList(),
                 Teacher = teacherDto
             };
@@ -191,10 +193,9 @@ namespace Ratel_Api.Services
 
         public async Task<ApiResponse<UserDetailsDto>> DetailsAsync(int id, CancellationToken ct = default)
         {
-
             var user = await _userManager.Users
                 .Include(u => u.Person)
-                    .ThenInclude(p => p.Id)
+                    .ThenInclude(p => p.Teacher)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id, ct);
 
@@ -237,7 +238,7 @@ namespace Ratel_Api.Services
                 Id = user.Id,
                 FullName = user.Person?.FullName,
                 Email = user.Email,
-                PhoneNumber = user.PhoneNumber,
+                PhoneNumber = user.Person.PhoneNumber,
                 Address = user.Person?.Address,
                 IsMojaz = teacher?.IsMojaz ?? false,
                 NationalId = teacher?.NationalId,
