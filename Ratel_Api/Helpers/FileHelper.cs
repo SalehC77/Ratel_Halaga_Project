@@ -1,22 +1,34 @@
-﻿namespace Ratel_Api.Helpers
+﻿using Microsoft.AspNetCore.Http;
+
+namespace Ratel_Api.Helpers
 {
-    public class FileHelper
+    public static class FileHelper
     {
-        
-        public const string AllowedExtensions = ".jpg,.jpeg,.png";
-        public const int MaxFileSizeInMB = 1;
-        public const int MaxFileSizeInBytes = MaxFileSizeInMB * 1024 * 1024;
+        public const string AllowedImageExtensions = ".jpg,.jpeg,.png";
         private const string ImagesFolderName = "Images";
+
+        public const string AllowedPdfExtension = ".pdf";
+        public const int MaxPdfSizeInMB = 5;
+        public const int MaxPdfSizeInBytes = MaxPdfSizeInMB * 1024 * 1024;
+
         public async static Task<string> SaveImageAsync(IFormFile file, string baseUrl)
         {
             if (file == null || file.Length == 0)
                 throw new Exception("No file uploaded");
 
+            var extension = Path.GetExtension(file.FileName)?.ToLower();
+            var allowedImageExts = AllowedImageExtensions
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(e => e.Trim().ToLower());
+
+            if (!allowedImageExts.Contains(extension))
+                throw new Exception("Only image files (.jpg, .jpeg, .png) are allowed.");
+
             var imageFolderPath = Path.Combine(Directory.GetCurrentDirectory(), ImagesFolderName);
             if (!Directory.Exists(imageFolderPath))
                 Directory.CreateDirectory(imageFolderPath);
 
-            var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+            var fileName = Guid.NewGuid().ToString() + extension;
             var fullPath = Path.Combine(imageFolderPath, fileName);
 
             using (var stream = new FileStream(fullPath, FileMode.Create))
@@ -28,16 +40,8 @@
             return imageUrl;
         }
 
-        /// <summary> 
-        /// Saves the uploaded file asynchronously to the specified destination folder. 
-        /// </summary> 
-        /// <param name="file">The uploaded file to be saved.</param> 
-        /// <param name="destination">The directory path where the file should be saved.</param> 
-        /// <exception cref="ArgumentNullException">Thrown if the <paramref name="file"/> is null.</exception> 
-        /// <exception cref="ArgumentException">Thrown if the <paramref name="destination"/> is null or empty.</exception> 
-        /// <exception cref="IOException">Thrown if an I/O error occurs while saving the file.</exception> 
-        /// <exception cref="Exception">Thrown if any unexpected error occurs.</exception> 
-        public static async Task<string> SaveFileAsync(IFormFile file, string destination)
+
+        public static async Task<string> SavePdfAsync(IFormFile file, string destination)
         {
             try
             {
@@ -47,8 +51,16 @@
                 if (string.IsNullOrWhiteSpace(destination))
                     throw new ArgumentException("Destination path cannot be empty.", nameof(destination));
 
+                var extension = Path.GetExtension(file.FileName)?.ToLower();
+                if (extension != AllowedPdfExtension)
+                    throw new Exception("Only PDF files (.pdf) are allowed.");
+
+                if (file.Length > MaxPdfSizeInBytes)
+                    throw new Exception($"PDF size exceeds the maximum allowed size of {MaxPdfSizeInMB} MB.");
+
                 CreateFolderIfDoesNotExist(destination);
-                var newFileName = ReplaceFileNameWithGUID(file);
+
+                var newFileName = $"{Guid.NewGuid()}{extension}";
                 var newFilePath = Path.Combine(destination, newFileName);
 
                 using (var stream = new FileStream(newFilePath, FileMode.Create))
@@ -60,7 +72,7 @@
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Unexpected error: {ex.Message}");
+                Console.WriteLine($"Unexpected error while saving PDF: {ex.Message}");
                 return string.Empty;
             }
         }
@@ -85,25 +97,19 @@
             }
         }
 
-        public static void CreateFolderIfDoesNotExist(string FolderPath)
+        public static void CreateFolderIfDoesNotExist(string folderPath)
         {
-            if (!Directory.Exists(FolderPath))
+            if (!Directory.Exists(folderPath))
             {
                 try
                 {
-                    Directory.CreateDirectory(FolderPath);
+                    Directory.CreateDirectory(folderPath);
                 }
-                catch (Exception ex)
+                catch
                 {
-                    throw new Exception();
+                    throw new Exception("Error while creating folder.");
                 }
             }
-
-        }
-        private static string ReplaceFileNameWithGUID(IFormFile file)
-        {
-            string extension = Path.GetExtension(file.FileName);
-            return Guid.NewGuid() + extension;
         }
     }
 }
