@@ -133,16 +133,6 @@ public class ApplicationDbContext
 
 
 
-        modelBuilder.Entity<DailyReview>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__DailyRev__3214EC07D9BD83CA");
-
-            entity.ToTable("DailyReview");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-
-        });
-
 
 
         modelBuilder.Entity<Exam>(entity =>

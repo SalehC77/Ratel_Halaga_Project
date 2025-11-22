@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Ratel_Api.ApiResponse;
 using Ratel_Api.Dto.DailyRecords;
 using Ratel_Api.enums;
 using Ratel_Api.Helpers;
@@ -38,7 +39,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(GetDailyRecordDto), 200)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> GetByIdAsync(
-            [FromRoute, SwaggerParameter("Record type: 1=Memorization, 2=Review", Required = true)] DailyRecordType type,
+            [FromQuery, SwaggerParameter("Record type: 1=Memorization, 2=Review", Required = true)] DailyRecordType type,
             [FromRoute, SwaggerParameter("Record ID", Required = true)] int id,
             CancellationToken ct = default)
         {
@@ -66,12 +67,10 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<IActionResult> UpdateAsync(
-            [FromRoute, SwaggerParameter("Record type: 1=Memorization, 2=Review", Required = true)] DailyRecordType type,
-            [FromRoute, SwaggerParameter("Record ID", Required = true)] int id,
-            [FromBody, SwaggerParameter("Updated record data", Required = true)] UpdateDailyRecordDto dto,
+            [FromRoute] int id,
+            [FromBody] UpdateDailyRecordDto dto,
             CancellationToken ct = default)
         {
-            dto.Type = type; 
             return Response(await _dailyRecordService.UpdateAsync(id, dto, ct));
         }
 

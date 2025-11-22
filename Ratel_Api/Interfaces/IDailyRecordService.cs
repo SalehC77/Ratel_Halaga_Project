@@ -7,8 +7,9 @@ namespace Ratel_Api.Interfaces
 {
     public interface IDailyRecordService
     {
-        Task<ApiResponse<GetDailyRecordDto>> AddAsync(AddDailyRecordDto dto, CancellationToken ct = default);
-        Task<ApiResponse<GetDailyRecordDto>> UpdateAsync(int id, UpdateDailyRecordDto dto, CancellationToken ct = default);
+        Task<ApiResponse<GetDailyRecordResultDto>> AddAsync( AddDailyRecordDto dto,CancellationToken ct = default);
+
+        Task<ApiResponse<string>> UpdateAsync(int id, UpdateDailyRecordDto dto, CancellationToken ct = default);
         Task<ApiResponse<string>> DeleteAsync(int id, DailyRecordType type, CancellationToken ct = default);
 
         Task<ApiResponse<GetDailyRecordDto>> GetByIdAsync(int id, DailyRecordType type, CancellationToken ct = default);

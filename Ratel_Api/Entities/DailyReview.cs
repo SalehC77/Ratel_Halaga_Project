@@ -36,8 +36,8 @@ namespace Ratel_Api.Entities
         public decimal TotalPenalty { get; set; }
 
 
-        public int AppreciationId { get; set; }
-        public Appreciation Appreciation { get; set; } = null!;
+        public int? AppreciationId { get; set; }
+        public Appreciation? Appreciation { get; set; } = null!;
 
         public ICollection<DailyReviewMistake> Mistakes { get; set; }
        

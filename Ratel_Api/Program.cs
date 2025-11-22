@@ -17,6 +17,7 @@ using Serilog;
 using System.Globalization;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -31,6 +32,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 errorNumbersToAdd: null
             );
         }));
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
 //builder.Services.AddHangfire(config =>
 //    config.UseSqlServerStorage(builder.Configuration.GetConnectionString("RemoteConnection")));
@@ -185,7 +192,8 @@ builder.Services.AddScoped<IMemorizationPathService, MemorizationPathService>();
 builder.Services.AddScoped<IMistakeTypeService, MistakeTypeService>();
 builder.Services.AddScoped<INotificationScheduleService, NotificationScheduleService>();
 builder.Services.AddHttpClient<IWhatsAppService, WhatsAppService>();
-//builder.Services.AddScoped<IExamService, ExamService>();
+builder.Services.AddScoped<IExamService, ExamService>();
+builder.Services.AddScoped<IDailyRecordService, DailyRecordService>();
 
 builder.Services.AddScoped<IAppreciationGradeService, AppreciationGradeService>();
 
@@ -208,7 +216,7 @@ builder.Services.AddTransient<IEmailSender, EmailSender>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
-//app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //app.UseRateLimiter();
 

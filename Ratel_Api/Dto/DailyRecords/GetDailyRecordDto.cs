@@ -22,7 +22,7 @@ namespace Ratel_Api.Dto.DailyRecords
         public decimal FinalScore { get; set; }
         public decimal TotalPenalty { get; set; }
 
-        public int AppreciationId { get; set; }
+        public int? AppreciationId { get; set; }
         public string AppreciationName { get; set; } = string.Empty;
 
         public List<DailyRecordMistakeDto> Mistakes { get; set; } = new();
