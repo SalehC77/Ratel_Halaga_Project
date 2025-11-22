@@ -3,6 +3,7 @@ using Ratel_Api.Dto.Auth;
 using Ratel_Api.Dto.Center;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
+using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Ratel_Api.Controllers.V1

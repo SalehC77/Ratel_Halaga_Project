@@ -28,14 +28,14 @@ namespace Ratel_Api.Dto.Halaga
 
         public decimal AverageAttendancePercentage { get; set; }
         public int StudentCount { get; set; }
-        public static T Create<T>(Halaqa halaqa) where T : GetHalaqaDto, new()
+        public static ReturnHalaqaDto Create(Halaqa halaqa)
         {
             if (halaqa == null)
                 throw new ArgumentNullException(nameof(halaqa));
 
             var studentsCount = halaqa.Students?.Count ?? 0;
-        
-            return new T
+
+            return new ReturnHalaqaDto
             {
                 HalaqaId = halaqa.Id,
                 Name = halaqa.Name ?? string.Empty,
@@ -53,13 +53,67 @@ namespace Ratel_Api.Dto.Halaga
             };
         }
 
-        public static GetHalaqaDto Create(Halaqa halaqa) => Create<GetHalaqaDto>(halaqa);
+        public static List<ReturnHalaqaDto> CreateReturnList(IEnumerable<Halaqa> halaqat)
+        {
+            if (halaqat == null)
+                throw new ArgumentNullException(nameof(halaqat));
 
-        public static List<T> CreateList<T>(IEnumerable<Halaqa> halaqat)
-            where T : GetHalaqaDto, new()
-            => halaqat.Select(Create<T>).ToList();
+            return halaqat.Select(Create).ToList();
+        }
+        public static GetHalaqaDto Create2(Halaqa halaqa)
+        {
+            if (halaqa == null)
+                throw new ArgumentNullException(nameof(halaqa));
+
+            var studentsCount = halaqa.Students?.Count ?? 0;
+
+            string teacherName = "غير معروف";
+            if (halaqa.Teacher != null && halaqa.Teacher.Person != null)
+            {
+                teacherName = string.IsNullOrWhiteSpace(halaqa.Teacher.Person.FullName)
+                    ? "غير معروف"
+                    : halaqa.Teacher.Person.FullName;
+            }
+
+            var paths = halaqa.PathHalaqaRelationships != null
+                ? halaqa.PathHalaqaRelationships
+                    .Where(r => r.MemorizationPath != null)
+                    .Select(r => string.IsNullOrWhiteSpace(r.MemorizationPath.Name)
+                        ? "غير معروف"
+                        : r.MemorizationPath.Name)
+                    .ToList()
+                : new List<string>();
+
+            var manhajs = halaqa.HalaqaManhajs != null
+                ? halaqa.HalaqaManhajs
+                    .Where(m => m.Manhaj != null)
+                    .Select(m => string.IsNullOrWhiteSpace(m.Manhaj.Name)
+                        ? "غير معروف"
+                        : m.Manhaj.Name)
+                    .ToList()
+                : new List<string>();
+
+            return new GetHalaqaDto
+            {
+                HalaqaId = halaqa.Id,
+                Name = halaqa.Name ?? string.Empty,
+                Period = halaqa.Period ?? string.Empty,
+                TeacherName = teacherName,
+                Status = halaqa.Status,
+                Paths = paths,
+                Manhajs = manhajs,
+                StudentCount = studentsCount,
+                NumberOfStudents = studentsCount
+            };
+        }
 
         public static List<GetHalaqaDto> CreateList(IEnumerable<Halaqa> halaqat)
-            => CreateList<GetHalaqaDto>(halaqat);
+        {
+            if (halaqat == null)
+                throw new ArgumentNullException(nameof(halaqat));
+
+            return halaqat.Select(Create2).ToList();
+        }
+
     }
 }

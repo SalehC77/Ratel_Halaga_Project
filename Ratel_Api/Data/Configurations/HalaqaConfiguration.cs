@@ -32,11 +32,6 @@ namespace Ratel_Api.Data.Configurations
                    .HasForeignKey(h => h.TeacherId)
                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne(h => h.AcademicYear)
-                   .WithMany(ay => ay.Halaqas)
-                   .HasForeignKey(h => h.AcademicYearId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
             // Seed Arabic data
             builder.HasData(
                 new Halaqa { Id = 1, Name = "Õ·ﬁ… «·‰Ê—", Period = "’»«ÕÌ", TeacherId = 1, AcademicYearId = 1, Status = HalaqaStatus.Beginner, Capacity = 20 },

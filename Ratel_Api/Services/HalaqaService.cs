@@ -125,7 +125,7 @@ namespace Ratel_Api.Services
             if (halaqa == null)
                 return ApiResponse<GetHalaqaDto>.Error(HttpStatusCode.NotFound, "الحلقة غير موجودة");
 
-            var dto = GetHalaqaDto.Create(halaqa);
+            var dto = GetHalaqaDto.Create2(halaqa);
             return ApiResponse<GetHalaqaDto>.Success(dto);
         }
         public async Task<ApiResponse<DetailsHalaqaDto>> DetailsAsync(int id, CancellationToken ct = default)
@@ -317,7 +317,7 @@ namespace Ratel_Api.Services
                     await _context.SaveChangesAsync(ct);
                     await transaction.CommitAsync(ct);
 
-                    var returnDto = GetHalaqaDto.Create<ReturnHalaqaDto>(halaqa);
+                    var returnDto = GetHalaqaDto.Create(halaqa);
                     return ApiResponse<ReturnHalaqaDto>.Success(returnDto);
                 }
                 catch (Exception ex)
@@ -522,7 +522,6 @@ namespace Ratel_Api.Services
                 return ApiResponse<string>.Error(HttpStatusCode.InternalServerError, "حدث خطأ أثناء حذف الحلقة");
             }
         }
-
 
 
 

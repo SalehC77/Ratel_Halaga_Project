@@ -68,7 +68,7 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [MapToApiVersion("1.0")]
         public async Task<IActionResult> GetAllHalaqaAttendanceStatistsAsync(
-        [FromQuery, SwaggerParameter("Halaqa ID to filter by", Required = true)] int halaqaId,
+        [FromRoute, SwaggerParameter("Halaqa ID to filter by", Required = true)] int halaqaId,
         [FromQuery] DailyStatisticsFilterDto filters,
         CancellationToken ct)
         {

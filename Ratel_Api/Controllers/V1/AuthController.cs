@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Ratel_Api.Dto.Auth;
+using Ratel_Api.Dto.Users;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
+using Ratel_Api.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Ratel_Api.Controllers.V1
@@ -32,10 +34,20 @@ namespace Ratel_Api.Controllers.V1
         {
             return Response(await _authService.LoginAsync(loginDto));
         }
+        [HttpGet(Routing.Auth.Me)]
+        [SwaggerOperation(
+         Summary = "Get current user info",
+         Description = "Reads the token, and returns id, name, email, and selected role of the current user.")]
+        [ProducesResponseType(typeof(CurrentUserDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 401)]
+        public async Task<IActionResult> MeAsync(CancellationToken ct = default)
+        {
+            var result = await _authService.GetCurrentUserAsync(User, ct);
+            return Response(result);
+        }
 
- 
 
-       
+
 
     }
 }

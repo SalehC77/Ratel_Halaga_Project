@@ -12,8 +12,8 @@ using Ratel_Api.Data;
 namespace Ratel_Api.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251122093218_addexamtables")]
-    partial class addexamtables
+    [Migration("20251122170824_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -66,9 +66,8 @@ namespace Ratel_Api.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id")
                         .HasName("PK__Exam__3214EC078DE95576");
@@ -647,14 +646,14 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "257716df-e834-45af-b597-5dd68d98bf0a",
+                            ConcurrencyStamp = "979bc410-d416-43b1-8382-5306904afc21",
                             Email = "admin.com",
                             EmailConfirmed = true,
                             IsActive = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN.COM",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEjOlaPPrFd1njvnavOfGUIdBFjDvOr4XD5NkViZmwz1tS4i0BknCSBUHEOrv3odiA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPxBGTvUsL8nJ1zyjDI40ZRe1QBs2fPIMQY54MBHCIbWuKQFLBv6vn8TqvuBV8caYg==",
                             PersonId = 10,
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "SECURITY_STAMP_ADMIN",
@@ -665,14 +664,14 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 2,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "01c8aed4-9a07-40aa-89ea-ab779686d606",
+                            ConcurrencyStamp = "eda0c807-24d4-43dd-beb1-a08953cb8174",
                             Email = "user@example.com",
                             EmailConfirmed = true,
                             IsActive = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "USER1@EXAMPLE.COM",
                             NormalizedUserName = "USER1",
-                            PasswordHash = "AQAAAAIAAYagAAAAEGFntfdTaJH11RG7fvqJkdu7gMKhF6bTi4u6MgXj1gkki1ELU7l+HSo/7er8kwHgAQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEGpfojXYvWnLQt8v4S5EUx0oKCqAjtcDj++/00QjCYK5+Hf1NcxTmPCfx5nXFvCwg==",
                             PersonId = 11,
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "SECURITY_STAMP_USER1",
@@ -1135,100 +1134,100 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 1,
                             AcademicYearId = 1,
-                            Capacity = 0,
+                            Capacity = 20,
                             Name = "حلقة النور",
                             Period = "صباحي",
-                            Status = 0,
+                            Status = 1,
                             TeacherId = 1
                         },
                         new
                         {
                             Id = 2,
                             AcademicYearId = 2,
-                            Capacity = 0,
+                            Capacity = 25,
                             Name = "حلقة الفرقان",
                             Period = "مسائي",
-                            Status = 0,
+                            Status = 2,
                             TeacherId = 2
                         },
                         new
                         {
                             Id = 3,
                             AcademicYearId = 3,
-                            Capacity = 0,
+                            Capacity = 18,
                             Name = "حلقة الإيمان",
                             Period = "صباحي",
-                            Status = 0,
+                            Status = 3,
                             TeacherId = 3
                         },
                         new
                         {
                             Id = 4,
                             AcademicYearId = 4,
-                            Capacity = 0,
+                            Capacity = 22,
                             Name = "حلقة الهدى",
                             Period = "مسائي",
-                            Status = 0,
+                            Status = 1,
                             TeacherId = 4
                         },
                         new
                         {
                             Id = 5,
                             AcademicYearId = 5,
-                            Capacity = 0,
+                            Capacity = 24,
                             Name = "حلقة الفلاح",
                             Period = "صباحي",
-                            Status = 0,
+                            Status = 2,
                             TeacherId = 5
                         },
                         new
                         {
                             Id = 6,
                             AcademicYearId = 7,
-                            Capacity = 0,
+                            Capacity = 20,
                             Name = "حلقة التقوى",
                             Period = "مسائي",
-                            Status = 0,
+                            Status = 3,
                             TeacherId = 6
                         },
                         new
                         {
                             Id = 7,
                             AcademicYearId = 8,
-                            Capacity = 0,
+                            Capacity = 26,
                             Name = "حلقة البر",
                             Period = "صباحي",
-                            Status = 0,
+                            Status = 1,
                             TeacherId = 7
                         },
                         new
                         {
                             Id = 8,
                             AcademicYearId = 1,
-                            Capacity = 0,
+                            Capacity = 21,
                             Name = "حلقة الإحسان",
                             Period = "مسائي",
-                            Status = 0,
+                            Status = 2,
                             TeacherId = 8
                         },
                         new
                         {
                             Id = 9,
                             AcademicYearId = 1,
-                            Capacity = 0,
+                            Capacity = 19,
                             Name = "حلقة الصديق",
                             Period = "صباحي",
-                            Status = 0,
+                            Status = 3,
                             TeacherId = 9
                         },
                         new
                         {
                             Id = 10,
                             AcademicYearId = 1,
-                            Capacity = 0,
+                            Capacity = 23,
                             Name = "حلقة الفاروق",
                             Period = "مسائي",
-                            Status = 0,
+                            Status = 1,
                             TeacherId = 10
                         });
                 });
@@ -3849,7 +3848,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 1,
                             BeginOfMemorize = "سورة الفاتحة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(2663),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 39, DateTimeKind.Local).AddTicks(7242),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -3862,7 +3861,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 2,
                             BeginOfMemorize = "سورة البقرة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3507),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7624),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -3875,7 +3874,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 3,
                             BeginOfMemorize = "سورة آل عمران",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3531),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7681),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -3888,7 +3887,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 4,
                             BeginOfMemorize = "سورة النساء",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3539),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7690),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -3901,7 +3900,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 5,
                             BeginOfMemorize = "سورة المائدة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3555),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7698),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -3914,7 +3913,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 6,
                             BeginOfMemorize = "سورة الأنعام",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3598),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7705),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -3927,7 +3926,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 7,
                             BeginOfMemorize = "سورة الأعراف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3679),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7712),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -3940,7 +3939,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 8,
                             BeginOfMemorize = "سورة الأنفال",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3686),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7719),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -3953,7 +3952,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 9,
                             BeginOfMemorize = "سورة التوبة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3692),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7726),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -3966,7 +3965,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 10,
                             BeginOfMemorize = "سورة يونس",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3698),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7734),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -3979,7 +3978,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 11,
                             BeginOfMemorize = "سورة هود",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3705),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7792),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -3992,7 +3991,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 12,
                             BeginOfMemorize = "سورة يوسف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3711),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7800),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -4005,7 +4004,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 13,
                             BeginOfMemorize = "سورة الرعد",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3720),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7807),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -4018,7 +4017,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 14,
                             BeginOfMemorize = "سورة إبراهيم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3727),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7814),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -4031,7 +4030,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 15,
                             BeginOfMemorize = "سورة الحجر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3733),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7821),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -4044,7 +4043,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 16,
                             BeginOfMemorize = "سورة النحل",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3739),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7828),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -4057,7 +4056,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 17,
                             BeginOfMemorize = "سورة الإسراء",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3745),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7835),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -4070,7 +4069,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 18,
                             BeginOfMemorize = "سورة الكهف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3751),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7842),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -4083,7 +4082,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 19,
                             BeginOfMemorize = "سورة مريم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3792),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7849),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -4096,7 +4095,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 20,
                             BeginOfMemorize = "سورة طه",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3799),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7856),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -4109,7 +4108,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 21,
                             BeginOfMemorize = "سورة الأنبياء",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3806),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7863),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -4122,7 +4121,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 22,
                             BeginOfMemorize = "سورة الحج",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3811),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7870),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -4135,7 +4134,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 23,
                             BeginOfMemorize = "سورة المؤمنون",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3817),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7876),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -4148,7 +4147,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 24,
                             BeginOfMemorize = "سورة النور",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3825),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7920),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -4161,7 +4160,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 25,
                             BeginOfMemorize = "سورة الفرقان",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3833),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7926),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -4174,7 +4173,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 26,
                             BeginOfMemorize = "سورة الشعراء",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3847),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7933),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -4187,7 +4186,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 27,
                             BeginOfMemorize = "سورة النمل",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3861),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7940),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -4200,7 +4199,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 28,
                             BeginOfMemorize = "سورة القصص",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3875),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7948),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -4213,7 +4212,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 29,
                             BeginOfMemorize = "سورة العنكبوت",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3891),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7955),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -4226,7 +4225,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 30,
                             BeginOfMemorize = "سورة الروم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3897),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7977),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -4239,7 +4238,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 31,
                             BeginOfMemorize = "سورة لقمان",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(3917),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7984),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -4252,7 +4251,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 32,
                             BeginOfMemorize = "سورة السجدة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4021),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7991),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -4265,7 +4264,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 33,
                             BeginOfMemorize = "سورة الأحزاب",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4029),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7999),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -4278,7 +4277,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 34,
                             BeginOfMemorize = "سورة سبأ",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4039),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8006),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -4291,7 +4290,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 35,
                             BeginOfMemorize = "سورة فاطر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4047),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8013),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -4304,7 +4303,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 36,
                             BeginOfMemorize = "سورة يس",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4057),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8057),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -4317,7 +4316,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 37,
                             BeginOfMemorize = "سورة الصافات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4066),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8095),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -4330,7 +4329,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 38,
                             BeginOfMemorize = "سورة ص",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4224),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8103),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -4343,7 +4342,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 39,
                             BeginOfMemorize = "سورة الزمر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4231),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8110),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -4356,7 +4355,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 40,
                             BeginOfMemorize = "سورة غافر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4237),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8116),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -4369,7 +4368,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 41,
                             BeginOfMemorize = "سورة فصلت",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4244),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8123),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -4382,7 +4381,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 42,
                             BeginOfMemorize = "سورة الشورى",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4251),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8130),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -4395,7 +4394,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 43,
                             BeginOfMemorize = "سورة الزخرف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4266),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8137),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -4408,7 +4407,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 44,
                             BeginOfMemorize = "سورة الدخان",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4272),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8144),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -4421,7 +4420,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 45,
                             BeginOfMemorize = "سورة الجاثية",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4317),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8151),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -4434,7 +4433,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 46,
                             BeginOfMemorize = "سورة الأحقاف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4323),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8158),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -4447,7 +4446,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 47,
                             BeginOfMemorize = "سورة محمد",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4329),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8165),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -4460,7 +4459,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 48,
                             BeginOfMemorize = "سورة الفتح",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4335),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8173),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -4473,7 +4472,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 49,
                             BeginOfMemorize = "سورة الحجرات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4341),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8214),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -4486,7 +4485,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 50,
                             BeginOfMemorize = "سورة ق",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4347),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8222),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -4499,7 +4498,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 51,
                             BeginOfMemorize = "سورة الذاريات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4353),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8229),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -4512,7 +4511,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 52,
                             BeginOfMemorize = "سورة الطور",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4359),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8236),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -4525,7 +4524,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 53,
                             BeginOfMemorize = "سورة النجم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4364),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8243),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -4538,7 +4537,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 54,
                             BeginOfMemorize = "سورة القمر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4370),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8250),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -4551,7 +4550,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 55,
                             BeginOfMemorize = "سورة الرحمن",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4376),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8258),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -4564,7 +4563,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 56,
                             BeginOfMemorize = "سورة الواقعة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4382),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8265),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -4577,7 +4576,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 57,
                             BeginOfMemorize = "سورة الحديد",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4388),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8272),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -4590,7 +4589,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 58,
                             BeginOfMemorize = "سورة المجادلة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4423),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8279),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -4603,7 +4602,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 59,
                             BeginOfMemorize = "سورة الحشر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4430),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8286),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -4616,7 +4615,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 60,
                             BeginOfMemorize = "سورة الممتحنة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4436),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8293),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -4629,7 +4628,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 61,
                             BeginOfMemorize = "سورة الصف",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4442),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8300),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -4642,7 +4641,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 62,
                             BeginOfMemorize = "سورة الجمعة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4448),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8336),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -4655,7 +4654,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 63,
                             BeginOfMemorize = "سورة المنافقون",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4454),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8344),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -4668,7 +4667,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 64,
                             BeginOfMemorize = "سورة التغابن",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4460),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8351),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -4681,7 +4680,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 65,
                             BeginOfMemorize = "سورة الطلاق",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4467),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8358),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -4694,7 +4693,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 66,
                             BeginOfMemorize = "سورة التحريم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4473),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8365),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -4707,7 +4706,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 67,
                             BeginOfMemorize = "سورة الملك",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4479),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8372),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -4720,7 +4719,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 68,
                             BeginOfMemorize = "سورة القلم",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4485),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8379),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -4733,7 +4732,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 69,
                             BeginOfMemorize = "سورة الحاقة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4491),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8387),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -4746,7 +4745,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 70,
                             BeginOfMemorize = "سورة المعارج",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4501),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8394),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -4759,7 +4758,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 71,
                             BeginOfMemorize = "سورة نوح",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4538),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8401),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 6",
@@ -4772,7 +4771,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 72,
                             BeginOfMemorize = "سورة الجن",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4544),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8408),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 1",
@@ -4785,7 +4784,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 73,
                             BeginOfMemorize = "سورة المزمل",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4550),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8415),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 2",
@@ -4798,7 +4797,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 74,
                             BeginOfMemorize = "سورة المدثر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4556),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8422),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 3",
@@ -4811,7 +4810,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 75,
                             BeginOfMemorize = "سورة القيامة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4562),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8463),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 4",
@@ -4824,7 +4823,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 76,
                             BeginOfMemorize = "سورة الإنسان",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4568),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8470),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 5",
@@ -4837,7 +4836,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 77,
                             BeginOfMemorize = "سورة المرسلات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4578),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8479),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 6",
@@ -4850,7 +4849,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 78,
                             BeginOfMemorize = "سورة النبأ",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4584),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8486),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 1",
@@ -4863,7 +4862,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 79,
                             BeginOfMemorize = "سورة النازعات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4590),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8493),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 2",
@@ -4876,7 +4875,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 80,
                             BeginOfMemorize = "سورة عبس",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4596),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8500),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 3",
@@ -4889,7 +4888,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 81,
                             BeginOfMemorize = "سورة التكوير",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4603),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8507),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 4",
@@ -4902,7 +4901,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 82,
                             BeginOfMemorize = "سورة الانفطار",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4609),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8514),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 5",
@@ -4915,7 +4914,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 83,
                             BeginOfMemorize = "سورة المطففين",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4615),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8521),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 6",
@@ -4928,7 +4927,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 84,
                             BeginOfMemorize = "سورة الانشقاق",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4659),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8528),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 1",
@@ -4941,7 +4940,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 85,
                             BeginOfMemorize = "سورة البروج",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4666),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8535),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 2",
@@ -4954,7 +4953,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 86,
                             BeginOfMemorize = "سورة الطارق",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4672),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8542),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 3",
@@ -4967,7 +4966,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 87,
                             BeginOfMemorize = "سورة الأعلى",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4678),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8549),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 4",
@@ -4980,7 +4979,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 88,
                             BeginOfMemorize = "سورة الغاشية",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4685),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8584),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 5",
@@ -4993,7 +4992,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 89,
                             BeginOfMemorize = "سورة الفجر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4691),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8592),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 6",
@@ -5006,7 +5005,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 90,
                             BeginOfMemorize = "سورة البلد",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4697),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8599),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 1",
@@ -5019,7 +5018,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 91,
                             BeginOfMemorize = "سورة الشمس",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4704),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8605),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 2",
@@ -5032,7 +5031,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 92,
                             BeginOfMemorize = "سورة الليل",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4710),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8613),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 3",
@@ -5045,7 +5044,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 93,
                             BeginOfMemorize = "سورة الضحى",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4717),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8620),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 4",
@@ -5058,7 +5057,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 94,
                             BeginOfMemorize = "سورة الشرح",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4724),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8627),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 5",
@@ -5071,7 +5070,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 95,
                             BeginOfMemorize = "سورة التين",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4730),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8635),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 6",
@@ -5084,7 +5083,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 96,
                             BeginOfMemorize = "سورة العلق",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4737),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8641),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 2,
                             EducationalQualification = "صف 1",
@@ -5097,7 +5096,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 97,
                             BeginOfMemorize = "سورة القدر",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4744),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8648),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 3,
                             EducationalQualification = "صف 2",
@@ -5110,7 +5109,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 98,
                             BeginOfMemorize = "سورة البينة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4778),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8670),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 4,
                             EducationalQualification = "صف 3",
@@ -5123,7 +5122,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 99,
                             BeginOfMemorize = "سورة الزلزلة",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4784),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8676),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 5,
                             EducationalQualification = "صف 4",
@@ -5136,7 +5135,7 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 100,
                             BeginOfMemorize = "سورة العاديات",
-                            CreatedAt = new DateTime(2025, 11, 22, 1, 32, 15, 172, DateTimeKind.Local).AddTicks(4793),
+                            CreatedAt = new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8684),
                             CurrentEducationalLevel = "الابتدائية",
                             CurrentMemorizedJuz = 1,
                             EducationalQualification = "صف 5",
@@ -5188,401 +5187,401 @@ namespace Ratel_Api.Migrations
                         {
                             Id = 1,
                             AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            HalaqaId = 1,
                             StudentId = 1,
-                            date = new DateOnly(2025, 11, 21)
+                            date = new DateOnly(2023, 12, 31)
                         },
                         new
                         {
                             Id = 2,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 2,
                             HalaqaId = 2,
                             StudentId = 2,
-                            date = new DateOnly(2025, 11, 20)
+                            date = new DateOnly(2023, 12, 30)
                         },
                         new
                         {
                             Id = 3,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 3,
-                            date = new DateOnly(2025, 11, 19)
+                            date = new DateOnly(2023, 12, 29)
                         },
                         new
                         {
                             Id = 4,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 4,
-                            date = new DateOnly(2025, 11, 18)
+                            date = new DateOnly(2023, 12, 28)
                         },
                         new
                         {
                             Id = 5,
                             AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            HalaqaId = 5,
                             StudentId = 5,
-                            date = new DateOnly(2025, 11, 17)
+                            date = new DateOnly(2023, 12, 27)
                         },
                         new
                         {
                             Id = 6,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 6,
-                            date = new DateOnly(2025, 11, 16)
+                            date = new DateOnly(2023, 12, 26)
                         },
                         new
                         {
                             Id = 7,
                             AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            HalaqaId = 7,
                             StudentId = 7,
-                            date = new DateOnly(2025, 11, 15)
+                            date = new DateOnly(2023, 12, 25)
                         },
                         new
                         {
                             Id = 8,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 8,
-                            date = new DateOnly(2025, 11, 14)
+                            date = new DateOnly(2023, 12, 24)
                         },
                         new
                         {
                             Id = 9,
-                            AttendanceStatus = 2,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 9,
-                            date = new DateOnly(2025, 11, 13)
+                            date = new DateOnly(2023, 12, 23)
                         },
                         new
                         {
                             Id = 10,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 10,
                             StudentId = 10,
-                            date = new DateOnly(2025, 11, 12)
+                            date = new DateOnly(2023, 12, 22)
                         },
                         new
                         {
                             Id = 11,
                             AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            HalaqaId = 1,
                             StudentId = 11,
-                            date = new DateOnly(2025, 11, 11)
+                            date = new DateOnly(2023, 12, 21)
                         },
                         new
                         {
                             Id = 12,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 12,
-                            date = new DateOnly(2025, 11, 10)
+                            date = new DateOnly(2023, 12, 20)
                         },
                         new
                         {
                             Id = 13,
                             AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            HalaqaId = 3,
                             StudentId = 13,
-                            date = new DateOnly(2025, 11, 9)
+                            date = new DateOnly(2023, 12, 19)
                         },
                         new
                         {
                             Id = 14,
                             AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            HalaqaId = 4,
                             StudentId = 14,
-                            date = new DateOnly(2025, 11, 8)
+                            date = new DateOnly(2023, 12, 18)
                         },
                         new
                         {
                             Id = 15,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 15,
-                            date = new DateOnly(2025, 11, 7)
+                            date = new DateOnly(2023, 12, 17)
                         },
                         new
                         {
                             Id = 16,
-                            AttendanceStatus = 2,
+                            AttendanceStatus = 1,
                             HalaqaId = 6,
                             StudentId = 16,
-                            date = new DateOnly(2025, 11, 6)
+                            date = new DateOnly(2023, 12, 16)
                         },
                         new
                         {
                             Id = 17,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
                             StudentId = 17,
-                            date = new DateOnly(2025, 11, 5)
+                            date = new DateOnly(2023, 12, 15)
                         },
                         new
                         {
                             Id = 18,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 18,
-                            date = new DateOnly(2025, 11, 4)
+                            date = new DateOnly(2023, 12, 14)
                         },
                         new
                         {
                             Id = 19,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 19,
-                            date = new DateOnly(2025, 11, 3)
+                            date = new DateOnly(2023, 12, 13)
                         },
                         new
                         {
                             Id = 20,
-                            AttendanceStatus = 3,
-                            HalaqaId = 3,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
                             StudentId = 20,
-                            date = new DateOnly(2025, 11, 2)
+                            date = new DateOnly(2023, 12, 12)
                         },
                         new
                         {
                             Id = 21,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 21,
-                            date = new DateOnly(2025, 11, 1)
+                            date = new DateOnly(2023, 12, 11)
                         },
                         new
                         {
                             Id = 22,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            HalaqaId = 2,
                             StudentId = 22,
-                            date = new DateOnly(2025, 10, 31)
+                            date = new DateOnly(2023, 12, 10)
                         },
                         new
                         {
                             Id = 23,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 2,
                             HalaqaId = 3,
                             StudentId = 23,
-                            date = new DateOnly(2025, 10, 30)
+                            date = new DateOnly(2023, 12, 9)
                         },
                         new
                         {
                             Id = 24,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
                             StudentId = 24,
-                            date = new DateOnly(2025, 10, 29)
+                            date = new DateOnly(2023, 12, 8)
                         },
                         new
                         {
                             Id = 25,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 25,
-                            date = new DateOnly(2025, 10, 28)
+                            date = new DateOnly(2023, 12, 7)
                         },
                         new
                         {
                             Id = 26,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 26,
-                            date = new DateOnly(2025, 10, 27)
+                            date = new DateOnly(2023, 12, 6)
                         },
                         new
                         {
                             Id = 27,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
                             StudentId = 27,
-                            date = new DateOnly(2025, 10, 26)
+                            date = new DateOnly(2023, 12, 5)
                         },
                         new
                         {
                             Id = 28,
-                            AttendanceStatus = 2,
+                            AttendanceStatus = 1,
                             HalaqaId = 8,
                             StudentId = 28,
-                            date = new DateOnly(2025, 10, 25)
+                            date = new DateOnly(2023, 12, 4)
                         },
                         new
                         {
                             Id = 29,
-                            AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
                             StudentId = 29,
-                            date = new DateOnly(2025, 10, 24)
+                            date = new DateOnly(2023, 12, 3)
                         },
                         new
                         {
                             Id = 30,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
                             StudentId = 30,
-                            date = new DateOnly(2025, 10, 23)
+                            date = new DateOnly(2023, 12, 2)
                         },
                         new
                         {
                             Id = 31,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 31,
-                            date = new DateOnly(2025, 10, 22)
+                            date = new DateOnly(2023, 12, 1)
                         },
                         new
                         {
                             Id = 32,
-                            AttendanceStatus = 1,
-                            HalaqaId = 4,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
                             StudentId = 32,
-                            date = new DateOnly(2025, 10, 21)
+                            date = new DateOnly(2023, 11, 30)
                         },
                         new
                         {
                             Id = 33,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 33,
-                            date = new DateOnly(2025, 10, 20)
+                            date = new DateOnly(2023, 11, 29)
                         },
                         new
                         {
                             Id = 34,
-                            AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 34,
-                            date = new DateOnly(2025, 10, 19)
+                            date = new DateOnly(2023, 11, 28)
                         },
                         new
                         {
                             Id = 35,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 5,
                             StudentId = 35,
-                            date = new DateOnly(2025, 10, 18)
+                            date = new DateOnly(2023, 11, 27)
                         },
                         new
                         {
                             Id = 36,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 36,
-                            date = new DateOnly(2025, 10, 17)
+                            date = new DateOnly(2023, 11, 26)
                         },
                         new
                         {
                             Id = 37,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 37,
-                            date = new DateOnly(2025, 10, 16)
+                            date = new DateOnly(2023, 11, 25)
                         },
                         new
                         {
                             Id = 38,
                             AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            HalaqaId = 8,
                             StudentId = 38,
-                            date = new DateOnly(2025, 10, 15)
+                            date = new DateOnly(2023, 11, 24)
                         },
                         new
                         {
                             Id = 39,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
                             StudentId = 39,
-                            date = new DateOnly(2025, 10, 14)
+                            date = new DateOnly(2023, 11, 23)
                         },
                         new
                         {
                             Id = 40,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
                             StudentId = 40,
-                            date = new DateOnly(2025, 10, 13)
+                            date = new DateOnly(2023, 11, 22)
                         },
                         new
                         {
                             Id = 41,
                             AttendanceStatus = 2,
-                            HalaqaId = 9,
+                            HalaqaId = 1,
                             StudentId = 41,
-                            date = new DateOnly(2025, 10, 12)
+                            date = new DateOnly(2023, 11, 21)
                         },
                         new
                         {
                             Id = 42,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
                             StudentId = 42,
-                            date = new DateOnly(2025, 10, 11)
+                            date = new DateOnly(2023, 11, 20)
                         },
                         new
                         {
                             Id = 43,
-                            AttendanceStatus = 3,
-                            HalaqaId = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
                             StudentId = 43,
-                            date = new DateOnly(2025, 10, 10)
+                            date = new DateOnly(2023, 11, 19)
                         },
                         new
                         {
                             Id = 44,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            HalaqaId = 4,
                             StudentId = 44,
-                            date = new DateOnly(2025, 10, 9)
+                            date = new DateOnly(2023, 11, 18)
                         },
                         new
                         {
                             Id = 45,
                             AttendanceStatus = 3,
-                            HalaqaId = 6,
+                            HalaqaId = 5,
                             StudentId = 45,
-                            date = new DateOnly(2025, 10, 8)
+                            date = new DateOnly(2023, 11, 17)
                         },
                         new
                         {
                             Id = 46,
-                            AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
                             StudentId = 46,
-                            date = new DateOnly(2025, 10, 7)
+                            date = new DateOnly(2023, 11, 16)
                         },
                         new
                         {
                             Id = 47,
-                            AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
                             StudentId = 47,
-                            date = new DateOnly(2025, 10, 6)
+                            date = new DateOnly(2023, 11, 15)
                         },
                         new
                         {
                             Id = 48,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 48,
-                            date = new DateOnly(2025, 10, 5)
+                            date = new DateOnly(2023, 11, 14)
                         },
                         new
                         {
                             Id = 49,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 49,
-                            date = new DateOnly(2025, 10, 4)
+                            date = new DateOnly(2023, 11, 13)
                         },
                         new
                         {
                             Id = 50,
-                            AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
                             StudentId = 50,
-                            date = new DateOnly(2025, 10, 3)
+                            date = new DateOnly(2023, 11, 12)
                         },
                         new
                         {
@@ -5590,87 +5589,87 @@ namespace Ratel_Api.Migrations
                             AttendanceStatus = 3,
                             HalaqaId = 1,
                             StudentId = 51,
-                            date = new DateOnly(2025, 10, 2)
+                            date = new DateOnly(2023, 11, 11)
                         },
                         new
                         {
                             Id = 52,
-                            AttendanceStatus = 2,
-                            HalaqaId = 8,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
                             StudentId = 52,
-                            date = new DateOnly(2025, 10, 1)
+                            date = new DateOnly(2023, 11, 10)
                         },
                         new
                         {
                             Id = 53,
-                            AttendanceStatus = 3,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
                             StudentId = 53,
-                            date = new DateOnly(2025, 9, 30)
+                            date = new DateOnly(2023, 11, 9)
                         },
                         new
                         {
                             Id = 54,
-                            AttendanceStatus = 1,
+                            AttendanceStatus = 3,
                             HalaqaId = 4,
                             StudentId = 54,
-                            date = new DateOnly(2025, 9, 29)
+                            date = new DateOnly(2023, 11, 8)
                         },
                         new
                         {
                             Id = 55,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            HalaqaId = 5,
                             StudentId = 55,
-                            date = new DateOnly(2025, 9, 28)
+                            date = new DateOnly(2023, 11, 7)
                         },
                         new
                         {
                             Id = 56,
-                            AttendanceStatus = 3,
-                            HalaqaId = 8,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 56,
-                            date = new DateOnly(2025, 9, 27)
+                            date = new DateOnly(2023, 11, 6)
                         },
                         new
                         {
                             Id = 57,
-                            AttendanceStatus = 1,
-                            HalaqaId = 8,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
                             StudentId = 57,
-                            date = new DateOnly(2025, 9, 26)
+                            date = new DateOnly(2023, 11, 5)
                         },
                         new
                         {
                             Id = 58,
                             AttendanceStatus = 1,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 58,
-                            date = new DateOnly(2025, 9, 25)
+                            date = new DateOnly(2023, 11, 4)
                         },
                         new
                         {
                             Id = 59,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
                             StudentId = 59,
-                            date = new DateOnly(2025, 9, 24)
+                            date = new DateOnly(2023, 11, 3)
                         },
                         new
                         {
                             Id = 60,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
+                            HalaqaId = 10,
                             StudentId = 60,
-                            date = new DateOnly(2025, 9, 23)
+                            date = new DateOnly(2023, 11, 2)
                         },
                         new
                         {
                             Id = 61,
-                            AttendanceStatus = 3,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
                             StudentId = 61,
-                            date = new DateOnly(2025, 9, 22)
+                            date = new DateOnly(2023, 11, 1)
                         },
                         new
                         {
@@ -5678,311 +5677,1111 @@ namespace Ratel_Api.Migrations
                             AttendanceStatus = 2,
                             HalaqaId = 2,
                             StudentId = 62,
-                            date = new DateOnly(2025, 9, 21)
+                            date = new DateOnly(2023, 10, 31)
                         },
                         new
                         {
                             Id = 63,
-                            AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 63,
-                            date = new DateOnly(2025, 9, 20)
+                            date = new DateOnly(2023, 10, 30)
                         },
                         new
                         {
                             Id = 64,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 4,
                             StudentId = 64,
-                            date = new DateOnly(2025, 9, 19)
+                            date = new DateOnly(2023, 10, 29)
                         },
                         new
                         {
                             Id = 65,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
                             StudentId = 65,
-                            date = new DateOnly(2025, 9, 18)
+                            date = new DateOnly(2023, 10, 28)
                         },
                         new
                         {
                             Id = 66,
-                            AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 66,
-                            date = new DateOnly(2025, 9, 17)
+                            date = new DateOnly(2023, 10, 27)
                         },
                         new
                         {
                             Id = 67,
-                            AttendanceStatus = 3,
+                            AttendanceStatus = 1,
                             HalaqaId = 7,
                             StudentId = 67,
-                            date = new DateOnly(2025, 9, 16)
+                            date = new DateOnly(2023, 10, 26)
                         },
                         new
                         {
                             Id = 68,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 8,
                             StudentId = 68,
-                            date = new DateOnly(2025, 9, 15)
+                            date = new DateOnly(2023, 10, 25)
                         },
                         new
                         {
                             Id = 69,
                             AttendanceStatus = 3,
-                            HalaqaId = 4,
+                            HalaqaId = 9,
                             StudentId = 69,
-                            date = new DateOnly(2025, 9, 14)
+                            date = new DateOnly(2023, 10, 24)
                         },
                         new
                         {
                             Id = 70,
                             AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            HalaqaId = 10,
                             StudentId = 70,
-                            date = new DateOnly(2025, 9, 13)
+                            date = new DateOnly(2023, 10, 23)
                         },
                         new
                         {
                             Id = 71,
-                            AttendanceStatus = 1,
-                            HalaqaId = 2,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
                             StudentId = 71,
-                            date = new DateOnly(2025, 9, 12)
+                            date = new DateOnly(2023, 10, 22)
                         },
                         new
                         {
                             Id = 72,
                             AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            HalaqaId = 2,
                             StudentId = 72,
-                            date = new DateOnly(2025, 9, 11)
+                            date = new DateOnly(2023, 10, 21)
                         },
                         new
                         {
                             Id = 73,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 3,
                             StudentId = 73,
-                            date = new DateOnly(2025, 9, 10)
+                            date = new DateOnly(2023, 10, 20)
                         },
                         new
                         {
                             Id = 74,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
                             StudentId = 74,
-                            date = new DateOnly(2025, 9, 9)
+                            date = new DateOnly(2023, 10, 19)
                         },
                         new
                         {
                             Id = 75,
-                            AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
                             StudentId = 75,
-                            date = new DateOnly(2025, 9, 8)
+                            date = new DateOnly(2023, 10, 18)
                         },
                         new
                         {
                             Id = 76,
                             AttendanceStatus = 1,
-                            HalaqaId = 7,
+                            HalaqaId = 6,
                             StudentId = 76,
-                            date = new DateOnly(2025, 9, 7)
+                            date = new DateOnly(2023, 10, 17)
                         },
                         new
                         {
                             Id = 77,
                             AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            HalaqaId = 7,
                             StudentId = 77,
-                            date = new DateOnly(2025, 9, 6)
+                            date = new DateOnly(2023, 10, 16)
                         },
                         new
                         {
                             Id = 78,
-                            AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
                             StudentId = 78,
-                            date = new DateOnly(2025, 9, 5)
+                            date = new DateOnly(2023, 10, 15)
                         },
                         new
                         {
                             Id = 79,
-                            AttendanceStatus = 2,
-                            HalaqaId = 3,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
                             StudentId = 79,
-                            date = new DateOnly(2025, 9, 4)
+                            date = new DateOnly(2023, 10, 14)
                         },
                         new
                         {
                             Id = 80,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
                             StudentId = 80,
-                            date = new DateOnly(2025, 9, 3)
+                            date = new DateOnly(2023, 10, 13)
                         },
                         new
                         {
                             Id = 81,
-                            AttendanceStatus = 1,
-                            HalaqaId = 6,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
                             StudentId = 81,
-                            date = new DateOnly(2025, 9, 2)
+                            date = new DateOnly(2023, 10, 12)
                         },
                         new
                         {
                             Id = 82,
-                            AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
                             StudentId = 82,
-                            date = new DateOnly(2025, 9, 1)
+                            date = new DateOnly(2023, 10, 11)
                         },
                         new
                         {
                             Id = 83,
                             AttendanceStatus = 2,
-                            HalaqaId = 10,
+                            HalaqaId = 3,
                             StudentId = 83,
-                            date = new DateOnly(2025, 8, 31)
+                            date = new DateOnly(2023, 10, 10)
                         },
                         new
                         {
                             Id = 84,
                             AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            HalaqaId = 4,
                             StudentId = 84,
-                            date = new DateOnly(2025, 8, 30)
+                            date = new DateOnly(2023, 10, 9)
                         },
                         new
                         {
                             Id = 85,
-                            AttendanceStatus = 2,
-                            HalaqaId = 1,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
                             StudentId = 85,
-                            date = new DateOnly(2025, 8, 29)
+                            date = new DateOnly(2023, 10, 8)
                         },
                         new
                         {
                             Id = 86,
-                            AttendanceStatus = 3,
-                            HalaqaId = 7,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
                             StudentId = 86,
-                            date = new DateOnly(2025, 8, 28)
+                            date = new DateOnly(2023, 10, 7)
                         },
                         new
                         {
                             Id = 87,
-                            AttendanceStatus = 1,
-                            HalaqaId = 5,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
                             StudentId = 87,
-                            date = new DateOnly(2025, 8, 27)
+                            date = new DateOnly(2023, 10, 6)
                         },
                         new
                         {
                             Id = 88,
-                            AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
                             StudentId = 88,
-                            date = new DateOnly(2025, 8, 26)
+                            date = new DateOnly(2023, 10, 5)
                         },
                         new
                         {
                             Id = 89,
                             AttendanceStatus = 2,
-                            HalaqaId = 7,
+                            HalaqaId = 9,
                             StudentId = 89,
-                            date = new DateOnly(2025, 8, 25)
+                            date = new DateOnly(2023, 10, 4)
                         },
                         new
                         {
                             Id = 90,
                             AttendanceStatus = 3,
-                            HalaqaId = 1,
+                            HalaqaId = 10,
                             StudentId = 90,
-                            date = new DateOnly(2025, 8, 24)
+                            date = new DateOnly(2023, 10, 3)
                         },
                         new
                         {
                             Id = 91,
                             AttendanceStatus = 1,
-                            HalaqaId = 9,
+                            HalaqaId = 1,
                             StudentId = 91,
-                            date = new DateOnly(2025, 8, 23)
+                            date = new DateOnly(2023, 10, 2)
                         },
                         new
                         {
                             Id = 92,
                             AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            HalaqaId = 2,
                             StudentId = 92,
-                            date = new DateOnly(2025, 8, 22)
+                            date = new DateOnly(2023, 10, 1)
                         },
                         new
                         {
                             Id = 93,
-                            AttendanceStatus = 2,
-                            HalaqaId = 9,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
                             StudentId = 93,
-                            date = new DateOnly(2025, 8, 21)
+                            date = new DateOnly(2023, 9, 30)
                         },
                         new
                         {
                             Id = 94,
-                            AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
                             StudentId = 94,
-                            date = new DateOnly(2025, 8, 20)
+                            date = new DateOnly(2023, 9, 29)
                         },
                         new
                         {
                             Id = 95,
-                            AttendanceStatus = 3,
-                            HalaqaId = 9,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
                             StudentId = 95,
-                            date = new DateOnly(2025, 8, 19)
+                            date = new DateOnly(2023, 9, 28)
                         },
                         new
                         {
                             Id = 96,
-                            AttendanceStatus = 1,
-                            HalaqaId = 3,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
                             StudentId = 96,
-                            date = new DateOnly(2025, 8, 18)
+                            date = new DateOnly(2023, 9, 27)
                         },
                         new
                         {
                             Id = 97,
-                            AttendanceStatus = 2,
-                            HalaqaId = 5,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
                             StudentId = 97,
-                            date = new DateOnly(2025, 8, 17)
+                            date = new DateOnly(2023, 9, 26)
                         },
                         new
                         {
                             Id = 98,
                             AttendanceStatus = 2,
-                            HalaqaId = 4,
+                            HalaqaId = 8,
                             StudentId = 98,
-                            date = new DateOnly(2025, 8, 16)
+                            date = new DateOnly(2023, 9, 25)
                         },
                         new
                         {
                             Id = 99,
                             AttendanceStatus = 3,
-                            HalaqaId = 10,
+                            HalaqaId = 9,
                             StudentId = 99,
-                            date = new DateOnly(2025, 8, 15)
+                            date = new DateOnly(2023, 9, 24)
                         },
                         new
                         {
                             Id = 100,
                             AttendanceStatus = 1,
-                            HalaqaId = 1,
+                            HalaqaId = 10,
                             StudentId = 100,
-                            date = new DateOnly(2025, 8, 14)
+                            date = new DateOnly(2023, 9, 23)
+                        },
+                        new
+                        {
+                            Id = 101,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 1,
+                            date = new DateOnly(2023, 9, 22)
+                        },
+                        new
+                        {
+                            Id = 102,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 2,
+                            date = new DateOnly(2023, 9, 21)
+                        },
+                        new
+                        {
+                            Id = 103,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 3,
+                            date = new DateOnly(2023, 9, 20)
+                        },
+                        new
+                        {
+                            Id = 104,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
+                            StudentId = 4,
+                            date = new DateOnly(2023, 9, 19)
+                        },
+                        new
+                        {
+                            Id = 105,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 5,
+                            date = new DateOnly(2023, 9, 18)
+                        },
+                        new
+                        {
+                            Id = 106,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 6,
+                            date = new DateOnly(2023, 9, 17)
+                        },
+                        new
+                        {
+                            Id = 107,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
+                            StudentId = 7,
+                            date = new DateOnly(2023, 9, 16)
+                        },
+                        new
+                        {
+                            Id = 108,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
+                            StudentId = 8,
+                            date = new DateOnly(2023, 9, 15)
+                        },
+                        new
+                        {
+                            Id = 109,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
+                            StudentId = 9,
+                            date = new DateOnly(2023, 9, 14)
+                        },
+                        new
+                        {
+                            Id = 110,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
+                            StudentId = 10,
+                            date = new DateOnly(2023, 9, 13)
+                        },
+                        new
+                        {
+                            Id = 111,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 11,
+                            date = new DateOnly(2023, 9, 12)
+                        },
+                        new
+                        {
+                            Id = 112,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 12,
+                            date = new DateOnly(2023, 9, 11)
+                        },
+                        new
+                        {
+                            Id = 113,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 13,
+                            date = new DateOnly(2023, 9, 10)
+                        },
+                        new
+                        {
+                            Id = 114,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
+                            StudentId = 14,
+                            date = new DateOnly(2023, 9, 9)
+                        },
+                        new
+                        {
+                            Id = 115,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
+                            StudentId = 15,
+                            date = new DateOnly(2023, 9, 8)
+                        },
+                        new
+                        {
+                            Id = 116,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
+                            StudentId = 16,
+                            date = new DateOnly(2023, 9, 7)
+                        },
+                        new
+                        {
+                            Id = 117,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 17,
+                            date = new DateOnly(2023, 9, 6)
+                        },
+                        new
+                        {
+                            Id = 118,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 18,
+                            date = new DateOnly(2023, 9, 5)
+                        },
+                        new
+                        {
+                            Id = 119,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
+                            StudentId = 19,
+                            date = new DateOnly(2023, 9, 4)
+                        },
+                        new
+                        {
+                            Id = 120,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 20,
+                            date = new DateOnly(2023, 9, 3)
+                        },
+                        new
+                        {
+                            Id = 121,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
+                            StudentId = 21,
+                            date = new DateOnly(2023, 9, 2)
+                        },
+                        new
+                        {
+                            Id = 122,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
+                            StudentId = 22,
+                            date = new DateOnly(2023, 9, 1)
+                        },
+                        new
+                        {
+                            Id = 123,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 23,
+                            date = new DateOnly(2023, 8, 31)
+                        },
+                        new
+                        {
+                            Id = 124,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 24,
+                            date = new DateOnly(2023, 8, 30)
+                        },
+                        new
+                        {
+                            Id = 125,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
+                            StudentId = 25,
+                            date = new DateOnly(2023, 8, 29)
+                        },
+                        new
+                        {
+                            Id = 126,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
+                            StudentId = 26,
+                            date = new DateOnly(2023, 8, 28)
+                        },
+                        new
+                        {
+                            Id = 127,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
+                            StudentId = 27,
+                            date = new DateOnly(2023, 8, 27)
+                        },
+                        new
+                        {
+                            Id = 128,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
+                            StudentId = 28,
+                            date = new DateOnly(2023, 8, 26)
+                        },
+                        new
+                        {
+                            Id = 129,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
+                            StudentId = 29,
+                            date = new DateOnly(2023, 8, 25)
+                        },
+                        new
+                        {
+                            Id = 130,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 30,
+                            date = new DateOnly(2023, 8, 24)
+                        },
+                        new
+                        {
+                            Id = 131,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 31,
+                            date = new DateOnly(2023, 8, 23)
+                        },
+                        new
+                        {
+                            Id = 132,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 32,
+                            date = new DateOnly(2023, 8, 22)
+                        },
+                        new
+                        {
+                            Id = 133,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 33,
+                            date = new DateOnly(2023, 8, 21)
+                        },
+                        new
+                        {
+                            Id = 134,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
+                            StudentId = 34,
+                            date = new DateOnly(2023, 8, 20)
+                        },
+                        new
+                        {
+                            Id = 135,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 35,
+                            date = new DateOnly(2023, 8, 19)
+                        },
+                        new
+                        {
+                            Id = 136,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 36,
+                            date = new DateOnly(2023, 8, 18)
+                        },
+                        new
+                        {
+                            Id = 137,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
+                            StudentId = 37,
+                            date = new DateOnly(2023, 8, 17)
+                        },
+                        new
+                        {
+                            Id = 138,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
+                            StudentId = 38,
+                            date = new DateOnly(2023, 8, 16)
+                        },
+                        new
+                        {
+                            Id = 139,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
+                            StudentId = 39,
+                            date = new DateOnly(2023, 8, 15)
+                        },
+                        new
+                        {
+                            Id = 140,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
+                            StudentId = 40,
+                            date = new DateOnly(2023, 8, 14)
+                        },
+                        new
+                        {
+                            Id = 141,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 41,
+                            date = new DateOnly(2023, 8, 13)
+                        },
+                        new
+                        {
+                            Id = 142,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 42,
+                            date = new DateOnly(2023, 8, 12)
+                        },
+                        new
+                        {
+                            Id = 143,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 43,
+                            date = new DateOnly(2023, 8, 11)
+                        },
+                        new
+                        {
+                            Id = 144,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
+                            StudentId = 44,
+                            date = new DateOnly(2023, 8, 10)
+                        },
+                        new
+                        {
+                            Id = 145,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
+                            StudentId = 45,
+                            date = new DateOnly(2023, 8, 9)
+                        },
+                        new
+                        {
+                            Id = 146,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
+                            StudentId = 46,
+                            date = new DateOnly(2023, 8, 8)
+                        },
+                        new
+                        {
+                            Id = 147,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 47,
+                            date = new DateOnly(2023, 8, 7)
+                        },
+                        new
+                        {
+                            Id = 148,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 48,
+                            date = new DateOnly(2023, 8, 6)
+                        },
+                        new
+                        {
+                            Id = 149,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
+                            StudentId = 49,
+                            date = new DateOnly(2023, 8, 5)
+                        },
+                        new
+                        {
+                            Id = 150,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 50,
+                            date = new DateOnly(2023, 8, 4)
+                        },
+                        new
+                        {
+                            Id = 151,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
+                            StudentId = 51,
+                            date = new DateOnly(2023, 8, 3)
+                        },
+                        new
+                        {
+                            Id = 152,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
+                            StudentId = 52,
+                            date = new DateOnly(2023, 8, 2)
+                        },
+                        new
+                        {
+                            Id = 153,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 53,
+                            date = new DateOnly(2023, 8, 1)
+                        },
+                        new
+                        {
+                            Id = 154,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 54,
+                            date = new DateOnly(2023, 7, 31)
+                        },
+                        new
+                        {
+                            Id = 155,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
+                            StudentId = 55,
+                            date = new DateOnly(2023, 7, 30)
+                        },
+                        new
+                        {
+                            Id = 156,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
+                            StudentId = 56,
+                            date = new DateOnly(2023, 7, 29)
+                        },
+                        new
+                        {
+                            Id = 157,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
+                            StudentId = 57,
+                            date = new DateOnly(2023, 7, 28)
+                        },
+                        new
+                        {
+                            Id = 158,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
+                            StudentId = 58,
+                            date = new DateOnly(2023, 7, 27)
+                        },
+                        new
+                        {
+                            Id = 159,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
+                            StudentId = 59,
+                            date = new DateOnly(2023, 7, 26)
+                        },
+                        new
+                        {
+                            Id = 160,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 60,
+                            date = new DateOnly(2023, 7, 25)
+                        },
+                        new
+                        {
+                            Id = 161,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 61,
+                            date = new DateOnly(2023, 7, 24)
+                        },
+                        new
+                        {
+                            Id = 162,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 62,
+                            date = new DateOnly(2023, 7, 23)
+                        },
+                        new
+                        {
+                            Id = 163,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 63,
+                            date = new DateOnly(2023, 7, 22)
+                        },
+                        new
+                        {
+                            Id = 164,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
+                            StudentId = 64,
+                            date = new DateOnly(2023, 7, 21)
+                        },
+                        new
+                        {
+                            Id = 165,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 65,
+                            date = new DateOnly(2023, 7, 20)
+                        },
+                        new
+                        {
+                            Id = 166,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 66,
+                            date = new DateOnly(2023, 7, 19)
+                        },
+                        new
+                        {
+                            Id = 167,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
+                            StudentId = 67,
+                            date = new DateOnly(2023, 7, 18)
+                        },
+                        new
+                        {
+                            Id = 168,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
+                            StudentId = 68,
+                            date = new DateOnly(2023, 7, 17)
+                        },
+                        new
+                        {
+                            Id = 169,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
+                            StudentId = 69,
+                            date = new DateOnly(2023, 7, 16)
+                        },
+                        new
+                        {
+                            Id = 170,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
+                            StudentId = 70,
+                            date = new DateOnly(2023, 7, 15)
+                        },
+                        new
+                        {
+                            Id = 171,
+                            AttendanceStatus = 3,
+                            HalaqaId = 1,
+                            StudentId = 71,
+                            date = new DateOnly(2023, 7, 14)
+                        },
+                        new
+                        {
+                            Id = 172,
+                            AttendanceStatus = 1,
+                            HalaqaId = 2,
+                            StudentId = 72,
+                            date = new DateOnly(2023, 7, 13)
+                        },
+                        new
+                        {
+                            Id = 173,
+                            AttendanceStatus = 2,
+                            HalaqaId = 3,
+                            StudentId = 73,
+                            date = new DateOnly(2023, 7, 12)
+                        },
+                        new
+                        {
+                            Id = 174,
+                            AttendanceStatus = 3,
+                            HalaqaId = 4,
+                            StudentId = 74,
+                            date = new DateOnly(2023, 7, 11)
+                        },
+                        new
+                        {
+                            Id = 175,
+                            AttendanceStatus = 1,
+                            HalaqaId = 5,
+                            StudentId = 75,
+                            date = new DateOnly(2023, 7, 10)
+                        },
+                        new
+                        {
+                            Id = 176,
+                            AttendanceStatus = 2,
+                            HalaqaId = 6,
+                            StudentId = 76,
+                            date = new DateOnly(2023, 7, 9)
+                        },
+                        new
+                        {
+                            Id = 177,
+                            AttendanceStatus = 3,
+                            HalaqaId = 7,
+                            StudentId = 77,
+                            date = new DateOnly(2023, 7, 8)
+                        },
+                        new
+                        {
+                            Id = 178,
+                            AttendanceStatus = 1,
+                            HalaqaId = 8,
+                            StudentId = 78,
+                            date = new DateOnly(2023, 7, 7)
+                        },
+                        new
+                        {
+                            Id = 179,
+                            AttendanceStatus = 2,
+                            HalaqaId = 9,
+                            StudentId = 79,
+                            date = new DateOnly(2023, 7, 6)
+                        },
+                        new
+                        {
+                            Id = 180,
+                            AttendanceStatus = 3,
+                            HalaqaId = 10,
+                            StudentId = 80,
+                            date = new DateOnly(2023, 7, 5)
+                        },
+                        new
+                        {
+                            Id = 181,
+                            AttendanceStatus = 1,
+                            HalaqaId = 1,
+                            StudentId = 81,
+                            date = new DateOnly(2023, 7, 4)
+                        },
+                        new
+                        {
+                            Id = 182,
+                            AttendanceStatus = 2,
+                            HalaqaId = 2,
+                            StudentId = 82,
+                            date = new DateOnly(2023, 7, 3)
+                        },
+                        new
+                        {
+                            Id = 183,
+                            AttendanceStatus = 3,
+                            HalaqaId = 3,
+                            StudentId = 83,
+                            date = new DateOnly(2023, 7, 2)
+                        },
+                        new
+                        {
+                            Id = 184,
+                            AttendanceStatus = 1,
+                            HalaqaId = 4,
+                            StudentId = 84,
+                            date = new DateOnly(2023, 7, 1)
+                        },
+                        new
+                        {
+                            Id = 185,
+                            AttendanceStatus = 2,
+                            HalaqaId = 5,
+                            StudentId = 85,
+                            date = new DateOnly(2023, 6, 30)
+                        },
+                        new
+                        {
+                            Id = 186,
+                            AttendanceStatus = 3,
+                            HalaqaId = 6,
+                            StudentId = 86,
+                            date = new DateOnly(2023, 6, 29)
+                        },
+                        new
+                        {
+                            Id = 187,
+                            AttendanceStatus = 1,
+                            HalaqaId = 7,
+                            StudentId = 87,
+                            date = new DateOnly(2023, 6, 28)
+                        },
+                        new
+                        {
+                            Id = 188,
+                            AttendanceStatus = 2,
+                            HalaqaId = 8,
+                            StudentId = 88,
+                            date = new DateOnly(2023, 6, 27)
+                        },
+                        new
+                        {
+                            Id = 189,
+                            AttendanceStatus = 3,
+                            HalaqaId = 9,
+                            StudentId = 89,
+                            date = new DateOnly(2023, 6, 26)
+                        },
+                        new
+                        {
+                            Id = 190,
+                            AttendanceStatus = 1,
+                            HalaqaId = 10,
+                            StudentId = 90,
+                            date = new DateOnly(2023, 6, 25)
+                        },
+                        new
+                        {
+                            Id = 191,
+                            AttendanceStatus = 2,
+                            HalaqaId = 1,
+                            StudentId = 91,
+                            date = new DateOnly(2023, 6, 24)
+                        },
+                        new
+                        {
+                            Id = 192,
+                            AttendanceStatus = 3,
+                            HalaqaId = 2,
+                            StudentId = 92,
+                            date = new DateOnly(2023, 6, 23)
+                        },
+                        new
+                        {
+                            Id = 193,
+                            AttendanceStatus = 1,
+                            HalaqaId = 3,
+                            StudentId = 93,
+                            date = new DateOnly(2023, 6, 22)
+                        },
+                        new
+                        {
+                            Id = 194,
+                            AttendanceStatus = 2,
+                            HalaqaId = 4,
+                            StudentId = 94,
+                            date = new DateOnly(2023, 6, 21)
+                        },
+                        new
+                        {
+                            Id = 195,
+                            AttendanceStatus = 3,
+                            HalaqaId = 5,
+                            StudentId = 95,
+                            date = new DateOnly(2023, 6, 20)
+                        },
+                        new
+                        {
+                            Id = 196,
+                            AttendanceStatus = 1,
+                            HalaqaId = 6,
+                            StudentId = 96,
+                            date = new DateOnly(2023, 6, 19)
+                        },
+                        new
+                        {
+                            Id = 197,
+                            AttendanceStatus = 2,
+                            HalaqaId = 7,
+                            StudentId = 97,
+                            date = new DateOnly(2023, 6, 18)
+                        },
+                        new
+                        {
+                            Id = 198,
+                            AttendanceStatus = 3,
+                            HalaqaId = 8,
+                            StudentId = 98,
+                            date = new DateOnly(2023, 6, 17)
+                        },
+                        new
+                        {
+                            Id = 199,
+                            AttendanceStatus = 1,
+                            HalaqaId = 9,
+                            StudentId = 99,
+                            date = new DateOnly(2023, 6, 16)
+                        },
+                        new
+                        {
+                            Id = 200,
+                            AttendanceStatus = 2,
+                            HalaqaId = 10,
+                            StudentId = 100,
+                            date = new DateOnly(2023, 6, 15)
                         });
                 });
 

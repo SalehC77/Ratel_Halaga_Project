@@ -63,6 +63,7 @@ namespace Ratel_Api.Helpers
 
 
         }
+  
         public static class Manhajs
         {
             public const string Prefix = Rule+"manhajs";
@@ -95,6 +96,7 @@ namespace Ratel_Api.Helpers
 
             public const string Login = Prefix + "/login";
             public const string Register = Prefix + "/register";
+            public const string Me = Prefix + "/me";
 
             public static class PasswordReset
             {
@@ -166,8 +168,8 @@ namespace Ratel_Api.Helpers
         {
             public const string Prefix = Rule + "student-attendance";
 
-            public const string Add = Prefix+"/Add"  ;
-            public const string UpdateList = Prefix +"/Update/{Id:int}";
+            public const string Add = Prefix ;
+            public const string UpdateList = Prefix +"{Id:int}";
 
             public const string HalaqaStatistics = Prefix + "/halaqa/{halaqaId:int}/statistics";
             public const string OverallStatistics = Prefix + "/overall-statistics";

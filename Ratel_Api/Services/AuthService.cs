@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.Auth;
+using Ratel_Api.Dto.Users;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using Ratel_Api.Interfaces;
@@ -108,7 +109,49 @@ namespace Ratel_Api.Services
 
             return jwtSecurityToken;
         }
+        public async Task<ApiResponse<CurrentUserDto>> GetCurrentUserAsync(ClaimsPrincipal user, CancellationToken ct = default)
+        {
+            _logger.LogInformation("جلب بيانات المستخدم الحالي من التوكن");
 
-       
+            if (user?.Identity == null || !user.Identity.IsAuthenticated)
+            {
+                return ApiResponse<CurrentUserDto>.Error(
+                    HttpStatusCode.Unauthorized,
+                    "User is not authenticated.");
+            }
+
+            var userId = _userManager.GetUserId(user);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return ApiResponse<CurrentUserDto>.Error(
+                    HttpStatusCode.Unauthorized,
+                    "User id not found in token.");
+            }
+
+            var appUser = await _userManager.FindByIdAsync(userId);
+            if (appUser == null)
+            {
+                return ApiResponse<CurrentUserDto>.Error(
+                    HttpStatusCode.NotFound,
+                    "User not found.");
+            }
+
+            var roles = await _userManager.GetRolesAsync(appUser);
+            var selectedRole = roles.FirstOrDefault() ?? string.Empty;
+
+            var dto = new CurrentUserDto
+            {
+                Id = appUser.Id,
+                UserName = appUser is { } && !string.IsNullOrWhiteSpace(appUser.UserName)
+                    ? appUser.UserName
+                    : appUser.Email ?? string.Empty,
+                Email = appUser.Email ?? string.Empty,
+                Role = selectedRole
+            };
+
+            return ApiResponse<CurrentUserDto>.Success(dto);
+        }
+
+
     }
 }

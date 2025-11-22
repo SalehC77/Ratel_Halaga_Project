@@ -510,7 +510,7 @@ namespace Ratel_Api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Student", x => x.Id);
-
+           
                     table.ForeignKey(
                         name: "FK_Student_People_PersonId",
                         column: x => x.PersonId,
@@ -706,28 +706,21 @@ namespace Ratel_Api.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ExamDegree = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    ManhajId = table.Column<int>(type: "int", nullable: true),
                     HalaqaId = table.Column<int>(type: "int", nullable: false),
+                    ManhajId = table.Column<int>(type: "int", nullable: true),
                     StartDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EndDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UserId = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
                     Notes = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     ExamTypeId = table.Column<int>(type: "int", nullable: false),
-                    AppreciationId = table.Column<int>(type: "int", nullable: false),
                     ExamCategory = table.Column<int>(type: "int", nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK__Exam__3214EC078DE95576", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Exam_Appreciation_AppreciationId",
-                        column: x => x.AppreciationId,
-                        principalTable: "Appreciation",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Exam_ExamType_ExamTypeId",
                         column: x => x.ExamTypeId,
@@ -805,35 +798,89 @@ namespace Ratel_Api.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ExamMistakes",
+                name: "StudentExam",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ExamId = table.Column<int>(type: "int", nullable: false),
+                    StudentId = table.Column<int>(type: "int", nullable: false),
+                    ExamCategory = table.Column<int>(type: "int", nullable: false),
+                    Degree = table.Column<decimal>(type: "decimal(18,2)", nullable: true),
+                    AppreciationId = table.Column<int>(type: "int", nullable: true),
+                    Notes = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_StudentExam", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_StudentExam_Appreciation_AppreciationId",
+                        column: x => x.AppreciationId,
+                        principalTable: "Appreciation",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_StudentExam_Exam_ExamId",
+                        column: x => x.ExamId,
+                        principalTable: "Exam",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+        
+                });
+
+            migrationBuilder.CreateTable(
+                name: "StudentMemorizationExams",
+                columns: table => new
+                {
+                    StudentExamId = table.Column<int>(type: "int", nullable: false),
+                    FromSurah = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    ToSurah = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FromNumber = table.Column<int>(type: "int", nullable: false),
+                    ToNumber = table.Column<int>(type: "int", nullable: false),
+                    BaseScore = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    FinalScore = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    TotalPenalty = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_StudentMemorizationExams", x => x.StudentExamId);
+                    table.ForeignKey(
+                        name: "FK_StudentMemorizationExams_StudentExam_StudentExamId",
+                        column: x => x.StudentExamId,
+                        principalTable: "StudentExam",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "StudentExamMistakes",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    StudentMemorizationExamId = table.Column<int>(type: "int", nullable: false),
                     MistakeTypeId = table.Column<int>(type: "int", nullable: false),
                     Count = table.Column<int>(type: "int", nullable: false),
                     MemorizationExamExamId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ExamMistakes", x => x.Id);
+                    table.PrimaryKey("PK_StudentExamMistakes", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_ExamMistakes_Exam_ExamId",
-                        column: x => x.ExamId,
-                        principalTable: "Exam",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_ExamMistakes_MemorizationExams_MemorizationExamExamId",
+                        name: "FK_StudentExamMistakes_MemorizationExams_MemorizationExamExamId",
                         column: x => x.MemorizationExamExamId,
                         principalTable: "MemorizationExams",
                         principalColumn: "ExamId");
                     table.ForeignKey(
-                        name: "FK_ExamMistakes_MistakeType_MistakeTypeId",
+                        name: "FK_StudentExamMistakes_MistakeType_MistakeTypeId",
                         column: x => x.MistakeTypeId,
                         principalTable: "MistakeType",
                         principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_StudentExamMistakes_StudentMemorizationExams_StudentMemorizationExamId",
+                        column: x => x.StudentMemorizationExamId,
+                        principalTable: "StudentMemorizationExams",
+                        principalColumn: "StudentExamId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -906,6 +953,15 @@ namespace Ratel_Api.Migrations
                 table: "CenterMarks",
                 columns: new[] { "Id", "DailyMemorizationMarks", "DailyReviewMarks" },
                 values: new object[] { 1, 20, 15 });
+
+            migrationBuilder.InsertData(
+                table: "ExamType",
+                columns: new[] { "Id", "Name" },
+                values: new object[,]
+                {
+                    { 1, "شهري" },
+                    { 2, "نهائي" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Manhaj",
@@ -1241,8 +1297,8 @@ namespace Ratel_Api.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmationCode", "EmailConfirmationCodeExpiresAt", "EmailConfirmed", "IsActive", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PersonId", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TeacherId", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { 1, 0, "3a689a2b-ef7a-4971-bb9c-2754ca1f1582", "admin.com", null, null, true, false, false, null, "ADMIN.COM", "ADMIN", "AQAAAAIAAYagAAAAEGwcDknfPWn/5g1PYRFRYhrOJUdlu4i0jIOo9ycq7C2IMjOy37uMEnvtsuKm0fXgYQ==", 10, null, false, "SECURITY_STAMP_ADMIN", null, false, "admin" },
-                    { 2, 0, "3b77f7e9-3b81-4cdc-990c-9c36273328f1", "user@example.com", null, null, true, false, false, null, "USER1@EXAMPLE.COM", "USER1", "AQAAAAIAAYagAAAAEHzqVK+GM6NDdbp0uTt8SbuutxVWbV9HEhIIJZQasPN8yHzPFzTb4PVcJZ40r89t3A==", 11, null, false, "SECURITY_STAMP_USER1", null, false, "user" }
+                    { 1, 0, "979bc410-d416-43b1-8382-5306904afc21", "admin.com", null, null, true, false, false, null, "ADMIN.COM", "ADMIN", "AQAAAAIAAYagAAAAEPxBGTvUsL8nJ1zyjDI40ZRe1QBs2fPIMQY54MBHCIbWuKQFLBv6vn8TqvuBV8caYg==", 10, null, false, "SECURITY_STAMP_ADMIN", null, false, "admin" },
+                    { 2, 0, "eda0c807-24d4-43dd-beb1-a08953cb8174", "user@example.com", null, null, true, false, false, null, "USER1@EXAMPLE.COM", "USER1", "AQAAAAIAAYagAAAAEEGpfojXYvWnLQt8v4S5EUx0oKCqAjtcDj++/00QjCYK5+Hf1NcxTmPCfx5nXFvCwg==", 11, null, false, "SECURITY_STAMP_USER1", null, false, "user" }
                 });
 
             migrationBuilder.InsertData(
@@ -1366,16 +1422,16 @@ namespace Ratel_Api.Migrations
                 columns: new[] { "Id", "AcademicYearId", "Capacity", "Name", "Period", "Status", "TeacherId" },
                 values: new object[,]
                 {
-                    { 1, 1, 0, "حلقة النور", "صباحي", 0, 1 },
-                    { 2, 2, 0, "حلقة الفرقان", "مسائي", 0, 2 },
-                    { 3, 3, 0, "حلقة الإيمان", "صباحي", 0, 3 },
-                    { 4, 4, 0, "حلقة الهدى", "مسائي", 0, 4 },
-                    { 5, 5, 0, "حلقة الفلاح", "صباحي", 0, 5 },
-                    { 6, 7, 0, "حلقة التقوى", "مسائي", 0, 6 },
-                    { 7, 8, 0, "حلقة البر", "صباحي", 0, 7 },
-                    { 8, 1, 0, "حلقة الإحسان", "مسائي", 0, 8 },
-                    { 9, 1, 0, "حلقة الصديق", "صباحي", 0, 9 },
-                    { 10, 1, 0, "حلقة الفاروق", "مسائي", 0, 10 }
+                    { 1, 1, 20, "حلقة النور", "صباحي", 1, 1 },
+                    { 2, 2, 25, "حلقة الفرقان", "مسائي", 2, 2 },
+                    { 3, 3, 18, "حلقة الإيمان", "صباحي", 3, 3 },
+                    { 4, 4, 22, "حلقة الهدى", "مسائي", 1, 4 },
+                    { 5, 5, 24, "حلقة الفلاح", "صباحي", 2, 5 },
+                    { 6, 7, 20, "حلقة التقوى", "مسائي", 3, 6 },
+                    { 7, 8, 26, "حلقة البر", "صباحي", 1, 7 },
+                    { 8, 1, 21, "حلقة الإحسان", "مسائي", 2, 8 },
+                    { 9, 1, 19, "حلقة الصديق", "صباحي", 3, 9 },
+                    { 10, 1, 23, "حلقة الفاروق", "مسائي", 1, 10 }
                 });
 
             migrationBuilder.InsertData(
@@ -1417,106 +1473,106 @@ namespace Ratel_Api.Migrations
                 columns: new[] { "Id", "BeginOfMemorize", "CreatedAt", "CurrentEducationalLevel", "CurrentMemorizedJuz", "EducationalQualification", "HalaqaID", "ParentID", "PersonId", "StudentName" },
                 values: new object[,]
                 {
-                    { 1, "سورة الفاتحة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4057), "الابتدائية", 2, "صف 2", 1, 1, 1, "أحمد محمد" },
-                    { 2, "سورة البقرة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4821), "الابتدائية", 3, "صف 3", 2, 2, 2, "محمد علي" },
-                    { 3, "سورة آل عمران", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4847), "الابتدائية", 4, "صف 4", 3, 3, 3, "علي سعيد" },
-                    { 4, "سورة النساء", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4853), "الابتدائية", 5, "صف 5", 4, 4, 4, "خالد حسن" },
-                    { 5, "سورة المائدة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4859), "الابتدائية", 1, "صف 6", 5, 5, 5, "يوسف إبراهيم" },
-                    { 6, "سورة الأنعام", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4865), "الابتدائية", 2, "صف 1", 6, 6, 6, "سليمان حماد" },
-                    { 7, "سورة الأعراف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4871), "الابتدائية", 3, "صف 2", 7, 7, 7, "حسن عبدالله" },
-                    { 8, "سورة الأنفال", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4878), "الابتدائية", 4, "صف 3", 8, 8, 8, "عمر خالد" },
-                    { 9, "سورة التوبة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4884), "الابتدائية", 5, "صف 4", 9, 9, 9, "حمزة محمود" },
-                    { 10, "سورة يونس", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4890), "الابتدائية", 1, "صف 5", 10, 10, 10, "ريان ناصر" },
-                    { 11, "سورة هود", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4945), "الابتدائية", 2, "صف 6", 1, 11, 11, "عمر سامي" },
-                    { 12, "سورة يوسف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4952), "الابتدائية", 3, "صف 1", 2, 12, 12, "زياد رائد" },
-                    { 13, "سورة الرعد", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4958), "الابتدائية", 4, "صف 2", 3, 13, 13, "باسل فهد" },
-                    { 14, "سورة إبراهيم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4965), "الابتدائية", 5, "صف 3", 4, 14, 14, "طارق سمير" },
-                    { 15, "سورة الحجر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4971), "الابتدائية", 1, "صف 4", 5, 15, 15, "سعيد يحيى" },
-                    { 16, "سورة النحل", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4977), "الابتدائية", 2, "صف 5", 6, 16, 16, "نادر كمال" },
-                    { 17, "سورة الإسراء", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4983), "الابتدائية", 3, "صف 6", 7, 17, 17, "ماهر ربيع" },
-                    { 18, "سورة الكهف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4989), "الابتدائية", 4, "صف 1", 8, 18, 18, "مجد وائل" },
-                    { 19, "سورة مريم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(4995), "الابتدائية", 5, "صف 2", 9, 19, 19, "فارس جمال" },
-                    { 20, "سورة طه", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5001), "الابتدائية", 1, "صف 3", 10, 20, 20, "مازن عماد" },
-                    { 21, "سورة الأنبياء", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5007), "الابتدائية", 2, "صف 4", 1, 21, 21, "أيمن خالد" },
-                    { 22, "سورة الحج", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5014), "الابتدائية", 3, "صف 5", 2, 22, 22, "شادي لطفي" },
-                    { 23, "سورة المؤمنون", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5019), "الابتدائية", 4, "صف 6", 3, 23, 23, "قاسم هاني" },
-                    { 24, "سورة النور", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5055), "الابتدائية", 5, "صف 1", 4, 24, 24, "حميد فرحان" },
-                    { 25, "سورة الفرقان", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5062), "الابتدائية", 1, "صف 2", 5, 25, 25, "طارق نور" },
-                    { 26, "سورة الشعراء", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5070), "الابتدائية", 2, "صف 3", 6, 26, 26, "مروان سليم" },
-                    { 27, "سورة النمل", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5076), "الابتدائية", 3, "صف 4", 7, 27, 27, "رائد كاظم" },
-                    { 28, "سورة القصص", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5083), "الابتدائية", 4, "صف 5", 8, 28, 28, "نبيل عاطف" },
-                    { 29, "سورة العنكبوت", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5089), "الابتدائية", 5, "صف 6", 9, 29, 29, "طارق مصطفى" },
-                    { 30, "سورة الروم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5095), "الابتدائية", 1, "صف 1", 10, 30, 30, "زهير أيمن" },
-                    { 31, "سورة لقمان", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5101), "الابتدائية", 2, "صف 2", 1, 31, 31, "فهد وهّاب" },
-                    { 32, "سورة السجدة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5107), "الابتدائية", 3, "صف 3", 2, 32, 32, "نواف خليل" },
-                    { 33, "سورة الأحزاب", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5113), "الابتدائية", 4, "صف 4", 3, 33, 33, "جواد لطفي" },
-                    { 34, "سورة سبأ", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5119), "الابتدائية", 5, "صف 5", 4, 34, 34, "صالح عزيز" },
-                    { 35, "سورة فاطر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5125), "الابتدائية", 1, "صف 6", 5, 35, 35, "ياسر مروان" },
-                    { 36, "سورة يس", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5131), "الابتدائية", 2, "صف 1", 6, 36, 36, "أيمن راضي" },
-                    { 37, "سورة الصافات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5167), "الابتدائية", 3, "صف 2", 7, 37, 37, "رفيق توفيق" },
-                    { 38, "سورة ص", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5173), "الابتدائية", 4, "صف 3", 8, 38, 38, "أنس قيس" },
-                    { 39, "سورة الزمر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5180), "الابتدائية", 5, "صف 4", 9, 39, 39, "سعد رمزي" },
-                    { 40, "سورة غافر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5186), "الابتدائية", 1, "صف 5", 10, 40, 40, "مراد شاكر" },
-                    { 41, "سورة فصلت", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5192), "الابتدائية", 2, "صف 6", 1, 41, 41, "كريم مرسي" },
-                    { 42, "سورة الشورى", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5198), "الابتدائية", 3, "صف 1", 2, 42, 42, "وليد شهاب" },
-                    { 43, "سورة الزخرف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5204), "الابتدائية", 4, "صف 2", 3, 43, 43, "علاء نادر" },
-                    { 44, "سورة الدخان", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5210), "الابتدائية", 5, "صف 3", 4, 44, 44, "نبيل أيوب" },
-                    { 45, "سورة الجاثية", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5216), "الابتدائية", 1, "صف 4", 5, 45, 45, "عادل ياسر" },
-                    { 46, "سورة الأحقاف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5222), "الابتدائية", 2, "صف 5", 6, 46, 46, "حازم ربيع" },
-                    { 47, "سورة محمد", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5229), "الابتدائية", 3, "صف 6", 7, 47, 47, "عدنان فوزي" },
-                    { 48, "سورة الفتح", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5235), "الابتدائية", 4, "صف 1", 8, 48, 48, "ريان فؤاد" },
-                    { 49, "سورة الحجرات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5241), "الابتدائية", 5, "صف 2", 9, 49, 49, "زياد ربيع" },
-                    { 50, "سورة ق", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5277), "الابتدائية", 1, "صف 3", 10, 50, 50, "سامي بشير" },
-                    { 51, "سورة الذاريات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5284), "الابتدائية", 2, "صف 4", 1, 51, 51, "بلال قاسم" },
-                    { 52, "سورة الطور", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5290), "الابتدائية", 3, "صف 5", 2, 52, 52, "رامي سليم" },
-                    { 53, "سورة النجم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5296), "الابتدائية", 4, "صف 6", 3, 53, 53, "زياد عادل" },
-                    { 54, "سورة القمر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5302), "الابتدائية", 5, "صف 1", 4, 54, 54, "قاسم سيف" },
-                    { 55, "سورة الرحمن", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5308), "الابتدائية", 1, "صف 2", 5, 55, 55, "كامل منير" },
-                    { 56, "سورة الواقعة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5336), "الابتدائية", 2, "صف 3", 6, 56, 56, "زين العابدين" },
-                    { 57, "سورة الحديد", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5343), "الابتدائية", 3, "صف 4", 7, 57, 57, "مصطفى نصر" },
-                    { 58, "سورة المجادلة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5350), "الابتدائية", 4, "صف 5", 8, 58, 58, "منصور جميل" },
-                    { 59, "سورة الحشر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5356), "الابتدائية", 5, "صف 6", 9, 59, 59, "عدي حسان" },
-                    { 60, "سورة الممتحنة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5362), "الابتدائية", 1, "صف 1", 10, 60, 60, "جمال توفيق" },
-                    { 61, "سورة الصف", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5368), "الابتدائية", 2, "صف 2", 1, 61, 61, "مؤمن فؤاد" },
-                    { 62, "سورة الجمعة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5374), "الابتدائية", 3, "صف 3", 2, 62, 62, "حميد بلال" },
-                    { 63, "سورة المنافقون", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5411), "الابتدائية", 4, "صف 4", 3, 63, 63, "طارق نوح" },
-                    { 64, "سورة التغابن", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5417), "الابتدائية", 5, "صف 5", 4, 64, 64, "نزار رهام" },
-                    { 65, "سورة الطلاق", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5423), "الابتدائية", 1, "صف 6", 5, 65, 65, "سعدي جابر" },
-                    { 66, "سورة التحريم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5429), "الابتدائية", 2, "صف 1", 6, 66, 66, "ريان عامر" },
-                    { 67, "سورة الملك", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5435), "الابتدائية", 3, "صف 2", 7, 67, 67, "ناصر كمال" },
-                    { 68, "سورة القلم", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5441), "الابتدائية", 4, "صف 3", 8, 68, 68, "ساري ثابت" },
-                    { 69, "سورة الحاقة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5448), "الابتدائية", 5, "صف 4", 9, 69, 69, "مؤنس جلال" },
-                    { 70, "سورة المعارج", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5455), "الابتدائية", 1, "صف 5", 10, 70, 70, "منيب ربيع" },
-                    { 71, "سورة نوح", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5461), "الابتدائية", 2, "صف 6", 1, 71, 71, "كامل وسيم" },
-                    { 72, "سورة الجن", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5467), "الابتدائية", 3, "صف 1", 2, 72, 72, "سلیم جمال" },
-                    { 73, "سورة المزمل", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5473), "الابتدائية", 4, "صف 2", 3, 73, 73, "بدر علي" },
-                    { 74, "سورة المدثر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5480), "الابتدائية", 5, "صف 3", 4, 74, 74, "يوسف نديم" },
-                    { 75, "سورة القيامة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5486), "الابتدائية", 1, "صف 4", 5, 75, 75, "وائل بشار" },
-                    { 76, "سورة الإنسان", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5528), "الابتدائية", 2, "صف 5", 6, 76, 76, "سليم داود" },
-                    { 77, "سورة المرسلات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5535), "الابتدائية", 3, "صف 6", 7, 77, 77, "يوسف ناصر" },
-                    { 78, "سورة النبأ", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5541), "الابتدائية", 4, "صف 1", 8, 78, 78, "عدي رفيق" },
-                    { 79, "سورة النازعات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5547), "الابتدائية", 5, "صف 2", 9, 79, 79, "حيدر عمار" },
-                    { 80, "سورة عبس", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5553), "الابتدائية", 1, "صف 3", 10, 80, 80, "تهامي ماهر" },
-                    { 81, "سورة التكوير", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5559), "الابتدائية", 2, "صف 4", 1, 81, 81, "عز الدين" },
-                    { 82, "سورة الانفطار", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5565), "الابتدائية", 3, "صف 5", 2, 82, 82, "صهيب محمود" },
-                    { 83, "سورة المطففين", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5572), "الابتدائية", 4, "صف 6", 3, 83, 83, "قيس هاشم" },
-                    { 84, "سورة الانشقاق", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5578), "الابتدائية", 5, "صف 1", 4, 84, 84, "عبد الرحيم" },
-                    { 85, "سورة البروج", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5584), "الابتدائية", 1, "صف 2", 5, 85, 85, "نور الدين" },
-                    { 86, "سورة الطارق", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5590), "الابتدائية", 2, "صف 3", 6, 86, 86, "فتحي علي" },
-                    { 87, "سورة الأعلى", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5604), "الابتدائية", 3, "صف 4", 7, 87, 87, "غسان كامل" },
-                    { 88, "سورة الغاشية", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5611), "الابتدائية", 4, "صف 5", 8, 88, 88, "زياد ماهر" },
-                    { 89, "سورة الفجر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5617), "الابتدائية", 5, "صف 6", 9, 89, 89, "حسان فايز" },
-                    { 90, "سورة البلد", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5623), "الابتدائية", 1, "صف 1", 10, 90, 90, "أسامة رفعت" },
-                    { 91, "سورة الشمس", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5629), "الابتدائية", 2, "صف 2", 1, 91, 91, "لطفي صادق" },
-                    { 92, "سورة الليل", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5635), "الابتدائية", 3, "صف 3", 2, 92, 92, "معتز وديع" },
-                    { 93, "سورة الضحى", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5641), "الابتدائية", 4, "صف 4", 3, 93, 93, "مهند رعد" },
-                    { 94, "سورة الشرح", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5647), "الابتدائية", 5, "صف 5", 4, 94, 94, "رامي توفيق" },
-                    { 95, "سورة التين", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5653), "الابتدائية", 1, "صف 6", 5, 95, 95, "مؤمن صلاح" },
-                    { 96, "سورة العلق", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5659), "الابتدائية", 2, "صف 1", 6, 96, 96, "بشير رفاعي" },
-                    { 97, "سورة القدر", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5665), "الابتدائية", 3, "صف 2", 7, 97, 97, "إياد قندي" },
-                    { 98, "سورة البينة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5671), "الابتدائية", 4, "صف 3", 8, 98, 98, "عابد نزار" },
-                    { 99, "سورة الزلزلة", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5677), "الابتدائية", 5, "صف 4", 9, 99, 99, "نزار كريم" },
-                    { 100, "سورة العاديات", new DateTime(2025, 11, 21, 20, 57, 19, 948, DateTimeKind.Local).AddTicks(5683), "الابتدائية", 1, "صف 5", 10, 100, 100, "مختار جابر" }
+                    { 1, "سورة الفاتحة", new DateTime(2025, 11, 22, 9, 8, 23, 39, DateTimeKind.Local).AddTicks(7242), "الابتدائية", 2, "صف 2", 1, 1, 1, "أحمد محمد" },
+                    { 2, "سورة البقرة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7624), "الابتدائية", 3, "صف 3", 2, 2, 2, "محمد علي" },
+                    { 3, "سورة آل عمران", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7681), "الابتدائية", 4, "صف 4", 3, 3, 3, "علي سعيد" },
+                    { 4, "سورة النساء", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7690), "الابتدائية", 5, "صف 5", 4, 4, 4, "خالد حسن" },
+                    { 5, "سورة المائدة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7698), "الابتدائية", 1, "صف 6", 5, 5, 5, "يوسف إبراهيم" },
+                    { 6, "سورة الأنعام", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7705), "الابتدائية", 2, "صف 1", 6, 6, 6, "سليمان حماد" },
+                    { 7, "سورة الأعراف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7712), "الابتدائية", 3, "صف 2", 7, 7, 7, "حسن عبدالله" },
+                    { 8, "سورة الأنفال", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7719), "الابتدائية", 4, "صف 3", 8, 8, 8, "عمر خالد" },
+                    { 9, "سورة التوبة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7726), "الابتدائية", 5, "صف 4", 9, 9, 9, "حمزة محمود" },
+                    { 10, "سورة يونس", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7734), "الابتدائية", 1, "صف 5", 10, 10, 10, "ريان ناصر" },
+                    { 11, "سورة هود", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7792), "الابتدائية", 2, "صف 6", 1, 11, 11, "عمر سامي" },
+                    { 12, "سورة يوسف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7800), "الابتدائية", 3, "صف 1", 2, 12, 12, "زياد رائد" },
+                    { 13, "سورة الرعد", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7807), "الابتدائية", 4, "صف 2", 3, 13, 13, "باسل فهد" },
+                    { 14, "سورة إبراهيم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7814), "الابتدائية", 5, "صف 3", 4, 14, 14, "طارق سمير" },
+                    { 15, "سورة الحجر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7821), "الابتدائية", 1, "صف 4", 5, 15, 15, "سعيد يحيى" },
+                    { 16, "سورة النحل", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7828), "الابتدائية", 2, "صف 5", 6, 16, 16, "نادر كمال" },
+                    { 17, "سورة الإسراء", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7835), "الابتدائية", 3, "صف 6", 7, 17, 17, "ماهر ربيع" },
+                    { 18, "سورة الكهف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7842), "الابتدائية", 4, "صف 1", 8, 18, 18, "مجد وائل" },
+                    { 19, "سورة مريم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7849), "الابتدائية", 5, "صف 2", 9, 19, 19, "فارس جمال" },
+                    { 20, "سورة طه", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7856), "الابتدائية", 1, "صف 3", 10, 20, 20, "مازن عماد" },
+                    { 21, "سورة الأنبياء", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7863), "الابتدائية", 2, "صف 4", 1, 21, 21, "أيمن خالد" },
+                    { 22, "سورة الحج", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7870), "الابتدائية", 3, "صف 5", 2, 22, 22, "شادي لطفي" },
+                    { 23, "سورة المؤمنون", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7876), "الابتدائية", 4, "صف 6", 3, 23, 23, "قاسم هاني" },
+                    { 24, "سورة النور", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7920), "الابتدائية", 5, "صف 1", 4, 24, 24, "حميد فرحان" },
+                    { 25, "سورة الفرقان", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7926), "الابتدائية", 1, "صف 2", 5, 25, 25, "طارق نور" },
+                    { 26, "سورة الشعراء", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7933), "الابتدائية", 2, "صف 3", 6, 26, 26, "مروان سليم" },
+                    { 27, "سورة النمل", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7940), "الابتدائية", 3, "صف 4", 7, 27, 27, "رائد كاظم" },
+                    { 28, "سورة القصص", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7948), "الابتدائية", 4, "صف 5", 8, 28, 28, "نبيل عاطف" },
+                    { 29, "سورة العنكبوت", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7955), "الابتدائية", 5, "صف 6", 9, 29, 29, "طارق مصطفى" },
+                    { 30, "سورة الروم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7977), "الابتدائية", 1, "صف 1", 10, 30, 30, "زهير أيمن" },
+                    { 31, "سورة لقمان", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7984), "الابتدائية", 2, "صف 2", 1, 31, 31, "فهد وهّاب" },
+                    { 32, "سورة السجدة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7991), "الابتدائية", 3, "صف 3", 2, 32, 32, "نواف خليل" },
+                    { 33, "سورة الأحزاب", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(7999), "الابتدائية", 4, "صف 4", 3, 33, 33, "جواد لطفي" },
+                    { 34, "سورة سبأ", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8006), "الابتدائية", 5, "صف 5", 4, 34, 34, "صالح عزيز" },
+                    { 35, "سورة فاطر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8013), "الابتدائية", 1, "صف 6", 5, 35, 35, "ياسر مروان" },
+                    { 36, "سورة يس", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8057), "الابتدائية", 2, "صف 1", 6, 36, 36, "أيمن راضي" },
+                    { 37, "سورة الصافات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8095), "الابتدائية", 3, "صف 2", 7, 37, 37, "رفيق توفيق" },
+                    { 38, "سورة ص", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8103), "الابتدائية", 4, "صف 3", 8, 38, 38, "أنس قيس" },
+                    { 39, "سورة الزمر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8110), "الابتدائية", 5, "صف 4", 9, 39, 39, "سعد رمزي" },
+                    { 40, "سورة غافر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8116), "الابتدائية", 1, "صف 5", 10, 40, 40, "مراد شاكر" },
+                    { 41, "سورة فصلت", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8123), "الابتدائية", 2, "صف 6", 1, 41, 41, "كريم مرسي" },
+                    { 42, "سورة الشورى", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8130), "الابتدائية", 3, "صف 1", 2, 42, 42, "وليد شهاب" },
+                    { 43, "سورة الزخرف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8137), "الابتدائية", 4, "صف 2", 3, 43, 43, "علاء نادر" },
+                    { 44, "سورة الدخان", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8144), "الابتدائية", 5, "صف 3", 4, 44, 44, "نبيل أيوب" },
+                    { 45, "سورة الجاثية", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8151), "الابتدائية", 1, "صف 4", 5, 45, 45, "عادل ياسر" },
+                    { 46, "سورة الأحقاف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8158), "الابتدائية", 2, "صف 5", 6, 46, 46, "حازم ربيع" },
+                    { 47, "سورة محمد", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8165), "الابتدائية", 3, "صف 6", 7, 47, 47, "عدنان فوزي" },
+                    { 48, "سورة الفتح", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8173), "الابتدائية", 4, "صف 1", 8, 48, 48, "ريان فؤاد" },
+                    { 49, "سورة الحجرات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8214), "الابتدائية", 5, "صف 2", 9, 49, 49, "زياد ربيع" },
+                    { 50, "سورة ق", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8222), "الابتدائية", 1, "صف 3", 10, 50, 50, "سامي بشير" },
+                    { 51, "سورة الذاريات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8229), "الابتدائية", 2, "صف 4", 1, 51, 51, "بلال قاسم" },
+                    { 52, "سورة الطور", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8236), "الابتدائية", 3, "صف 5", 2, 52, 52, "رامي سليم" },
+                    { 53, "سورة النجم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8243), "الابتدائية", 4, "صف 6", 3, 53, 53, "زياد عادل" },
+                    { 54, "سورة القمر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8250), "الابتدائية", 5, "صف 1", 4, 54, 54, "قاسم سيف" },
+                    { 55, "سورة الرحمن", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8258), "الابتدائية", 1, "صف 2", 5, 55, 55, "كامل منير" },
+                    { 56, "سورة الواقعة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8265), "الابتدائية", 2, "صف 3", 6, 56, 56, "زين العابدين" },
+                    { 57, "سورة الحديد", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8272), "الابتدائية", 3, "صف 4", 7, 57, 57, "مصطفى نصر" },
+                    { 58, "سورة المجادلة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8279), "الابتدائية", 4, "صف 5", 8, 58, 58, "منصور جميل" },
+                    { 59, "سورة الحشر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8286), "الابتدائية", 5, "صف 6", 9, 59, 59, "عدي حسان" },
+                    { 60, "سورة الممتحنة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8293), "الابتدائية", 1, "صف 1", 10, 60, 60, "جمال توفيق" },
+                    { 61, "سورة الصف", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8300), "الابتدائية", 2, "صف 2", 1, 61, 61, "مؤمن فؤاد" },
+                    { 62, "سورة الجمعة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8336), "الابتدائية", 3, "صف 3", 2, 62, 62, "حميد بلال" },
+                    { 63, "سورة المنافقون", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8344), "الابتدائية", 4, "صف 4", 3, 63, 63, "طارق نوح" },
+                    { 64, "سورة التغابن", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8351), "الابتدائية", 5, "صف 5", 4, 64, 64, "نزار رهام" },
+                    { 65, "سورة الطلاق", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8358), "الابتدائية", 1, "صف 6", 5, 65, 65, "سعدي جابر" },
+                    { 66, "سورة التحريم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8365), "الابتدائية", 2, "صف 1", 6, 66, 66, "ريان عامر" },
+                    { 67, "سورة الملك", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8372), "الابتدائية", 3, "صف 2", 7, 67, 67, "ناصر كمال" },
+                    { 68, "سورة القلم", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8379), "الابتدائية", 4, "صف 3", 8, 68, 68, "ساري ثابت" },
+                    { 69, "سورة الحاقة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8387), "الابتدائية", 5, "صف 4", 9, 69, 69, "مؤنس جلال" },
+                    { 70, "سورة المعارج", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8394), "الابتدائية", 1, "صف 5", 10, 70, 70, "منيب ربيع" },
+                    { 71, "سورة نوح", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8401), "الابتدائية", 2, "صف 6", 1, 71, 71, "كامل وسيم" },
+                    { 72, "سورة الجن", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8408), "الابتدائية", 3, "صف 1", 2, 72, 72, "سلیم جمال" },
+                    { 73, "سورة المزمل", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8415), "الابتدائية", 4, "صف 2", 3, 73, 73, "بدر علي" },
+                    { 74, "سورة المدثر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8422), "الابتدائية", 5, "صف 3", 4, 74, 74, "يوسف نديم" },
+                    { 75, "سورة القيامة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8463), "الابتدائية", 1, "صف 4", 5, 75, 75, "وائل بشار" },
+                    { 76, "سورة الإنسان", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8470), "الابتدائية", 2, "صف 5", 6, 76, 76, "سليم داود" },
+                    { 77, "سورة المرسلات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8479), "الابتدائية", 3, "صف 6", 7, 77, 77, "يوسف ناصر" },
+                    { 78, "سورة النبأ", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8486), "الابتدائية", 4, "صف 1", 8, 78, 78, "عدي رفيق" },
+                    { 79, "سورة النازعات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8493), "الابتدائية", 5, "صف 2", 9, 79, 79, "حيدر عمار" },
+                    { 80, "سورة عبس", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8500), "الابتدائية", 1, "صف 3", 10, 80, 80, "تهامي ماهر" },
+                    { 81, "سورة التكوير", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8507), "الابتدائية", 2, "صف 4", 1, 81, 81, "عز الدين" },
+                    { 82, "سورة الانفطار", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8514), "الابتدائية", 3, "صف 5", 2, 82, 82, "صهيب محمود" },
+                    { 83, "سورة المطففين", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8521), "الابتدائية", 4, "صف 6", 3, 83, 83, "قيس هاشم" },
+                    { 84, "سورة الانشقاق", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8528), "الابتدائية", 5, "صف 1", 4, 84, 84, "عبد الرحيم" },
+                    { 85, "سورة البروج", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8535), "الابتدائية", 1, "صف 2", 5, 85, 85, "نور الدين" },
+                    { 86, "سورة الطارق", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8542), "الابتدائية", 2, "صف 3", 6, 86, 86, "فتحي علي" },
+                    { 87, "سورة الأعلى", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8549), "الابتدائية", 3, "صف 4", 7, 87, 87, "غسان كامل" },
+                    { 88, "سورة الغاشية", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8584), "الابتدائية", 4, "صف 5", 8, 88, 88, "زياد ماهر" },
+                    { 89, "سورة الفجر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8592), "الابتدائية", 5, "صف 6", 9, 89, 89, "حسان فايز" },
+                    { 90, "سورة البلد", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8599), "الابتدائية", 1, "صف 1", 10, 90, 90, "أسامة رفعت" },
+                    { 91, "سورة الشمس", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8605), "الابتدائية", 2, "صف 2", 1, 91, 91, "لطفي صادق" },
+                    { 92, "سورة الليل", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8613), "الابتدائية", 3, "صف 3", 2, 92, 92, "معتز وديع" },
+                    { 93, "سورة الضحى", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8620), "الابتدائية", 4, "صف 4", 3, 93, 93, "مهند رعد" },
+                    { 94, "سورة الشرح", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8627), "الابتدائية", 5, "صف 5", 4, 94, 94, "رامي توفيق" },
+                    { 95, "سورة التين", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8635), "الابتدائية", 1, "صف 6", 5, 95, 95, "مؤمن صلاح" },
+                    { 96, "سورة العلق", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8641), "الابتدائية", 2, "صف 1", 6, 96, 96, "بشير رفاعي" },
+                    { 97, "سورة القدر", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8648), "الابتدائية", 3, "صف 2", 7, 97, 97, "إياد قندي" },
+                    { 98, "سورة البينة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8670), "الابتدائية", 4, "صف 3", 8, 98, 98, "عابد نزار" },
+                    { 99, "سورة الزلزلة", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8676), "الابتدائية", 5, "صف 4", 9, 99, 99, "نزار كريم" },
+                    { 100, "سورة العاديات", new DateTime(2025, 11, 22, 9, 8, 23, 48, DateTimeKind.Local).AddTicks(8684), "الابتدائية", 1, "صف 5", 10, 100, 100, "مختار جابر" }
                 });
 
             migrationBuilder.InsertData(
@@ -1524,106 +1580,206 @@ namespace Ratel_Api.Migrations
                 columns: new[] { "Id", "AttendanceStatus", "HalaqaId", "StudentId", "date" },
                 values: new object[,]
                 {
-                    { 1, 2, 5, 1, new DateOnly(2025, 11, 20) },
-                    { 2, 1, 4, 2, new DateOnly(2025, 11, 19) },
-                    { 3, 3, 6, 3, new DateOnly(2025, 11, 18) },
-                    { 4, 2, 6, 4, new DateOnly(2025, 11, 17) },
-                    { 5, 1, 2, 5, new DateOnly(2025, 11, 16) },
-                    { 6, 2, 1, 6, new DateOnly(2025, 11, 15) },
-                    { 7, 2, 10, 7, new DateOnly(2025, 11, 14) },
-                    { 8, 1, 6, 8, new DateOnly(2025, 11, 13) },
-                    { 9, 2, 3, 9, new DateOnly(2025, 11, 12) },
-                    { 10, 3, 8, 10, new DateOnly(2025, 11, 11) },
-                    { 11, 1, 4, 11, new DateOnly(2025, 11, 10) },
-                    { 12, 1, 6, 12, new DateOnly(2025, 11, 9) },
-                    { 13, 2, 8, 13, new DateOnly(2025, 11, 8) },
-                    { 14, 2, 6, 14, new DateOnly(2025, 11, 7) },
-                    { 15, 2, 6, 15, new DateOnly(2025, 11, 6) },
-                    { 16, 1, 2, 16, new DateOnly(2025, 11, 5) },
-                    { 17, 2, 6, 17, new DateOnly(2025, 11, 4) },
-                    { 18, 2, 8, 18, new DateOnly(2025, 11, 3) },
-                    { 19, 1, 1, 19, new DateOnly(2025, 11, 2) },
-                    { 20, 1, 9, 20, new DateOnly(2025, 11, 1) },
-                    { 21, 3, 10, 21, new DateOnly(2025, 10, 31) },
-                    { 22, 1, 2, 22, new DateOnly(2025, 10, 30) },
-                    { 23, 1, 9, 23, new DateOnly(2025, 10, 29) },
-                    { 24, 2, 7, 24, new DateOnly(2025, 10, 28) },
-                    { 25, 2, 7, 25, new DateOnly(2025, 10, 27) },
-                    { 26, 3, 4, 26, new DateOnly(2025, 10, 26) },
-                    { 27, 1, 7, 27, new DateOnly(2025, 10, 25) },
-                    { 28, 1, 8, 28, new DateOnly(2025, 10, 24) },
-                    { 29, 3, 5, 29, new DateOnly(2025, 10, 23) },
-                    { 30, 2, 8, 30, new DateOnly(2025, 10, 22) },
-                    { 31, 3, 6, 31, new DateOnly(2025, 10, 21) },
-                    { 32, 1, 1, 32, new DateOnly(2025, 10, 20) },
-                    { 33, 2, 9, 33, new DateOnly(2025, 10, 19) },
-                    { 34, 3, 1, 34, new DateOnly(2025, 10, 18) },
-                    { 35, 3, 9, 35, new DateOnly(2025, 10, 17) },
-                    { 36, 2, 6, 36, new DateOnly(2025, 10, 16) },
-                    { 37, 3, 8, 37, new DateOnly(2025, 10, 15) },
-                    { 38, 1, 8, 38, new DateOnly(2025, 10, 14) },
-                    { 39, 3, 10, 39, new DateOnly(2025, 10, 13) },
-                    { 40, 2, 4, 40, new DateOnly(2025, 10, 12) },
-                    { 41, 1, 1, 41, new DateOnly(2025, 10, 11) },
-                    { 42, 1, 1, 42, new DateOnly(2025, 10, 10) },
-                    { 43, 2, 5, 43, new DateOnly(2025, 10, 9) },
-                    { 44, 3, 1, 44, new DateOnly(2025, 10, 8) },
-                    { 45, 2, 4, 45, new DateOnly(2025, 10, 7) },
-                    { 46, 1, 7, 46, new DateOnly(2025, 10, 6) },
-                    { 47, 3, 9, 47, new DateOnly(2025, 10, 5) },
-                    { 48, 1, 8, 48, new DateOnly(2025, 10, 4) },
-                    { 49, 1, 9, 49, new DateOnly(2025, 10, 3) },
-                    { 50, 2, 1, 50, new DateOnly(2025, 10, 2) },
-                    { 51, 1, 1, 51, new DateOnly(2025, 10, 1) },
-                    { 52, 1, 4, 52, new DateOnly(2025, 9, 30) },
-                    { 53, 2, 6, 53, new DateOnly(2025, 9, 29) },
-                    { 54, 3, 10, 54, new DateOnly(2025, 9, 28) },
-                    { 55, 2, 2, 55, new DateOnly(2025, 9, 27) },
-                    { 56, 3, 9, 56, new DateOnly(2025, 9, 26) },
-                    { 57, 2, 3, 57, new DateOnly(2025, 9, 25) },
-                    { 58, 3, 10, 58, new DateOnly(2025, 9, 24) },
-                    { 59, 3, 8, 59, new DateOnly(2025, 9, 23) },
-                    { 60, 3, 7, 60, new DateOnly(2025, 9, 22) },
-                    { 61, 1, 7, 61, new DateOnly(2025, 9, 21) },
-                    { 62, 2, 3, 62, new DateOnly(2025, 9, 20) },
-                    { 63, 1, 8, 63, new DateOnly(2025, 9, 19) },
-                    { 64, 1, 5, 64, new DateOnly(2025, 9, 18) },
-                    { 65, 1, 5, 65, new DateOnly(2025, 9, 17) },
-                    { 66, 1, 6, 66, new DateOnly(2025, 9, 16) },
-                    { 67, 3, 9, 67, new DateOnly(2025, 9, 15) },
-                    { 68, 3, 5, 68, new DateOnly(2025, 9, 14) },
-                    { 69, 1, 1, 69, new DateOnly(2025, 9, 13) },
-                    { 70, 2, 2, 70, new DateOnly(2025, 9, 12) },
-                    { 71, 1, 6, 71, new DateOnly(2025, 9, 11) },
-                    { 72, 2, 9, 72, new DateOnly(2025, 9, 10) },
-                    { 73, 3, 2, 73, new DateOnly(2025, 9, 9) },
-                    { 74, 2, 10, 74, new DateOnly(2025, 9, 8) },
-                    { 75, 3, 2, 75, new DateOnly(2025, 9, 7) },
-                    { 76, 1, 8, 76, new DateOnly(2025, 9, 6) },
-                    { 77, 3, 7, 77, new DateOnly(2025, 9, 5) },
-                    { 78, 1, 10, 78, new DateOnly(2025, 9, 4) },
-                    { 79, 2, 4, 79, new DateOnly(2025, 9, 3) },
-                    { 80, 3, 10, 80, new DateOnly(2025, 9, 2) },
-                    { 81, 1, 8, 81, new DateOnly(2025, 9, 1) },
-                    { 82, 3, 1, 82, new DateOnly(2025, 8, 31) },
-                    { 83, 3, 9, 83, new DateOnly(2025, 8, 30) },
-                    { 84, 1, 9, 84, new DateOnly(2025, 8, 29) },
-                    { 85, 3, 4, 85, new DateOnly(2025, 8, 28) },
-                    { 86, 1, 8, 86, new DateOnly(2025, 8, 27) },
-                    { 87, 3, 7, 87, new DateOnly(2025, 8, 26) },
-                    { 88, 1, 10, 88, new DateOnly(2025, 8, 25) },
-                    { 89, 2, 1, 89, new DateOnly(2025, 8, 24) },
-                    { 90, 3, 1, 90, new DateOnly(2025, 8, 23) },
-                    { 91, 2, 3, 91, new DateOnly(2025, 8, 22) },
-                    { 92, 3, 2, 92, new DateOnly(2025, 8, 21) },
-                    { 93, 1, 5, 93, new DateOnly(2025, 8, 20) },
-                    { 94, 3, 4, 94, new DateOnly(2025, 8, 19) },
-                    { 95, 2, 3, 95, new DateOnly(2025, 8, 18) },
-                    { 96, 2, 6, 96, new DateOnly(2025, 8, 17) },
-                    { 97, 1, 8, 97, new DateOnly(2025, 8, 16) },
-                    { 98, 2, 1, 98, new DateOnly(2025, 8, 15) },
-                    { 99, 1, 3, 99, new DateOnly(2025, 8, 14) },
-                    { 100, 2, 10, 100, new DateOnly(2025, 8, 13) }
+                    { 1, 1, 1, 1, new DateOnly(2023, 12, 31) },
+                    { 2, 2, 2, 2, new DateOnly(2023, 12, 30) },
+                    { 3, 3, 3, 3, new DateOnly(2023, 12, 29) },
+                    { 4, 1, 4, 4, new DateOnly(2023, 12, 28) },
+                    { 5, 2, 5, 5, new DateOnly(2023, 12, 27) },
+                    { 6, 3, 6, 6, new DateOnly(2023, 12, 26) },
+                    { 7, 1, 7, 7, new DateOnly(2023, 12, 25) },
+                    { 8, 2, 8, 8, new DateOnly(2023, 12, 24) },
+                    { 9, 3, 9, 9, new DateOnly(2023, 12, 23) },
+                    { 10, 1, 10, 10, new DateOnly(2023, 12, 22) },
+                    { 11, 2, 1, 11, new DateOnly(2023, 12, 21) },
+                    { 12, 3, 2, 12, new DateOnly(2023, 12, 20) },
+                    { 13, 1, 3, 13, new DateOnly(2023, 12, 19) },
+                    { 14, 2, 4, 14, new DateOnly(2023, 12, 18) },
+                    { 15, 3, 5, 15, new DateOnly(2023, 12, 17) },
+                    { 16, 1, 6, 16, new DateOnly(2023, 12, 16) },
+                    { 17, 2, 7, 17, new DateOnly(2023, 12, 15) },
+                    { 18, 3, 8, 18, new DateOnly(2023, 12, 14) },
+                    { 19, 1, 9, 19, new DateOnly(2023, 12, 13) },
+                    { 20, 2, 10, 20, new DateOnly(2023, 12, 12) },
+                    { 21, 3, 1, 21, new DateOnly(2023, 12, 11) },
+                    { 22, 1, 2, 22, new DateOnly(2023, 12, 10) },
+                    { 23, 2, 3, 23, new DateOnly(2023, 12, 9) },
+                    { 24, 3, 4, 24, new DateOnly(2023, 12, 8) },
+                    { 25, 1, 5, 25, new DateOnly(2023, 12, 7) },
+                    { 26, 2, 6, 26, new DateOnly(2023, 12, 6) },
+                    { 27, 3, 7, 27, new DateOnly(2023, 12, 5) },
+                    { 28, 1, 8, 28, new DateOnly(2023, 12, 4) },
+                    { 29, 2, 9, 29, new DateOnly(2023, 12, 3) },
+                    { 30, 3, 10, 30, new DateOnly(2023, 12, 2) },
+                    { 31, 1, 1, 31, new DateOnly(2023, 12, 1) },
+                    { 32, 2, 2, 32, new DateOnly(2023, 11, 30) },
+                    { 33, 3, 3, 33, new DateOnly(2023, 11, 29) },
+                    { 34, 1, 4, 34, new DateOnly(2023, 11, 28) },
+                    { 35, 2, 5, 35, new DateOnly(2023, 11, 27) },
+                    { 36, 3, 6, 36, new DateOnly(2023, 11, 26) },
+                    { 37, 1, 7, 37, new DateOnly(2023, 11, 25) },
+                    { 38, 2, 8, 38, new DateOnly(2023, 11, 24) },
+                    { 39, 3, 9, 39, new DateOnly(2023, 11, 23) },
+                    { 40, 1, 10, 40, new DateOnly(2023, 11, 22) },
+                    { 41, 2, 1, 41, new DateOnly(2023, 11, 21) },
+                    { 42, 3, 2, 42, new DateOnly(2023, 11, 20) },
+                    { 43, 1, 3, 43, new DateOnly(2023, 11, 19) },
+                    { 44, 2, 4, 44, new DateOnly(2023, 11, 18) },
+                    { 45, 3, 5, 45, new DateOnly(2023, 11, 17) },
+                    { 46, 1, 6, 46, new DateOnly(2023, 11, 16) },
+                    { 47, 2, 7, 47, new DateOnly(2023, 11, 15) },
+                    { 48, 3, 8, 48, new DateOnly(2023, 11, 14) },
+                    { 49, 1, 9, 49, new DateOnly(2023, 11, 13) },
+                    { 50, 2, 10, 50, new DateOnly(2023, 11, 12) },
+                    { 51, 3, 1, 51, new DateOnly(2023, 11, 11) },
+                    { 52, 1, 2, 52, new DateOnly(2023, 11, 10) },
+                    { 53, 2, 3, 53, new DateOnly(2023, 11, 9) },
+                    { 54, 3, 4, 54, new DateOnly(2023, 11, 8) },
+                    { 55, 1, 5, 55, new DateOnly(2023, 11, 7) },
+                    { 56, 2, 6, 56, new DateOnly(2023, 11, 6) },
+                    { 57, 3, 7, 57, new DateOnly(2023, 11, 5) },
+                    { 58, 1, 8, 58, new DateOnly(2023, 11, 4) },
+                    { 59, 2, 9, 59, new DateOnly(2023, 11, 3) },
+                    { 60, 3, 10, 60, new DateOnly(2023, 11, 2) },
+                    { 61, 1, 1, 61, new DateOnly(2023, 11, 1) },
+                    { 62, 2, 2, 62, new DateOnly(2023, 10, 31) },
+                    { 63, 3, 3, 63, new DateOnly(2023, 10, 30) },
+                    { 64, 1, 4, 64, new DateOnly(2023, 10, 29) },
+                    { 65, 2, 5, 65, new DateOnly(2023, 10, 28) },
+                    { 66, 3, 6, 66, new DateOnly(2023, 10, 27) },
+                    { 67, 1, 7, 67, new DateOnly(2023, 10, 26) },
+                    { 68, 2, 8, 68, new DateOnly(2023, 10, 25) },
+                    { 69, 3, 9, 69, new DateOnly(2023, 10, 24) },
+                    { 70, 1, 10, 70, new DateOnly(2023, 10, 23) },
+                    { 71, 2, 1, 71, new DateOnly(2023, 10, 22) },
+                    { 72, 3, 2, 72, new DateOnly(2023, 10, 21) },
+                    { 73, 1, 3, 73, new DateOnly(2023, 10, 20) },
+                    { 74, 2, 4, 74, new DateOnly(2023, 10, 19) },
+                    { 75, 3, 5, 75, new DateOnly(2023, 10, 18) },
+                    { 76, 1, 6, 76, new DateOnly(2023, 10, 17) },
+                    { 77, 2, 7, 77, new DateOnly(2023, 10, 16) },
+                    { 78, 3, 8, 78, new DateOnly(2023, 10, 15) },
+                    { 79, 1, 9, 79, new DateOnly(2023, 10, 14) },
+                    { 80, 2, 10, 80, new DateOnly(2023, 10, 13) },
+                    { 81, 3, 1, 81, new DateOnly(2023, 10, 12) },
+                    { 82, 1, 2, 82, new DateOnly(2023, 10, 11) },
+                    { 83, 2, 3, 83, new DateOnly(2023, 10, 10) },
+                    { 84, 3, 4, 84, new DateOnly(2023, 10, 9) },
+                    { 85, 1, 5, 85, new DateOnly(2023, 10, 8) },
+                    { 86, 2, 6, 86, new DateOnly(2023, 10, 7) },
+                    { 87, 3, 7, 87, new DateOnly(2023, 10, 6) },
+                    { 88, 1, 8, 88, new DateOnly(2023, 10, 5) },
+                    { 89, 2, 9, 89, new DateOnly(2023, 10, 4) },
+                    { 90, 3, 10, 90, new DateOnly(2023, 10, 3) },
+                    { 91, 1, 1, 91, new DateOnly(2023, 10, 2) },
+                    { 92, 2, 2, 92, new DateOnly(2023, 10, 1) },
+                    { 93, 3, 3, 93, new DateOnly(2023, 9, 30) },
+                    { 94, 1, 4, 94, new DateOnly(2023, 9, 29) },
+                    { 95, 2, 5, 95, new DateOnly(2023, 9, 28) },
+                    { 96, 3, 6, 96, new DateOnly(2023, 9, 27) },
+                    { 97, 1, 7, 97, new DateOnly(2023, 9, 26) },
+                    { 98, 2, 8, 98, new DateOnly(2023, 9, 25) },
+                    { 99, 3, 9, 99, new DateOnly(2023, 9, 24) },
+                    { 100, 1, 10, 100, new DateOnly(2023, 9, 23) },
+                    { 101, 2, 1, 1, new DateOnly(2023, 9, 22) },
+                    { 102, 3, 2, 2, new DateOnly(2023, 9, 21) },
+                    { 103, 1, 3, 3, new DateOnly(2023, 9, 20) },
+                    { 104, 2, 4, 4, new DateOnly(2023, 9, 19) },
+                    { 105, 3, 5, 5, new DateOnly(2023, 9, 18) },
+                    { 106, 1, 6, 6, new DateOnly(2023, 9, 17) },
+                    { 107, 2, 7, 7, new DateOnly(2023, 9, 16) },
+                    { 108, 3, 8, 8, new DateOnly(2023, 9, 15) },
+                    { 109, 1, 9, 9, new DateOnly(2023, 9, 14) },
+                    { 110, 2, 10, 10, new DateOnly(2023, 9, 13) },
+                    { 111, 3, 1, 11, new DateOnly(2023, 9, 12) },
+                    { 112, 1, 2, 12, new DateOnly(2023, 9, 11) },
+                    { 113, 2, 3, 13, new DateOnly(2023, 9, 10) },
+                    { 114, 3, 4, 14, new DateOnly(2023, 9, 9) },
+                    { 115, 1, 5, 15, new DateOnly(2023, 9, 8) },
+                    { 116, 2, 6, 16, new DateOnly(2023, 9, 7) },
+                    { 117, 3, 7, 17, new DateOnly(2023, 9, 6) },
+                    { 118, 1, 8, 18, new DateOnly(2023, 9, 5) },
+                    { 119, 2, 9, 19, new DateOnly(2023, 9, 4) },
+                    { 120, 3, 10, 20, new DateOnly(2023, 9, 3) },
+                    { 121, 1, 1, 21, new DateOnly(2023, 9, 2) },
+                    { 122, 2, 2, 22, new DateOnly(2023, 9, 1) },
+                    { 123, 3, 3, 23, new DateOnly(2023, 8, 31) },
+                    { 124, 1, 4, 24, new DateOnly(2023, 8, 30) },
+                    { 125, 2, 5, 25, new DateOnly(2023, 8, 29) },
+                    { 126, 3, 6, 26, new DateOnly(2023, 8, 28) },
+                    { 127, 1, 7, 27, new DateOnly(2023, 8, 27) },
+                    { 128, 2, 8, 28, new DateOnly(2023, 8, 26) },
+                    { 129, 3, 9, 29, new DateOnly(2023, 8, 25) },
+                    { 130, 1, 10, 30, new DateOnly(2023, 8, 24) },
+                    { 131, 2, 1, 31, new DateOnly(2023, 8, 23) },
+                    { 132, 3, 2, 32, new DateOnly(2023, 8, 22) },
+                    { 133, 1, 3, 33, new DateOnly(2023, 8, 21) },
+                    { 134, 2, 4, 34, new DateOnly(2023, 8, 20) },
+                    { 135, 3, 5, 35, new DateOnly(2023, 8, 19) },
+                    { 136, 1, 6, 36, new DateOnly(2023, 8, 18) },
+                    { 137, 2, 7, 37, new DateOnly(2023, 8, 17) },
+                    { 138, 3, 8, 38, new DateOnly(2023, 8, 16) },
+                    { 139, 1, 9, 39, new DateOnly(2023, 8, 15) },
+                    { 140, 2, 10, 40, new DateOnly(2023, 8, 14) },
+                    { 141, 3, 1, 41, new DateOnly(2023, 8, 13) },
+                    { 142, 1, 2, 42, new DateOnly(2023, 8, 12) },
+                    { 143, 2, 3, 43, new DateOnly(2023, 8, 11) },
+                    { 144, 3, 4, 44, new DateOnly(2023, 8, 10) },
+                    { 145, 1, 5, 45, new DateOnly(2023, 8, 9) },
+                    { 146, 2, 6, 46, new DateOnly(2023, 8, 8) },
+                    { 147, 3, 7, 47, new DateOnly(2023, 8, 7) },
+                    { 148, 1, 8, 48, new DateOnly(2023, 8, 6) },
+                    { 149, 2, 9, 49, new DateOnly(2023, 8, 5) },
+                    { 150, 3, 10, 50, new DateOnly(2023, 8, 4) },
+                    { 151, 1, 1, 51, new DateOnly(2023, 8, 3) },
+                    { 152, 2, 2, 52, new DateOnly(2023, 8, 2) },
+                    { 153, 3, 3, 53, new DateOnly(2023, 8, 1) },
+                    { 154, 1, 4, 54, new DateOnly(2023, 7, 31) },
+                    { 155, 2, 5, 55, new DateOnly(2023, 7, 30) },
+                    { 156, 3, 6, 56, new DateOnly(2023, 7, 29) },
+                    { 157, 1, 7, 57, new DateOnly(2023, 7, 28) },
+                    { 158, 2, 8, 58, new DateOnly(2023, 7, 27) },
+                    { 159, 3, 9, 59, new DateOnly(2023, 7, 26) },
+                    { 160, 1, 10, 60, new DateOnly(2023, 7, 25) },
+                    { 161, 2, 1, 61, new DateOnly(2023, 7, 24) },
+                    { 162, 3, 2, 62, new DateOnly(2023, 7, 23) },
+                    { 163, 1, 3, 63, new DateOnly(2023, 7, 22) },
+                    { 164, 2, 4, 64, new DateOnly(2023, 7, 21) },
+                    { 165, 3, 5, 65, new DateOnly(2023, 7, 20) },
+                    { 166, 1, 6, 66, new DateOnly(2023, 7, 19) },
+                    { 167, 2, 7, 67, new DateOnly(2023, 7, 18) },
+                    { 168, 3, 8, 68, new DateOnly(2023, 7, 17) },
+                    { 169, 1, 9, 69, new DateOnly(2023, 7, 16) },
+                    { 170, 2, 10, 70, new DateOnly(2023, 7, 15) },
+                    { 171, 3, 1, 71, new DateOnly(2023, 7, 14) },
+                    { 172, 1, 2, 72, new DateOnly(2023, 7, 13) },
+                    { 173, 2, 3, 73, new DateOnly(2023, 7, 12) },
+                    { 174, 3, 4, 74, new DateOnly(2023, 7, 11) },
+                    { 175, 1, 5, 75, new DateOnly(2023, 7, 10) },
+                    { 176, 2, 6, 76, new DateOnly(2023, 7, 9) },
+                    { 177, 3, 7, 77, new DateOnly(2023, 7, 8) },
+                    { 178, 1, 8, 78, new DateOnly(2023, 7, 7) },
+                    { 179, 2, 9, 79, new DateOnly(2023, 7, 6) },
+                    { 180, 3, 10, 80, new DateOnly(2023, 7, 5) },
+                    { 181, 1, 1, 81, new DateOnly(2023, 7, 4) },
+                    { 182, 2, 2, 82, new DateOnly(2023, 7, 3) },
+                    { 183, 3, 3, 83, new DateOnly(2023, 7, 2) },
+                    { 184, 1, 4, 84, new DateOnly(2023, 7, 1) },
+                    { 185, 2, 5, 85, new DateOnly(2023, 6, 30) },
+                    { 186, 3, 6, 86, new DateOnly(2023, 6, 29) },
+                    { 187, 1, 7, 87, new DateOnly(2023, 6, 28) },
+                    { 188, 2, 8, 88, new DateOnly(2023, 6, 27) },
+                    { 189, 3, 9, 89, new DateOnly(2023, 6, 26) },
+                    { 190, 1, 10, 90, new DateOnly(2023, 6, 25) },
+                    { 191, 2, 1, 91, new DateOnly(2023, 6, 24) },
+                    { 192, 3, 2, 92, new DateOnly(2023, 6, 23) },
+                    { 193, 1, 3, 93, new DateOnly(2023, 6, 22) },
+                    { 194, 2, 4, 94, new DateOnly(2023, 6, 21) },
+                    { 195, 3, 5, 95, new DateOnly(2023, 6, 20) },
+                    { 196, 1, 6, 96, new DateOnly(2023, 6, 19) },
+                    { 197, 2, 7, 97, new DateOnly(2023, 6, 18) },
+                    { 198, 3, 8, 98, new DateOnly(2023, 6, 17) },
+                    { 199, 1, 9, 99, new DateOnly(2023, 6, 16) },
+                    { 200, 2, 10, 100, new DateOnly(2023, 6, 15) }
                 });
 
             migrationBuilder.CreateIndex(
@@ -1726,11 +1882,6 @@ namespace Ratel_Api.Migrations
                 column: "StudentID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Exam_AppreciationId",
-                table: "Exam",
-                column: "AppreciationId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Exam_ExamTypeId",
                 table: "Exam",
                 column: "ExamTypeId");
@@ -1749,21 +1900,6 @@ namespace Ratel_Api.Migrations
                 name: "IX_Exam_StudentId",
                 table: "Exam",
                 column: "StudentId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ExamMistakes_ExamId",
-                table: "ExamMistakes",
-                column: "ExamId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ExamMistakes_MemorizationExamExamId",
-                table: "ExamMistakes",
-                column: "MemorizationExamExamId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ExamMistakes_MistakeTypeId",
-                table: "ExamMistakes",
-                column: "MistakeTypeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Halaqa_AcademicYearId",
@@ -1827,6 +1963,38 @@ namespace Ratel_Api.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_StudentExam_AppreciationId",
+                table: "StudentExam",
+                column: "AppreciationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentExam_ExamId",
+                table: "StudentExam",
+                column: "ExamId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentExam_StudentId",
+                table: "StudentExam",
+                column: "StudentId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentExamMistakes_MemorizationExamExamId",
+                table: "StudentExamMistakes",
+                column: "MemorizationExamExamId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentExamMistakes_MistakeTypeId",
+                table: "StudentExamMistakes",
+                column: "MistakeTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentExamMistakes_StudentMemorizationExamId",
+                table: "StudentExamMistakes",
+                column: "StudentMemorizationExamId");
+
+
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Teacher_UserId",
                 table: "Teacher",
                 column: "UserId");
@@ -1869,9 +2037,6 @@ namespace Ratel_Api.Migrations
                 name: "DailyReviewMistakes");
 
             migrationBuilder.DropTable(
-                name: "ExamMistakes");
-
-            migrationBuilder.DropTable(
                 name: "HalaqaManhaj");
 
             migrationBuilder.DropTable(
@@ -1885,6 +2050,9 @@ namespace Ratel_Api.Migrations
 
             migrationBuilder.DropTable(
                 name: "StudentAttendance");
+
+            migrationBuilder.DropTable(
+                name: "StudentExamMistakes");
 
             migrationBuilder.DropTable(
                 name: "Activities");
@@ -1902,19 +2070,25 @@ namespace Ratel_Api.Migrations
                 name: "DailyReviews");
 
             migrationBuilder.DropTable(
+                name: "MemorizationPath");
+
+            migrationBuilder.DropTable(
                 name: "MemorizationExams");
 
             migrationBuilder.DropTable(
                 name: "MistakeType");
 
             migrationBuilder.DropTable(
-                name: "MemorizationPath");
+                name: "StudentMemorizationExams");
 
             migrationBuilder.DropTable(
-                name: "Exam");
+                name: "StudentExam");
 
             migrationBuilder.DropTable(
                 name: "Appreciation");
+
+            migrationBuilder.DropTable(
+                name: "Exam");
 
             migrationBuilder.DropTable(
                 name: "ExamType");
