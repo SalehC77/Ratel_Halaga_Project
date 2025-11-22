@@ -283,7 +283,6 @@ namespace Ratel_Api.Services
                         }
                     }
 
-                    // Path relations
                     if (dto.SelectedPathIds?.Any() == true)
                     {
                         var cleanedPathIds = dto.SelectedPathIds
@@ -308,14 +307,14 @@ namespace Ratel_Api.Services
                         {
                             _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
                             {
-                                Id = halaqa.Id,    
-                                PathId = pathId
+                                HalaqaId = halaqa.Id,             
+                                PathId = pathId,                 
+                                MemorizationPathPathId = pathId     
                             });
                         }
                     }
 
                     await _context.SaveChangesAsync(ct);
-
                     await transaction.CommitAsync(ct);
 
                     var returnDto = GetHalaqaDto.Create<ReturnHalaqaDto>(halaqa);
@@ -333,6 +332,7 @@ namespace Ratel_Api.Services
                 }
             });
         }
+
 
 
         public async Task<ApiResponse<string>> UpdateAsync(int id, UpdateHalaqaDto dto, CancellationToken ct = default)
@@ -359,22 +359,27 @@ namespace Ratel_Api.Services
 
                 try
                 {
-                    // Update Halaqa basic info
+                    // ✅ Update Halaqa basic info
                     halaqa.Name = dto.Name;
                     halaqa.Period = dto.Period;
                     halaqa.TeacherId = dto.TeacherID;
                     halaqa.AcademicYearId = activeAcademicYear.Id;
 
+                    // If UpdateHalaqaDto has these, update them too:
+                    halaqa.Capacity = dto.Capacity;
+                    halaqa.Status = dto.Status; // assuming HalaqaStatus; if int/string, cast/parse
+
                     await _context.SaveChangesAsync(ct);
 
-                    // Remove existing Manhaj relations
+                    // ✅ Remove existing Manhaj relations (filter by HalaqaId, not Id)
                     var existingManhajs = await _context.HalaqaManhajs
-                        .Where(hm => hm.Id == halaqa.Id)
+                        .Where(hm => hm.HalaqaId == halaqa.Id)
                         .ToListAsync(ct);
+
                     if (existingManhajs.Any())
                         _context.HalaqaManhajs.RemoveRange(existingManhajs);
 
-                    // Add new Manhaj relations
+                    // ✅ Add new Manhaj relations
                     if (dto.SelectedManhajIds?.Any() == true)
                     {
                         var cleanedManhajIds = dto.SelectedManhajIds
@@ -406,14 +411,15 @@ namespace Ratel_Api.Services
                         }
                     }
 
-                    // Remove existing Path relations
+                    // ✅ Remove existing Path relations (filter by HalaqaId, not Id)
                     var existingPaths = await _context.PathHalaqaRelationships
-                        .Where(ph => ph.Id == halaqa.Id)
+                        .Where(ph => ph.HalaqaId == halaqa.Id)
                         .ToListAsync(ct);
+
                     if (existingPaths.Any())
                         _context.PathHalaqaRelationships.RemoveRange(existingPaths);
 
-                    // Add new Path relations
+                    // ✅ Add new Path relations
                     if (dto.SelectedPathIds?.Any() == true)
                     {
                         var cleanedPathIds = dto.SelectedPathIds
@@ -439,14 +445,15 @@ namespace Ratel_Api.Services
                         {
                             _context.PathHalaqaRelationships.Add(new PathHalaqaRelationship
                             {
-                                Id = halaqa.Id,  
-                                PathId = pathId
+                                // ❌ do NOT set Id (identity)
+                                HalaqaId = halaqa.Id,          // FK to Halaqa
+                                PathId = pathId,               // FK to path (if used)
+                                MemorizationPathPathId = pathId// FK to MemorizationPath (per your entity)
                             });
                         }
                     }
 
                     await _context.SaveChangesAsync(ct);
-
                     await transaction.CommitAsync(ct);
 
                     return ApiResponse<string>.Success("تم تحديث بيانات الحلقة بنجاح");
@@ -463,6 +470,7 @@ namespace Ratel_Api.Services
                 }
             });
         }
+
 
 
 
@@ -490,6 +498,16 @@ namespace Ratel_Api.Services
 
                 if (halaqa.PathHalaqaRelationships.Any())
                     _context.PathHalaqaRelationships.RemoveRange(halaqa.PathHalaqaRelationships);
+                var hasAttendance = await _context.StudentAttendances
+                .AnyAsync(sa => sa.HalaqaId == id, ct);
+
+                if (hasAttendance)
+                {
+                    return ApiResponse<string>.Error(
+                        HttpStatusCode.BadRequest,
+                        "لا يمكن حذف الحلقة لوجود سجلات حضور مرتبطة بها"
+                    );
+                }
 
                 _context.Halaqas.Remove(halaqa);
 

@@ -34,7 +34,7 @@ public class ApplicationDbContext
     public virtual DbSet<DailyReviewMistake> DailyReviewMistakes { get; set; }
     public virtual DbSet<Appreciation> Appreciations { get; set; }
     public virtual DbSet<AppreciationAndGrade> AppreciationAndGrades { get; set; }
-    public virtual DbSet<ExamMistake> ExamMistakes { get; set; }
+    public virtual DbSet<StudentExamMistake> StudentExamMistakes { get; set; }
     public virtual DbSet<Student> Students { get; set; }
     public virtual DbSet<StudentAttendance> StudentAttendances { get; set; }
 
@@ -81,6 +81,7 @@ public class ApplicationDbContext
 
     public virtual DbSet<Teacher> Teachers { get; set; }
     public virtual DbSet<MemorizationExam> MemorizationExams { get; set; } = null!;
+    public virtual DbSet<StudentMemorizationExam> StudentMemorizationExams { get; set; } = null!;
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -101,10 +102,6 @@ public class ApplicationDbContext
          }
      );
 
-        modelBuilder.Entity<MemorizationExam>()
-            .HasOne(m => m.Exam)
-            .WithOne(e => e.MemorizationExam)
-            .HasForeignKey<MemorizationExam>(m => m.ExamId);
 
         modelBuilder.Entity<StudentAttendance>()
             .HasOne(sa => sa.halaqa)

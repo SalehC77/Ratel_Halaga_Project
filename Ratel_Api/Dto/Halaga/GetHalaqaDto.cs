@@ -30,8 +30,11 @@ namespace Ratel_Api.Dto.Halaga
         public int StudentCount { get; set; }
         public static T Create<T>(Halaqa halaqa) where T : GetHalaqaDto, new()
         {
-            var studentsCount = halaqa.Students?.Count ?? 0;
+            if (halaqa == null)
+                throw new ArgumentNullException(nameof(halaqa));
 
+            var studentsCount = halaqa.Students?.Count ?? 0;
+        
             return new T
             {
                 HalaqaId = halaqa.Id,

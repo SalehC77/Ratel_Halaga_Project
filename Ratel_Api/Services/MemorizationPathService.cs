@@ -130,7 +130,9 @@ namespace Ratel_Api.Services
                 _logger.LogWarning("Memorization Path {Id} not found", dto.PathId);
                 return ApiResponse<string>.Error(HttpStatusCode.NotFound, "Memorization Path not found");
             }
-
+            entity.MemorizeFrom = dto.MemorizeFrom;
+            entity.MemorizeTo = dto.MemorizeTo;
+            entity.Name = dto.Name;
             await _context.SaveChangesAsync(ct);
 
             _logger.LogInformation("Memorization Path {Id} updated successfully", dto.PathId);

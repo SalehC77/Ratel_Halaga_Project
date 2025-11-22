@@ -22,7 +22,7 @@ public class MistakeType
     public ICollection<DailyReviewMistake> DailyReviewMistakes { get; set; }= new List<DailyReviewMistake>();
 
 
-    public ICollection<ExamMistake> ExamMistakes { get; set; }= new List<ExamMistake>();
+    public ICollection<StudentExamMistake> ExamMistakes { get; set; }= new List<StudentExamMistake>();
     
 
     public static MistakeType Create(AddMistakeTypeDto dto)

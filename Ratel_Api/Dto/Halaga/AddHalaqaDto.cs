@@ -8,7 +8,10 @@ namespace Ratel_Api.Dto.Halaga
         [Required(ErrorMessage = "اسم الحلقة مطلوب")]
         [StringLength(30, MinimumLength = 3, ErrorMessage = "اسم الحلقة يجب أن يكون بين 3 و 30 حرفًا")]
         public string Name { get; set; }
-        public int Status { get; set; }  
+
+        [Required(ErrorMessage = "حالة الحلقة مطلوبة")]
+        public HalaqaStatus Status { get; set; }
+        public int Capacity { get; set; }
 
         [Required(ErrorMessage = "يجب اختيار المعلمة")]
         public int TeacherID { get; set; }

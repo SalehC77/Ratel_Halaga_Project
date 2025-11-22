@@ -196,6 +196,8 @@ builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IDailyRecordService, DailyRecordService>();
 
 builder.Services.AddScoped<IAppreciationGradeService, AppreciationGradeService>();
+builder.Services.AddScoped<IExamService, ExamService>();
+builder.Services.AddScoped<IExamResultService, ExamResultService>();
 
 
 
@@ -216,7 +218,7 @@ builder.Services.AddTransient<IEmailSender, EmailSender>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
-app.UseMiddleware<ExceptionHandlingMiddleware>();
+//app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //app.UseRateLimiter();
 

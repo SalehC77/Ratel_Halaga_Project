@@ -26,7 +26,7 @@ namespace Ratel_Api.Entities
         public decimal FinalScore { get; set; }
         public decimal TotalPenalty { get; set; }
 
-        public ICollection<ExamMistake> Mistakes { get; set; } = new List<ExamMistake>();
+        public ICollection<StudentExamMistake> Mistakes { get; set; } = new List<StudentExamMistake>();
     }
 
 }

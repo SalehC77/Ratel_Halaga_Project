@@ -2,6 +2,7 @@
 using Ratel_Api.ApiResponse;
 using Ratel_Api.Data;
 using Ratel_Api.Dto.AppreciationAndGrades;
+using Ratel_Api.Dto.Halaga;
 using Ratel_Api.Entities;
 using Ratel_Api.Helpers;
 using System.Net;
@@ -34,6 +35,19 @@ public class AppreciationGradeService : IAppreciationGradeService
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(ct);
+        if (totalCount == 0)
+        {
+            return ApiResponse<PagedResponse<GetAppreciationGradeDto>>
+                .Success(
+                    PagedResponse<GetAppreciationGradeDto>.Success(
+                        new List<GetAppreciationGradeDto>(),
+                        0,
+                        page,
+                        pageSize
+                    ),
+                    "لا توجد مستويات تقدير"
+                );
+        }
 
         var response = PagedResponse<GetAppreciationGradeDto>.Success(items, totalCount, page, pageSize);
 

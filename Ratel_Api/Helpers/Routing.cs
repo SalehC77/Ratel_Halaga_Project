@@ -233,5 +233,15 @@ namespace Ratel_Api.Helpers
             public const string Delete = Prefix + "/{id:int}";
         }
 
+        public static class ExamResults
+        {
+            public const string Prefix = Rule + "exam-results";
+
+            public const string SaveMemorization = Prefix + "/memorization";
+            public const string SaveManhaj = Prefix + "/manhaj";
+            public const string GetStudentExam = Prefix + "/{examId:int}/students/{studentId:int}";
+            public const string GetTeacherExams = Prefix + "/teacher/{teacherUserId:int}";
+        }
+
     }
 }

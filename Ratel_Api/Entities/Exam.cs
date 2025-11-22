@@ -21,7 +21,7 @@ public class Exam
     public DateTime EndDateTime { get; set; }
 
     [Required]
-    public string UserId { get; set; } = null!; 
+    public int UserId { get; set; } 
 
     public string? Notes { get; set; }
 

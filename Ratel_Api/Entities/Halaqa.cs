@@ -38,7 +38,8 @@ public partial class Halaqa
             Period = dto.Period,
             TeacherId = dto.TeacherID,
             AcademicYearId = academicYearId,
-            Status = (HalaqaStatus)dto.Status,
+            Status = dto.Status,
+            Capacity=dto.Capacity,
         };
     }
 }
