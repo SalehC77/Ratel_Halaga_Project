@@ -1,0 +1,91 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Ratel_Api.Features.Manhaj;
+using Ratel_Api.Features.Manhaj.ManahjDto;
+using Ratel_Api.Shared;
+using Ratel_Api.Shared.Helpers;
+using Swashbuckle.AspNetCore.Annotations;
+using static Ratel_Api.Shared.Helpers.Routing;
+
+namespace Ratel_Api.Features.Manhajs
+{
+    [SwaggerTag("Manhajs management endpoints")]
+    public class ManhajsController : AppControllerBase
+    {
+        private readonly IManhajService _manhajService;
+
+        public ManhajsController(IManhajService manhajService)
+        {
+            _manhajService = manhajService;
+        }
+
+        [HttpGet(Manhj.GetAll)]
+        [SwaggerOperation(Summary = "Retrieve all Manhajs", Description = "Retrieves all Manhajs with filters and pagination.")]
+        [ProducesResponseType(typeof(PagedResponse<GetManhajDto>), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> GetAllAsync(
+         [FromQuery] string? name,
+         [FromQuery] string? authorName,
+         [FromQuery] int page = 1,
+         [FromQuery] int pageSize = 10,
+         CancellationToken ct = default)
+        {
+            var result = await _manhajService.GetAllAsync(name, authorName, page, pageSize, ct);
+            return Response(result);
+        }
+        [HttpGet(Manhj.GetById)]
+        [SwaggerOperation(Summary = "Get Manhaj by ID", Description = "Retrieve a Manhaj by its ID.")]
+        [ProducesResponseType(typeof(GetManhajDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> GetByIdAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
+        {
+            return Response(await _manhajService.GetByIdAsync(id));
+        }
+
+        [HttpGet(Manhj.Details)]
+        [SwaggerOperation(Summary = "Get Manhaj details", Description = "Retrieve Manhaj details including associated Halaqas.")]
+        [ProducesResponseType(typeof(GetManhajDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> DetailsAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
+        {
+            return Response(await _manhajService.DetailsAsync(id));
+        }
+
+        [HttpPost(Manhj.Add)]
+        [Consumes("multipart/form-data")]
+        [SwaggerOperation(Summary = "Add a new Manhaj", Description = "Adds a new Manhaj including optional PDF and image.")]
+        [ProducesResponseType(typeof(GetManhajDto), 201)]
+        [ProducesResponseType(typeof(ProblemDetails), 400)]
+
+        public async Task<IActionResult> AddAsync(
+            [FromForm, SwaggerParameter("Manhaj data", Required = true)] AddManhajDto dto)
+        {
+            return Response(await _manhajService.AddAsync(dto));
+        }
+
+        [HttpPut(Manhj.Update)]
+        [Consumes("multipart/form-data")]
+        [SwaggerOperation(Summary = "Update Manhaj", Description = "Updates an existing Manhaj including optional PDF and image.")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> UpdateAsync(
+            [FromRoute, SwaggerParameter("Manhaj ID to update", Required = true)] int id,
+            [FromForm, SwaggerParameter("Updated Manhaj data", Required = true)] UpdateManhajDto dto)
+        {
+            return Response(await _manhajService.UpdateAsync(id, dto));
+        }
+
+        [HttpDelete(Manhj.Delete)]
+        [SwaggerOperation(Summary = "Delete Manhaj", Description = "Deletes a specific Manhaj by ID.")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(typeof(ProblemDetails), 404)]
+        public async Task<IActionResult> DeleteAsync([FromRoute, SwaggerParameter("Manhaj ID", Required = true)] int id)
+        {
+            return Response(await _manhajService.DeleteAsync(id));
+        }
+
+
+    }
+
+
+
+}
