@@ -61,16 +61,9 @@ namespace Ratel_Api.Services
                 Email = loginDto.Email,
                 SelectedRole = loginDto.RoleType, 
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken),
+             
             };
-            if (roles.Contains("معلم"))
-            {
-                var teacher = await _context.Teachers
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(t => t.UserId == user.Id);
 
-                if (teacher != null)
-                    userResponse.Id = teacher.Id;
-            }
 
             return ApiResponse<UserResponse>.Success(userResponse, "تم تسجيل الدخول بنجاح.");
  

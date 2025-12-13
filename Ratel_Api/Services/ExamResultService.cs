@@ -226,8 +226,6 @@ public class ExamResultService : IExamResultService
     {
         _logger.LogInformation("جلب اختبارات المعلم {TeacherId}", teacherUserId);
 
-        page = page <= 0 ? 1 : page;
-        pageSize = pageSize <= 0 ? 10 : pageSize;
 
         var now = DateTime.UtcNow;
 
@@ -238,7 +236,7 @@ public class ExamResultService : IExamResultService
             .Include(se => se.Appreciation)
             .Include(se => se.MemorizationDetail)!.ThenInclude(md => md.Mistakes)!.ThenInclude(m => m.MistakeType)
             .AsNoTracking()
-            .Where(se => se.Exam.Halaqa.TeacherId == teacherUserId);
+            .Where(se => se.Exam.UserId == teacherUserId);
 
         if (onlyActive)
         {

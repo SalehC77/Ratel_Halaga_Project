@@ -108,10 +108,10 @@ namespace Ratel_Api.Controllers.V1
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [MapToApiVersion("1.0")]
         public async Task<IActionResult> GetStudentsAttendancePercentageByHalaqahIdAsync(
-        [SwaggerParameter("Halaqa ID", Required = true)] int halaqaId,
+        [SwaggerParameter("Halaqa ID", Required = true)] int halaqaId,string orderBy,
         CancellationToken ct)
         {
-            var result = await _studentAttendanceService.GetStudentsAttendancePercentageAsync(halaqaId, ct);
+            var result = await _studentAttendanceService.GetStudentsAttendancePercentageAsync(halaqaId,orderBy, ct);
             if (result.IsSuccess)
             {
                 return Ok(result);
@@ -179,27 +179,7 @@ namespace Ratel_Api.Controllers.V1
             return StatusCode((int)result.StatusCode, result);
         }
 
-        [HttpGet(Routing.StudentAttendances.TopStudents)]
-        [SwaggerOperation(
-            Summary = "Get Top/Lowest Absent Students by Halaqa",
-            Description = "Retrieves the top (most absent) or bottom (least absent/most present) students in a halaqa based on total absence count."
-        )]
-        [ProducesResponseType(typeof(ApiResponse<List<StudentAttendancePercentageDto>>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        [MapToApiVersion("1.0")]
 
-        public async Task<IActionResult> GetTopOrLowestAbsentStudentsAsync(
-            [FromRoute, SwaggerParameter("Halaqa ID", Required = true)] int halaqaId,
-            [FromQuery, SwaggerParameter("Sorting method: 'highest' (default) for most absent, or 'lowest' for least absent.", Required = false)]
-            string orderBy = "highest",
-            [FromQuery, SwaggerParameter("Number of records to return (default is 5).", Required = false)]
-            int take = 5,
-            CancellationToken ct = default)
-        {
-            var result = await _studentAttendanceService.GetHalaqaAttendanceStatisticsHeigetOrLowest(halaqaId, orderBy, take, ct);
-            return Ok(result);
-        }
 
     }
 }

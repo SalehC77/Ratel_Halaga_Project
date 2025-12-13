@@ -44,7 +44,7 @@ namespace Ratel_Api.Services
                 {
                     bool isRecorded = await _context.StudentAttendances
                         .AsNoTracking()
-                        .AnyAsync(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate, ct);
+                        .AnyAsync(sa => sa.HalaqaId == firstDto.HalaqaId && sa.date == todayDate , ct);
 
                     if (isRecorded)
                     {
@@ -212,26 +212,51 @@ namespace Ratel_Api.Services
         }
 
 
-        public async Task<ApiResponse<List<StudentAttendancePercentageDto>>> GetStudentsAttendancePercentageAsync(int halaqaId, CancellationToken ct)
+        public async Task<ApiResponse<List<StudentAttendancePercentageDto>>> GetStudentsAttendancePercentageAsync(
+            int halaqaId,
+            string? orderBy = null, 
+            CancellationToken ct = default)
         {
-            _logger.LogInformation("Getting attendance percentage for students in Halaqa ID: {HalaqaId}", halaqaId);
+            _logger.LogInformation("Getting attendance percentage for students in Halaqa ID: {HalaqaId} (orderBy={OrderBy}, take={Take})",
+                halaqaId, orderBy ?? "none");
 
-            var attendanceStats = await _context.StudentAttendances
-                .Where(sa => sa.HalaqaId == halaqaId) 
-                .GroupBy(sa => new { sa.StudentId, sa.Student.Person.FullName }) 
+            var query = _context.StudentAttendances
+                .AsNoTracking()
+                .Where(sa => sa.HalaqaId == halaqaId)
+                .Select(sa => new
+                {
+                    sa.StudentId,
+                    StudentName = sa.Student != null && sa.Student.Person != null
+                        ? sa.Student.Person.FullName
+                        : "غير معروف",
+                    sa.AttendanceStatus
+                })
+                .GroupBy(x => new { x.StudentId, x.StudentName })
                 .Select(g => new StudentAttendancePercentageDto
                 {
-                    StudentName = g.Key.FullName, 
-                    AttendancePercentage = (g.Count() > 0)
-                        ? (decimal)g.Count(s => s.AttendanceStatus == AttendanceStatus.Present) / g.Count() * 100
-                        : 0
-                }).AsNoTracking()
-                .ToListAsync(ct); 
+                    StudentName = g.Key.StudentName,
+                    AttendancePercentage = g.Count() == 0
+                        ? 0m
+                        : (decimal)g.Count(x => x.AttendanceStatus == AttendanceStatus.Present) * 100m / g.Count()
+                });
+
+            if (!string.IsNullOrWhiteSpace(orderBy))
+            {
+                var ord = orderBy.Trim().ToLowerInvariant();
+                if (ord == "lowest")
+                    query = query.OrderBy(x => x.AttendancePercentage);
+                else 
+                    query = query.OrderByDescending(x => x.AttendancePercentage);
+            }
+
+
+            var attendanceStats = await query.ToListAsync(ct);
 
             _logger.LogInformation("Successfully calculated attendance percentages for {Count} students.", attendanceStats.Count);
 
             return ApiResponse<List<StudentAttendancePercentageDto>>.Success(attendanceStats, "تم استرداد نسب حضور الطلاب بنجاح.");
         }
+
 
 
         public async Task<ApiResponse<decimal>> GetStudentAttendancePercentageByStudentIdAsync(int studentId, CancellationToken ct)
@@ -415,38 +440,9 @@ namespace Ratel_Api.Services
                 $"تم جلب سجلات الحضور للحلقة {halaqaId} للفترة {period} بنجاح.");
         }
 
-
-        public async Task<IEnumerable<StudentAttendancePercentageDto>> GetHalaqaAttendanceStatisticsHeigetOrLowest(
-         int halaqaId, string orderBy = "highest", int take = 5, CancellationToken ct = default)
+        public Task<ApiResponse<List<StudentAttendancePercentageDto>>> GetStudentsAttendancePercentageAsync(int halaqaId, CancellationToken ct)
         {
-
-            var query = _context.StudentAttendances
-            .AsNoTracking()
-            .Where(sa => sa.HalaqaId == halaqaId)
-            .Select(sa => new
-            {
-                sa.StudentId,
-                StudentName = sa.Student != null ? (sa.Student.Person != null ? sa.Student.Person.FullName : "غير معروف") : "غير معروف",
-                sa.AttendanceStatus
-            })
-            .GroupBy(x => new { x.StudentId, x.StudentName })
-            .Select(g => new StudentAttendancePercentageDto
-            {
-                StudentName = g.Key.StudentName,
-                AttendancePercentage = g.Count() == 0
-                    ? 0
-                    : (decimal)g.Count(x => x.AttendanceStatus == AttendanceStatus.Present) * 100 / g.Count()
-            });
-
-            if (orderBy.ToLower() == "lowest")
-            {
-                query = query.OrderBy(x => x.AttendancePercentage);
-            }
-            else
-            {
-                query = query.OrderByDescending(x => x.AttendancePercentage);
-            }
-            return await query.Take(take).ToListAsync(ct);
+            throw new NotImplementedException();
         }
 
     }

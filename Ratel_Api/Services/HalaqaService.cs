@@ -246,6 +246,8 @@ namespace Ratel_Api.Services
 
                     if (activeAcademicYear == null)
                         return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "لا يوجد سنة دراسية نشطة");
+                    if (dto.TeacherID == null)
+                        return ApiResponse<ReturnHalaqaDto>.Error(HttpStatusCode.BadRequest, "يجب اختيار معلم لهده الحلقة");
 
                     var halaqa = Halaqa.Create(dto, activeAcademicYear.Id);
 

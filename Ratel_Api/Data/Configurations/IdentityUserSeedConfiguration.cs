@@ -16,8 +16,8 @@ namespace Ratel_Api.Data.Configurations
                 Id = 1,
                 UserName = "admin",
                 NormalizedUserName = "ADMIN",
-                Email = "admin.com",
-                NormalizedEmail = "ADMIN.COM",
+                Email = "admin@gmail.com",
+                NormalizedEmail = "ADMIN@GMAIL.COM",
                 EmailConfirmed = true,
                 SecurityStamp = "SECURITY_STAMP_ADMIN",
                 PersonId = 10
@@ -31,11 +31,13 @@ namespace Ratel_Api.Data.Configurations
                 Id = 2,
                 UserName = "user",
                 NormalizedUserName = "USER1",
-                Email = "user@example.com",
-                NormalizedEmail = "USER1@EXAMPLE.COM",
+                Email = "user@gmail.com",
+                NormalizedEmail = "USER@GMAIL.COM",
                 EmailConfirmed = true,
                 SecurityStamp = "SECURITY_STAMP_USER1",
-                PersonId = 11
+                PersonId = 11,
+                TeacherId = 1
+
             };
 
             normalUser.PasswordHash = hasher.HashPassword(normalUser, "User@123");

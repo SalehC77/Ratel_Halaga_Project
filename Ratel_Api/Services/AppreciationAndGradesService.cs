@@ -167,7 +167,7 @@ public class AppreciationGradeService : IAppreciationGradeService
         if (baseScore <= 0)
             throw new ArgumentException("Base score must be greater than zero.", nameof(baseScore));
 
-        // convert to percentage
+
         var percentage = (finalScore / baseScore) * 100m;
         if (percentage < 0) 
             percentage = 0;

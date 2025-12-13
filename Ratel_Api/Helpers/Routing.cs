@@ -181,8 +181,6 @@ namespace Ratel_Api.Helpers
  
             public const string HalaqaAttendanceRecord = Prefix + "/halaqa/{halaqaId:int}/attendance";
             public const string HalaqaAttendanceEdit = Prefix + "/halaqa/{halaqaId:int}/attendance/edit-record";
-
-            public const string TopStudents = Prefix + "/halaqa/{halaqaId:int}/statistics/top-students";
         }
 
 

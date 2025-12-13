@@ -12,13 +12,12 @@ namespace Ratel_Api.Interfaces
 
         Task<ApiResponse<List<HalaqaOverallStatisticsDto>>> GetOverallHalaqasAttendanceStatisticsAsync(CancellationToken ct);
 
-        Task<ApiResponse<List<StudentAttendancePercentageDto>>> GetStudentsAttendancePercentageAsync(int halaqaId, CancellationToken ct);
+        Task<ApiResponse<List<StudentAttendancePercentageDto>>> GetStudentsAttendancePercentageAsync(int halaqaId, string? orderBy, CancellationToken ct);
 
         Task<ApiResponse<decimal>> GetStudentAttendancePercentageByStudentIdAsync(int studentId, CancellationToken ct);
 
         Task<ApiResponse<PagedResponse<AttendanceDailyCountsDto>>> AllHalaqaAttendanceStatists(int halaqaId, DailyStatisticsFilterDto filters, CancellationToken ct);
         Task<ApiResponse<List<GetStudentAttendanceDto>>> GetExistingAttendanceForShowOrEditAsync(int halaqaId, DateTime? date, CancellationToken ct);
         Task<ApiResponse<IEnumerable<GetStudentAttendanceDto>>> GetHalaqaAttendanceByPeroidAsync(int halaqaId, string period, CancellationToken ct = default);
-        Task<IEnumerable<StudentAttendancePercentageDto>> GetHalaqaAttendanceStatisticsHeigetOrLowest(int halaqaId, string orderBy = "highest", int take = 5, CancellationToken ct = default);
     }
 }
